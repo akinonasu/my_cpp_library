@@ -1,105 +1,179 @@
+#pragma once
+
 #include <algorithm>
 #include <bitset>
-#include <concepts>
-#include <iostream>
+#include <complex>
+#include <cstdio>
+#include <format>
+#include <iterator>
 #include <optional>
+#include <ostream>
 #include <print>
 #include <queue>
-#include <ranges>
+#include <sstream>
 #include <stack>
 #include <string>
 #include <string_view>
 #include <tuple>
 #include <type_traits>
 #include <utility>
+#include <variant>
 #include <vector>
 
-namespace debug_internal {
-
 // =========================================================================
-// 1. 各種 Concept & 前方宣言
+// デバッグ出力ライブラリ
+// - 概要: 変数名・行番号付きで任意型を stderr に整形出力する
+// - 事前条件: -std=c++23, ローカルデバッグ時のみ -DLOCAL を指定してビルド
 // =========================================================================
-template <typename T>
-concept is_string_like = std::is_convertible_v<T, std::string_view>;
 
-template <typename T>
-concept is_2d_range =
-    std::ranges::range<T> && !is_string_like<T> && requires { requires std::ranges::range<std::ranges::range_reference_t<T>>; };
+#ifdef LOCAL
 
-// 各種オーバーロードの前方宣言
-template <typename T>
-void print_val(const T& val);
-template <typename T, typename U>
-void print_val(const std::pair<T, U>& p);
-template <typename... Ts>
-void print_val(const std::tuple<Ts...>& t);
-template <typename T>
-void print_val(const std::optional<T>& opt);
-template <typename T, typename C>
-void print_val(const std::queue<T, C>& q_orig);
-template <typename T, typename C>
-void print_val(const std::stack<T, C>& s_orig);
-template <typename T, typename C, typename Comp>
-void print_val(const std::priority_queue<T, C, Comp>& pq_orig);
-template <size_t N>
-void print_val(const std::bitset<N>& b);
+namespace internal {
 
-// =========================================================================
-// 2. 個別型の出力実装
-// =========================================================================
-template <typename T, typename U>
-void print_val(const std::pair<T, U>& p) {
+template <class T>
+inline constexpr bool dbg_is_string_like_v =
+    !std::is_same_v<std::remove_cvref_t<T>, std::nullptr_t> && std::is_convertible_v<T, std::string_view>;
+
+template <class T>
+inline constexpr bool dbg_is_range_v = !dbg_is_string_like_v<T> && requires(const T& x) {
+    std::begin(x);
+    std::end(x);
+};
+
+template <class T>
+inline constexpr bool dbg_is_map_like_v = dbg_is_range_v<T> && requires {
+    typename T::key_type;
+    typename T::mapped_type;
+};
+
+template <class T>
+inline constexpr bool dbg_is_set_like_v = dbg_is_range_v<T> && requires { typename T::key_type; } && !requires { typename T::mapped_type; };
+
+template <class T>
+inline constexpr bool dbg_is_2d_range_v = dbg_is_range_v<T> && requires(const T& x) {
+    requires dbg_is_range_v<std::remove_cvref_t<decltype(*std::begin(x))>> ||
+                 dbg_is_string_like_v<std::remove_cvref_t<decltype(*std::begin(x))>>;
+};
+
+template <class T>
+inline constexpr bool dbg_has_dump_v = requires(const T& x) { x.dump(); };
+
+// 前方宣言
+template <class T>
+inline void dbg_print_val(const T& val);
+template <class T, class U>
+inline void dbg_print_val(const std::pair<T, U>& p);
+template <class... Ts>
+inline void dbg_print_val(const std::tuple<Ts...>& t);
+template <class T>
+inline void dbg_print_val(const std::optional<T>& opt);
+template <class... Ts>
+inline void dbg_print_val(const std::variant<Ts...>& v);
+inline void dbg_print_val(std::monostate);
+template <class T, class C>
+inline void dbg_print_val(const std::queue<T, C>& q_orig);
+template <class T, class C>
+inline void dbg_print_val(const std::stack<T, C>& s_orig);
+template <class T, class C, class Comp>
+inline void dbg_print_val(const std::priority_queue<T, C, Comp>& pq_orig);
+template <std::size_t N>
+inline void dbg_print_val(const std::bitset<N>& b);
+template <class T>
+inline void dbg_print_val(const std::complex<T>& c);
+
+#ifdef __SIZEOF_INT128__
+inline std::string dbg_int128_to_string(__int128_t val) {
+    if (val == 0) return "0";
+    bool neg = val < 0;
+    __uint128_t u = neg ? static_cast<__uint128_t>(-(val + 1)) + 1 : static_cast<__uint128_t>(val);
+    std::string s;
+    while (u > 0) {
+        s.push_back(static_cast<char>('0' + u % 10));
+        u /= 10;
+    }
+    if (neg) s.push_back('-');
+    std::reverse(s.begin(), s.end());
+    return s;
+}
+
+inline std::string dbg_uint128_to_string(__uint128_t val) {
+    if (val == 0) return "0";
+    std::string s;
+    while (val > 0) {
+        s.push_back(static_cast<char>('0' + val % 10));
+        val /= 10;
+    }
+    std::reverse(s.begin(), s.end());
+    return s;
+}
+#endif
+
+template <class T, class U>
+inline void dbg_print_val(const std::pair<T, U>& p) {
     std::print(stderr, "(");
-    print_val(p.first);
+    dbg_print_val(p.first);
     std::print(stderr, ", ");
-    print_val(p.second);
+    dbg_print_val(p.second);
     std::print(stderr, ")");
 }
 
-template <typename Tuple, size_t... Is>
-void print_tuple_helper(const Tuple& t, std::index_sequence<Is...>) {
+template <class Tuple, std::size_t... Is>
+inline void dbg_print_tuple_helper(const Tuple& t, std::index_sequence<Is...>) {
     std::print(stderr, "(");
-    size_t i = 0;
+    long i = 0;
     auto print_elem = [&](const auto& elem) {
         if (i++ > 0) std::print(stderr, ", ");
-        print_val(elem);
+        dbg_print_val(elem);
     };
     (print_elem(std::get<Is>(t)), ...);
     std::print(stderr, ")");
 }
 
-template <typename... Ts>
-void print_val(const std::tuple<Ts...>& t) {
-    print_tuple_helper(t, std::index_sequence_for<Ts...>{});
+template <class... Ts>
+inline void dbg_print_val(const std::tuple<Ts...>& t) {
+    dbg_print_tuple_helper(t, std::index_sequence_for<Ts...>{});
 }
 
-template <typename T>
-void print_val(const std::optional<T>& opt) {
+template <class T>
+inline void dbg_print_val(const std::optional<T>& opt) {
     if (opt) {
         std::print(stderr, "opt(");
-        print_val(*opt);
+        dbg_print_val(*opt);
         std::print(stderr, ")");
     } else {
         std::print(stderr, "nullopt");
     }
 }
 
-template <typename T, typename C>
-void print_val(const std::queue<T, C>& q_orig) {
+template <class... Ts>
+inline void dbg_print_val(const std::variant<Ts...>& v) {
+    if (v.valueless_by_exception()) {
+        std::print(stderr, "valueless");
+    } else {
+        std::visit([](const auto& elem) { dbg_print_val(elem); }, v);
+    }
+}
+
+inline void dbg_print_val(std::monostate) {
+    std::print(stderr, "monostate");
+}
+
+template <class T, class C>
+inline void dbg_print_val(const std::queue<T, C>& q_orig) {
     auto q = q_orig;
     std::print(stderr, "queue[");
     bool first = true;
     while (!q.empty()) {
         if (!first) std::print(stderr, ", ");
         first = false;
-        print_val(q.front());
+        dbg_print_val(q.front());
         q.pop();
     }
     std::print(stderr, "]");
 }
 
-template <typename T, typename C>
-void print_val(const std::stack<T, C>& s_orig) {
+template <class T, class C>
+inline void dbg_print_val(const std::stack<T, C>& s_orig) {
     auto s = s_orig;
     std::vector<T> v;
     v.reserve(s.size());
@@ -107,172 +181,273 @@ void print_val(const std::stack<T, C>& s_orig) {
         v.push_back(s.top());
         s.pop();
     }
-    std::ranges::reverse(v);
+    std::reverse(v.begin(), v.end());
     std::print(stderr, "stack[");
     bool first = true;
     for (const auto& elem : v) {
         if (!first) std::print(stderr, ", ");
         first = false;
-        print_val(elem);
+        dbg_print_val(elem);
     }
     std::print(stderr, "]");
 }
 
-template <typename T, typename C, typename Comp>
-void print_val(const std::priority_queue<T, C, Comp>& pq_orig) {
+template <class T, class C, class Comp>
+inline void dbg_print_val(const std::priority_queue<T, C, Comp>& pq_orig) {
     auto pq = pq_orig;
     std::print(stderr, "priority_queue[");
     bool first = true;
     while (!pq.empty()) {
         if (!first) std::print(stderr, ", ");
         first = false;
-        print_val(pq.top());
+        dbg_print_val(pq.top());
         pq.pop();
     }
     std::print(stderr, "]");
 }
 
-template <size_t N>
-void print_val(const std::bitset<N>& b) {
+template <std::size_t N>
+inline void dbg_print_val(const std::bitset<N>& b) {
     std::print(stderr, "{}", b.to_string());
 }
 
-// 汎用（レンジ・プリミティブ型）の出力
-template <typename T>
-void print_val(const T& val) {
+template <class T>
+inline void dbg_print_val(const std::complex<T>& c) {
+    std::print(stderr, "(");
+    dbg_print_val(c.real());
+    std::print(stderr, ", ");
+    dbg_print_val(c.imag());
+    std::print(stderr, ")");
+}
+
+template <class T>
+inline void dbg_print_val(const T& val) {
     using U = std::remove_cvref_t<T>;
-    if constexpr (is_string_like<U>) {
+    if constexpr (dbg_is_string_like_v<U>) {
+        if constexpr (std::is_pointer_v<U>) {
+            if (val == nullptr) {
+                std::print(stderr, "nullptr");
+                return;
+            }
+        }
         std::print(stderr, "{}", std::string_view(val));
-    } else if constexpr (std::ranges::range<U>) {
+    } else if constexpr (dbg_is_map_like_v<U>) {
+        std::print(stderr, "{{");
+        bool first = true;
+        for (const auto& [k, v] : val) {
+            if (!first) std::print(stderr, ", ");
+            first = false;
+            dbg_print_val(k);
+            std::print(stderr, ": ");
+            dbg_print_val(v);
+        }
+        std::print(stderr, "}}");
+    } else if constexpr (dbg_is_set_like_v<U>) {
+        std::print(stderr, "{{");
+        bool first = true;
+        for (const auto& elem : val) {
+            if (!first) std::print(stderr, ", ");
+            first = false;
+            dbg_print_val(elem);
+        }
+        std::print(stderr, "}}");
+    } else if constexpr (dbg_is_range_v<U>) {
         std::print(stderr, "[");
         bool first = true;
         for (const auto& elem : val) {
             if (!first) std::print(stderr, ", ");
             first = false;
-            print_val(elem);
+            dbg_print_val(elem);
         }
         std::print(stderr, "]");
-    } else if constexpr (std::is_same_v<U, bool>) {
-        std::print(stderr, "{}", val ? "true" : "false");
+    } else if constexpr (std::is_same_v<U, bool> || std::is_same_v<U, std::vector<bool>::reference>) {
+        bool b = val;
+        std::print(stderr, "{}", b ? "true" : "false");
     } else if constexpr (std::is_same_v<U, char>) {
         std::print(stderr, "'{}'", val);
-    } else {
+    } else if constexpr (std::is_same_v<U, std::nullptr_t>) {
+        std::print(stderr, "nullptr");
+#ifdef __SIZEOF_INT128__
+    } else if constexpr (std::is_same_v<U, __int128_t>) {
+        std::print(stderr, "{}", dbg_int128_to_string(val));
+    } else if constexpr (std::is_same_v<U, __uint128_t>) {
+        std::print(stderr, "{}", dbg_uint128_to_string(val));
+#endif
+    } else if constexpr (std::formattable<U, char>) {
         std::print(stderr, "{}", val);
+    } else if constexpr (requires(std::ostream& os, const U& v) { os << v; }) {
+        std::ostringstream oss;
+        oss << val;
+        std::print(stderr, "{}", oss.str());
+    } else {
+        std::print(stderr, "<unprintable>");
     }
 }
 
-// =========================================================================
-// 3. 変数名パーサー & デバッグ出力本体
-// =========================================================================
-inline std::vector<std::string_view> split_names(std::string_view s) {
-    std::vector<std::string_view> names;
-    int paren = 0;  // (), [], {} 用
-    int angle = 0;  // <> (テンプレート引数) 用
-    bool in_str = false, in_char = false;
-    size_t start = 0;
+inline std::string_view dbg_trim(std::string_view sub) {
+    while (!sub.empty() && (sub.front() == ' ' || sub.front() == '\t' || sub.front() == '\n')) {
+        sub.remove_prefix(1);
+    }
+    while (!sub.empty() && (sub.back() == ' ' || sub.back() == '\t' || sub.back() == '\n')) {
+        sub.remove_suffix(1);
+    }
+    return sub;
+}
 
-    for (size_t i = 0; i < s.size(); ++i) {
+inline std::vector<std::string_view> dbg_split_names(std::string_view s) {
+    long n = std::ssize(s);
+    long paren = 0;
+    bool in_str = false;
+    bool in_char = false;
+
+    std::vector<long> commas;
+    std::vector<long> pending_commas;
+    std::vector<std::pair<long, long>> angle_stack;  // {paren_depth, pending_start}
+
+    for (long i = 0; i < n; ++i) {
         char c = s[i];
         if (c == '\\' && (in_str || in_char)) {
-            i++;
+            ++i;
             continue;
         }
-        if (c == '"' && !in_char)
+        if (c == '"' && !in_char) {
             in_str = !in_str;
-        else if (c == '\'' && !in_str)
+        } else if (c == '\'' && !in_str) {
             in_char = !in_char;
-        else if (!in_str && !in_char) {
-            if (c == '(' || c == '[' || c == '{')
-                paren++;
-            else if (c == ')' || c == ']' || c == '}')
-                paren--;
-            else if (c == '<')
-                angle++;
-            else if (c == '>')
-                angle--;
-            else if (c == ',' && paren == 0 && angle == 0) {
-                auto sub = s.substr(start, i - start);
-                while (!sub.empty() && (sub.front() == ' ' || sub.front() == '\t'))
-                    sub.remove_prefix(1);
-                while (!sub.empty() && (sub.back() == ' ' || sub.back() == '\t'))
-                    sub.remove_suffix(1);
-                if (!sub.empty()) names.push_back(sub);
-                start = i + 1;
+        } else if (!in_str && !in_char) {
+            if (i + 2 < n && c == '<' && s[i + 1] == '=' && s[i + 2] == '>') {
+                i += 2;
+                continue;
+            }
+            if (i + 1 < n) {
+                char next = s[i + 1];
+                if ((c == '<' && (next == '<' || next == '=')) || (c == '>' && (next == '>' || next == '=')) || (c == '-' && next == '>')) {
+                    ++i;
+                    continue;
+                }
+            }
+            if (c == '(' || c == '[' || c == '{') {
+                ++paren;
+            } else if (c == ')' || c == ']' || c == '}') {
+                --paren;
+                while (!angle_stack.empty() && angle_stack.back().first > paren) {
+                    angle_stack.pop_back();
+                }
+            } else if (c == '<') {
+                angle_stack.push_back({paren, std::ssize(pending_commas)});
+            } else if (c == '>') {
+                if (!angle_stack.empty() && angle_stack.back().first == paren) {
+                    long start = angle_stack.back().second;
+                    angle_stack.pop_back();
+                    pending_commas.resize(start);
+                }
+            } else if (c == ',' && paren == 0) {
+                if (angle_stack.empty()) {
+                    commas.push_back(i);
+                } else {
+                    pending_commas.push_back(i);
+                }
             }
         }
     }
-    auto sub = s.substr(start);
-    while (!sub.empty() && (sub.front() == ' ' || sub.front() == '\t'))
-        sub.remove_prefix(1);
-    while (!sub.empty() && (sub.back() == ' ' || sub.back() == '\t'))
-        sub.remove_suffix(1);
-    if (!sub.empty()) names.push_back(sub);
+
+    if (!pending_commas.empty()) {
+        for (long pos : pending_commas)
+            commas.push_back(pos);
+        std::sort(commas.begin(), commas.end());
+    }
+
+    std::vector<std::string_view> names;
+    long start = 0;
+    for (long pos : commas) {
+        auto sub = dbg_trim(s.substr(start, pos - start));
+        if (!sub.empty()) names.push_back(sub);
+        start = pos + 1;
+    }
+    auto last = dbg_trim(s.substr(start));
+    if (!last.empty()) names.push_back(last);
     return names;
 }
 
-template <typename... Args>
-void print_debug(int line, std::string_view names_str, const Args&... args) {
-    auto names = split_names(names_str);
+template <class... Args>
+inline void dbg_print(int line, std::string_view names_str, const Args&... args) {
+    auto names = dbg_split_names(names_str);
     std::print(stderr, "[Line {:>3}] ", line);
 
-    size_t idx = 0;
-    bool prev_was_2d = false;
+    long idx = 0;
+    bool prev_was_block = false;
 
     auto print_one = [&](const auto& val) {
         using T = std::remove_cvref_t<decltype(val)>;
-        std::string_view name = (idx < names.size()) ? names[idx] : "";
-        constexpr bool is_2d = is_2d_range<T>;
+        std::string_view name = (idx < std::ssize(names)) ? names[idx] : "";
+        constexpr bool is_2d = dbg_is_2d_range_v<T>;
+        constexpr bool has_void_dump = [] {
+            if constexpr (dbg_has_dump_v<T>) {
+                return std::is_void_v<decltype(val.dump())>;
+            }
+            return false;
+        }();
+        bool is_literal_label = dbg_is_string_like_v<T> && std::ssize(name) >= 2 && name.front() == '"' && name.back() == '"';
+        bool is_block = is_2d || has_void_dump;
 
-        if (idx == 0) {
-            std::print(stderr, "{} = ", name);
-        } else {
-            if (is_2d || prev_was_2d) {
-                std::print(stderr, "\n  {} = ", name);
+        if (idx > 0) {
+            if (is_block || prev_was_block) {
+                std::print(stderr, "\n  ");
             } else {
-                std::print(stderr, ", {} = ", name);
+                std::print(stderr, ", ");
             }
         }
 
-        if constexpr (is_2d) {
-            if (std::ranges::empty(val)) {
+        if (is_literal_label) {
+            dbg_print_val(val);
+        } else if constexpr (has_void_dump) {
+            std::print(stderr, "{} =>\n", name);
+            val.dump();
+        } else if constexpr (dbg_has_dump_v<T>) {
+            std::print(stderr, "{} = ", name);
+            dbg_print_val(val.dump());
+        } else if constexpr (is_2d) {
+            std::print(stderr, "{} = ", name);
+            if (std::empty(val)) {
                 std::print(stderr, "[]");
             } else {
                 std::print(stderr, "[\n");
-                int width = 2;
-                if constexpr (std::ranges::sized_range<T>) {
-                    size_t sz = std::ranges::size(val);
-                    if (sz >= 100) width = static_cast<int>(std::to_string(sz - 1).size());
+                long width = 1;
+                if constexpr (requires(const T& x) { std::ssize(x); }) {
+                    long sz = std::ssize(val);
+                    if (sz > 1) width = std::ssize(std::to_string(sz - 1));
                 }
-                size_t r = 0;
+                long r = 0;
                 for (const auto& row : val) {
                     std::print(stderr, "    [{:>{}}] ", r++, width);
-                    print_val(row);
+                    dbg_print_val(row);
                     std::print(stderr, "\n");
                 }
                 std::print(stderr, "  ]");
             }
         } else {
-            print_val(val);
+            std::print(stderr, "{} = ", name);
+            dbg_print_val(val);
         }
 
-        prev_was_2d = is_2d;
-        idx++;
+        prev_was_block = is_block;
+        ++idx;
     };
 
     (print_one(args), ...);
     std::print(stderr, "\n");
 }
 
-inline void print_debug(int line, std::string_view) {
+inline void dbg_print(int line, std::string_view) {
     std::print(stderr, "[Line {:>3}]\n", line);
 }
-}  // namespace debug_internal
 
-// =========================================================================
-// 4. debug マクロ定義
-// =========================================================================
-#if defined(LOCAL) || !defined(ONLINE_JUDGE)
-#define debug(...) debug_internal::print_debug(__LINE__, #__VA_ARGS__ __VA_OPT__(, ) __VA_ARGS__)
+}  // namespace internal
+
+#define debug(...) internal::dbg_print(__LINE__, #__VA_ARGS__ __VA_OPT__(, ) __VA_ARGS__)
+
 #else
+
 #define debug(...) ((void)0)
+
 #endif
