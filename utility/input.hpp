@@ -1,11 +1,14 @@
 #pragma once
 
 #include <algorithm>
+#include <bit>
 #include <cassert>
 #include <cerrno>
 #include <charconv>
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <iostream>
 #include <string>
 #include <tuple>
@@ -53,41 +56,46 @@ class Scanner {
     std::string tmp_;
 #ifdef LOCAL
     long read_count_ = 0;
+    bool used_ = false;
     bool failed_ = false;
 #endif
 
-    bool fill() {
+    [[gnu::noinline]] bool fill() {
 #if defined(__unix__) || defined(__APPLE__)
         ssize_t n;
         do {
             n = ::read(STDIN_FILENO, buf_, buf_size_);
         } while (n < 0 && errno == EINTR);
-        if (n <= 0) return false;
+        if (n <= 0) {
+            ptr_ = end_ = buf_;
+            return false;
+        }
 #else
         std::size_t n = std::fread(buf_, 1, buf_size_, stdin);
-        if (n == 0) return false;
+        if (n == 0) {
+            ptr_ = end_ = buf_;
+            return false;
+        }
 #endif
         ptr_ = buf_;
         end_ = buf_ + n;
         return true;
     }
 
-    void skip_ws() {
+    bool skip_ws(char*& p, char*& e) {
         while (true) {
-            while (ptr_ < end_ && static_cast<unsigned char>(*ptr_) <= ' ')
-                ++ptr_;
-            if (ptr_ < end_ || !fill()) return;
+            while (p < e && static_cast<unsigned char>(*p) <= ' ')
+                ++p;
+            if (p < e) return true;
+            ptr_ = p;
+            if (!fill()) {
+                p = ptr_;
+                e = end_;
+                return false;
+            }
+            p = ptr_;
+            e = end_;
         }
-    }
-
-    int peek_char() {
-        if (ptr_ == end_ && !fill()) return -1;
-        return static_cast<unsigned char>(*ptr_);
-    }
-
-    int next_char() {
-        if (ptr_ == end_ && !fill()) return -1;
-        return static_cast<unsigned char>(*ptr_++);
     }
 
 #ifdef LOCAL
@@ -103,16 +111,20 @@ class Scanner {
    public:
     ~Scanner() {
 #ifdef LOCAL
-        if (stdin_is_terminal() || failed_) return;
-        skip_ws();
-        if (ptr_ < end_) {
+        if (!used_ || stdin_is_terminal() || failed_) return;
+        char* p = ptr_;
+        char* e = end_;
+        if (skip_ws(p, e)) {
             std::string extra;
             while (true) {
-                const char* start = ptr_;
-                while (ptr_ < end_ && static_cast<unsigned char>(*ptr_) > ' ')
-                    ++ptr_;
-                extra.append(start, ptr_ - start);
-                if (ptr_ < end_ || !fill()) break;
+                char* start = p;
+                while (p < e && static_cast<unsigned char>(*p) > ' ')
+                    ++p;
+                extra.append(start, p);
+                ptr_ = p;
+                if (p < e || !fill()) break;
+                p = ptr_;
+                e = end_;
             }
             if (!extra.empty()) {
                 std::cerr << "[input error] 入力が余っています。\n"
@@ -125,44 +137,97 @@ class Scanner {
     }
 
     void read_char(char& out) {
-        skip_ws();
-        int c = next_char();
+        char* p = ptr_;
+        char* e = end_;
+        if (!skip_ws(p, e)) {
 #ifdef LOCAL
-        ++read_count_;
-        if (c == -1) fail_read();
+            used_ = true;
+            ++read_count_;
+            fail_read();
+#else
+            return;
 #endif
-        out = static_cast<char>(c);
+        }
+#ifdef LOCAL
+        used_ = true;
+        ++read_count_;
+#endif
+        out = *p++;
+        ptr_ = p;
     }
 
     void read_token(std::string& s) {
-        s.clear();
-        skip_ws();
+        char* p = ptr_;
+        char* e = end_;
+        if (!skip_ws(p, e)) {
 #ifdef LOCAL
-        ++read_count_;
-        if (ptr_ >= end_) fail_read();
+            used_ = true;
+            ++read_count_;
+            fail_read();
+#else
+            s.clear();
+            return;
 #endif
-        while (true) {
-            const char* start = ptr_;
-            while (ptr_ < end_ && static_cast<unsigned char>(*ptr_) > ' ')
-                ++ptr_;
-            s.append(start, ptr_ - start);
-            if (ptr_ < end_ || !fill()) break;
+        }
+#ifdef LOCAL
+        used_ = true;
+        ++read_count_;
+#endif
+        char* start = p;
+        while (p < e && static_cast<unsigned char>(*p) > ' ')
+            ++p;
+        if (p < e) {
+            s.assign(start, p);
+            ptr_ = p;
+            return;
+        }
+        s.assign(start, p);
+        ptr_ = p;
+        while (fill()) {
+            p = ptr_;
+            e = end_;
+            start = p;
+            while (p < e && static_cast<unsigned char>(*p) > ' ')
+                ++p;
+            s.append(start, p);
+            ptr_ = p;
+            if (p < e) break;
         }
     }
 
     template <class T>
     void read_int(T& out) {
-        skip_ws();
-        int c = peek_char();
+        char* p = ptr_;
+        char* e = end_;
+        if (!skip_ws(p, e)) {
 #ifdef LOCAL
+            used_ = true;
+            ++read_count_;
+            fail_read();
+#else
+            return;
+#endif
+        }
+#ifdef LOCAL
+        used_ = true;
         ++read_count_;
-        if (c == -1) fail_read();
 #endif
         bool neg = false;
-        if (c == '-' || c == '+') {
-            neg = (c == '-');
-            ++ptr_;
-            c = peek_char();
+        if (*p == '-' || *p == '+') {
+            neg = (*p == '-');
+            ++p;
+            if (p == e) {
+                ptr_ = p;
+                if (!fill()) {
+#ifdef LOCAL
+                    fail_read();
+#else
+                    return;
+#endif
+                }
+                p = ptr_;
+                e = end_;
+            }
         }
 
         using U = std::conditional_t<(sizeof(T) > 8), __uint128_t, unsigned long>;
@@ -182,25 +247,61 @@ class Scanner {
         } else {
             limit = (bits == static_cast<int>(sizeof(U) * 8)) ? ~U(0) : ((U(1) << bits) - 1);
         }
+        U limit_div10 = limit / 10;
+        U limit_mod10 = limit % 10;
 
         long digits = 0;
-        while (c > ' ') {
-            if (c < '0' || c > '9') fail_read();
-            U d = static_cast<U>(c - '0');
-            if (val > (limit - d) / 10) fail_read();
-            val = val * 10 + d;
-            ++digits;
-            ++ptr_;
-            c = peek_char();
+        while (true) {
+            while (p < e && static_cast<unsigned char>(*p) > ' ') {
+                unsigned char c = static_cast<unsigned char>(*p++);
+                if (c < '0' || c > '9') fail_read();
+                U d = static_cast<U>(c - '0');
+                if (val > limit_div10 || (val == limit_div10 && d > limit_mod10)) fail_read();
+                val = val * 10 + d;
+                ++digits;
+            }
+            if (p < e) break;
+            ptr_ = p;
+            if (!fill()) {
+                p = ptr_;
+                break;
+            }
+            p = ptr_;
+            e = end_;
         }
+        ptr_ = p;
         if (digits == 0) fail_read();
 #else
-        while (true) {
-            while (ptr_ < end_ && static_cast<unsigned char>(*ptr_) > ' ') {
-                val = val * 10 + static_cast<unsigned char>(*ptr_++) - '0';
+        if constexpr (std::endian::native == std::endian::little) {
+            while (e - p >= 8) {
+                std::uint64_t chunk;
+                std::memcpy(&chunk, p, 8);
+                if ((((chunk ^ 0x3030303030303030ULL) | ((chunk + 0x0606060606060606ULL) ^ 0x3030303030303030ULL)) &
+                     0xF0F0F0F0F0F0F0F0ULL) != 0) {
+                    break;
+                }
+                chunk -= 0x3030303030303030ULL;
+                std::uint64_t y = (chunk & 0x00FF00FF00FF00FFULL) * 10 + ((chunk >> 8) & 0x00FF00FF00FF00FFULL);
+                std::uint64_t z = (y & 0x0000FFFF0000FFFFULL) * 100 + ((y >> 16) & 0x0000FFFF0000FFFFULL);
+                std::uint64_t v8 = (z & 0x00000000FFFFFFFFULL) * 10000 + (z >> 32);
+                val = val * 100000000ULL + static_cast<U>(v8);
+                p += 8;
             }
-            if (ptr_ < end_ || !fill()) break;
         }
+        while (true) {
+            while (p < e && static_cast<unsigned char>(*p) > ' ') {
+                val = val * 10 + static_cast<unsigned char>(*p++) - '0';
+            }
+            if (p < e) break;
+            ptr_ = p;
+            if (!fill()) {
+                p = ptr_;
+                break;
+            }
+            p = ptr_;
+            e = end_;
+        }
+        ptr_ = p;
 #endif
         if constexpr (std::is_same_v<T, bool>) {
             out = (val != 0);
@@ -211,21 +312,93 @@ class Scanner {
 
     template <class T>
     void read_float(T& out) {
-        read_token(tmp_);
-        auto [ptr, ec] = std::from_chars(tmp_.data(), tmp_.data() + tmp_.size(), out);
+        char* p = ptr_;
+        char* e = end_;
+        if (!skip_ws(p, e)) {
 #ifdef LOCAL
-        if (ec != std::errc{} || ptr != tmp_.data() + tmp_.size()) fail_read();
+            used_ = true;
+            ++read_count_;
+            fail_read();
 #else
-        (void)ptr;
+            return;
+#endif
+        }
+#ifdef LOCAL
+        used_ = true;
+        ++read_count_;
+#endif
+        char* start = p;
+        bool neg = false;
+        if (*p == '-' || *p == '+') {
+            neg = (*p == '-');
+            ++p;
+        }
+        unsigned long m = 0;
+        int digits = 0;
+        int frac = 0;
+        bool seen_dot = false;
+        bool fast_ok = true;
+        while (p < e && static_cast<unsigned char>(*p) > ' ') {
+            unsigned char c = static_cast<unsigned char>(*p);
+            if (c >= '0' && c <= '9') {
+                m = m * 10 + (c - '0');
+                ++digits;
+                if (seen_dot) ++frac;
+            } else if (c == '.' && !seen_dot) {
+                seen_dot = true;
+            } else {
+                fast_ok = false;
+                break;
+            }
+            ++p;
+        }
+        constexpr int max_digits = (sizeof(T) > 8) ? 18 : 15;
+        if (fast_ok && p < e && digits > 0 && digits <= max_digits && frac <= 18) {
+            static constexpr long double pow10_tbl[19] = {
+                1e0L, 1e1L, 1e2L, 1e3L, 1e4L, 1e5L, 1e6L, 1e7L, 1e8L, 1e9L, 1e10L, 1e11L, 1e12L, 1e13L, 1e14L, 1e15L, 1e16L, 1e17L, 1e18L,
+            };
+            T res = static_cast<T>(m);
+            if (frac > 0) res /= static_cast<T>(pow10_tbl[frac]);
+            out = neg ? -res : res;
+            ptr_ = p;
+            return;
+        }
+        while (p < e && static_cast<unsigned char>(*p) > ' ')
+            ++p;
+        if (p < e) {
+            auto [res_p, ec] = std::from_chars(start, p, out);
+#ifdef LOCAL
+            if (ec != std::errc{} || res_p != p) fail_read();
+#else
+            (void)res_p;
+            (void)ec;
+#endif
+            ptr_ = p;
+            return;
+        }
+        tmp_.assign(start, p);
+        ptr_ = p;
+        while (fill()) {
+            p = ptr_;
+            e = end_;
+            start = p;
+            while (p < e && static_cast<unsigned char>(*p) > ' ')
+                ++p;
+            tmp_.append(start, p);
+            ptr_ = p;
+            if (p < e) break;
+        }
+        auto [res_p, ec] = std::from_chars(tmp_.data(), tmp_.data() + tmp_.size(), out);
+#ifdef LOCAL
+        if (ec != std::errc{} || res_p != tmp_.data() + tmp_.size()) fail_read();
+#else
+        (void)res_p;
         (void)ec;
 #endif
     }
 };
 
-inline Scanner& scanner() {
-    static Scanner s;
-    return s;
-}
+inline Scanner g_scanner;
 
 template <class T>
 void read_value(T& x);
@@ -239,13 +412,13 @@ void read_value(std::vector<T>& v);
 template <class T>
 void read_value(T& x) {
     if constexpr (std::is_same_v<T, std::string>) {
-        scanner().read_token(x);
+        g_scanner.read_token(x);
     } else if constexpr (std::is_same_v<T, char>) {
-        scanner().read_char(x);
+        g_scanner.read_char(x);
     } else if constexpr (std::is_floating_point_v<T>) {
-        scanner().read_float(x);
+        g_scanner.read_float(x);
     } else {
-        scanner().read_int(x);
+        g_scanner.read_int(x);
     }
 }
 
