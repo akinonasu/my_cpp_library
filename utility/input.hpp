@@ -108,6 +108,19 @@ class Scanner {
     }
 #endif
 
+    bool begin_value(char*& p, char*& e) {
+#ifdef LOCAL
+        used_ = true;
+        ++read_count_;
+#endif
+        if (skip_ws(p, e)) return true;
+#ifdef LOCAL
+        fail_read();
+#else
+        return false;
+#endif
+    }
+
    public:
     ~Scanner() {
 #ifdef LOCAL
@@ -139,19 +152,7 @@ class Scanner {
     void read_char(char& out) {
         char* p = ptr_;
         char* e = end_;
-        if (!skip_ws(p, e)) {
-#ifdef LOCAL
-            used_ = true;
-            ++read_count_;
-            fail_read();
-#else
-            return;
-#endif
-        }
-#ifdef LOCAL
-        used_ = true;
-        ++read_count_;
-#endif
+        if (!begin_value(p, e)) return;
         out = *p++;
         ptr_ = p;
     }
@@ -159,20 +160,10 @@ class Scanner {
     void read_token(std::string& s) {
         char* p = ptr_;
         char* e = end_;
-        if (!skip_ws(p, e)) {
-#ifdef LOCAL
-            used_ = true;
-            ++read_count_;
-            fail_read();
-#else
+        if (!begin_value(p, e)) {
             s.clear();
             return;
-#endif
         }
-#ifdef LOCAL
-        used_ = true;
-        ++read_count_;
-#endif
         char* start = p;
         while (p < e && static_cast<unsigned char>(*p) > ' ')
             ++p;
@@ -199,19 +190,7 @@ class Scanner {
     void read_int(T& out) {
         char* p = ptr_;
         char* e = end_;
-        if (!skip_ws(p, e)) {
-#ifdef LOCAL
-            used_ = true;
-            ++read_count_;
-            fail_read();
-#else
-            return;
-#endif
-        }
-#ifdef LOCAL
-        used_ = true;
-        ++read_count_;
-#endif
+        if (!begin_value(p, e)) return;
         bool neg = false;
         if (*p == '-' || *p == '+') {
             neg = (*p == '-');
@@ -314,19 +293,7 @@ class Scanner {
     void read_float(T& out) {
         char* p = ptr_;
         char* e = end_;
-        if (!skip_ws(p, e)) {
-#ifdef LOCAL
-            used_ = true;
-            ++read_count_;
-            fail_read();
-#else
-            return;
-#endif
-        }
-#ifdef LOCAL
-        used_ = true;
-        ++read_count_;
-#endif
+        if (!begin_value(p, e)) return;
         char* start = p;
         bool neg = false;
         if (*p == '-' || *p == '+') {

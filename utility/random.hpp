@@ -1,9 +1,15 @@
+#pragma once
+#include <bit>
+#include <cassert>
 #include <chrono>
 #include <concepts>
-#include <print>
+#ifdef LOCAL
+#include <iostream>
+#endif
 #include <ranges>
-#include <vector>
+#include <utility>
 
+// xoshiro256** による乱数生成。生成は期待 O(1)、shuffle は期待 O(n)、追加空間 O(1)。
 class FastRandom {
    public:
     using result_type = unsigned long;
@@ -12,9 +18,7 @@ class FastRandom {
     static constexpr result_type max() { return ~0UL; }
 
    private:
-    unsigned long s[4];
-
-    static constexpr unsigned long rotl(const unsigned long x, int k) noexcept { return (x << k) | (x >> (64 - k)); }
+    unsigned long state_[4];
 
     // シード初期化用のSplitMix64
     static unsigned long splitmix64(unsigned long& x) noexcept {
@@ -39,7 +43,7 @@ class FastRandom {
     }
 
    public:
-    // 時刻とスタックアドレスを組み合わせてハックを防ぐ安全なシード初期化
+    // 時刻とスタックアドレスを組み合わせてシードを初期化
     FastRandom() noexcept {
         unsigned long seed_val = std::chrono::steady_clock::now().time_since_epoch().count();
         seed_val ^= reinterpret_cast<unsigned long>(&seed_val);
@@ -49,22 +53,19 @@ class FastRandom {
     explicit FastRandom(unsigned long seed_val) noexcept { seed(seed_val); }
 
     void seed(unsigned long seed_val) noexcept {
-        s[0] = splitmix64(seed_val);
-        s[1] = splitmix64(seed_val);
-        s[2] = splitmix64(seed_val);
-        s[3] = splitmix64(seed_val);
+        for (auto& word : state_) word = splitmix64(seed_val);
     }
 
     // 64bit乱数生値 (Xoshiro256**)
     unsigned long next() noexcept {
-        const unsigned long result = rotl(s[1] * 5, 7) * 9;
-        const unsigned long t = s[1] << 17;
-        s[2] ^= s[0];
-        s[3] ^= s[1];
-        s[1] ^= s[2];
-        s[0] ^= s[3];
-        s[2] ^= t;
-        s[3] = rotl(s[3], 45);
+        const unsigned long result = std::rotl(state_[1] * 5, 7) * 9;
+        const unsigned long t = state_[1] << 17;
+        state_[2] ^= state_[0];
+        state_[3] ^= state_[1];
+        state_[1] ^= state_[2];
+        state_[0] ^= state_[3];
+        state_[2] ^= t;
+        state_[3] = std::rotl(state_[3], 45);
         return result;
     }
 
@@ -79,8 +80,9 @@ class FastRandom {
     // [l, r] の整数
     template <std::integral T>
     T operator()(T l, T r) noexcept {
-        unsigned long length = static_cast<unsigned long>(r - l) + 1UL;
-        if (length == 0) return static_cast<T>(next());  // 全探索範囲のオーバーフロー対策
+        assert(l <= r);
+        unsigned long length = static_cast<unsigned long>(r) - static_cast<unsigned long>(l) + 1UL;
+        if (length == 0) return static_cast<T>(next());  // 64 bit の全範囲
         return static_cast<T>(l + next_bound(length));
     }
 
@@ -103,7 +105,15 @@ class FastRandom {
     // コンテナからランダムに1要素取得
     template <std::ranges::random_access_range R>
     auto choice(const R& range) noexcept -> decltype(range[0]) {
-        return range[operator()(0, static_cast<int>(std::ranges::size(range)) - 1)];
+        int n = int(std::ranges::size(range));
+        assert(n > 0);
+        return range[operator()(0, n - 1)];
+    }
+
+    void dump() const {
+#ifdef LOCAL
+        std::cerr << '[' << state_[0] << ' ' << state_[1] << ' ' << state_[2] << ' ' << state_[3] << "]\n";
+#endif
     }
 };
 

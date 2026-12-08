@@ -1,6 +1,8 @@
 #pragma once
 
+#ifdef LOCAL
 #include <algorithm>
+#include <cstddef>
 #include <bitset>
 #include <complex>
 #include <cstdio>
@@ -25,8 +27,6 @@
 // - 概要: 変数名・行番号付きで任意型を stderr に整形出力する
 // - 事前条件: -std=c++23, ローカルデバッグ時のみ -DLOCAL を指定してビルド
 // =========================================================================
-
-#ifdef LOCAL
 
 namespace internal {
 
