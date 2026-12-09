@@ -1,80 +1,77 @@
+#pragma once
 #include <algorithm>
 #include <cassert>
+#include <cstddef>
 #include <cstdint>
+#include <iostream>
 #include <vector>
 
 #include "modint.hpp"
 
-template <typename Mint>
-class Combination {
+// 素数 MOD の階乗・逆階乗を使う組合せ。動的 MOD は構築前に設定し、使用中は固定する。
+// 階乗表の最大添字は MOD 未満。構築 O(initial_size + log MOD)、空間 O(initial_size)。
+// 表内の階乗・順列・組合せは O(1)。表の長さ m への拡張は O(m + log MOD) 時間・O(m) 空間。
+template <class Mint>
+struct Combination {
    private:
-    std::vector<Mint> _fact;
-    std::vector<Mint> _inv_fact;
-    std::vector<Mint> _montmort_cache;
+    std::vector<Mint> fact_{1};
+    std::vector<Mint> inv_fact_{1};
+    std::vector<Mint> montmort_cache_{1, 0};
 
-    // 内部テーブルを指定サイズまで拡張
     void extend(std::size_t n) {
-        std::size_t old_sz = _fact.size();
-        if (n < old_sz) return;
-        std::size_t new_sz = std::max(n + 1, old_sz * 2);
-
-        _fact.resize(new_sz);
-        _inv_fact.resize(new_sz);
-
-        for (std::size_t i = old_sz; i < new_sz; ++i) {
-            _fact[i] = _fact[i - 1] * i;
+        std::size_t old_size = fact_.size();
+        if (n < old_size) return;
+        std::size_t size = std::max(n + 1, old_size * 2);
+        if constexpr (requires { Mint::mod(); }) {
+            assert(n < std::size_t(Mint::mod()));
+            size = std::min(size, std::size_t(Mint::mod()));
         }
-        _inv_fact[new_sz - 1] = _fact[new_sz - 1].inv();
-        for (std::size_t i = new_sz - 1; i >= old_sz; --i) {
-            _inv_fact[i - 1] = _inv_fact[i] * i;
-        }
+        fact_.reserve(size);
+        inv_fact_.resize(size);
+        fact_.resize(size);
+        for (std::size_t i = old_size; i < size; ++i)
+            fact_[i] = fact_[i - 1] * i;
+        inv_fact_.back() = fact_.back().inv();
+        for (std::size_t i = size - 1; i > old_size; --i)
+            inv_fact_[i - 1] = inv_fact_[i] * i;
     }
 
    public:
-    explicit Combination(std::size_t initial_size = 2) {
-        std::size_t sz = std::max<std::size_t>(2, initial_size);
-        _fact.assign(sz, 1);
-        _inv_fact.assign(sz, 1);
-        for (std::size_t i = 1; i < sz; ++i)
-            _fact[i] = _fact[i - 1] * i;
-        _inv_fact[sz - 1] = _fact[sz - 1].inv();
-        for (std::size_t i = sz - 1; i >= 1; --i)
-            _inv_fact[i - 1] = _inv_fact[i] * i;
-    }
+    explicit Combination(std::size_t initial_size = 2) { extend(std::max<std::size_t>(2, initial_size) - 1); }
 
     // 階乗: n!
     Mint fact(std::int64_t n) {
         if (n < 0) return 0;
         extend(n);
-        return _fact[n];
+        return fact_[n];
     }
 
     // 階乗の逆元: 1 / n!
     Mint inv_fact(std::int64_t n) {
         if (n < 0) return 0;
         extend(n);
-        return _inv_fact[n];
+        return inv_fact_[n];
     }
 
     // 単体の逆元: 1 / n (O(1))
     Mint inv(std::int64_t n) {
         assert(n > 0);
         extend(n);
-        return _inv_fact[n] * _fact[n - 1];
+        return inv_fact_[n] * fact_[n - 1];
     }
 
     // 順列: nPr
     Mint P(std::int64_t n, std::int64_t r) {
         if (r < 0 || n < r) return 0;
         extend(n);
-        return _fact[n] * _inv_fact[n - r];
+        return fact_[n] * inv_fact_[n - r];
     }
 
     // 組合せ: nCr
     Mint C(std::int64_t n, std::int64_t r) {
         if (r < 0 || n < r) return 0;
         extend(n);
-        return _fact[n] * _inv_fact[r] * _inv_fact[n - r];
+        return fact_[n] * inv_fact_[r] * inv_fact_[n - r];
     }
 
     // 重複組合せ: nHr = (n + r - 1) C r
@@ -92,27 +89,13 @@ class Combination {
     }
 
     // 攪乱順列 (モンモール数): 完全順列の総数
-    // D(n) = (n - 1) * (D(n - 1) + D(n - 2))
+    // D(n) = (n - 1) * (D(n - 1) + D(n - 2))。n までの拡張は累計 O(n) 時間・空間。
     Mint montmort(std::int64_t n) {
         if (n < 0) return 0;
-        if (n == 0) return 1;
-        if (n == 1) return 0;
-
-        std::size_t old_sz = _montmort_cache.size();
-        if (old_sz == 0) {
-            _montmort_cache = {1, 0, 1};  // n = 0, 1, 2
-            old_sz = 3;
+        for (long i = long(montmort_cache_.size()); i <= n; ++i) {
+            montmort_cache_.push_back(Mint(i - 1) * (montmort_cache_[i - 1] + montmort_cache_[i - 2]));
         }
-
-        if (static_cast<std::size_t>(n) < old_sz) {
-            return _montmort_cache[n];
-        }
-
-        _montmort_cache.resize(n + 1);
-        for (std::size_t i = old_sz; i <= static_cast<std::size_t>(n); ++i) {
-            _montmort_cache[i] = Mint(i - 1) * (_montmort_cache[i - 1] + _montmort_cache[i - 2]);
-        }
-        return _montmort_cache[n];
+        return montmort_cache_[n];
     }
 
     // 第2種スターリング数: S(n, k)
@@ -141,6 +124,67 @@ class Combination {
         for (std::int64_t i = 0; i < k; ++i) {
             num *= (n - i);
         }
-        return num * _inv_fact[k];
+        return num * inv_fact_[k];
     }
+
+    void dump() const {
+#ifdef LOCAL
+        auto print_row = [](const char* name, const std::vector<Mint>& row) {
+            std::cerr << name << " [";
+            for (int i = 0; i < int(row.size()); ++i) {
+                if (i > 0) std::cerr << ' ';
+                std::cerr << row[i].val();
+            }
+            std::cerr << "]\n";
+        };
+        print_row("fact", fact_);
+        print_row("inv_fact", inv_fact_);
+        print_row("montmort", montmort_cache_);
+#endif
+    }
+};
+
+// パスカルの三角形で 0 行目から max_n 行目までの組合せを前計算する。
+// 加算だけを使うので合成数 MOD や MOD = 1 でも使える。動的 MOD は構築前に設定し、使用中は固定する。
+// max_n >= 0。構築時間・空間 O((max_n + 1)^2)、C(n, r) は O(1)。r < 0 または n < r なら 0。
+template <class Mint>
+struct PascalCombination {
+    explicit PascalCombination(int max_n) {
+        assert(max_n >= 0);
+        rows_.reserve(long(max_n) + 1);
+        for (int n = 0; n <= max_n; ++n) {
+            auto& row = rows_.emplace_back(n + 1, Mint(1));
+            for (int r = 1; r < n; ++r)
+                row[r] = rows_[n - 1][r - 1] + rows_[n - 1][r];
+        }
+    }
+
+    Mint C(int n, int r) const {
+        if (r < 0 || n < r) return 0;
+        assert(n < int(rows_.size()));
+        return rows_[n][r];
+    }
+
+    Mint H(std::int64_t n, std::int64_t r) {
+        if (n < 0 || r < 0) return 0;
+        if (n == 0 && r == 0) return 1;
+        if (n == 0) return 0;
+        return C(n + r - 1, r);
+    }
+
+    void dump() const {
+#ifdef LOCAL
+        for (const auto& row : rows_) {
+            std::cerr << '[';
+            for (int r = 0; r < int(row.size()); ++r) {
+                if (r > 0) std::cerr << ' ';
+                std::cerr << row[r].val();
+            }
+            std::cerr << "]\n";
+        }
+#endif
+    }
+
+   private:
+    std::vector<std::vector<Mint>> rows_;
 };
