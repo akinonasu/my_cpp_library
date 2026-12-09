@@ -13,6 +13,12 @@
 #define ALL(a) (a).begin(), (a).end()
 using i128 = __int128;
 
+// valの符号を返す。正なら1、負なら-1、0は0を返す。
+template <typename T>
+int sign(T val) {
+    return (T(0) < val) - (val < T(0));
+}
+
 // 最小値・最大値を更新し、更新の有無を返す。比較と代入が O(1) なら時間・追加空間 O(1)。
 template <class T, class U>
 bool chmin(T& a, const U& b) {
@@ -33,7 +39,8 @@ bool chmax(T& a, const U& b) {
 }
 
 template <class T, class U>
-using common_int_t = std::conditional_t<std::is_signed_v<T> || std::is_signed_v<U>, std::make_signed_t<std::common_type_t<T, U>>, std::common_type_t<T, U>>;
+using common_int_t =
+    std::conditional_t<std::is_signed_v<T> || std::is_signed_v<U>, std::make_signed_t<std::common_type_t<T, U>>, std::common_type_t<T, U>>;
 
 // 商を負・正の方向に丸める。除数は非零で、引数と商は共通整数型で表現可能とする。時間・空間 O(1)。
 template <class T, class U>
