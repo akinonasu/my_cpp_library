@@ -1,5 +1,4 @@
-#ifndef RADIX_HEAP_HPP
-#define RADIX_HEAP_HPP
+#pragma once
 
 #include <algorithm>
 #include <bit>
@@ -77,5 +76,3 @@ class RadixHeap {
 		return s;
 	}
 };
-
-#endif

@@ -1,5 +1,5 @@
+#pragma once
 #include <iostream>
-#include <print>
 #include <queue>
 #include <vector>
 

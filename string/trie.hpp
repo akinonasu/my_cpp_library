@@ -1,8 +1,8 @@
+#pragma once
 #include <array>
 #include <cassert>
 #include <iostream>
 #include <optional>
-#include <print>
 #include <string>
 #include <string_view>
 #include <vector>

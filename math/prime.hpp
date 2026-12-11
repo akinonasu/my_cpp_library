@@ -1,3 +1,4 @@
+#pragma once
 #include <algorithm>
 #include <bit>
 #include <cassert>
@@ -6,7 +7,6 @@
 #include <iterator>
 #include <limits>
 #include <numeric>
-#include <print>
 #include <ranges>
 #include <utility>
 #include <vector>

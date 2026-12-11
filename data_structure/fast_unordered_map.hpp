@@ -1,7 +1,9 @@
+#pragma once
 #include <algorithm>
 #include <chrono>
-#include <print>
+#include <functional>
 #include <string>
+#include <tuple>
 #include <type_traits>
 #include <utility>
 #include <vector>
@@ -17,9 +19,9 @@ struct FastHash {
 
     template <typename T>
     long operator()(const T& x) const {
-        static const long FIXED_RANDOM = std::chrono::steady_clock::now().time_since_epoch().count();
+        static const unsigned long FIXED_RANDOM = std::chrono::steady_clock::now().time_since_epoch().count();
         if constexpr (std::is_integral_v<T>) {
-            return splitmix64(static_cast<long>(x) + FIXED_RANDOM);
+            return splitmix64(static_cast<unsigned long>(x) + FIXED_RANDOM);
         } else {
             return splitmix64(std::hash<T>{}(x) + FIXED_RANDOM);
         }

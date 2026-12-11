@@ -1,4 +1,4 @@
-#include <print>
+#pragma once
 // 拡張ユークリッドの互助法の結果を格納する構造体
 struct ExtGCDResult {
     long gcd;

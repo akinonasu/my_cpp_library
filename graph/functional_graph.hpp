@@ -1,7 +1,7 @@
+#pragma once
 #include <iostream>
 #include <vector>
 #include <queue>
-#include <print>
 #include <bit>
 #include <algorithm>
 #include <cassert>

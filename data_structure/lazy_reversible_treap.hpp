@@ -4,12 +4,18 @@
 #include <cassert>
 #include <cstddef>
 #include <cstdint>
+#ifdef LOCAL
+#include <iostream>
+#endif
 #include <type_traits>
 #include <utility>
 #include <vector>
 
-#include "components/splitmix64.hpp"
+#include "utility/random.hpp"
 
+// モノイド列の挿入・削除・区間反転・区間作用・区間積。区間は [l, r)、空積は e()。
+// 作用は積と反転に整合すること。構築 O(n)、各更新・区間積は期待 O(log n)、全体積 O(1)。
+// 保持領域は最大要素数に対して O(n)。
 template <class S, auto op, auto e, class F, auto mapping, auto composition, auto id, bool commutative = false>
 class LazyReversibleTreap {
     struct Empty {};
@@ -33,7 +39,7 @@ class LazyReversibleTreap {
             : priority(priority), value(std::move(value)), product(this->value), back(make_back(this->value)) {}
     };
     std::vector<Node> t;
-    SplitMix64 rng;
+    FastRandom rng;
     int root = 0, free = 0;
     int count(int x) const { return t[x].count; }
     void pull(int x) {
@@ -186,29 +192,6 @@ class LazyReversibleTreap {
         if (left + 1 < r) apply_node(t[x].right, std::max(l - left - 1, 0), r - left - 1, f);
         pull(x);
     }
-    int reverse_node(int x, int l, int r) {
-        if (!l && r == count(x)) {
-            flip(x);
-            return x;
-        }
-        push(x);
-        int left = count(t[x].left);
-        if (r <= left)
-            t[x].left = reverse_node(t[x].left, l, r);
-        else if (left < l)
-            t[x].right = reverse_node(t[x].right, l - left - 1, r - left - 1);
-        else {
-            auto [a, b] = split(t[x].left, l);
-            auto [c, d] = split(t[x].right, r - left - 1);
-            t[x].left = b;
-            t[x].right = c;
-            pull(x);
-            flip(x);
-            return merge(a, merge(x, d));
-        }
-        pull(x);
-        return x;
-    }
     void collect(int x, std::vector<S>& values) {
         if (!x) return;
         push(x);
@@ -317,7 +300,11 @@ class LazyReversibleTreap {
     }
     void reverse(int l, int r) {
         bounds(l, r);
-        if (r - l > 1) root = reverse_node(root, l, r);
+        if (r - l <= 1) return;
+        auto [prefix, rest] = split(root, l);
+        auto [middle, suffix] = split(rest, r - l);
+        flip(middle);
+        root = merge(prefix, merge(middle, suffix));
     }
     void rotate(int l, int m, int r) {
         bounds(l, m);
@@ -342,5 +329,17 @@ class LazyReversibleTreap {
         values.reserve(size());
         collect(root, values);
         return values;
+    }
+    void dump() const {
+#ifdef LOCAL
+        auto copy = *this;
+        auto values = copy.to_vector();
+        std::cerr << '[';
+        for (int i = 0; i < size(); ++i) {
+            if (i) std::cerr << ' ';
+            std::cerr << values[i];
+        }
+        std::cerr << "]\n";
+#endif
     }
 };

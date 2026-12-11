@@ -4,11 +4,11 @@
 #include <bit>
 #include <cassert>
 #include <concepts>
+#include <format>
 #include <iostream>
 #include <iterator>
 #include <limits>
 #include <optional>
-#include <print>
 #include <vector>
 
 // Lazy Segment Tree (0-indexed, [l, r))
@@ -32,11 +32,7 @@ struct LazySegTree {
         lz_.assign(size_, id());
     }
 
-    explicit LazySegTree(const std::vector<S>& v) : n_(std::ssize(v)) {
-        size_ = static_cast<long>(std::bit_ceil(static_cast<unsigned long>(n_)));
-        log_ = std::countr_zero(static_cast<unsigned long>(size_));
-        d_.assign(2 * size_, e());
-        lz_.assign(size_, id());
+    explicit LazySegTree(const std::vector<S>& v) : LazySegTree(std::ssize(v)) {
         for (long i = 0; i < n_; ++i)
             d_[size_ + i] = v[i];
         for (long i = size_ - 1; i >= 1; --i)
@@ -45,11 +41,7 @@ struct LazySegTree {
 
     template <class U>
         requires(!std::same_as<U, S> && std::constructible_from<S, U>)
-    explicit LazySegTree(const std::vector<U>& v) : n_(std::ssize(v)) {
-        size_ = static_cast<long>(std::bit_ceil(static_cast<unsigned long>(n_)));
-        log_ = std::countr_zero(static_cast<unsigned long>(size_));
-        d_.assign(2 * size_, e());
-        lz_.assign(size_, id());
+    explicit LazySegTree(const std::vector<U>& v) : LazySegTree(std::ssize(v)) {
         for (long i = 0; i < n_; ++i)
             d_[size_ + i] = S(v[i]);
         for (long i = size_ - 1; i >= 1; --i)

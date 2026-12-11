@@ -1,6 +1,6 @@
+#pragma once
 #include <algorithm>
 #include <cassert>
-#include <print>
 #include <tuple>
 #include <utility>
 #include <vector>

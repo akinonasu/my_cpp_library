@@ -1,8 +1,8 @@
+#pragma once
 #include <algorithm>
 #include <cassert>
 #include <compare>
 #include <numeric>
-#include <print>
 
 // --- 2次元平面上の点・ベクトル ---
 struct Point {

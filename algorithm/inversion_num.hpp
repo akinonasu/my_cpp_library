@@ -1,7 +1,7 @@
+#pragma once
 #include <algorithm>
 #include <iostream>
 #include <numeric>
-#include <print>
 #include <ranges>
 #include <vector>
 

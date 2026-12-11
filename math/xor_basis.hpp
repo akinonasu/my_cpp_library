@@ -1,8 +1,8 @@
+#pragma once
 #include <algorithm>
 #include <array>
 #include <concepts>
 #include <optional>
-#include <print>
 #include <vector>
 
 /**

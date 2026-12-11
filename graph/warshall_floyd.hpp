@@ -1,8 +1,8 @@
+#pragma once
 #include <algorithm>
-#include <concepts>
+#include <type_traits>
 #include <iostream>
 #include <limits>
-#include <print>
 #include <vector>
 
 /**
@@ -27,7 +27,6 @@ class DynamicFloydWarshall {
 
         d[u][v] = cost;
         nxt[u][v] = v;
-        bool updated = false;
 
         // 全てのペア (i, j) に対し、i -> u -> v -> j のパスで短縮できるか検証
         for (int i = 0; i < n; ++i) {
@@ -39,11 +38,10 @@ class DynamicFloydWarshall {
                 if (new_dist < d[i][j]) {
                     d[i][j] = new_dist;
                     nxt[i][j] = (i == u ? v : nxt[i][u]);
-                    updated = true;
                 }
             }
         }
-        return updated;
+        return true;
     }
 
    public:
@@ -112,7 +110,21 @@ class DynamicFloydWarshall {
     /**
      * @brief 到達可能か判定
      */
-    [[nodiscard]] bool is_reachable(int from, int to) const noexcept { return d[from][to] < INF / 2; }
+    [[nodiscard]] bool is_reachable(int from, int to) const noexcept { return d[from][to] < INF; }
+
+    void dump() const {
+#ifdef LOCAL
+        for (const auto& row : d) {
+            std::cerr << '[';
+            for (int j = 0; j < n; ++j) {
+                if (j) std::cerr << ' ';
+                if (row[j] == INF) std::cerr << "INF";
+                else std::cerr << row[j];
+            }
+            std::cerr << "]\n";
+        }
+#endif
+    }
 
     /**
      * @brief 負閉路が存在するか判定

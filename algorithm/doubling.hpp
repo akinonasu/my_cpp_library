@@ -1,6 +1,6 @@
+#pragma once
 #include <bit>
 #include <concepts>
-#include <print>
 #include <utility>
 #include <vector>
 
