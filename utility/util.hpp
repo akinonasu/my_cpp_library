@@ -1,11 +1,14 @@
 #pragma once
 #include <algorithm>
 #include <cassert>
+#include <charconv>
 #include <cstddef>
 #include <limits>
 #include <numeric>
 #include <ranges>
+#include <string>
 #include <string_view>
+#include <system_error>
 #include <type_traits>
 #include <utility>
 #include <vector>
@@ -131,6 +134,22 @@ std::vector<T> doubled_vec(const std::vector<T>& v) {
 // 文字列が回文かを判定する。空文字列も真。時間 O(n)、追加空間 O(1)。
 inline bool is_palindrome(std::string_view s) {
     return std::equal(s.begin(), s.begin() + s.size() / 2, s.rbegin());
+}
+
+// from_base 進の整数文字列を to_base 進に変換する。基数は 2～36、値は long の範囲。
+// 入力は数字と英字（大小可）、先頭の '-' に対応。空白・基数接頭辞は読み飛ばさない。
+// 成功時は {true, 小文字の表記}、不正入力・範囲外は {false, ""}。時間 O(入出力桁数)、追加空間 O(1)。
+inline std::pair<bool, std::string> convert_base(std::string_view s, int from_base, int to_base) {
+    if (s.empty() || from_base < 2 || from_base > 36 || to_base < 2 || to_base > 36) return {false, {}};
+    long value;
+    const char* end = s.data() + s.size();
+    auto [pos, error] = std::from_chars(s.data(), end, value, from_base);
+    if (error != std::errc{} || pos != end) return {false, {}};
+
+    // 2 進での絶対値の最大桁数と負号が収まる。
+    char buffer[std::numeric_limits<unsigned long>::digits + 1];
+    auto result = std::to_chars(buffer, buffer + sizeof(buffer), value, to_base);
+    return {true, std::string(buffer, result.ptr)};
 }
 
 // |n| の base 進表記の各桁の和。base >= 2。時間 O(桁数)、追加空間 O(1)。
