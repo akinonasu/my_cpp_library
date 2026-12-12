@@ -828,6 +828,7 @@ int main() {
 | 半開区間の素数列挙・個数 | [fast_prime_sieve.hpp](math/fast_prime_sieve.hpp) | `segmented_sieve`, `count_primes` |
 | 大きな n 以下の素数の個数 | [fast_prime_count.hpp](math/fast_prime_count.hpp) | `prime_pi` |
 | 整数の k 乗根・累乗数判定 | [kth_root_integer.hpp](math/kth_root_integer.hpp), [perfect_power.hpp](math/perfect_power.hpp) | `kth_root_integer`, `is_perfect_power` |
+| 平方根・有理数・実数の分数近似 | [stern_brocot_tree.hpp](math/stern_brocot_tree.hpp) | `sqrt_approximation`, `sqrt_bounds`, `limit_denominator`, `stern_brocot_search`, `SternBrocotTree` |
 | 等差数列・等比数列の列挙 | [enumerate_sequence.hpp](math/enumerate_sequence.hpp) | `seq::ap_range`, `seq::gp_take` |
 | 行列累乗・行列式・階数・連立方程式 | [matrix.hpp](math/matrix.hpp) | `Matrix<T>` |
 | 線形漸化式の第 n 項・係数復元 | [linear_recurrence.hpp](math/linear_recurrence.hpp) | `linear_recurrence`, `berlekamp_massey` |
@@ -894,6 +895,134 @@ int main() {
         sum += (r - l) * q;  // [l, r) の全 i で 10/i == q
     });
     assert(sum == 27);
+}
+```
+
+### 分母の上限を指定して平方根を近似する
+
+`sqrt_approximation(n, m)` は、`1 <= q <= m` の範囲で `|√n - p/q|` が最小になる既約分数を `{p, q}` で返します。平方根を浮動小数点数に変換せず、Stern–Brocot 木の同じ向きへの移動を連分数でまとめます。時間 O(log(n+2) + log(m+1))、追加空間 O(1) です。
+
+```cpp
+#include "math/stern_brocot_tree.hpp"
+#include <cassert>
+#include <utility>
+
+int main() {
+    auto [p, q] = sqrt_approximation(2, 100);
+    assert(p == 140 && q == 99);
+
+    auto [lo, hi] = sqrt_bounds(2, 10);
+    assert((lo == std::pair{7L, 5L}));   // √2 以下で最大
+    assert((hi == std::pair{10L, 7L}));  // √2 以上で最小
+    assert(sqrt_approximation(2, 10) == lo);
+    assert((sqrt_approximation(49, 10) == std::pair{7L, 1L}));
+}
+```
+
+`n >= 0`、`m >= 1` が必要です。既定の分母上限は 1,000,000 です。分子が `long` を超え得るときは `sqrt_approximation<__int128_t>(n, m)` や `sqrt_bounds<__int128_t>(n, m)` を使います。分母はどちらも `long` です。
+
+### 有理数や実数に近い分数を求める
+
+Python の `Fraction.limit_denominator` と同様に、同じ誤差なら分母が小さい方、それも同じなら値が小さい方を選びます。整数の比は `limit_denominator(分子, 分母, 上限)` または `limit_denominator({分子, 分母}, 上限)` と書けます。実数版は渡された `long double` の二進値を近似します。
+
+```cpp
+#include "math/stern_brocot_tree.hpp"
+#include <cassert>
+#include <numbers>
+#include <utility>
+
+int main() {
+    auto a = limit_denominator(314159265, 100000000, 1000);
+    assert((a == std::pair{355L, 113L}));
+    assert((limit_denominator({-1, 2}, 1) == std::pair{-1L, 1L}));
+    assert((limit_denominator(std::numbers::pi_v<long double>, 10) == std::pair{22L, 7L}));
+}
+```
+
+### 独自の比較関数で分数を探索する
+
+`stern_brocot_search(m, compare)` は、分母が `1` 以上 `m` 以下の非負の既約分数から、目標値以下で最大の `lo` と目標値以上で最小の `hi` を返します。どちらも `{分子, 分母}` です。目標値と完全に一致する分数があれば `lo == hi` になります。
+
+目標値を直接計算できなくても、候補 `p/q` との大小を判定できれば使えます。`compare(p, q)` は次の表に従って符号を返します。差の値をそのまま返せるので、`-1` や `1` にそろえる必要はありません。
+
+| 候補と目標値の関係 | 戻り値 | 目標が √2 のとき |
+|---|---|---|
+| 候補が小さい | 負 | p² − 2q² < 0 |
+| 一致する | 0 | p² − 2q² = 0 |
+| 候補が大きい | 正 | p² − 2q² > 0 |
+
+#### √2 を挟む分数を求める
+
+非負の分数では `p/q < √2` と `p² < 2q²` が同値です。整数のまま比較できるので、平方根の丸め誤差が入りません。
+
+```cpp
+#include "math/stern_brocot_tree.hpp"
+#include <cassert>
+#include <cstdint>
+#include <utility>
+
+int main() {
+    auto compare = [](long p, long q) {
+        return __int128_t(p) * p - __int128_t(2) * q * q;
+    };
+    auto [lo, hi] = stern_brocot_search(10, compare);
+    assert((lo == std::pair{7L, 5L} && hi == std::pair{10L, 7L}));
+
+    // 第 3 引数を指定すると、分子にも上限を付けられる。
+    auto [a, b] = stern_brocot_search(100, compare, 100);
+    assert((a == std::pair{41L, 29L} && b == std::pair{99L, 70L}));
+}
+```
+
+`stern_brocot_search(m, compare, max_num)` の分子上限 `max_num` は省略すると `long` の最大値です。上側に候補がない場合、`hi` は正の無限大を表す `{1, 0}` になります。
+
+分母だけに上限がある平方根の問題では、最も近い **1 つ** を求める場合は `sqrt_approximation(n, m)`、上下の **両方** を求める場合は `sqrt_bounds(n, m)` も使えます。
+
+#### 立方根や黄金比に応用する
+
+∛5 には `p³ − 5q³`、黄金比には方程式 `x² − x − 1 = 0` に `x = p/q` を代入して得られる `p² − pq − q²` を使います。候補を小さい順に見たとき、戻り値の符号が負から正へ一度だけ切り替わるようにします。途中の積や差が `__int128_t` に収まる範囲で使ってください。
+
+```cpp
+#include "math/stern_brocot_tree.hpp"
+#include <cassert>
+#include <cstdint>
+#include <utility>
+
+int main() {
+    long n = 5;
+    auto [lo, hi] = stern_brocot_search(100, [n](long p, long q) {
+        return __int128_t(p) * p * p - __int128_t(n) * q * q * q;
+    });
+    assert((lo == std::pair{53L, 31L} && hi == std::pair{171L, 100L}));
+
+    auto [a, b] = stern_brocot_search(100, [](long p, long q) {
+        return __int128_t(p) * p - __int128_t(p) * q - __int128_t(q) * q;
+    });
+    assert((a == std::pair{144L, 89L} && b == std::pair{89L, 55L}));
+}
+```
+
+### Stern–Brocot 木をたどる
+
+木の移動を自分で指定する場合は `SternBrocotTree` を使います。
+
+```cpp
+#include "math/stern_brocot_tree.hpp"
+#include <cassert>
+#include <cstdint>
+#include <utility>
+
+int main() {
+    // 分母 10 以下で 3/7 に最も近い上下の分数を、分子 2 以下に制限して求める。
+    auto [lo, hi] = stern_brocot_search(10, [](long p, long q) {
+        return __int128_t(7) * p - __int128_t(3) * q;
+    }, 2);
+    assert((lo == std::pair{2L, 5L} && hi == std::pair{1L, 2L}));
+
+    SternBrocotTree tree;  // 根は 1/1
+    tree.go_right(2);      // 3/1
+    tree.go_left(3);       // 9/4
+    assert((tree.value() == std::pair{9L, 4L}));
 }
 ```
 
