@@ -2,9 +2,8 @@
 #include <algorithm>
 #include <cassert>
 #include <concepts>
-#include <print>
 #include <type_traits>
-#include <vector>
+#include <utility>
 
 // ヘルパー: F が (l, r) を受け取るか、(index) のみを受け取るかを判定して呼び出す
 template <class F>
@@ -186,72 +185,3 @@ class SlidingWindow {
         ++l_;
     }
 };
-
-/*
-int main() {
-    // ---------------------------------------------------------
-    // 例1: 出す/入れるで操作が異なる場合 (異なり数 <= K の最長区間)
-    // ---------------------------------------------------------
-    // 配列 a の中で、含まれる要素の種類数が K 個以下である最長部分列の長さを求める
-    std::vector<int> a = {1, 2, 1, 3, 4, 3, 5};
-    int n = static_cast<int>(a.size());
-    int k = 2;
-
-    std::vector<int> freq(10, 0);
-    int distinct_count = 0;
-
-    // 入れる操作: 頻度が 0 -> 1 になったら種類数 +1
-    auto push_r = [&](int r) {
-        if (freq[a[r]]++ == 0) {
-            distinct_count++;
-        }
-    };
-
-    // 出す操作: 頻度が 1 -> 0 になったら種類数 -1
-    auto pop_l = [&](int l) {
-        if (--freq[a[l]] == 0) {
-            distinct_count--;
-        }
-    };
-
-    // 入れても条件を満たすか？
-    auto can_push = [&](int r) {
-        return (freq[a[r]] > 0 || distinct_count + 1 <= k);
-    };
-
-    int max_len = shakutori::max_subarray_length(n, can_push, push_r, pop_l);
-    std::println("異なり数 <= {} の最長連続部分列長: {}", k, max_len);
-
-    // ---------------------------------------------------------
-    // 例2: 総和が K 以上の最短部分列長 (存在しない場合は -1)
-    // ---------------------------------------------------------
-    std::vector<int> b = {2, 3, 1, 2, 4, 3};
-    int n2 = static_cast<int>(b.size());
-    long target_sum = 7;
-    long current_sum = 0;
-
-    auto push_sum = [&](int r) { current_sum += b[r]; };
-    auto pop_sum = [&](int l) { current_sum -= b[l]; };
-    auto is_valid = [&]() { return current_sum >= target_sum; };
-
-    int min_len = shakutori::min_subarray_length(n2, is_valid, push_sum, pop_sum);
-    std::println("総和 >= {} の最短連続部分列長: {}", target_sum, min_len);
-
-    // ---------------------------------------------------------
-    // 例3: 総和が K 以下の連続部分列の個数 (long型でオーバーフロー防止)
-    // ---------------------------------------------------------
-    std::vector<int> c = {10, 5, 2, 6};
-    int n3 = static_cast<int>(c.size());
-    long limit = 10;
-    long win_sum = 0;
-
-    auto can_push_sum = [&](int r) { return win_sum + c[r] <= limit; };
-    auto push_c = [&](int r) { win_sum += c[r]; };
-    auto pop_c = [&](int l) { win_sum -= c[l]; };
-
-    long count = shakutori::count_subarrays_max(n3, can_push_sum, push_c, pop_c);
-    std::println("総和 <= {} の連続部分列の総数: {}", limit, count);
-
-    return 0;
-}
-*/

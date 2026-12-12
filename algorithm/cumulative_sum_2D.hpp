@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cassert>
+#include <iostream>
 #include <vector>
 
 // ==========================================
@@ -16,25 +17,25 @@ template <class T = long>
 struct CumulativeSum2D {
     CumulativeSum2D() : CumulativeSum2D(0, 0) {}
 
-    CumulativeSum2D(long h, long w) : h_(h), w_(w), data_(h + 1, std::vector<T>(w + 1, T{})), built_(false) { assert(0 <= h && 0 <= w); }
+    CumulativeSum2D(int h, int w) : h_(h), w_(w), data_(h + 1, std::vector<T>(w + 1, T{})), built_(false) { assert(0 <= h && 0 <= w); }
 
-    CumulativeSum2D(const std::vector<std::vector<T>>& grid) : h_(std::ssize(grid)), w_(grid.empty() ? 0 : std::ssize(grid[0])), data_(h_ + 1, std::vector<T>(w_ + 1, T{})), built_(false) {
-        for (long i = 0; i < h_; ++i) {
-            assert(std::ssize(grid[i]) == w_);
-            for (long j = 0; j < w_; ++j) {
+    CumulativeSum2D(const std::vector<std::vector<T>>& grid) : h_(int(grid.size())), w_(grid.empty() ? 0 : int(grid[0].size())), data_(h_ + 1, std::vector<T>(w_ + 1, T{})), built_(false) {
+        for (int i = 0; i < h_; ++i) {
+            assert(int(grid[i].size()) == w_);
+            for (int j = 0; j < w_; ++j) {
                 data_[i + 1][j + 1] = grid[i][j];
             }
         }
         build();
     }
 
-    void set(long r, long c, T val) {
+    void set(int r, int c, T val) {
         assert(!built_);
         assert(0 <= r && r < h_ && 0 <= c && c < w_);
         data_[r + 1][c + 1] = val;
     }
 
-    void add(long r, long c, T val) {
+    void add(int r, int c, T val) {
         assert(!built_);
         assert(0 <= r && r < h_ && 0 <= c && c < w_);
         data_[r + 1][c + 1] += val;
@@ -42,8 +43,8 @@ struct CumulativeSum2D {
 
     void build() {
         assert(!built_);
-        for (long i = 0; i < h_; ++i) {
-            for (long j = 0; j < w_; ++j) {
+        for (int i = 0; i < h_; ++i) {
+            for (int j = 0; j < w_; ++j) {
                 data_[i + 1][j + 1] += data_[i + 1][j] + data_[i][j + 1] - data_[i][j];
             }
         }
@@ -51,18 +52,31 @@ struct CumulativeSum2D {
     }
 
     // 半開区間 [r1, r2) x [c1, c2) の総和を取得
-    T sum(long r1, long c1, long r2, long c2) const {
+    T sum(int r1, int c1, int r2, int c2) const {
         assert(built_);
         assert(0 <= r1 && r1 <= r2 && r2 <= h_);
         assert(0 <= c1 && c1 <= c2 && c2 <= w_);
         return data_[r2][c2] - data_[r1][c2] - data_[r2][c1] + data_[r1][c1];
     }
 
-    T get(long r, long c) const { return sum(r, c, r + 1, c + 1); }
+    T get(int r, int c) const { return sum(r, c, r + 1, c + 1); }
 
-   private:
-    long h_;
-    long w_;
+    void dump() const {
+#ifdef LOCAL
+        for (int i = 0; i < h_; ++i) {
+            std::cerr << '[';
+            for (int j = 0; j < w_; ++j) {
+                if (j) std::cerr << ' ';
+                std::cerr << (built_ ? get(i, j) : data_[i + 1][j + 1]);
+            }
+            std::cerr << "]\n";
+        }
+#endif
+    }
+
+private:
+    int h_;
+    int w_;
     std::vector<std::vector<T>> data_;
     bool built_;
 };
@@ -79,10 +93,10 @@ template <class T = long>
 struct Imos2D {
     Imos2D() : Imos2D(0, 0) {}
 
-    Imos2D(long h, long w) : h_(h), w_(w), diff_(h + 1, std::vector<T>(w + 1, T{})), built_(false) { assert(0 <= h && 0 <= w); }
+    Imos2D(int h, int w) : h_(h), w_(w), diff_(h + 1, std::vector<T>(w + 1, T{})), built_(false) { assert(0 <= h && 0 <= w); }
 
     // 半開区間 [r1, r2) x [c1, c2) に val を加算
-    void add(long r1, long c1, long r2, long c2, T val) {
+    void add(int r1, int c1, int r2, int c2, T val) {
         assert(!built_);
         assert(0 <= r1 && r1 <= r2 && r2 <= h_);
         assert(0 <= c1 && c1 <= c2 && c2 <= w_);
@@ -96,13 +110,13 @@ struct Imos2D {
 
     void build() {
         assert(!built_);
-        for (long i = 0; i < h_; ++i) {
-            for (long j = 0; j + 1 < w_; ++j) {
+        for (int i = 0; i < h_; ++i) {
+            for (int j = 0; j + 1 < w_; ++j) {
                 diff_[i][j + 1] += diff_[i][j];
             }
         }
-        for (long i = 0; i + 1 < h_; ++i) {
-            for (long j = 0; j < w_; ++j) {
+        for (int i = 0; i + 1 < h_; ++i) {
+            for (int j = 0; j < w_; ++j) {
                 diff_[i + 1][j] += diff_[i][j];
             }
         }
@@ -113,13 +127,13 @@ struct Imos2D {
         built_ = true;
     }
 
-    T get(long r, long c) const {
+    T get(int r, int c) const {
         assert(built_);
         assert(0 <= r && r < h_ && 0 <= c && c < w_);
         return diff_[r][c];
     }
 
-    const std::vector<T>& operator[](long r) const {
+    const std::vector<T>& operator[](int r) const {
         assert(built_);
         assert(0 <= r && r < h_);
         return diff_[r];
@@ -135,9 +149,22 @@ struct Imos2D {
         return CumulativeSum2D<T>(diff_);
     }
 
-   private:
-    long h_;
-    long w_;
+    void dump() const {
+#ifdef LOCAL
+        for (int i = 0; i < h_; ++i) {
+            std::cerr << '[';
+            for (int j = 0; j < w_; ++j) {
+                if (j) std::cerr << ' ';
+                std::cerr << diff_[i][j];
+            }
+            std::cerr << "]\n";
+        }
+#endif
+    }
+
+private:
+    int h_;
+    int w_;
     std::vector<std::vector<T>> diff_;
     bool built_;
 };

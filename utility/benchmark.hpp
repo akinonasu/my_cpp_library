@@ -115,8 +115,8 @@ struct ScopeTimer {
 // ベンチマーク1ケース分の統計結果
 struct BenchResult {
     std::string name;
-    long trials = 0;
-    long iters_per_trial = 1;
+    int trials = 0;
+    int iters_per_trial = 1;
     long double min_ns = 0.0L;
     long double med_ns = 0.0L;
     long double avg_ns = 0.0L;
@@ -126,8 +126,8 @@ struct BenchResult {
 
 namespace internal {
 
-inline BenchResult make_result(const std::string& name, std::vector<long double>& samples, long iters_per_trial, long double total_ns) {
-    long n = std::ssize(samples);
+inline BenchResult make_result(const std::string& name, std::vector<long double>& samples, int iters_per_trial, long double total_ns) {
+    int n = int(samples.size());
     assert(n > 0);
     std::sort(samples.begin(), samples.end());
     long double sum = 0.0L;
@@ -149,17 +149,17 @@ struct Benchmark {
     // 指定回数実行して計測する
     // 事前条件: trials > 0, warmup >= 0
     template <class F>
-    void run(const std::string& name, F f, long trials = 10, long warmup = 2) {
+    void run(const std::string& name, F f, int trials = 10, int warmup = 2) {
         assert(trials > 0);
         assert(warmup >= 0);
 
-        for (long i = 0; i < warmup; ++i) {
+        for (int i = 0; i < warmup; ++i) {
             internal::call_and_keep(f);
         }
 
         std::vector<long double> samples(trials);
         long double total_ns = 0.0L;
-        for (long i = 0; i < trials; ++i) {
+        for (int i = 0; i < trials; ++i) {
             Timer t;
             internal::call_and_keep(f);
             long double ns = static_cast<long double>(t.elapsed_ns());
@@ -172,7 +172,7 @@ struct Benchmark {
     // 各試行の前に setup() を計測外で実行し、その戻り値を f に渡して計測する
     // 事前条件: trials > 0, warmup >= 0
     template <class Setup, class F>
-    void run_with_setup(const std::string& name, Setup setup, F f, long trials = 10, long warmup = 2) {
+    void run_with_setup(const std::string& name, Setup setup, F f, int trials = 10, int warmup = 2) {
         assert(trials > 0);
         assert(warmup >= 0);
 
@@ -186,14 +186,14 @@ struct Benchmark {
             }
         };
 
-        for (long i = 0; i < warmup; ++i) {
+        for (int i = 0; i < warmup; ++i) {
             decltype(auto) state = setup();
             exec_once(state);
         }
 
         std::vector<long double> samples(trials);
         long double total_ns = 0.0L;
-        for (long i = 0; i < trials; ++i) {
+        for (int i = 0; i < trials; ++i) {
             decltype(auto) state = setup();
             Timer t;
             exec_once(state);
@@ -207,17 +207,17 @@ struct Benchmark {
     // 高速な関数向けに1試行あたりの反復回数を自動調整して計測する
     // 事前条件: min_ms > 0, trials > 0
     template <class F>
-    void run_auto(const std::string& name, F f, long min_ms = 50, long trials = 10) {
+    void run_auto(const std::string& name, F f, long min_ms = 50, int trials = 10) {
         assert(min_ms > 0);
         assert(trials > 0);
 
         long double target_per_trial_ns =
             std::max(100'000.0L, static_cast<long double>(min_ms) * 1'000'000.0L / static_cast<long double>(trials));
 
-        long iters = 1;
+        int iters = 1;
         while (iters < (1L << 30)) {
             Timer t;
-            for (long i = 0; i < iters; ++i) {
+            for (int i = 0; i < iters; ++i) {
                 internal::call_and_keep(f);
             }
             long double elapsed = static_cast<long double>(t.elapsed_ns());
@@ -227,9 +227,9 @@ struct Benchmark {
 
         std::vector<long double> samples(trials);
         long double total_ns = 0.0L;
-        for (long i = 0; i < trials; ++i) {
+        for (int i = 0; i < trials; ++i) {
             Timer t;
-            for (long j = 0; j < iters; ++j) {
+            for (int j = 0; j < iters; ++j) {
                 internal::call_and_keep(f);
             }
             long double ns = static_cast<long double>(t.elapsed_ns());
@@ -298,7 +298,7 @@ struct Benchmark {
 
 // 単発ベンチマーク用ヘルパー関数
 template <class F>
-BenchResult bench(const std::string& name, F f, long trials = 10, long warmup = 2) {
+BenchResult bench(const std::string& name, F f, int trials = 10, int warmup = 2) {
     Benchmark bm;
     bm.run(name, f, trials, warmup);
     bm.report();
@@ -306,7 +306,7 @@ BenchResult bench(const std::string& name, F f, long trials = 10, long warmup = 
 }
 
 template <class Setup, class F>
-BenchResult bench_with_setup(const std::string& name, Setup setup, F f, long trials = 10, long warmup = 2) {
+BenchResult bench_with_setup(const std::string& name, Setup setup, F f, int trials = 10, int warmup = 2) {
     Benchmark bm;
     bm.run_with_setup(name, setup, f, trials, warmup);
     bm.report();
@@ -314,7 +314,7 @@ BenchResult bench_with_setup(const std::string& name, Setup setup, F f, long tri
 }
 
 template <class F>
-BenchResult bench_auto(const std::string& name, F f, long min_ms = 50, long trials = 10) {
+BenchResult bench_auto(const std::string& name, F f, long min_ms = 50, int trials = 10) {
     Benchmark bm;
     bm.run_auto(name, f, min_ms, trials);
     bm.report();

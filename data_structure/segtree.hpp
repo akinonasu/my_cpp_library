@@ -11,6 +11,7 @@
 
 // Segment Tree (0-indexed, [l, r))
 // 事前条件:
+//   - 0 <= n < 2^30（葉の右端を含めて添字を int で表す）
 //   - (S, op, e) がモノイドであること（結合律と単位元 e() を満たすこと）
 //   - max_right / min_left では f(e()) == true かつ f に単調性があること
 // 計算量:
@@ -21,22 +22,20 @@ template <class S, auto op, auto e>
 struct SegTree {
     SegTree() : SegTree(0) {}
 
-    explicit SegTree(long n) : n_(n) {
-        assert(n >= 0);
-        size_ = static_cast<long>(std::bit_ceil(static_cast<unsigned long>(n_)));
-        d_.assign(2 * size_, e());
+    explicit SegTree(int n) : n_(n) {
+        assert(0 <= n && n < (1 << 30));
+        size_ = static_cast<int>(std::bit_ceil(static_cast<unsigned>(n_)));
+        d_.assign(2L * size_, e());
     }
 
-    explicit SegTree(const std::vector<S>& v) : n_(std::ssize(v)) {
-        size_ = static_cast<long>(std::bit_ceil(static_cast<unsigned long>(n_)));
-        d_.assign(2 * size_, e());
-        for (long i = 0; i < n_; ++i)
+    explicit SegTree(const std::vector<S>& v) : SegTree(int(v.size())) {
+        for (int i = 0; i < n_; ++i)
             d_[size_ + i] = v[i];
-        for (long i = size_ - 1; i >= 1; --i)
+        for (int i = size_ - 1; i >= 1; --i)
             update(i);
     }
 
-    void set(long p, S x) {
+    void set(int p, S x) {
         assert(0 <= p && p < n_);
         p += size_;
         d_[p] = x;
@@ -44,12 +43,12 @@ struct SegTree {
             update(p);
     }
 
-    S get(long p) const {
+    S get(int p) const {
         assert(0 <= p && p < n_);
         return d_[p + size_];
     }
 
-    S prod(long l, long r) const {
+    S prod(int l, int r) const {
         assert(0 <= l && l <= r && r <= n_);
         S sml = e(), smr = e();
         l += size_;
@@ -66,7 +65,7 @@ struct SegTree {
     S all_prod() const { return d_[1]; }
 
     template <class F>
-    long max_right(long l, F f) const {
+    int max_right(int l, F f) const {
         assert(0 <= l && l <= n_);
         assert(f(e()));
         if (l == n_) return n_;
@@ -92,7 +91,7 @@ struct SegTree {
     }
 
     template <class F>
-    long min_left(long r, F f) const {
+    int min_left(int r, F f) const {
         assert(0 <= r && r <= n_);
         assert(f(e()));
         if (r == 0) return 0;
@@ -120,7 +119,7 @@ struct SegTree {
     void dump() const {
 #ifdef LOCAL
         std::cerr << "SegTree (n=" << n_ << "): [";
-        for (long i = 0; i < n_; ++i) {
+        for (int i = 0; i < n_; ++i) {
             if (i > 0) std::cerr << ", ";
             std::cerr << d_[size_ + i];
         }
@@ -129,11 +128,11 @@ struct SegTree {
     }
 
    private:
-    long n_;
-    long size_;
+    int n_;
+    int size_;
     std::vector<S> d_;
 
-    void update(long k) { d_[k] = op(d_[2 * k], d_[2 * k + 1]); }
+    void update(int k) { d_[k] = op(d_[2 * k], d_[2 * k + 1]); }
 };
 
 namespace internal::seg_ops {

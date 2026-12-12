@@ -488,7 +488,7 @@ std::tuple<Args...> read_tuple() {
 // 長さ n の配列の読み込み (事前条件: n >= 0)
 // 計算量: 時間 O(n + 入力文字数), 空間 O(n)
 template <class T = long>
-std::vector<T> read_vec(long n, bool zero_indexed = false) {
+std::vector<T> read_vec(int n, bool zero_indexed = false) {
     assert(n >= 0);
     std::vector<T> v(n);
     internal::read_value(v);
@@ -499,14 +499,14 @@ std::vector<T> read_vec(long n, bool zero_indexed = false) {
 // 長さ n の pair 配列の読み込み (事前条件: n >= 0)
 // 計算量: 時間 O(n + 入力文字数), 空間 O(n)
 template <class T1 = long, class T2 = long>
-std::vector<std::pair<T1, T2>> read_vec_pair(long n, bool zero_indexed = false) {
+std::vector<std::pair<T1, T2>> read_vec_pair(int n, bool zero_indexed = false) {
     return read_vec<std::pair<T1, T2>>(n, zero_indexed);
 }
 
 // 長さ n の配列を読み込み、昇順ソートして返す (事前条件: n >= 0)
 // 計算量: 時間 O(n log n + 入力文字数), 空間 O(n)
 template <class T = long>
-std::vector<T> read_sorted_vec(long n, bool zero_indexed = false) {
+std::vector<T> read_sorted_vec(int n, bool zero_indexed = false) {
     auto v = read_vec<T>(n, zero_indexed);
     std::sort(v.begin(), v.end());
     return v;
@@ -516,7 +516,7 @@ std::vector<T> read_sorted_vec(long n, bool zero_indexed = false) {
 // 計算量: 時間 O(n log n + 入力文字数), 空間 O(n)
 template <class T = long, class Compare>
     requires(!std::is_same_v<std::decay_t<Compare>, bool>)
-std::vector<T> read_sorted_vec(long n, Compare comp, bool zero_indexed = false) {
+std::vector<T> read_sorted_vec(int n, Compare comp, bool zero_indexed = false) {
     auto v = read_vec<T>(n, zero_indexed);
     std::sort(v.begin(), v.end(), comp);
     return v;
@@ -525,7 +525,7 @@ std::vector<T> read_sorted_vec(long n, Compare comp, bool zero_indexed = false) 
 // 長さ n の配列を (値, 元の添字) の形で読み込む (事前条件: n >= 0)
 // 計算量: 時間 O(n + 入力文字数), 空間 O(n)
 template <class T = long>
-std::vector<std::pair<T, int>> read_indexed_vec(long n, bool zero_indexed = false) {
+std::vector<std::pair<T, int>> read_indexed_vec(int n, bool zero_indexed = false) {
     assert(n >= 0);
     std::vector<std::pair<T, int>> v(n);
     for (int i = 0; i < n; ++i) {
@@ -539,7 +539,7 @@ std::vector<std::pair<T, int>> read_indexed_vec(long n, bool zero_indexed = fals
 // 長さ n の配列を (値, 元の添字) で読み込み、値で安定ソートして返す (事前条件: n >= 0)
 // 計算量: 時間 O(n log n + 入力文字数), 空間 O(n)
 template <class T = long>
-std::vector<std::pair<T, int>> read_sorted_indexed_vec(long n, bool zero_indexed = false) {
+std::vector<std::pair<T, int>> read_sorted_indexed_vec(int n, bool zero_indexed = false) {
     auto v = read_indexed_vec<T>(n, zero_indexed);
     std::stable_sort(v.begin(), v.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
     return v;
@@ -549,7 +549,7 @@ std::vector<std::pair<T, int>> read_sorted_indexed_vec(long n, bool zero_indexed
 // 計算量: 時間 O(n log n + 入力文字数), 空間 O(n)
 template <class T = long, class Compare>
     requires(!std::is_same_v<std::decay_t<Compare>, bool>)
-std::vector<std::pair<T, int>> read_sorted_indexed_vec(long n, Compare comp, bool zero_indexed = false) {
+std::vector<std::pair<T, int>> read_sorted_indexed_vec(int n, Compare comp, bool zero_indexed = false) {
     auto v = read_indexed_vec<T>(n, zero_indexed);
     std::stable_sort(v.begin(), v.end(), [&](const auto& a, const auto& b) { return comp(a.first, b.first); });
     return v;
@@ -558,7 +558,7 @@ std::vector<std::pair<T, int>> read_sorted_indexed_vec(long n, Compare comp, boo
 // h 行 w 列の 2 次元配列を読み込む (事前条件: h >= 0, w >= 0)
 // 計算量: 時間 O(hw + 入力文字数), 空間 O(hw)
 template <class T = long>
-std::vector<std::vector<T>> read_vec_grid(long h, long w, bool zero_indexed = false) {
+std::vector<std::vector<T>> read_vec_grid(int h, int w, bool zero_indexed = false) {
     assert(h >= 0 && w >= 0);
     std::vector<std::vector<T>> grid(h, std::vector<T>(w));
     internal::read_value(grid);
@@ -569,11 +569,11 @@ std::vector<std::vector<T>> read_vec_grid(long h, long w, bool zero_indexed = fa
 // 各行の先頭に長さ m が与えられる可変長 2 次元配列を読み込む (事前条件: n >= 0)
 // 計算量: 時間 O(要素数総和 + 入力文字数), 空間 O(要素数総和)
 template <class T = long>
-std::vector<std::vector<T>> read_vec_var(long n, bool zero_indexed = false) {
+std::vector<std::vector<T>> read_vec_var(int n, bool zero_indexed = false) {
     assert(n >= 0);
     std::vector<std::vector<T>> res(n);
-    for (long i = 0; i < n; ++i) {
-        long m = read_val<long>();
+    for (int i = 0; i < n; ++i) {
+        int m = read_val<int>();
         res[i] = read_vec<T>(m, zero_indexed);
     }
     return res;

@@ -21,7 +21,7 @@
 ## 1. 環境・ビルド方法
 
 - **対応規格**: C++23 (`-std=c++23`)
-- **規約**: すべて **0-indexed**・**半開区間 `[l, r)`**・浮動小数点数は `long double`・添字とサイズは `long` で統一しています。
+- **規約**: すべて **0-indexed**・**半開区間 `[l, r)`**・浮動小数点数は `long double`・ビーム探索の添字とサイズは `int` です。
 - **本番ゼロオーバーヘッド**: すべての構造体の `dump()` メンバ関数と焼きなまし内部カウンタは `-DLOCAL` が定義されているときだけ有効になります。本番ジャッジ時は `-DLOCAL` を外すことで最適化により完全に消滅します。
 
 ```bash
@@ -92,12 +92,12 @@ g++ -std=c++23 -O2 -Wall -Wextra main.cpp -o main
 | メソッド | 説明 |
 | :--- | :--- |
 | `BeamSearch(init_state, init_score = Score{})` / `reset(...)` | 初期状態と初期スコアで初期化 |
-| `reserve_cands(long n)` | 候補バッファの事前予約（`ビーム幅 * 分岐数` 推奨） |
+| `reserve_cands(int n)` | 候補バッファの事前予約（`ビーム幅 * 分岐数` 推奨） |
 | `size()` / `turn()` / `state(i)` / `score(i)` | 現在のビーム数・ターン・状態参照・スコア参照 |
 | `push(score, parent, action)` | 重複統合なしで候補追加 |
 | `push(score, parent, action, uint64_t hash)` | `hash` で重複を統合（良スコアのみ残す） |
 | `advance(next_w, apply, sort_beam = true)` | `std::nth_element` で上位 `next_w` 個を選び、生存候補のみ `apply(State&, const Action&)` を実行 |
-| `run(max_turns, w, expand, apply, sort_beam = true)` | `max_turns` 分を一括実行（`expand(long parent, const State& s)`） |
+| `run(max_turns, w, expand, apply, sort_beam = true)` | `max_turns` 分を一括実行（`expand(int parent, const State& s)`） |
 | `best_index()` / `best_state()` / `best_score()` | 現在のビーム内の最良解を取得 |
 | `restore_actions(idx = -1)` | 探索木から最良解（または `idx`）の手順を復元 |
 
@@ -245,8 +245,8 @@ Annealer: iters=4521984, elapsed=1950 ms, temp=0.1, progress=1, improved=12054, 
 BeamSearch<State, Action, long> bs(init_state, init_score);
 bs.reserve_cands(beam_width * branch_factor);
 
-for (long t = 0; t < max_turns; ++t) {
-    for (long i = 0; i < bs.size(); ++i) {
+for (int t = 0; t < max_turns; ++t) {
+    for (int i = 0; i < bs.size(); ++i) {
         const State& s = bs.state(i);
         for (const Action& act : enum_actions(s)) {
             long next_score = calc_next_score(s, act);
@@ -258,7 +258,7 @@ for (long t = 0; t < max_turns; ++t) {
     }
 
     // 残り時間に応じた動的ビーム幅調整も可能
-    long cur_w = global_timer.elapsed_ms() > 1700 ? 50 : beam_width;
+    int cur_w = global_timer.elapsed_ms() > 1700 ? 50 : beam_width;
 
     // 上位 cur_w 個に絞ってから、生き残り分だけ状態を複製・適用する
     if (!bs.advance(cur_w, [&](State& s, const Action& act) { s.apply(act); })) {
@@ -316,8 +316,8 @@ auto undo = [&](const Action& act) {
 EulerBeamSearch<Action, long> bs;
 bs.reserve_cands(beam_width * branch_factor);
 
-for (long t = 0; t < max_turns; ++t) {
-    long cur_w = global_timer.elapsed_ms() > 1700 ? 100 : beam_width;
+for (int t = 0; t < max_turns; ++t) {
+    int cur_w = global_timer.elapsed_ms() > 1700 ? 100 : beam_width;
 
     bool ok = bs.step(cur_w, apply, undo, [&]() {
         // この中は各生き残り葉の状態に遷移した状態で呼ばれる
@@ -430,7 +430,7 @@ int main() {
 #include <vector>
 
 constexpr int H = 15, W = 15;
-constexpr long TURNS = 40, BEAM_WIDTH = 300;
+constexpr int TURNS = 40, BEAM_WIDTH = 300;
 constexpr int DR[4] = {-1, 1, 0, 0}; // dir ^ 1 が逆方向
 constexpr int DC[4] = {0, 0, -1, 1};
 

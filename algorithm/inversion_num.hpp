@@ -1,34 +1,9 @@
 #pragma once
 #include <algorithm>
-#include <iostream>
-#include <numeric>
+#include <utility>
 #include <ranges>
 #include <vector>
-
-// --- Binary Indexed Tree (Fenwick Tree) ---
-template <typename T>
-struct FenwickTree {
-    int n;
-    std::vector<T> data;
-
-    FenwickTree(int n) : n(n), data(n + 1, 0) {}
-
-    // i番目 (0-indexed) に v を加算
-    void add(int i, T v) {
-        for (++i; i <= n; i += i & -i) {
-            data[i] += v;
-        }
-    }
-
-    // [0, i) の総和を取得
-    T sum(int i) const {
-        T s = 0;
-        for (; i > 0; i -= i & -i) {
-            s += data[i];
-        }
-        return s;
-    }
-};
+#include "../data_structure/fenwick_tree.hpp"
 
 /**
  * @brief 転倒数 (Inversion Number) を求める（隣接要素のswapによる最小ソート回数）
@@ -37,7 +12,7 @@ struct FenwickTree {
  */
 template <typename T>
 long inversion_number(const std::vector<T>& a) {
-    int n = a.size();
+    int n = int(a.size());
     if (n <= 1) return 0;
 
     // 座標圧縮
@@ -46,11 +21,11 @@ long inversion_number(const std::vector<T>& a) {
     auto ret = std::ranges::unique(vals);
     vals.erase(ret.begin(), ret.end());
 
-    FenwickTree<int> bit(vals.size());
+    FenwickTree<int> bit(int(vals.size()));
     long inv = 0;
 
     for (int i = 0; i < n; ++i) {
-        // a[i] 以上の値が既に何個出現したかを数える
+        // a[i] より大きい値が既に何個出現したかを数える
         int rank = std::ranges::lower_bound(vals, a[i]) - vals.begin();
         inv += i - bit.sum(rank + 1);
         bit.add(rank, 1);
@@ -67,7 +42,7 @@ long inversion_number(const std::vector<T>& a) {
  */
 template <typename T>
 int min_swaps_to_sort(const std::vector<T>& a) {
-    int n = a.size();
+    int n = int(a.size());
     if (n <= 1) return 0;
 
     // (値, 元のインデックス)

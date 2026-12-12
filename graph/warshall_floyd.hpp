@@ -7,9 +7,9 @@
 
 /**
  * @brief 動的更新対応 ワーシャルフロイド (Floyd-Warshall)
- * @tparam T コストの型 (デフォルト: long long)
+ * @tparam T コストの型 (デフォルト: long)
  */
-template <typename T = long long>
+template <typename T = long>
     requires std::is_arithmetic_v<T>
 class DynamicFloydWarshall {
    public:

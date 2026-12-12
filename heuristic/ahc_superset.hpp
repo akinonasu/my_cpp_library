@@ -118,8 +118,8 @@ struct XorShift {
 
     template <class T>
     void shuffle(std::vector<T>& v) {
-        long n = std::ssize(v);
-        for (long i = n - 1; i > 0; --i) {
+        int n = int(v.size());
+        for (int i = n - 1; i > 0; --i) {
             std::swap(v[i], v[next_long(i + 1)]);
         }
     }
@@ -177,7 +177,7 @@ struct ZobristTable {
 // 事前条件: 0 <= i < n
 // ============================================================================
 struct StampArray {
-    explicit StampArray(long n = 0) : stamp_(n, 0) { assert(n >= 0); }
+    explicit StampArray(int n = 0) : stamp_(n, 0) { assert(n >= 0); }
 
     void clear() {
         ++cur_;
@@ -187,32 +187,32 @@ struct StampArray {
         }
     }
 
-    void mark(long i) {
-        assert(0 <= i && i < std::ssize(stamp_));
+    void mark(int i) {
+        assert(0 <= i && i < int(stamp_.size()));
         stamp_[i] = cur_;
     }
 
-    bool is_marked(long i) const {
-        assert(0 <= i && i < std::ssize(stamp_));
+    bool is_marked(int i) const {
+        assert(0 <= i && i < int(stamp_.size()));
         return stamp_[i] == cur_;
     }
 
-    bool try_mark(long i) {
-        assert(0 <= i && i < std::ssize(stamp_));
+    bool try_mark(int i) {
+        assert(0 <= i && i < int(stamp_.size()));
         if (stamp_[i] == cur_) return false;
         stamp_[i] = cur_;
         return true;
     }
 
-    long size() const { return std::ssize(stamp_); }
+    int size() const { return int(stamp_.size()); }
 
     void dump(std::ostream& os = std::cerr) const {
 #ifdef LOCAL
-        long cnt = 0;
+        int cnt = 0;
         for (int x : stamp_) {
             if (x == cur_) ++cnt;
         }
-        os << "[StampArray] marked=" << cnt << " / " << std::ssize(stamp_) << "\n";
+        os << "[StampArray] marked=" << cnt << " / " << int(stamp_.size()) << "\n";
 #else
         (void)os;
 #endif
@@ -231,7 +231,7 @@ struct StampArray {
 // ============================================================================
 template <class T>
 struct FastQueue {
-    explicit FastQueue(long max_size = 1024) : buf_(max_size) { assert(max_size > 0); }
+    explicit FastQueue(int max_size = 1024) : buf_(max_size) { assert(max_size > 0); }
 
     void clear() {
         head_ = 0;
@@ -239,7 +239,7 @@ struct FastQueue {
     }
 
     void push(const T& x) {
-        assert(tail_ < std::ssize(buf_));
+        assert(tail_ < int(buf_.size()));
         buf_[tail_++] = x;
     }
 
@@ -249,11 +249,11 @@ struct FastQueue {
     }
 
     bool empty() const { return head_ == tail_; }
-    long size() const { return tail_ - head_; }
+    int size() const { return tail_ - head_; }
 
     void dump(std::ostream& os = std::cerr) const {
 #ifdef LOCAL
-        os << "[FastQueue] size=" << (tail_ - head_) << " / cap=" << std::ssize(buf_) << "\n";
+        os << "[FastQueue] size=" << (tail_ - head_) << " / cap=" << int(buf_.size()) << "\n";
 #else
         (void)os;
 #endif
@@ -261,8 +261,8 @@ struct FastQueue {
 
    private:
     std::vector<T> buf_;
-    long head_ = 0;
-    long tail_ = 0;
+    int head_ = 0;
+    int tail_ = 0;
 };
 
 // ============================================================================
@@ -272,7 +272,7 @@ struct FastQueue {
 // 事前条件: capacity は 2 の冪乗 (>= 4)
 // ============================================================================
 struct FastHashSet {
-    explicit FastHashSet(long capacity = 1 << 18) : mask_(capacity - 1), keys_(capacity, 0), gen_(capacity, 0) {
+    explicit FastHashSet(int capacity = 1 << 18) : mask_(capacity - 1), keys_(capacity, 0), gen_(capacity, 0) {
         assert(capacity >= 4 && (capacity & (capacity - 1)) == 0);
     }
 
@@ -286,7 +286,7 @@ struct FastHashSet {
     }
 
     bool insert(std::uint64_t key) {
-        long idx = static_cast<long>(mix(key)) & mask_;
+        int idx = int(mix(key) & mask_);
         while (gen_[idx] == cur_gen_) {
             if (keys_[idx] == key) return false;
             idx = (idx + 1) & mask_;
@@ -298,7 +298,7 @@ struct FastHashSet {
     }
 
     bool contains(std::uint64_t key) const {
-        long idx = static_cast<long>(mix(key)) & mask_;
+        int idx = int(mix(key) & mask_);
         while (gen_[idx] == cur_gen_) {
             if (keys_[idx] == key) return true;
             idx = (idx + 1) & mask_;
@@ -306,7 +306,7 @@ struct FastHashSet {
         return false;
     }
 
-    long size() const { return count_; }
+    int size() const { return count_; }
 
     void dump(std::ostream& os = std::cerr) const {
 #ifdef LOCAL
@@ -324,11 +324,11 @@ struct FastHashSet {
         return x;
     }
 
-    long mask_;
+    int mask_;
     std::vector<std::uint64_t> keys_;
     std::vector<int> gen_;
     int cur_gen_ = 1;
-    long count_ = 0;
+    int count_ = 0;
 };
 
 // ============================================================================
@@ -338,26 +338,26 @@ struct FastHashSet {
 // 事前条件: 0 <= x < n
 // ============================================================================
 struct FastSet {
-    explicit FastSet(long n = 0) : pos_(n, -1) {
+    explicit FastSet(int n = 0) : pos_(n, -1) {
         assert(n >= 0);
         elems_.reserve(n);
     }
 
     bool contains(int x) const {
-        assert(0 <= x && x < std::ssize(pos_));
+        assert(0 <= x && x < int(pos_.size()));
         return pos_[x] != -1;
     }
 
     bool insert(int x) {
-        assert(0 <= x && x < std::ssize(pos_));
+        assert(0 <= x && x < int(pos_.size()));
         if (pos_[x] != -1) return false;
-        pos_[x] = static_cast<int>(std::ssize(elems_));
+        pos_[x] = int(elems_.size());
         elems_.push_back(x);
         return true;
     }
 
     bool erase(int x) {
-        assert(0 <= x && x < std::ssize(pos_));
+        assert(0 <= x && x < int(pos_.size()));
         int idx = pos_[x];
         if (idx == -1) return false;
         int last = elems_.back();
@@ -376,17 +376,17 @@ struct FastSet {
 
     int random_elem(XorShift& rng) const {
         assert(!elems_.empty());
-        return elems_[rng.next_long(std::ssize(elems_))];
+        return elems_[rng.next_long(int(elems_.size()))];
     }
 
-    long size() const { return std::ssize(elems_); }
+    int size() const { return int(elems_.size()); }
     bool empty() const { return elems_.empty(); }
     const std::vector<int>& data() const { return elems_; }
 
     void dump(std::ostream& os = std::cerr) const {
 #ifdef LOCAL
-        os << "[FastSet] size=" << std::ssize(elems_) << " elems=[";
-        for (long i = 0; i < std::ssize(elems_); ++i) {
+        os << "[FastSet] size=" << int(elems_.size()) << " elems=[";
+        for (int i = 0; i < int(elems_.size()); ++i) {
             if (i > 0) os << ", ";
             os << elems_[i];
         }
@@ -552,7 +552,7 @@ struct EulerTourBeam {
         std::uint64_t hash = 0;
     };
 
-    EulerTourBeam(int beam_width, long hash_capacity = 1 << 18) : beam_width_(beam_width), seen_(hash_capacity) { assert(beam_width >= 1); }
+    EulerTourBeam(int beam_width, int hash_capacity = 1 << 18) : beam_width_(beam_width), seen_(hash_capacity) { assert(beam_width >= 1); }
 
     std::pair<Score, std::vector<Op>> run(State& state, int max_turns, long limit_ms = -1) {
         assert(max_turns >= 1);
@@ -587,7 +587,7 @@ struct EulerTourBeam {
             }
             for (int x : up_path_)
                 state.undo(nodes_[x].op);
-            for (long i = std::ssize(down_path_) - 1; i >= 0; --i) {
+            for (int i = int(down_path_.size()) - 1; i >= 0; --i) {
                 state.apply(nodes_[down_path_[i]].op);
             }
             cur_node = target;
@@ -690,7 +690,7 @@ struct EulerTourBeam {
 // ============================================================================
 template <class State, class Op, class Score = long>
 struct ChokudaiSearch {
-    explicit ChokudaiSearch(int width_per_iter = 1, long hash_capacity = 1 << 18) : width_(width_per_iter), seen_(hash_capacity) {
+    explicit ChokudaiSearch(int width_per_iter = 1, int hash_capacity = 1 << 18) : width_(width_per_iter), seen_(hash_capacity) {
         assert(width_per_iter >= 1);
     }
 
@@ -788,16 +788,16 @@ struct TourOptimizer {
     // 2-opt による局所最適化 (closed=true で閉路、false で始点・終点固定の開路)
     template <class DistFn>
     static void two_opt(std::vector<int>& tour, DistFn dist, bool closed = true, long max_iters = 100000) {
-        long n = std::ssize(tour);
+        int n = int(tour.size());
         if (n < 4) return;
         for (long iter = 0; iter < max_iters; ++iter) {
             bool improved = false;
-            long lim_i = closed ? n - 1 : n - 2;
-            for (long i = 0; i < lim_i; ++i) {
+            int lim_i = closed ? n - 1 : n - 2;
+            for (int i = 0; i < lim_i; ++i) {
                 int a = tour[i];
                 int b = tour[i + 1];
-                long lim_j = closed ? (i == 0 ? n - 1 : n) : n - 1;
-                for (long j = i + 2; j < lim_j; ++j) {
+                int lim_j = closed ? (i == 0 ? n - 1 : n) : n - 1;
+                for (int j = i + 2; j < lim_j; ++j) {
                     int c = tour[j];
                     int d = tour[(j + 1) % n];
                     if (dist(a, c) + dist(b, d) + 1e-12L < dist(a, b) + dist(c, d)) {
@@ -814,25 +814,25 @@ struct TourOptimizer {
     // Or-opt (長さ 1..max_seg の連続区間を別位置に挿入) による局所最適化
     template <class DistFn>
     static void or_opt(std::vector<int>& tour, DistFn dist, bool closed = true, int max_seg = 3, long max_iters = 10000) {
-        long n = std::ssize(tour);
+        int n = int(tour.size());
         if (n < 4) return;
         for (long iter = 0; iter < max_iters; ++iter) {
             bool improved = false;
             for (int seg = 1; seg <= max_seg && seg < n - 1; ++seg) {
-                long start_l = closed ? 0 : 1;
-                long end_l = closed ? n - seg : n - seg - 1;
-                for (long l = start_l; l <= end_l; ++l) {
-                    long r = l + seg - 1;
+                int start_l = closed ? 0 : 1;
+                int end_l = closed ? n - seg : n - seg - 1;
+                for (int l = start_l; l <= end_l; ++l) {
+                    int r = l + seg - 1;
                     int prev_l = tour[(l - 1 + n) % n];
                     int first = tour[l];
                     int last = tour[r];
                     int next_r = tour[(r + 1) % n];
                     long double remove_gain = (dist(prev_l, first) + dist(last, next_r)) - dist(prev_l, next_r);
 
-                    long best_pos = -1;
+                    int best_pos = -1;
                     long double best_delta = -1e-12L;
-                    long ins_end = closed ? n : n - 1;
-                    for (long k = 0; k < ins_end; ++k) {
+                    int ins_end = closed ? n : n - 1;
+                    for (int k = 0; k < ins_end; ++k) {
                         if (k >= l - 1 && k <= r) continue;
                         int u = tour[k];
                         int v = tour[(k + 1) % n];
@@ -846,7 +846,7 @@ struct TourOptimizer {
                     if (best_pos != -1) {
                         std::vector<int> block(tour.begin() + l, tour.begin() + r + 1);
                         tour.erase(tour.begin() + l, tour.begin() + r + 1);
-                        long insert_at = (best_pos < l) ? (best_pos + 1) : (best_pos - seg + 1);
+                        int insert_at = (best_pos < l) ? (best_pos + 1) : (best_pos - seg + 1);
                         tour.insert(tour.begin() + insert_at, block.begin(), block.end());
                         improved = true;
                         break;
@@ -860,10 +860,10 @@ struct TourOptimizer {
 
     template <class DistFn>
     static long double total_cost(const std::vector<int>& tour, DistFn dist, bool closed = true) {
-        long n = std::ssize(tour);
+        int n = int(tour.size());
         if (n <= 1) return 0.0L;
         long double sum = 0.0L;
-        for (long i = 0; i + 1 < n; ++i)
+        for (int i = 0; i + 1 < n; ++i)
             sum += dist(tour[i], tour[i + 1]);
         if (closed) sum += dist(tour[n - 1], tour[0]);
         return sum;

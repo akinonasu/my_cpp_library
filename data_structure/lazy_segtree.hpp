@@ -13,6 +13,7 @@
 
 // Lazy Segment Tree (0-indexed, [l, r))
 // 事前条件:
+//   - 0 <= n < 2^30（葉の右端を含めて添字を int で表す）
 //   - (S, op, e) がモノイド、F が S 上の準同型写像の集合で id() が恒等写像であること
 //   - composition(f, g) は f(g(x))（f が後、g が先）を表すこと
 //   - max_right / min_left では g(e()) == true かつ g に単調性があること
@@ -24,54 +25,54 @@ template <class S, auto op, auto e, class F, auto mapping, auto composition, aut
 struct LazySegTree {
     LazySegTree() : LazySegTree(0) {}
 
-    explicit LazySegTree(long n) : n_(n) {
-        assert(n >= 0);
-        size_ = static_cast<long>(std::bit_ceil(static_cast<unsigned long>(n_)));
-        log_ = std::countr_zero(static_cast<unsigned long>(size_));
-        d_.assign(2 * size_, e());
+    explicit LazySegTree(int n) : n_(n) {
+        assert(0 <= n && n < (1 << 30));
+        size_ = static_cast<int>(std::bit_ceil(static_cast<unsigned>(n_)));
+        log_ = std::countr_zero(static_cast<unsigned>(size_));
+        d_.assign(2L * size_, e());
         lz_.assign(size_, id());
     }
 
-    explicit LazySegTree(const std::vector<S>& v) : LazySegTree(std::ssize(v)) {
-        for (long i = 0; i < n_; ++i)
+    explicit LazySegTree(const std::vector<S>& v) : LazySegTree(int(v.size())) {
+        for (int i = 0; i < n_; ++i)
             d_[size_ + i] = v[i];
-        for (long i = size_ - 1; i >= 1; --i)
+        for (int i = size_ - 1; i >= 1; --i)
             update(i);
     }
 
     template <class U>
         requires(!std::same_as<U, S> && std::constructible_from<S, U>)
-    explicit LazySegTree(const std::vector<U>& v) : LazySegTree(std::ssize(v)) {
-        for (long i = 0; i < n_; ++i)
+    explicit LazySegTree(const std::vector<U>& v) : LazySegTree(int(v.size())) {
+        for (int i = 0; i < n_; ++i)
             d_[size_ + i] = S(v[i]);
-        for (long i = size_ - 1; i >= 1; --i)
+        for (int i = size_ - 1; i >= 1; --i)
             update(i);
     }
 
-    void set(long p, S x) {
+    void set(int p, S x) {
         assert(0 <= p && p < n_);
         p += size_;
-        for (long i = log_; i >= 1; --i)
+        for (int i = log_; i >= 1; --i)
             push(p >> i);
         d_[p] = x;
-        for (long i = 1; i <= log_; ++i)
+        for (int i = 1; i <= log_; ++i)
             update(p >> i);
     }
 
-    S get(long p) {
+    S get(int p) {
         assert(0 <= p && p < n_);
         p += size_;
-        for (long i = log_; i >= 1; --i)
+        for (int i = log_; i >= 1; --i)
             push(p >> i);
         return d_[p];
     }
 
-    S prod(long l, long r) {
+    S prod(int l, int r) {
         assert(0 <= l && l <= r && r <= n_);
         if (l == r) return e();
         l += size_;
         r += size_;
-        for (long i = log_; i >= 1; --i) {
+        for (int i = log_; i >= 1; --i) {
             if (((l >> i) << i) != l) push(l >> i);
             if (((r >> i) << i) != r) push((r - 1) >> i);
         }
@@ -87,27 +88,27 @@ struct LazySegTree {
 
     S all_prod() const { return d_[1]; }
 
-    void apply(long p, F f) {
+    void apply(int p, F f) {
         assert(0 <= p && p < n_);
         p += size_;
-        for (long i = log_; i >= 1; --i)
+        for (int i = log_; i >= 1; --i)
             push(p >> i);
         d_[p] = mapping(f, d_[p]);
-        for (long i = 1; i <= log_; ++i)
+        for (int i = 1; i <= log_; ++i)
             update(p >> i);
     }
 
-    void apply(long l, long r, F f) {
+    void apply(int l, int r, F f) {
         assert(0 <= l && l <= r && r <= n_);
         if (l == r) return;
         l += size_;
         r += size_;
-        for (long i = log_; i >= 1; --i) {
+        for (int i = log_; i >= 1; --i) {
             if (((l >> i) << i) != l) push(l >> i);
             if (((r >> i) << i) != r) push((r - 1) >> i);
         }
         {
-            long l2 = l, r2 = r;
+            int l2 = l, r2 = r;
             while (l < r) {
                 if (l & 1) all_apply(l++, f);
                 if (r & 1) all_apply(--r, f);
@@ -117,19 +118,19 @@ struct LazySegTree {
             l = l2;
             r = r2;
         }
-        for (long i = 1; i <= log_; ++i) {
+        for (int i = 1; i <= log_; ++i) {
             if (((l >> i) << i) != l) update(l >> i);
             if (((r >> i) << i) != r) update((r - 1) >> i);
         }
     }
 
     template <class Pred>
-    long max_right(long l, Pred g) {
+    int max_right(int l, Pred g) {
         assert(0 <= l && l <= n_);
         assert(g(e()));
         if (l == n_) return n_;
         l += size_;
-        for (long i = log_; i >= 1; --i)
+        for (int i = log_; i >= 1; --i)
             push(l >> i);
         S sm = e();
         do {
@@ -153,12 +154,12 @@ struct LazySegTree {
     }
 
     template <class Pred>
-    long min_left(long r, Pred g) {
+    int min_left(int r, Pred g) {
         assert(0 <= r && r <= n_);
         assert(g(e()));
         if (r == 0) return 0;
         r += size_;
-        for (long i = log_; i >= 1; --i)
+        for (int i = log_; i >= 1; --i)
             push((r - 1) >> i);
         S sm = e();
         do {
@@ -184,11 +185,11 @@ struct LazySegTree {
     void dump() const {
 #ifdef LOCAL
         std::cerr << "LazySegTree (n=" << n_ << "): [";
-        for (long i = 0; i < n_; ++i) {
+        for (int i = 0; i < n_; ++i) {
             if (i > 0) std::cerr << ", ";
-            long p = size_ + i;
+            int p = size_ + i;
             S val = d_[p];
-            for (long k = 1; k <= log_; ++k)
+            for (int k = 1; k <= log_; ++k)
                 val = mapping(lz_[p >> k], val);
             std::cerr << val;
         }
@@ -197,20 +198,20 @@ struct LazySegTree {
     }
 
    private:
-    long n_;
-    long size_;
-    long log_;
+    int n_;
+    int size_;
+    int log_;
     std::vector<S> d_;
     std::vector<F> lz_;
 
-    void update(long k) { d_[k] = op(d_[2 * k], d_[2 * k + 1]); }
+    void update(int k) { d_[k] = op(d_[2 * k], d_[2 * k + 1]); }
 
-    void all_apply(long k, F f) {
+    void all_apply(int k, F f) {
         d_[k] = mapping(f, d_[k]);
         if (k < size_) lz_[k] = composition(f, lz_[k]);
     }
 
-    void push(long k) {
+    void push(int k) {
         all_apply(2 * k, lz_[k]);
         all_apply(2 * k + 1, lz_[k]);
         lz_[k] = id();

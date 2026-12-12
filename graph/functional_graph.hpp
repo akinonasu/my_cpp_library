@@ -6,6 +6,8 @@
 #include <algorithm>
 #include <cassert>
 
+// 各頂点から出る辺を 1 本ずつ追加し、build() を 1 回呼んでから問い合わせる。
+// 初期化 O(n)、辺追加 O(1)、構築・空間 O(n log(n+1))、jump, dist は O(log(n+1))。
 struct FunctionalGraph {
     int n;
     std::vector<int> to;
@@ -124,8 +126,8 @@ struct FunctionalGraph {
     }
 
     // 頂点 u が所属するサイクルの長さを取得
-    long cycle_length(int u) const {
-        return static_cast<long>(cycles[cycle_id[u]].size());
+    int cycle_length(int u) const {
+        return static_cast<int>(cycles[cycle_id[u]].size());
     }
 
     // 頂点 u から k ステップ進んだ頂点を取得 (k >= 0)
@@ -136,8 +138,8 @@ struct FunctionalGraph {
             k -= dist_to_cycle[u];
             int r = root[u];
             int cid = cycle_id[r];
-            long len = static_cast<long>(cycles[cid].size());
-            long p = (pos_in_cycle[r] + (k % len)) % len;
+            int len = cycle_length(r);
+            int p = int((pos_in_cycle[r] + k % len) % len);
             return cycles[cid][p];
         }
         // 木の途中に留まる場合: ダブリングで O(log N)
@@ -151,23 +153,34 @@ struct FunctionalGraph {
     }
 
     // 頂点 u から頂点 v へ到達可能なら最小ステップ数、不可能な場合 -1 を返す
-    long dist(int u, int v) const {
+    int dist(int u, int v) const {
         if (cycle_id[u] != cycle_id[v]) return -1;
 
         if (in_cycle(v)) {
             // v がサイクル上にある場合
-            long d1 = dist_to_cycle[u];
+            int d1 = dist_to_cycle[u];
             int r = root[u];
-            long len = cycle_length(r);
-            long d2 = (pos_in_cycle[v] - pos_in_cycle[r] + len) % len;
+            int len = cycle_length(r);
+            int d2 = pos_in_cycle[v] - pos_in_cycle[r];
+            if (d2 < 0) d2 += len;
             return d1 + d2;
         } else {
             // v が木上にある場合: u は同じ部分木上にあり、深さが v 以上である必要がある
             if (root[u] != root[v]) return -1;
-            long d = dist_to_cycle[u] - dist_to_cycle[v];
+            int d = dist_to_cycle[u] - dist_to_cycle[v];
             if (d < 0) return -1;
             if (jump(u, d) == v) return d;
             return -1;
         }
+    }
+    void dump() const {
+#ifdef LOCAL
+        std::cerr << '[';
+        for (int i = 0; i < n; ++i) {
+            if (i) std::cerr << ' ';
+            std::cerr << to[i];
+        }
+        std::cerr << "]\n";
+#endif
     }
 };

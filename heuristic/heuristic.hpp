@@ -132,9 +132,9 @@ struct Random {
 
     template <class T>
     void shuffle(std::vector<T>& v) {
-        long n = std::ssize(v);
-        for (long i = n - 1; i > 0; --i) {
-            long j = next_long(i + 1);
+        int n = int(v.size());
+        for (int i = n - 1; i > 0; --i) {
+            int j = int(next_long(i + 1));
             std::swap(v[i], v[j]);
         }
     }
@@ -258,7 +258,7 @@ inline const long double* get_sa_log_table() {
     static const std::array<long double, 4096> table = [] {
         std::array<long double, 4096> t{};
         t[0] = 0.0L;
-        for (long i = 1; i < 4096; ++i) {
+        for (int i = 1; i < 4096; ++i) {
             t[i] = std::log((static_cast<long double>(i) + 0.5L) / 4096.0L);
         }
         return t;
@@ -529,7 +529,7 @@ struct Annealer {
 
     long double next_log_() {
         std::uint64_t r = rng.next_u64();
-        long idx = static_cast<long>(r >> 52);
+        int idx = int(r >> 52);
         if (idx != 0) {
             return log_table_[idx];
         }
@@ -639,33 +639,33 @@ struct BeamSearch {
         dedup_.clear();
     }
 
-    void reserve_cands(long n) {
+    void reserve_cands(int n) {
         assert(n >= 0);
         cands_.reserve(static_cast<std::size_t>(n));
     }
 
-    long size() const { return beam_size_; }
+    int size() const { return beam_size_; }
 
-    long turn() const { return turn_; }
+    int turn() const { return turn_; }
 
-    const State& state(long i) const {
+    const State& state(int i) const {
         assert(0 <= i && i < beam_size_);
         return states_[i];
     }
 
-    Score score(long i) const {
+    Score score(int i) const {
         assert(0 <= i && i < beam_size_);
         return scores_[i];
     }
 
-    void push(Score score, long parent, const Action& action) {
+    void push(Score score, int parent, const Action& action) {
         assert(0 <= parent && parent < beam_size_);
         cands_.push_back(Cand_{score, parent, action});
     }
 
-    void push(Score score, long parent, const Action& action, std::uint64_t hash) {
+    void push(Score score, int parent, const Action& action, std::uint64_t hash) {
         assert(0 <= parent && parent < beam_size_);
-        int existing = dedup_.insert_or_get(hash, static_cast<int>(std::ssize(cands_)));
+        int existing = dedup_.insert_or_get(hash, int(cands_.size()));
         if (existing == -1) {
             cands_.push_back(Cand_{score, parent, action});
         } else if (better_(score, cands_[existing].score)) {
@@ -674,15 +674,15 @@ struct BeamSearch {
     }
 
     template <class ApplyFn>
-    bool advance(long next_beam_width, ApplyFn apply, bool sort_beam = true) {
+    bool advance(int next_beam_width, ApplyFn apply, bool sort_beam = true) {
         assert(next_beam_width > 0);
-        long total = std::ssize(cands_);
+        int total = int(cands_.size());
         if (total == 0) {
             dedup_.clear();
             return false;
         }
 
-        long keep = std::min(next_beam_width, total);
+        int keep = std::min(next_beam_width, total);
         if (keep < total) {
             std::nth_element(cands_.begin(), cands_.begin() + keep, cands_.end(),
                              [](const Cand_& a, const Cand_& b) { return better_(a.score, b.score); });
@@ -692,16 +692,16 @@ struct BeamSearch {
         }
 
         parent_rem_.assign(static_cast<std::size_t>(beam_size_), 0);
-        for (long i = 0; i < keep; ++i) {
+        for (int i = 0; i < keep; ++i) {
             ++parent_rem_[cands_[i].parent];
         }
 
         next_scores_.clear();
         next_node_ids_.clear();
-        for (long i = 0; i < keep; ++i) {
-            long p = cands_[i].parent;
+        for (int i = 0; i < keep; ++i) {
+            int p = cands_[i].parent;
             --parent_rem_[p];
-            if (i < std::ssize(next_states_)) {
+            if (i < int(next_states_.size())) {
                 if (parent_rem_[p] == 0) {
                     std::swap(next_states_[i], states_[p]);
                 } else {
@@ -717,7 +717,7 @@ struct BeamSearch {
                 apply(next_states_.back(), cands_[i].action);
             }
             next_scores_.push_back(cands_[i].score);
-            long nid = std::ssize(nodes_);
+            int nid = int(nodes_.size());
             nodes_.push_back(Node_{node_ids_[p], cands_[i].action});
             next_node_ids_.push_back(nid);
         }
@@ -733,10 +733,10 @@ struct BeamSearch {
     }
 
     template <class ExpandFn, class ApplyFn>
-    long run(long max_turns, long beam_width, ExpandFn expand, ApplyFn apply, bool sort_beam = true) {
+    int run(int max_turns, int beam_width, ExpandFn expand, ApplyFn apply, bool sort_beam = true) {
         assert(max_turns >= 0 && beam_width > 0);
-        for (long t = 0; t < max_turns; ++t) {
-            for (long i = 0; i < beam_size_; ++i) {
+        for (int t = 0; t < max_turns; ++t) {
+            for (int i = 0; i < beam_size_; ++i) {
                 expand(i, states_[i]);
             }
             if (!advance(beam_width, apply, sort_beam)) {
@@ -746,10 +746,10 @@ struct BeamSearch {
         return max_turns;
     }
 
-    long best_index() const {
+    int best_index() const {
         assert(beam_size_ > 0);
-        long best_i = 0;
-        for (long i = 1; i < beam_size_; ++i) {
+        int best_i = 0;
+        for (int i = 1; i < beam_size_; ++i) {
             if (better_(scores_[i], scores_[best_i])) {
                 best_i = i;
             }
@@ -761,13 +761,13 @@ struct BeamSearch {
 
     Score best_score() const { return scores_[best_index()]; }
 
-    std::vector<Action> restore_actions(long idx = -1) const {
+    std::vector<Action> restore_actions(int idx = -1) const {
         if (idx == -1) {
             idx = best_index();
         }
         assert(0 <= idx && idx < beam_size_);
         std::vector<Action> actions;
-        long nid = node_ids_[idx];
+        int nid = node_ids_[idx];
         while (nid != -1) {
             actions.push_back(nodes_[nid].action);
             nid = nodes_[nid].parent;
@@ -779,7 +779,7 @@ struct BeamSearch {
     void dump(std::ostream& os = std::cerr) const {
 #ifdef LOCAL
         os << "BeamSearch: turn=" << turn_ << ", beam_size=" << beam_size_ << ", best_score=" << best_score()
-           << ", total_nodes=" << std::ssize(nodes_) << "\n";
+           << ", total_nodes=" << int(nodes_.size()) << "\n";
 #else
         (void)os;
 #endif
@@ -788,23 +788,23 @@ struct BeamSearch {
    private:
     struct Cand_ {
         Score score;
-        long parent;
+        int parent;
         Action action;
     };
 
     struct Node_ {
-        long parent;
+        int parent;
         Action action;
     };
 
-    long beam_size_;
-    long turn_;
+    int beam_size_;
+    int turn_;
     std::vector<State> states_;
     std::vector<State> next_states_;
     std::vector<Score> scores_;
     std::vector<Score> next_scores_;
-    std::vector<long> node_ids_;
-    std::vector<long> next_node_ids_;
+    std::vector<int> node_ids_;
+    std::vector<int> next_node_ids_;
     std::vector<Node_> nodes_;
     std::vector<Cand_> cands_;
     std::vector<int> parent_rem_;
@@ -855,19 +855,19 @@ struct EulerBeamSearch {
         leaves_.push_back(0);
     }
 
-    void reserve_cands(long n) {
+    void reserve_cands(int n) {
         assert(n >= 0);
         cands_.reserve(static_cast<std::size_t>(n));
     }
 
-    long turn() const { return turn_; }
+    int turn() const { return turn_; }
 
-    long size() const { return std::ssize(leaves_); }
+    int size() const { return int(leaves_.size()); }
 
     void push(Score score, const Action& action) { cands_.push_back(Cand_{score, cur_node_, action}); }
 
     void push(Score score, const Action& action, std::uint64_t hash) {
-        int existing = dedup_.insert_or_get(hash, static_cast<int>(std::ssize(cands_)));
+        int existing = dedup_.insert_or_get(hash, int(cands_.size()));
         if (existing == -1) {
             cands_.push_back(Cand_{score, cur_node_, action});
         } else if (better_(score, cands_[existing].score)) {
@@ -884,7 +884,7 @@ struct EulerBeamSearch {
     }
 
     template <class ApplyFn, class UndoFn, class ExpandFn>
-    bool step(long beam_width, ApplyFn apply, UndoFn undo, ExpandFn expand, bool track_overall_best = false) {
+    bool step(int beam_width, ApplyFn apply, UndoFn undo, ExpandFn expand, bool track_overall_best = false) {
         assert(beam_width > 0);
         cands_.clear();
         dedup_.clear();
@@ -915,20 +915,20 @@ struct EulerBeamSearch {
             }
         }
 
-        long total = std::ssize(cands_);
+        int total = int(cands_.size());
         if (total == 0) {
             return false;
         }
 
-        long keep = std::min(beam_width, total);
+        int keep = std::min(beam_width, total);
         if (keep < total) {
             std::nth_element(cands_.begin(), cands_.begin() + keep, cands_.end(),
                              [](const Cand_& a, const Cand_& b) { return better_(a.score, b.score); });
         }
 
         next_leaves_.clear();
-        long best_i = 0;
-        for (long i = 0; i < keep; ++i) {
+        int best_i = 0;
+        for (int i = 0; i < keep; ++i) {
             if (i > 0 && better_(cands_[i].score, cands_[best_i].score)) {
                 best_i = i;
             }
@@ -970,9 +970,9 @@ struct EulerBeamSearch {
     }
 
     template <class ApplyFn, class UndoFn, class ExpandFn>
-    long run(long max_turns, long beam_width, ApplyFn apply, UndoFn undo, ExpandFn expand, bool track_overall_best = false) {
+    int run(int max_turns, int beam_width, ApplyFn apply, UndoFn undo, ExpandFn expand, bool track_overall_best = false) {
         assert(max_turns >= 0 && beam_width > 0);
-        for (long t = 0; t < max_turns; ++t) {
+        for (int t = 0; t < max_turns; ++t) {
             if (!step(beam_width, apply, undo, expand, track_overall_best)) {
                 return t;
             }
@@ -1010,8 +1010,8 @@ struct EulerBeamSearch {
 
     void dump(std::ostream& os = std::cerr) const {
 #ifdef LOCAL
-        os << "EulerBeamSearch: turn=" << turn_ << ", leaves=" << std::ssize(leaves_)
-           << ", active_nodes=" << (std::ssize(nodes_) - std::ssize(free_ids_)) << ", committed=" << std::ssize(committed_actions_);
+        os << "EulerBeamSearch: turn=" << turn_ << ", leaves=" << int(leaves_.size())
+           << ", active_nodes=" << (int(nodes_.size()) - int(free_ids_.size())) << ", committed=" << int(committed_actions_.size());
         if (has_last_best_) {
             os << ", last_best_score=" << last_best_score_;
         }
@@ -1044,7 +1044,7 @@ struct EulerBeamSearch {
     int last_best_node_;
     bool has_last_best_;
     bool has_overall_best_;
-    long turn_;
+    int turn_;
     Score last_best_score_;
     Score overall_best_score_;
     std::vector<Node_> nodes_;
@@ -1071,7 +1071,7 @@ struct EulerBeamSearch {
             free_ids_.pop_back();
             nodes_[id] = Node_{act, p, -1, nodes_[p].child, -1};
         } else {
-            id = static_cast<int>(std::ssize(nodes_));
+            id = int(nodes_.size());
             nodes_.push_back(Node_{act, p, -1, nodes_[p].child, -1});
         }
         int old_first = nodes_[p].child;

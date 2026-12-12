@@ -3,9 +3,9 @@
 #include <algorithm>
 #include <cassert>
 #include <iostream>
-#include <iterator>
 #include <string>
 #include <vector>
+#include "../data_structure/fenwick_tree.hpp"
 
 namespace internal {
 
@@ -34,37 +34,6 @@ void debug_print(std::ostream& os, const T& x) {
 }
 #endif
 
-template <class T>
-struct Fenwick {
-    Fenwick() = default;
-    explicit Fenwick(long n) : n_(n), data_(n, T{}) {}
-
-    void add(long i, T x) {
-        assert(0 <= i && i < n_);
-        for (++i; i <= n_; i += i & -i) {
-            data_[i - 1] += x;
-        }
-    }
-
-    T sum(long r) const {
-        assert(0 <= r && r <= n_);
-        T s{};
-        for (; r > 0; r -= r & -r) {
-            s += data_[r - 1];
-        }
-        return s;
-    }
-
-    T sum(long l, long r) const {
-        assert(0 <= l && l <= r && r <= n_);
-        return sum(r) - sum(l);
-    }
-
-   private:
-    long n_ = 0;
-    std::vector<T> data_;
-};
-
 struct CoordCompress {
     std::vector<long> xs;
 
@@ -75,9 +44,9 @@ struct CoordCompress {
         xs.erase(std::unique(xs.begin(), xs.end()), xs.end());
     }
 
-    long id(long x) const { return std::lower_bound(xs.begin(), xs.end(), x) - xs.begin(); }
+    int id(long x) const { return std::lower_bound(xs.begin(), xs.end(), x) - xs.begin(); }
 
-    long size() const { return std::ssize(xs); }
+    int size() const { return int(xs.size()); }
 };
 
 }  // namespace internal
@@ -89,15 +58,15 @@ template <class T = long>
 struct RectangleSum {
     void add_point(long x, long y, T w = T{1}) { points_.push_back({x, y, w}); }
 
-    long add_query(long xl, long xr, long yl, long yr) {
+    int add_query(long xl, long xr, long yl, long yr) {
         assert(xl <= xr && yl <= yr);
-        long id = std::ssize(queries_);
+        int id = int(queries_.size());
         queries_.push_back({xl, xr, yl, yr});
         return id;
     }
 
     std::vector<T> solve() const {
-        long q = std::ssize(queries_);
+        int q = int(queries_.size());
         std::vector<T> ans(q, T{});
         if (points_.empty() || queries_.empty()) return ans;
 
@@ -108,18 +77,18 @@ struct RectangleSum {
 
         struct Event {
             long x;
-            long id;
+            int id;
             int sign;
-            long yl_id;
-            long yr_id;
+            int yl_id;
+            int yr_id;
         };
         std::vector<Event> events;
-        events.reserve(2 * q);
-        for (long i = 0; i < q; ++i) {
+        events.reserve(2L * q);
+        for (int i = 0; i < q; ++i) {
             const auto& qr = queries_[i];
             if (qr.xl == qr.xr || qr.yl == qr.yr) continue;
-            long yl_id = cy.id(qr.yl);
-            long yr_id = cy.id(qr.yr);
+            int yl_id = cy.id(qr.yl);
+            int yr_id = cy.id(qr.yr);
             if (yl_id == yr_id) continue;
             events.push_back({qr.xl, i, -1, yl_id, yr_id});
             events.push_back({qr.xr, i, 1, yl_id, yr_id});
@@ -128,7 +97,7 @@ struct RectangleSum {
 
         struct P {
             long x;
-            long y_id;
+            int y_id;
             T w;
         };
         std::vector<P> pts;
@@ -138,9 +107,9 @@ struct RectangleSum {
         }
         std::sort(pts.begin(), pts.end(), [](const P& a, const P& b) { return a.x < b.x; });
 
-        internal::Fenwick<T> fw(cy.size());
-        long idx = 0;
-        long n = std::ssize(pts);
+        FenwickTree<T> fw(cy.size());
+        int idx = 0;
+        int n = int(pts.size());
         for (const auto& ev : events) {
             while (idx < n && pts[idx].x < ev.x) {
                 fw.add(pts[idx].y_id, pts[idx].w);
@@ -158,12 +127,12 @@ struct RectangleSum {
     void dump() const {
 #ifdef LOCAL
         std::cerr << "RectangleSum(points=" << points_.size() << ", queries=" << queries_.size() << ")\n";
-        for (long i = 0; i < std::ssize(points_); ++i) {
+        for (int i = 0; i < int(points_.size()); ++i) {
             std::cerr << "  pt[" << i << "]: (" << points_[i].x << ", " << points_[i].y << ") w=";
             internal::debug_print(std::cerr, points_[i].w);
             std::cerr << "\n";
         }
-        for (long i = 0; i < std::ssize(queries_); ++i) {
+        for (int i = 0; i < int(queries_.size()); ++i) {
             std::cerr << "  qr[" << i << "]: [" << queries_[i].xl << ", " << queries_[i].xr << ") x [" << queries_[i].yl << ", "
                       << queries_[i].yr << ")\n";
         }
@@ -193,14 +162,14 @@ struct RectangleAddPointGet {
         rects_.push_back({xl, xr, yl, yr, w});
     }
 
-    long add_query(long x, long y) {
-        long id = std::ssize(queries_);
+    int add_query(long x, long y) {
+        int id = int(queries_.size());
         queries_.push_back({x, y});
         return id;
     }
 
     std::vector<T> solve() const {
-        long q = std::ssize(queries_);
+        int q = int(queries_.size());
         std::vector<T> ans(q, T{});
         if (rects_.empty() || queries_.empty()) return ans;
 
@@ -208,19 +177,19 @@ struct RectangleAddPointGet {
         for (const auto& qr : queries_)
             cy.add(qr.y);
         cy.build();
-        long m = cy.size();
+        int m = cy.size();
 
         struct Event {
             long x;
-            long yl_id;
-            long yr_id;
+            int yl_id;
+            int yr_id;
             T w;
         };
         std::vector<Event> events;
         events.reserve(2 * rects_.size());
         for (const auto& r : rects_) {
-            long yl_id = cy.id(r.yl);
-            long yr_id = cy.id(r.yr);
+            int yl_id = cy.id(r.yl);
+            int yr_id = cy.id(r.yr);
             if (yl_id == yr_id) continue;
             events.push_back({r.xl, yl_id, yr_id, r.w});
             events.push_back({r.xr, yl_id, yr_id, -r.w});
@@ -229,19 +198,19 @@ struct RectangleAddPointGet {
 
         struct Q {
             long x;
-            long y_id;
-            long id;
+            int y_id;
+            int id;
         };
         std::vector<Q> qs;
         qs.reserve(q);
-        for (long i = 0; i < q; ++i) {
+        for (int i = 0; i < q; ++i) {
             qs.push_back({queries_[i].x, cy.id(queries_[i].y), i});
         }
         std::sort(qs.begin(), qs.end(), [](const Q& a, const Q& b) { return a.x < b.x; });
 
-        internal::Fenwick<T> fw(m);
-        long idx = 0;
-        long n_ev = std::ssize(events);
+        FenwickTree<T> fw(m);
+        int idx = 0;
+        int n_ev = int(events.size());
         for (const auto& qr : qs) {
             while (idx < n_ev && events[idx].x <= qr.x) {
                 fw.add(events[idx].yl_id, events[idx].w);
@@ -258,13 +227,13 @@ struct RectangleAddPointGet {
     void dump() const {
 #ifdef LOCAL
         std::cerr << "RectangleAddPointGet(rects=" << rects_.size() << ", queries=" << queries_.size() << ")\n";
-        for (long i = 0; i < std::ssize(rects_); ++i) {
+        for (int i = 0; i < int(rects_.size()); ++i) {
             std::cerr << "  rect[" << i << "]: [" << rects_[i].xl << ", " << rects_[i].xr << ") x [" << rects_[i].yl << ", " << rects_[i].yr
                       << ") w=";
             internal::debug_print(std::cerr, rects_[i].w);
             std::cerr << "\n";
         }
-        for (long i = 0; i < std::ssize(queries_); ++i) {
+        for (int i = 0; i < int(queries_.size()); ++i) {
             std::cerr << "  qr[" << i << "]: (" << queries_[i].x << ", " << queries_[i].y << ")\n";
         }
 #endif
@@ -293,15 +262,15 @@ struct RectangleIntersectionAreaSum {
         rects_.push_back({xl, xr, yl, yr, w});
     }
 
-    long add_query(long xl, long xr, long yl, long yr) {
+    int add_query(long xl, long xr, long yl, long yr) {
         assert(xl <= xr && yl <= yr);
-        long id = std::ssize(queries_);
+        int id = int(queries_.size());
         queries_.push_back({xl, xr, yl, yr});
         return id;
     }
 
     std::vector<T> solve() const {
-        long q = std::ssize(queries_);
+        int q = int(queries_.size());
         std::vector<T> ans(q, T{});
         if (rects_.empty() || queries_.empty()) return ans;
 
@@ -332,7 +301,7 @@ struct RectangleIntersectionAreaSum {
 
         struct Pt {
             long x;
-            long y_id;
+            int y_id;
             Coeff val;
         };
         std::vector<Pt> pts;
@@ -340,8 +309,8 @@ struct RectangleIntersectionAreaSum {
         for (const auto& r : rects_) {
             __int128_t w = static_cast<__int128_t>(r.w);
             __int128_t x1 = r.xl, x2 = r.xr, y1 = r.yl, y2 = r.yr;
-            long y1_id = cy.id(r.yl);
-            long y2_id = cy.id(r.yr);
+            int y1_id = cy.id(r.yl);
+            int y2_id = cy.id(r.yr);
             pts.push_back({r.xl, y1_id, {w, -w * y1, -w * x1, w * x1 * y1}});
             pts.push_back({r.xr, y1_id, {-w, w * y1, w * x2, -w * x2 * y1}});
             pts.push_back({r.xl, y2_id, {-w, w * y2, w * x1, -w * x1 * y2}});
@@ -352,17 +321,17 @@ struct RectangleIntersectionAreaSum {
         struct Event {
             long x;
             long y;
-            long y_id;
-            long qid;
+            int y_id;
+            int qid;
             int sign;
         };
         std::vector<Event> events;
-        events.reserve(4 * q);
-        for (long i = 0; i < q; ++i) {
+        events.reserve(4L * q);
+        for (int i = 0; i < q; ++i) {
             const auto& qr = queries_[i];
             if (qr.xl == qr.xr || qr.yl == qr.yr) continue;
-            long yl_id = cy.id(qr.yl);
-            long yr_id = cy.id(qr.yr);
+            int yl_id = cy.id(qr.yl);
+            int yr_id = cy.id(qr.yr);
             events.push_back({qr.xr, qr.yr, yr_id, i, 1});
             events.push_back({qr.xl, qr.yr, yr_id, i, -1});
             events.push_back({qr.xr, qr.yl, yl_id, i, -1});
@@ -371,9 +340,9 @@ struct RectangleIntersectionAreaSum {
         std::sort(events.begin(), events.end(), [](const Event& a, const Event& b) { return a.x < b.x; });
 
         std::vector<__int128_t> res(q, 0);
-        internal::Fenwick<Coeff> fw(cy.size());
-        long idx = 0;
-        long n_pts = std::ssize(pts);
+        FenwickTree<Coeff> fw(cy.size());
+        int idx = 0;
+        int n_pts = int(pts.size());
         for (const auto& ev : events) {
             while (idx < n_pts && pts[idx].x < ev.x) {
                 fw.add(pts[idx].y_id, pts[idx].val);
@@ -385,7 +354,7 @@ struct RectangleIntersectionAreaSum {
             res[ev.qid] += ev.sign * val;
         }
 
-        for (long i = 0; i < q; ++i) {
+        for (int i = 0; i < q; ++i) {
             ans[i] = static_cast<T>(res[i]);
         }
         return ans;
@@ -394,13 +363,13 @@ struct RectangleIntersectionAreaSum {
     void dump() const {
 #ifdef LOCAL
         std::cerr << "RectangleIntersectionAreaSum(rects=" << rects_.size() << ", queries=" << queries_.size() << ")\n";
-        for (long i = 0; i < std::ssize(rects_); ++i) {
+        for (int i = 0; i < int(rects_.size()); ++i) {
             std::cerr << "  rect[" << i << "]: [" << rects_[i].xl << ", " << rects_[i].xr << ") x [" << rects_[i].yl << ", " << rects_[i].yr
                       << ") w=";
             internal::debug_print(std::cerr, rects_[i].w);
             std::cerr << "\n";
         }
-        for (long i = 0; i < std::ssize(queries_); ++i) {
+        for (int i = 0; i < int(queries_.size()); ++i) {
             std::cerr << "  qr[" << i << "]: [" << queries_[i].xl << ", " << queries_[i].xr << ") x [" << queries_[i].yl << ", "
                       << queries_[i].yr << ")\n";
         }
@@ -426,9 +395,9 @@ template <class T = long>
 struct PointAddRectangleSum {
     void add_point(long x, long y, T w = T{1}) { ops_.push_back({0, x, 0, y, 0, w}); }
 
-    long add_query(long xl, long xr, long yl, long yr) {
+    int add_query(long xl, long xr, long yl, long yr) {
         assert(xl <= xr && yl <= yr);
-        long id = q_cnt_++;
+        int id = q_cnt_++;
         ops_.push_back({1, xl, xr, yl, yr, T{}});
         return id;
     }
@@ -443,7 +412,7 @@ struct PointAddRectangleSum {
             if (op.type == 0) cx.add(op.x1);
         }
         cx.build();
-        long nx = cx.size();
+        int nx = cx.size();
         if (nx == 0) {
             ans.assign(q_cnt_, T{});
             return ans;
@@ -452,26 +421,26 @@ struct PointAddRectangleSum {
         std::vector<std::vector<long>> ys(nx + 1);
         for (const auto& op : ops_) {
             if (op.type == 0) {
-                long xi = cx.id(op.x1);
-                for (long i = xi + 1; i <= nx; i += i & -i) {
+                int xi = cx.id(op.x1);
+                for (int i = xi + 1; i <= nx; i += i & -i) {
                     ys[i].push_back(op.y1);
                 }
             }
         }
 
-        std::vector<internal::Fenwick<T>> fws(nx + 1);
-        for (long i = 1; i <= nx; ++i) {
+        std::vector<FenwickTree<T>> fws(nx + 1);
+        for (int i = 1; i <= nx; ++i) {
             std::sort(ys[i].begin(), ys[i].end());
             ys[i].erase(std::unique(ys[i].begin(), ys[i].end()), ys[i].end());
-            fws[i] = internal::Fenwick<T>(std::ssize(ys[i]));
+            fws[i] = FenwickTree<T>(int(ys[i].size()));
         }
 
         auto get_prefix = [&](long x, long yl, long yr) {
             T res{};
-            long xi = cx.id(x);
-            for (long i = xi; i > 0; i -= i & -i) {
-                long l = std::lower_bound(ys[i].begin(), ys[i].end(), yl) - ys[i].begin();
-                long r = std::lower_bound(ys[i].begin(), ys[i].end(), yr) - ys[i].begin();
+            int xi = cx.id(x);
+            for (int i = xi; i > 0; i -= i & -i) {
+                int l = std::lower_bound(ys[i].begin(), ys[i].end(), yl) - ys[i].begin();
+                int r = std::lower_bound(ys[i].begin(), ys[i].end(), yr) - ys[i].begin();
                 res += fws[i].sum(l, r);
             }
             return res;
@@ -479,9 +448,9 @@ struct PointAddRectangleSum {
 
         for (const auto& op : ops_) {
             if (op.type == 0) {
-                long xi = cx.id(op.x1);
-                for (long i = xi + 1; i <= nx; i += i & -i) {
-                    long yi = std::lower_bound(ys[i].begin(), ys[i].end(), op.y1) - ys[i].begin();
+                int xi = cx.id(op.x1);
+                for (int i = xi + 1; i <= nx; i += i & -i) {
+                    int yi = std::lower_bound(ys[i].begin(), ys[i].end(), op.y1) - ys[i].begin();
                     fws[i].add(yi, op.w);
                 }
             } else {
@@ -498,7 +467,7 @@ struct PointAddRectangleSum {
     void dump() const {
 #ifdef LOCAL
         std::cerr << "PointAddRectangleSum(ops=" << ops_.size() << ", queries=" << q_cnt_ << ")\n";
-        for (long i = 0; i < std::ssize(ops_); ++i) {
+        for (int i = 0; i < int(ops_.size()); ++i) {
             const auto& op = ops_[i];
             if (op.type == 0) {
                 std::cerr << "  op[" << i << "]: add (" << op.x1 << ", " << op.y1 << ") w=";
@@ -518,7 +487,7 @@ struct PointAddRectangleSum {
         T w;
     };
     std::vector<Op> ops_;
-    long q_cnt_ = 0;
+    int q_cnt_ = 0;
 };
 
 // 複数の矩形 [xl, xr) x [yl, yr) の和集合の面積
@@ -541,32 +510,32 @@ struct RectangleUnion {
             cy.add(r.yr);
         }
         cy.build();
-        long m = cy.size() - 1;
+        int m = cy.size() - 1;
 
         struct Event {
             long x;
-            long l;
-            long r;
+            int l;
+            int r;
             int val;
         };
         std::vector<Event> events;
         events.reserve(2 * rects_.size());
         for (const auto& r : rects_) {
-            long l = cy.id(r.yl);
-            long r_id = cy.id(r.yr);
+            int l = cy.id(r.yl);
+            int r_id = cy.id(r.yr);
             events.push_back({r.xl, l, r_id, 1});
             events.push_back({r.xr, l, r_id, -1});
         }
         std::sort(events.begin(), events.end(), [](const Event& a, const Event& b) { return a.x < b.x; });
 
-        std::vector<int> cnt(4 * m + 4, 0);
-        std::vector<T> len(4 * m + 4, T{});
-        auto add = [&](auto& self, long ql, long qr, int val, long k, long l, long r) -> void {
+        std::vector<int> cnt(4L * m + 4, 0);
+        std::vector<T> len(4L * m + 4, T{});
+        auto add = [&](auto& self, int ql, int qr, int val, int k, int l, int r) -> void {
             if (qr <= l || r <= ql) return;
             if (ql <= l && r <= qr) {
                 cnt[k] += val;
             } else {
-                long mid = (l + r) / 2;
+                int mid = l + (r - l) / 2;
                 self(self, ql, qr, val, 2 * k, l, mid);
                 self(self, ql, qr, val, 2 * k + 1, mid, r);
             }
@@ -594,7 +563,7 @@ struct RectangleUnion {
     void dump() const {
 #ifdef LOCAL
         std::cerr << "RectangleUnion(rects=" << rects_.size() << ")\n";
-        for (long i = 0; i < std::ssize(rects_); ++i) {
+        for (int i = 0; i < int(rects_.size()); ++i) {
             std::cerr << "  rect[" << i << "]: [" << rects_[i].xl << ", " << rects_[i].xr << ") x [" << rects_[i].yl << ", " << rects_[i].yr
                       << ")\n";
         }
@@ -628,35 +597,35 @@ struct RectangleMaxOverlap {
             cy.add(r.yr);
         }
         cy.build();
-        long m = cy.size() - 1;
+        int m = cy.size() - 1;
 
         struct Event {
             long x;
-            long l;
-            long r;
+            int l;
+            int r;
             T w;
         };
         std::vector<Event> events;
         events.reserve(2 * rects_.size());
         for (const auto& r : rects_) {
-            long l = cy.id(r.yl);
-            long r_id = cy.id(r.yr);
+            int l = cy.id(r.yl);
+            int r_id = cy.id(r.yr);
             events.push_back({r.xl, l, r_id, r.w});
             events.push_back({r.xr, l, r_id, -r.w});
         }
         std::sort(events.begin(), events.end(), [](const Event& a, const Event& b) { return a.x < b.x; });
 
-        std::vector<T> mx(4 * m + 4, T{}), lazy(4 * m + 4, T{});
-        auto push = [&](long k) {
+        std::vector<T> mx(4L * m + 4, T{}), lazy(4L * m + 4, T{});
+        auto push = [&](int k) {
             if (lazy[k] != T{}) {
-                for (long c : {2 * k, 2 * k + 1}) {
+                for (int c : {2 * k, 2 * k + 1}) {
                     mx[c] += lazy[k];
                     lazy[c] += lazy[k];
                 }
                 lazy[k] = T{};
             }
         };
-        auto add = [&](auto& self, long ql, long qr, T val, long k, long l, long r) -> void {
+        auto add = [&](auto& self, int ql, int qr, T val, int k, int l, int r) -> void {
             if (qr <= l || r <= ql) return;
             if (ql <= l && r <= qr) {
                 mx[k] += val;
@@ -664,15 +633,15 @@ struct RectangleMaxOverlap {
                 return;
             }
             push(k);
-            long mid = (l + r) / 2;
+            int mid = l + (r - l) / 2;
             self(self, ql, qr, val, 2 * k, l, mid);
             self(self, ql, qr, val, 2 * k + 1, mid, r);
             mx[k] = std::max(mx[2 * k], mx[2 * k + 1]);
         };
 
         T ans{};
-        long n_ev = std::ssize(events);
-        for (long i = 0; i < n_ev;) {
+        int n_ev = int(events.size());
+        for (int i = 0; i < n_ev;) {
             long x = events[i].x;
             while (i < n_ev && events[i].x == x) {
                 add(add, events[i].l, events[i].r, events[i].w, 1, 0, m);
@@ -686,7 +655,7 @@ struct RectangleMaxOverlap {
     void dump() const {
 #ifdef LOCAL
         std::cerr << "RectangleMaxOverlap(rects=" << rects_.size() << ")\n";
-        for (long i = 0; i < std::ssize(rects_); ++i) {
+        for (int i = 0; i < int(rects_.size()); ++i) {
             std::cerr << "  rect[" << i << "]: [" << rects_[i].xl << ", " << rects_[i].xr << ") x [" << rects_[i].yl << ", " << rects_[i].yr
                       << ") w=";
             internal::debug_print(std::cerr, rects_[i].w);

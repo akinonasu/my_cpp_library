@@ -2,9 +2,9 @@
 
 #ifdef LOCAL
 #include <algorithm>
-#include <cstddef>
 #include <bitset>
 #include <complex>
+#include <cstddef>
 #include <cstdio>
 #include <format>
 #include <iterator>
@@ -120,7 +120,7 @@ inline void dbg_print_val(const std::pair<T, U>& p) {
 template <class Tuple, std::size_t... Is>
 inline void dbg_print_tuple_helper(const Tuple& t, std::index_sequence<Is...>) {
     std::print(stderr, "(");
-    long i = 0;
+    int i = 0;
     auto print_elem = [&](const auto& elem) {
         if (i++ > 0) std::print(stderr, ", ");
         dbg_print_val(elem);
@@ -295,16 +295,16 @@ inline std::string_view dbg_trim(std::string_view sub) {
 }
 
 inline std::vector<std::string_view> dbg_split_names(std::string_view s) {
-    long n = std::ssize(s);
-    long paren = 0;
+    int n = int(s.size());
+    int paren = 0;
     bool in_str = false;
     bool in_char = false;
 
-    std::vector<long> commas;
-    std::vector<long> pending_commas;
-    std::vector<std::pair<long, long>> angle_stack;  // {paren_depth, pending_start}
+    std::vector<int> commas;
+    std::vector<int> pending_commas;
+    std::vector<std::pair<int, int>> angle_stack;  // {paren_depth, pending_start}
 
-    for (long i = 0; i < n; ++i) {
+    for (int i = 0; i < n; ++i) {
         char c = s[i];
         if (c == '\\' && (in_str || in_char)) {
             ++i;
@@ -334,10 +334,10 @@ inline std::vector<std::string_view> dbg_split_names(std::string_view s) {
                     angle_stack.pop_back();
                 }
             } else if (c == '<') {
-                angle_stack.push_back({paren, std::ssize(pending_commas)});
+                angle_stack.push_back({paren, int(pending_commas.size())});
             } else if (c == '>') {
                 if (!angle_stack.empty() && angle_stack.back().first == paren) {
-                    long start = angle_stack.back().second;
+                    int start = angle_stack.back().second;
                     angle_stack.pop_back();
                     pending_commas.resize(start);
                 }
@@ -352,14 +352,14 @@ inline std::vector<std::string_view> dbg_split_names(std::string_view s) {
     }
 
     if (!pending_commas.empty()) {
-        for (long pos : pending_commas)
+        for (int pos : pending_commas)
             commas.push_back(pos);
         std::sort(commas.begin(), commas.end());
     }
 
     std::vector<std::string_view> names;
-    long start = 0;
-    for (long pos : commas) {
+    int start = 0;
+    for (int pos : commas) {
         auto sub = dbg_trim(s.substr(start, pos - start));
         if (!sub.empty()) names.push_back(sub);
         start = pos + 1;
@@ -374,7 +374,7 @@ inline void dbg_print(int line, std::string_view names_str, const Args&... args)
     auto names = dbg_split_names(names_str);
     std::print(stderr, "[Line {:>3}] ", line);
 
-    long idx = 0;
+    int idx = 0;
     bool prev_was_block = false;
 
     auto print_one = [&](const auto& val) {
@@ -412,12 +412,12 @@ inline void dbg_print(int line, std::string_view names_str, const Args&... args)
                 std::print(stderr, "[]");
             } else {
                 std::print(stderr, "[\n");
-                long width = 1;
+                int width = 1;
                 if constexpr (requires(const T& x) { std::ssize(x); }) {
-                    long sz = std::ssize(val);
-                    if (sz > 1) width = std::ssize(std::to_string(sz - 1));
+                    int sz = int(std::ssize(val));
+                    if (sz > 1) width = int(std::to_string(sz - 1).size());
                 }
-                long r = 0;
+                int r = 0;
                 for (const auto& row : val) {
                     std::print(stderr, "    [{:>{}}] ", r++, width);
                     dbg_print_val(row);

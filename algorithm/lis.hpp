@@ -2,7 +2,6 @@
 
 #include <algorithm>
 #include <functional>
-#include <iterator>
 #include <utility>
 #include <vector>
 
@@ -10,7 +9,7 @@
 // 時間計算量: O(N log N), 空間計算量: O(N)
 // 事前条件: Comp は strict weak ordering を満たすこと
 template <class T, class Comp = std::less<T>>
-long lis_length(const std::vector<T>& a, bool strict = true, Comp comp = Comp{}) {
+int lis_length(const std::vector<T>& a, bool strict = true, Comp comp = Comp{}) {
     std::vector<T> tails;
     for (const auto& x : a) {
         auto it = strict ? std::lower_bound(tails.begin(), tails.end(), x, comp) : std::upper_bound(tails.begin(), tails.end(), x, comp);
@@ -20,20 +19,20 @@ long lis_length(const std::vector<T>& a, bool strict = true, Comp comp = Comp{})
             *it = x;
         }
     }
-    return std::ssize(tails);
+    return int(tails.size());
 }
 
 // 各位置 i を末尾とする最長増加部分列 (LIS) の長さを求める
 // 時間計算量: O(N log N), 空間計算量: O(N)
 // 事前条件: Comp は strict weak ordering を満たすこと
 template <class T, class Comp = std::less<T>>
-std::vector<long> lis_lengths(const std::vector<T>& a, bool strict = true, Comp comp = Comp{}) {
-    long n = std::ssize(a);
-    std::vector<long> res(n);
+std::vector<int> lis_lengths(const std::vector<T>& a, bool strict = true, Comp comp = Comp{}) {
+    int n = int(a.size());
+    std::vector<int> res(n);
     std::vector<T> tails;
-    for (long i = 0; i < n; ++i) {
+    for (int i = 0; i < n; ++i) {
         auto it = strict ? std::lower_bound(tails.begin(), tails.end(), a[i], comp) : std::upper_bound(tails.begin(), tails.end(), a[i], comp);
-        long pos = it - tails.begin();
+        int pos = it - tails.begin();
         if (it == tails.end()) {
             tails.push_back(a[i]);
         } else {
@@ -48,7 +47,7 @@ std::vector<long> lis_lengths(const std::vector<T>& a, bool strict = true, Comp 
 // 時間計算量: O(N log N), 空間計算量: O(N)
 // 事前条件: Comp は strict weak ordering を満たすこと
 template <class T, class Comp = std::less<T>>
-std::vector<long> lis_suffix_lengths(const std::vector<T>& a, bool strict = true, Comp comp = Comp{}) {
+std::vector<int> lis_suffix_lengths(const std::vector<T>& a, bool strict = true, Comp comp = Comp{}) {
     std::vector<T> rev(a.rbegin(), a.rend());
     auto rev_comp = [&](const T& x, const T& y) { return comp(y, x); };
     auto res = lis_lengths(rev, strict, rev_comp);
@@ -60,15 +59,15 @@ std::vector<long> lis_suffix_lengths(const std::vector<T>& a, bool strict = true
 // 時間計算量: O(N log N), 空間計算量: O(N)
 // 事前条件: Comp は strict weak ordering を満たすこと
 template <class T, class Comp = std::less<T>>
-std::vector<long> lis_restore(const std::vector<T>& a, bool strict = true, Comp comp = Comp{}) {
-    long n = std::ssize(a);
+std::vector<int> lis_restore(const std::vector<T>& a, bool strict = true, Comp comp = Comp{}) {
+    int n = int(a.size());
     if (n == 0) return {};
     std::vector<T> tails_val;
-    std::vector<long> tails_idx;
-    std::vector<long> prev(n, -1);
-    for (long i = 0; i < n; ++i) {
+    std::vector<int> tails_idx;
+    std::vector<int> prev(n, -1);
+    for (int i = 0; i < n; ++i) {
         auto it = strict ? std::lower_bound(tails_val.begin(), tails_val.end(), a[i], comp) : std::upper_bound(tails_val.begin(), tails_val.end(), a[i], comp);
-        long pos = it - tails_val.begin();
+        int pos = it - tails_val.begin();
         if (it == tails_val.end()) {
             tails_val.push_back(a[i]);
             tails_idx.push_back(i);
@@ -78,9 +77,9 @@ std::vector<long> lis_restore(const std::vector<T>& a, bool strict = true, Comp 
         }
         if (pos > 0) prev[i] = tails_idx[pos - 1];
     }
-    std::vector<long> res;
+    std::vector<int> res;
     res.reserve(tails_idx.size());
-    for (long cur = tails_idx.back(); cur != -1; cur = prev[cur]) {
+    for (int cur = tails_idx.back(); cur != -1; cur = prev[cur]) {
         res.push_back(cur);
     }
     std::reverse(res.begin(), res.end());
@@ -92,14 +91,14 @@ std::vector<long> lis_restore(const std::vector<T>& a, bool strict = true, Comp 
 // 事前条件: Comp は strict weak ordering を満たすこと
 template <class T, class Comp = std::less<T>>
 std::vector<bool> lis_in_any(const std::vector<T>& a, bool strict = true, Comp comp = Comp{}) {
-    long n = std::ssize(a);
+    int n = int(a.size());
     if (n == 0) return {};
     auto fwd = lis_lengths(a, strict, comp);
     auto bwd = lis_suffix_lengths(a, strict, comp);
-    long max_len = *std::max_element(fwd.begin(), fwd.end());
+    int max_len = *std::max_element(fwd.begin(), fwd.end());
     std::vector<bool> res(n, false);
-    for (long i = 0; i < n; ++i) {
-        if (fwd[i] + bwd[i] - 1 == max_len) res[i] = true;
+    for (int i = 0; i < n; ++i) {
+        if (fwd[i] - 1 + bwd[i] == max_len) res[i] = true;
     }
     return res;
 }
@@ -109,18 +108,18 @@ std::vector<bool> lis_in_any(const std::vector<T>& a, bool strict = true, Comp c
 // 事前条件: Comp は strict weak ordering を満たすこと
 template <class T, class Comp = std::less<T>>
 std::vector<bool> lis_in_all(const std::vector<T>& a, bool strict = true, Comp comp = Comp{}) {
-    long n = std::ssize(a);
+    int n = int(a.size());
     if (n == 0) return {};
     auto fwd = lis_lengths(a, strict, comp);
     auto bwd = lis_suffix_lengths(a, strict, comp);
-    long max_len = *std::max_element(fwd.begin(), fwd.end());
-    std::vector<long> cnt(max_len + 1, 0);
-    for (long i = 0; i < n; ++i) {
-        if (fwd[i] + bwd[i] - 1 == max_len) ++cnt[fwd[i]];
+    int max_len = *std::max_element(fwd.begin(), fwd.end());
+    std::vector<int> cnt(max_len + 1, 0);
+    for (int i = 0; i < n; ++i) {
+        if (fwd[i] - 1 + bwd[i] == max_len) ++cnt[fwd[i]];
     }
     std::vector<bool> res(n, false);
-    for (long i = 0; i < n; ++i) {
-        if (fwd[i] + bwd[i] - 1 == max_len && cnt[fwd[i]] == 1) res[i] = true;
+    for (int i = 0; i < n; ++i) {
+        if (fwd[i] - 1 + bwd[i] == max_len && cnt[fwd[i]] == 1) res[i] = true;
     }
     return res;
 }
@@ -135,7 +134,7 @@ Mint lis_count(const std::vector<T>& a, bool strict = true, Comp comp = Comp{}) 
     std::vector<std::vector<std::pair<T, Mint>>> buckets;
     for (const auto& x : a) {
         auto it = strict ? std::lower_bound(tails.begin(), tails.end(), x, comp) : std::upper_bound(tails.begin(), tails.end(), x, comp);
-        long pos = it - tails.begin();
+        int pos = it - tails.begin();
         if (it == tails.end()) {
             tails.push_back(x);
             buckets.emplace_back();
@@ -148,7 +147,7 @@ Mint lis_count(const std::vector<T>& a, bool strict = true, Comp comp = Comp{}) 
         } else {
             const auto& prev = buckets[pos - 1];
             auto bound = std::partition_point(prev.begin(), prev.end(), [&](const auto& p) { return strict ? !comp(p.first, x) : comp(x, p.first); });
-            long idx = bound - prev.begin();
+            int idx = bound - prev.begin();
             Mint total = prev.back().second;
             ways = (idx == 0) ? total : total - prev[idx - 1].second;
         }

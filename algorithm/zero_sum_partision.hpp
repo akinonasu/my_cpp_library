@@ -12,12 +12,12 @@
 // 事前条件: 0 <= N <= 25, op は結合的・可換で単位元 e を持つこと
 template <class T, class Op = std::plus<>>
 std::vector<T> subset_sums(const std::vector<T>& a, T e = T{}, Op op = {}) {
-    long n = std::ssize(a);
+    int n = int(a.size());
     assert(0 <= n && n <= 25);
-    std::vector<T> sum(1L << n, e);
-    for (long mask = 1; mask < (1L << n); ++mask) {
-        long i = std::countr_zero(static_cast<unsigned long>(mask));
-        sum[mask] = op(sum[mask ^ (1L << i)], a[i]);
+    std::vector<T> sum(1 << n, e);
+    for (int mask = 1; mask < (1 << n); ++mask) {
+        int i = std::countr_zero(static_cast<unsigned>(mask));
+        sum[mask] = op(sum[mask ^ (1 << i)], a[i]);
     }
     return sum;
 }
@@ -25,15 +25,15 @@ std::vector<T> subset_sums(const std::vector<T>& a, T e = T{}, Op op = {}) {
 namespace internal {
 
 template <class T>
-std::vector<long> build_zero_sum_dp(const std::vector<T>& sum, const T& e, long n) {
-    long all = (1L << n) - 1;
-    std::vector<long> dp(1L << n, 0);
-    for (long mask = 0; mask < all; ++mask) {
-        long cur = dp[mask];
-        for (long rem = all ^ mask; rem > 0; rem &= rem - 1) {
-            long bit = rem & -rem;
-            long nmask = mask | bit;
-            long val = cur + (sum[nmask] == e ? 1 : 0);
+std::vector<int> build_zero_sum_dp(const std::vector<T>& sum, const T& e, int n) {
+    int all = (1 << n) - 1;
+    std::vector<int> dp(1 << n, 0);
+    for (int mask = 0; mask < all; ++mask) {
+        int cur = dp[mask];
+        for (int rem = all ^ mask; rem > 0; rem &= rem - 1) {
+            int bit = rem & -rem;
+            int nmask = mask | bit;
+            int val = cur + (sum[nmask] == e ? 1 : 0);
             if (val > dp[nmask]) {
                 dp[nmask] = val;
             }
@@ -48,8 +48,8 @@ std::vector<long> build_zero_sum_dp(const std::vector<T>& sum, const T& e, long 
 // 計算量: 時間 O(N 2^N), 空間 O(2^N)
 // 事前条件: 0 <= N <= 25, (T, op, e) は可換群をなすこと
 template <class T, class Op = std::plus<>>
-long zero_sum_partition_count(const std::vector<T>& a, T e = T{}, Op op = {}) {
-    long n = std::ssize(a);
+int zero_sum_partition_count(const std::vector<T>& a, T e = T{}, Op op = {}) {
+    int n = int(a.size());
     auto sum = subset_sums(a, e, op);
     auto dp = internal::build_zero_sum_dp(sum, e, n);
     return dp.back();
@@ -59,26 +59,26 @@ long zero_sum_partition_count(const std::vector<T>& a, T e = T{}, Op op = {}) {
 // 計算量: 時間 O(N 2^N), 空間 O(2^N)
 // 事前条件: zero_sum_partition_count と同じ
 template <class T, class Op = std::plus<>>
-std::vector<std::vector<long>> zero_sum_partition(const std::vector<T>& a, T e = T{}, Op op = {}) {
-    long n = std::ssize(a);
+std::vector<std::vector<int>> zero_sum_partition(const std::vector<T>& a, T e = T{}, Op op = {}) {
+    int n = int(a.size());
     auto sum = subset_sums(a, e, op);
     auto dp = internal::build_zero_sum_dp(sum, e, n);
 
-    std::vector<std::vector<long>> groups;
-    long mask = (1L << n) - 1;
+    std::vector<std::vector<int>> groups;
+    int mask = (1 << n) - 1;
     while (mask > 0) {
-        long is_zero = (sum[mask] == e ? 1 : 0);
+        int is_zero = (sum[mask] == e ? 1 : 0);
         if (is_zero) {
             groups.emplace_back();
         }
-        long pmask = -1;
-        long picked = -1;
-        for (long rem = mask; rem > 0; rem &= rem - 1) {
-            long bit = rem & -rem;
-            long cand = mask ^ bit;
+        int pmask = -1;
+        int picked = -1;
+        for (int rem = mask; rem > 0; rem &= rem - 1) {
+            int bit = rem & -rem;
+            int cand = mask ^ bit;
             if (dp[mask] == dp[cand] + is_zero) {
                 pmask = cand;
-                picked = std::countr_zero(static_cast<unsigned long>(bit));
+                picked = std::countr_zero(static_cast<unsigned>(bit));
                 break;
             }
         }
@@ -96,18 +96,18 @@ std::vector<std::vector<long>> zero_sum_partition(const std::vector<T>& a, T e =
 }
 
 struct Transfer {
-    long from;
-    long to;
+    int from;
+    int to;
     long amount;
 };
 
 // 総和が等しい供給リスト {id, amount} と需要リスト {id, amount} を貪欲にマッチングする
 // 計算量: 時間 O(|supply| + |demand|), 空間 O(|supply| + |demand|)
 // 事前条件: 各 amount > 0、かつ supply の総和 == demand の総和
-inline std::vector<Transfer> greedy_transport(const std::vector<std::pair<long, long>>& supply,
-                                              const std::vector<std::pair<long, long>>& demand) {
-    long ns = std::ssize(supply);
-    long nd = std::ssize(demand);
+inline std::vector<Transfer> greedy_transport(const std::vector<std::pair<int, long>>& supply,
+                                              const std::vector<std::pair<int, long>>& demand) {
+    int ns = int(supply.size());
+    int nd = int(demand.size());
     std::vector<Transfer> res;
     if (ns == 0 && nd == 0) {
         return res;
@@ -115,8 +115,8 @@ inline std::vector<Transfer> greedy_transport(const std::vector<std::pair<long, 
     assert(ns > 0 && nd > 0);
     res.reserve(ns + nd - 1);
 
-    long i = 0;
-    long j = 0;
+    int i = 0;
+    int j = 0;
     long rem_s = supply[0].second;
     long rem_d = demand[0].second;
     assert(rem_s > 0 && rem_d > 0);
@@ -149,7 +149,7 @@ inline std::vector<Transfer> greedy_transport(const std::vector<std::pair<long, 
 // 計算量: 時間 O(N 2^N), 空間 O(2^N)
 // 事前条件: 0 <= N <= 25, sum(d) == 0
 inline std::vector<Transfer> min_balance_transfers(const std::vector<long>& d) {
-    long n = std::ssize(d);
+    int n = int(d.size());
     assert(0 <= n && n <= 25);
     __int128_t total = 0;
     for (long x : d) {
@@ -160,8 +160,8 @@ inline std::vector<Transfer> min_balance_transfers(const std::vector<long>& d) {
     auto groups = zero_sum_partition(d);
     std::vector<Transfer> res;
     for (const auto& g : groups) {
-        std::vector<std::pair<long, long>> supply, demand;
-        for (long idx : g) {
+        std::vector<std::pair<int, long>> supply, demand;
+        for (int idx : g) {
             if (d[idx] > 0) {
                 supply.push_back({idx, d[idx]});
             } else if (d[idx] < 0) {

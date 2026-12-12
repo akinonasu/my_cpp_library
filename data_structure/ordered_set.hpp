@@ -2,6 +2,7 @@
 
 #include <array>
 #include <cassert>
+#include <iostream>
 #include <functional>
 #include <utility>
 #include <vector>
@@ -14,7 +15,7 @@ template <class T, class Compare = std::less<T>, bool Multi = false>
 struct OrderedSet {
     explicit OrderedSet(Compare comp = Compare()) : comp_(comp) {}
 
-    long size() const {
+    int size() const {
         if (root_ == -1) return 0;
         return root_is_leaf_ ? leaves_[root_].n : internals_[root_].sz;
     }
@@ -31,7 +32,7 @@ struct OrderedSet {
     }
 
     // Reserves capacity for roughly n elements to reduce reallocations.
-    void reserve(long n) {
+    void reserve(int n) {
         if (n > 0) {
             leaves_.reserve(static_cast<std::size_t>(n / T_MIN + 4));
             internals_.reserve(static_cast<std::size_t>(n / (T_MIN * T_MIN) + 4));
@@ -49,7 +50,7 @@ struct OrderedSet {
         int root_n = root_is_leaf_ ? leaves_[root_].n : internals_[root_].n;
         if (root_n == MAX_KEYS) {
             int s = alloc_internal();
-            long old_sz = root_is_leaf_ ? leaves_[root_].n : internals_[root_].sz;
+            int old_sz = root_is_leaf_ ? leaves_[root_].n : internals_[root_].sz;
             internals_[s].n = 0;
             internals_[s].sz = old_sz;
             internals_[s].child_leaf = root_is_leaf_;
@@ -215,7 +216,7 @@ struct OrderedSet {
         return i < leaf.n && eq(leaf.keys[i], x);
     }
 
-    long count(const T& x) const {
+    int count(const T& x) const {
         if constexpr (!Multi) {
             return contains(x) ? 1 : 0;
         } else {
@@ -225,14 +226,14 @@ struct OrderedSet {
 
     // Returns the k-th smallest element (0-indexed).
     // Precondition: 0 <= k && k < size().
-    T kth(long k) const {
+    T kth(int k) const {
         assert(0 <= k && k < size());
         int u = root_;
         bool is_leaf = root_is_leaf_;
         while (!is_leaf) {
             const Internal& node = internals_[u];
             for (int i = 0; i <= node.n; ++i) {
-                long c_sz = node.ch_sz[i];
+                int c_sz = node.ch_sz[i];
                 if (k < c_sz) {
                     is_leaf = node.child_leaf;
                     u = node.ch[i];
@@ -248,12 +249,12 @@ struct OrderedSet {
         return leaves_[u].keys[k];
     }
 
-    T operator[](long k) const { return kth(k); }
+    T operator[](int k) const { return kth(k); }
 
     // Returns the number of elements strictly less than x.
-    long order_of_key(const T& x) const {
+    int order_of_key(const T& x) const {
         if (root_ == -1) return 0;
-        long res = 0;
+        int res = 0;
         int u = root_;
         bool is_leaf = root_is_leaf_;
         while (!is_leaf) {
@@ -271,9 +272,9 @@ struct OrderedSet {
     }
 
     // Returns the number of elements less than or equal to x.
-    long count_le(const T& x) const {
+    int count_le(const T& x) const {
         if (root_ == -1) return 0;
-        long res = 0;
+        int res = 0;
         int u = root_;
         bool is_leaf = root_is_leaf_;
         while (!is_leaf) {
@@ -401,7 +402,18 @@ struct OrderedSet {
         return res;
     }
 
-   private:
+    void dump() const {
+#ifdef LOCAL
+        std::cerr << '[';
+        for (int i = 0; i < size(); ++i) {
+            if (i) std::cerr << ' ';
+            std::cerr << kth(i);
+        }
+        std::cerr << "]\n";
+#endif
+    }
+
+private:
     static constexpr int T_MIN = 16;
     static constexpr int MAX_KEYS = 2 * T_MIN - 1;
     static constexpr int MAX_CH = 2 * T_MIN;
@@ -412,12 +424,12 @@ struct OrderedSet {
     };
 
     struct Internal {
-        long sz = 0;
+        int sz = 0;
         int n = 0;
         bool child_leaf = false;
         std::array<T, MAX_KEYS> keys{};
         std::array<int, MAX_CH> ch{};
-        std::array<long, MAX_CH> ch_sz{};
+        std::array<int, MAX_CH> ch_sz{};
     };
 
     struct PathStep {
@@ -526,17 +538,17 @@ struct OrderedSet {
             for (int k = 0; k < T_MIN - 1; ++k) {
                 internals_[z].keys[k] = std::move(internals_[y].keys[T_MIN + k]);
             }
-            long z_sz = T_MIN - 1;
+            int z_sz = T_MIN - 1;
             for (int k = 0; k < T_MIN; ++k) {
                 internals_[z].ch[k] = internals_[y].ch[T_MIN + k];
-                long c_sz = internals_[y].ch_sz[T_MIN + k];
+                int c_sz = internals_[y].ch_sz[T_MIN + k];
                 internals_[z].ch_sz[k] = c_sz;
                 z_sz += c_sz;
             }
             internals_[z].sz = z_sz;
             internals_[y].n = T_MIN - 1;
             internals_[y].sz -= (z_sz + 1);
-            long y_sz = internals_[y].sz;
+            int y_sz = internals_[y].sz;
 
             for (int k = internals_[u].n; k >= i + 1; --k) {
                 internals_[u].ch[k + 1] = internals_[u].ch[k];
@@ -610,11 +622,11 @@ struct OrderedSet {
             internals_[u].keys[i - 1] = std::move(internals_[sib].keys[internals_[sib].n - 1]);
 
             int moved_ch = internals_[sib].ch[internals_[sib].n];
-            long moved_ch_sz = internals_[sib].ch_sz[internals_[sib].n];
+            int moved_ch_sz = internals_[sib].ch_sz[internals_[sib].n];
             internals_[c].ch[0] = moved_ch;
             internals_[c].ch_sz[0] = moved_ch_sz;
 
-            long moved_sz = 1 + moved_ch_sz;
+            int moved_sz = 1 + moved_ch_sz;
             internals_[c].n++;
             internals_[sib].n--;
             internals_[c].sz += moved_sz;
@@ -643,7 +655,7 @@ struct OrderedSet {
             internals_[u].keys[i] = std::move(internals_[sib].keys[0]);
 
             int moved_ch = internals_[sib].ch[0];
-            long moved_ch_sz = internals_[sib].ch_sz[0];
+            int moved_ch_sz = internals_[sib].ch_sz[0];
             internals_[c].ch[internals_[c].n + 1] = moved_ch;
             internals_[c].ch_sz[internals_[c].n + 1] = moved_ch_sz;
 
@@ -655,7 +667,7 @@ struct OrderedSet {
                 internals_[sib].ch_sz[k] = internals_[sib].ch_sz[k + 1];
             }
 
-            long moved_sz = 1 + moved_ch_sz;
+            int moved_sz = 1 + moved_ch_sz;
             internals_[c].n++;
             internals_[sib].n--;
             internals_[c].sz += moved_sz;

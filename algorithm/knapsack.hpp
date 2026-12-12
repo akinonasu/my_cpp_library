@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cassert>
+#include <iterator>
 #include <limits>
 #include <numeric>
 #include <utility>
@@ -25,13 +26,13 @@ template <class T>
 void concave_max_plus(long step, const std::vector<T>& gains, std::vector<T>& dp, T neg_inf) {
     assert(step > 0);
     assert(!gains.empty());
-    long z = std::ssize(dp) - 1;
+    int z = int(dp.size()) - 1;
     T uninit = neg_inf * 4;
     for (long s = 0; s < step && s <= z; s++) {
-        long n = (z - s) / step + 1;
-        std::vector<long> idx(n + 1);
+        int n = int((z - s) / step) + 1;
+        std::vector<int> idx(n + 1);
         std::vector<T> d0(n), d1(n, uninit);
-        for (long i = 0; i < n; i++)
+        for (int i = 0; i < n; i++)
             d0[i] = dp[i * step + s];
         d1[0] = d0[0] + gains[0];
         idx[n] = n - 1;
@@ -41,9 +42,9 @@ void concave_max_plus(long step, const std::vector<T>& gains, std::vector<T>& dp
         for (long q = bi / 2; q > 0; q /= 2) {
             for (long m = q; m < n; m += q * 2) {
                 long l = m - q;
-                long r = std::min(m + q, n);
+                int r = int(std::min<long>(m + q, n));
                 idx[m] = idx[l];
-                for (long t = idx[l]; t <= idx[r]; t++) {
+                for (int t = idx[l]; t <= idx[r]; t++) {
                     if (t <= m && m - t < std::ssize(gains)) {
                         T val = d0[t] + gains[m - t];
                         if (d1[m] < val) {
@@ -54,7 +55,7 @@ void concave_max_plus(long step, const std::vector<T>& gains, std::vector<T>& dp
                 }
             }
         }
-        for (long i = 0; i < n; i++)
+        for (int i = 0; i < n; i++)
             dp[i * step + s] = std::max(neg_inf, d1[i]);
     }
 }
@@ -187,8 +188,9 @@ inline long knapsack_01_meet_in_the_middle(long z, const std::vector<KnapsackIte
             continue;
         }
         std::vector<std::pair<long, long>> tmp;
-        long n = std::ssize(wv1);
-        long p = 0, q = 0, xv = -1;
+        int n = int(wv1.size());
+        int p = 0, q = 0;
+        long xv = -1;
         while (q < n) {
             long pw = 0, pv = 0;
             if (p < n && wv1[p].first <= wv1[q].first + a.w) {
@@ -222,7 +224,7 @@ inline long knapsack_01_meet_in_the_middle(long z, const std::vector<KnapsackIte
 // 事前条件: z >= 0, k >= 2, t_i >= 0
 inline long knapsack_01_pow_weight(long z, long k, const std::vector<KnapsackPowItem>& items) {
     assert(z >= 0 && k >= 2);
-    long s_cnt = 0;
+    int s_cnt = 0;
     for (long x = z; x > 0; x /= k)
         s_cnt++;
     std::vector<std::vector<long>> buckets(s_cnt + 1);
@@ -231,7 +233,7 @@ inline long knapsack_01_pow_weight(long z, long k, const std::vector<KnapsackPow
         if (a.v > 0 && a.t < s_cnt) buckets[a.t].push_back(a.v);
     }
     long ans = 0;
-    for (long s = 0; s < s_cnt && z > 0; s++) {
+    for (int s = 0; s < s_cnt && z > 0; s++) {
         auto& cur = buckets[s];
         std::sort(cur.begin(), cur.end());
         while (z % k > 0 && !cur.empty()) {

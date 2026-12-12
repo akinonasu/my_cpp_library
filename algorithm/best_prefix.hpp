@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cassert>
+#include <iostream>
 #include <limits>
 #include <utility>
 #include <vector>
@@ -23,11 +24,11 @@ struct BestPrefix {
 
     BestPrefix() : BestPrefix(0) {}
 
-    explicit BestPrefix(long n) { reset(n); }
+    explicit BestPrefix(int n) { reset(n); }
 
     template <class T>
     explicit BestPrefix(const std::vector<T>& init, bool force_one = false) {
-        reset(std::ssize(init));
+        reset(int(init.size()));
         if (force_one) {
             merge_with_one(init);
         } else {
@@ -35,7 +36,7 @@ struct BestPrefix {
         }
     }
 
-    void reset(long n) {
+    void reset(int n) {
         assert(0 <= n);
         n_ = n;
         pref_.assign(n_ + 1, unused);
@@ -45,8 +46,8 @@ struct BestPrefix {
     // 配列 v から 0 個以上の要素を使う（空区間を許容）
     template <class T>
     void merge_with_empty(const std::vector<T>& v) {
-        assert(std::ssize(v) == n_);
-        for (long i = 0; i < n_; ++i) {
+        assert(int(v.size()) == n_);
+        for (int i = 0; i < n_; ++i) {
             if (pref_[i] == unused) continue;
             pref_[i + 1] = choose_better(pref_[i + 1], pref_[i] + static_cast<long>(v[i]));
         }
@@ -55,9 +56,9 @@ struct BestPrefix {
     // 配列 v から 1 個以上の要素を使う（空区間を許容しない）
     template <class T>
     void merge_with_one(const std::vector<T>& v) {
-        assert(std::ssize(v) == n_);
+        assert(int(v.size()) == n_);
         std::vector<long> next(n_ + 1, unused);
-        for (long i = 0; i < n_; ++i) {
+        for (int i = 0; i < n_; ++i) {
             long val = static_cast<long>(v[i]);
             if (pref_[i] != unused) {
                 next[i + 1] = choose_better(next[i + 1], pref_[i] + val);
@@ -71,14 +72,14 @@ struct BestPrefix {
 
     // 値がすべて 0 の配列で空遷移（スキップ）を行う
     void skip_zero() {
-        for (long i = 0; i < n_; ++i) {
+        for (int i = 0; i < n_; ++i) {
             if (pref_[i] == unused) continue;
             pref_[i + 1] = choose_better(pref_[i + 1], pref_[i]);
         }
     }
 
     // 接頭辞 [0, i) までの最適値を取得
-    long get(long i) const {
+    long get(int i) const {
         assert(0 <= i && i <= n_);
         return pref_[i];
     }
@@ -86,8 +87,19 @@ struct BestPrefix {
     // 全体 [0, n) までの最適値を取得
     long get_best() const { return pref_[n_]; }
 
-   private:
-    long n_ = 0;
+    void dump() const {
+#ifdef LOCAL
+        std::cerr << '[';
+        for (int i = 0; i <= n_; ++i) {
+            if (i) std::cerr << ' ';
+            std::cerr << get(i);
+        }
+        std::cerr << "]\n";
+#endif
+    }
+
+private:
+    int n_ = 0;
     std::vector<long> pref_;
 
     static long choose_better(long a, long b) {

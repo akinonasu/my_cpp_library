@@ -7,8 +7,8 @@
 
 constexpr int H = 300;
 constexpr int W = 300;
-constexpr long TURNS = 400;
-constexpr long BEAM_WIDTH = 300;
+constexpr int TURNS = 400;
+constexpr int BEAM_WIDTH = 300;
 constexpr int DR[4] = {-1, 1, 0, 0};  // 0:上, 1:下, 2:左, 3:右 (dir ^ 1 が逆方向)
 constexpr int DC[4] = {0, 0, -1, 1};
 
@@ -46,8 +46,8 @@ void solve_with_beam_search(const GridProblem& prob) {
     BeamSearch<State, int, long> bs(init, init.score);
     bs.reserve_cands(BEAM_WIDTH * 4);
 
-    for (long t = 0; t < TURNS; ++t) {
-        for (long i = 0; i < bs.size(); ++i) {
+    for (int t = 0; t < TURNS; ++t) {
+        for (int i = 0; i < bs.size(); ++i) {
             const State& s = bs.state(i);
             for (int dir = 0; dir < 4; ++dir) {
                 int nr = s.r + DR[dir];

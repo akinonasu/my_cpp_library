@@ -199,7 +199,7 @@ struct ManhattanFarthest {
         return std::max(max_u_ - min_u_, max_v_ - min_v_);
     }
 
-    long size() const { return cnt_; }
+    int size() const { return cnt_; }
     bool empty() const { return cnt_ == 0; }
     void clear() { cnt_ = 0; }
 
@@ -216,7 +216,7 @@ struct ManhattanFarthest {
     }
 
    private:
-    long cnt_ = 0;
+    int cnt_ = 0;
     long min_u_ = 0, max_u_ = 0;
     long min_v_ = 0, max_v_ = 0;
 };
