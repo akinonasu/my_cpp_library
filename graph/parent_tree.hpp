@@ -1,12 +1,17 @@
 #pragma once
-#include <algorithm>
 #include <cassert>
+#include <iostream>
 #include <tuple>
 #include <utility>
 #include <vector>
 
-class Tree {
-   public:
+// 親配列から静的な根付き森を構築する。空の森も可。頂点番号は [0, n)、歩数 k は非負。
+// 根は -1（self_is_root が真なら自分自身も可）。各頂点から親をたどると根に着くこと。
+// 構築時間・空間 O(n)。lca, dist, kth_ancestor, jump, path_segments は O(log(n+1))。
+// path は経路の頂点数を p として O(p+1)、diameter, centroids は対象の木の頂点数を m として O(m)。
+// その他の問い合わせは O(1)。異なる木の 2 頂点では is_ancestor は偽、lca, dist, jump は -1、
+// path, path_segments は空を返す。dump は LOCAL 時のみ親配列を O(n) で出力する。
+struct Tree {
     struct PathSegment {
         int l;     // 半開区間 [l, r) の左端 (0 <= l < r <= n)
         int r;     // 半開区間 [l, r) の右端
@@ -15,74 +20,54 @@ class Tree {
 
     Tree() = default;
 
-    // parent[i]: 頂点 i の親 (-1 は根)
-    // self_is_root == true の場合、parent[i] == i も根として扱う
-    explicit Tree(const std::vector<int>& parent, bool self_is_root = true) : n_(static_cast<int>(parent.size())), par_(n_, -1), children_(n_), dep_(n_, 0), sz_(n_, 1), root_(n_, -1), head_(n_, -1), tin_(n_, -1), tout_(n_, -1), inv_(n_, -1) {
-        if (n_ == 0) return;
-
-        for (int i = 0; i < n_; ++i) {
-            if (parent[i] == -1 || (self_is_root && parent[i] == i)) {
-                par_[i] = -1;
-                roots_.push_back(i);
+    explicit Tree(const std::vector<int>& parent, bool self_is_root = true)
+        : n_(int(parent.size())), par_(parent), children_(n_), dep_(n_), sz_(n_, 1),
+          root_(n_), head_(n_), tin_(n_), inv_(n_) {
+        for (int v = 0; v < n_; ++v) {
+            if (self_is_root && par_[v] == v) par_[v] = -1;
+            if (par_[v] == -1) {
+                roots_.push_back(v);
+                root_[v] = head_[v] = v;
             } else {
-                assert(0 <= parent[i] && parent[i] < n_);
-                par_[i] = parent[i];
-                children_[parent[i]].push_back(i);
+                assert(0 <= par_[v] && par_[v] < n_);
+                children_[par_[v]].push_back(v);
             }
         }
 
-        // BFS でトポロジカル順（親が先）と深さ・根を計算
-        std::vector<int> order;
+        // 親から子へ深さと根を伝える。
+        std::vector<int> order = roots_;
         order.reserve(n_);
-        for (int r : roots_) {
-            root_[r] = r;
-            dep_[r] = 0;
-            order.push_back(r);
-        }
-        for (int idx = 0; idx < static_cast<int>(order.size()); ++idx) {
-            int v = order[idx];
+        for (int i = 0; i < int(order.size()); ++i) {
+            int v = order[i];
             for (int c : children_[v]) {
                 root_[c] = root_[v];
                 dep_[c] = dep_[v] + 1;
                 order.push_back(c);
             }
         }
-        // サイクルが存在する場合、到達できない頂点が残りここで検出される
-        assert(static_cast<int>(order.size()) == n_);
+        assert(int(order.size()) == n_);
 
-        // 逆順で部分木サイズを計算し、最大の重さの子 (heavy child) を先頭に移動
-        for (int idx = n_ - 1; idx >= 0; --idx) {
-            int v = order[idx];
+        // 子から親へ部分木サイズを集計し、最大の部分木を持つ子を先頭に置く。
+        for (int i = n_ - 1; i >= 0; --i) {
+            int v = order[i];
             for (int& c : children_[v]) {
                 sz_[v] += sz_[c];
-                if (sz_[c] > sz_[children_[v][0]]) {
-                    std::swap(c, children_[v][0]);
-                }
+                if (sz_[c] > sz_[children_[v][0]]) std::swap(c, children_[v][0]);
             }
         }
 
-        // 非再帰 DFS で HLD (head) と Euler Tour (tin, tout, inv) を構築
+        // 先頭の子を優先する非再帰 DFS で重軽分解する。部分木は [tin, tin + sz)。
+        order.assign(roots_.rbegin(), roots_.rend());
         int timer = 0;
-        std::vector<int> st;
-        st.reserve(n_);
-        for (int r : roots_) {
-            head_[r] = r;
-            st.push_back(r);
-            while (!st.empty()) {
-                int v = st.back();
-                st.pop_back();
-                if (v >= 0) {
-                    tin_[v] = timer++;
-                    inv_[tin_[v]] = v;
-                    st.push_back(~v);
-                    for (int i = static_cast<int>(children_[v].size()) - 1; i >= 0; --i) {
-                        int c = children_[v][i];
-                        head_[c] = (i == 0 ? head_[v] : c);
-                        st.push_back(c);
-                    }
-                } else {
-                    tout_[~v] = timer;
-                }
+        while (!order.empty()) {
+            int v = order.back();
+            order.pop_back();
+            tin_[v] = timer;
+            inv_[timer++] = v;
+            for (int i = int(children_[v].size()) - 1; i >= 0; --i) {
+                int c = children_[v][i];
+                head_[c] = i == 0 ? head_[v] : c;
+                order.push_back(c);
             }
         }
     }
@@ -95,11 +80,13 @@ class Tree {
         return root_[v];
     }
 
+    // 根の親は入力形式にかかわらず -1。
     int parent(int v) const {
         assert(0 <= v && v < n_);
         return par_[v];
     }
 
+    // 子がいれば、先頭は部分木サイズが最大の子。
     const std::vector<int>& children(int v) const {
         assert(0 <= v && v < n_);
         return children_[v];
@@ -117,9 +104,7 @@ class Tree {
 
     // u が v の祖先か (u == v も true)
     bool is_ancestor(int u, int v) const {
-        assert(0 <= u && u < n_);
-        assert(0 <= v && v < n_);
-        return tin_[u] <= tin_[v] && tout_[v] <= tout_[u];
+        return tin(u) <= tin(v) && tin(v) < tout(u);
     }
 
     // 最小共通祖先 (別の木なら -1)
@@ -138,7 +123,7 @@ class Tree {
     int dist(int u, int v) const {
         int w = lca(u, v);
         if (w == -1) return -1;
-        return dep_[u] + dep_[v] - 2 * dep_[w];
+        return (dep_[u] - dep_[w]) + (dep_[v] - dep_[w]);
     }
 
     // v から k 個親を辿った祖先 (k == 0 なら v, 存在しなければ -1)
@@ -155,8 +140,6 @@ class Tree {
 
     // u から v へ k 歩進んだ頂点 (到達不可・別の木なら -1)
     int jump(int u, int v, int k) const {
-        assert(0 <= u && u < n_);
-        assert(0 <= v && v < n_);
         assert(k >= 0);
         int w = lca(u, v);
         if (w == -1) return -1;
@@ -169,21 +152,18 @@ class Tree {
 
     // u から v への最短パス上の頂点リスト (別の木なら空)
     std::vector<int> path(int u, int v) const {
-        auto segs = path_segments(u, v, false);
-        std::vector<int> res;
-        for (const auto& [l, r, rev] : segs) {
-            if (!rev) {
-                for (int t = l; t < r; ++t)
-                    res.push_back(inv_[t]);
-            } else {
-                for (int t = r - 1; t >= l; --t)
-                    res.push_back(inv_[t]);
-            }
-        }
+        int w = lca(u, v);
+        if (w == -1) return {};
+        int up = dep_[u] - dep_[w];
+        int len = up + (dep_[v] - dep_[w]);
+        std::vector<int> res(len + 1);
+        for (int i = 0; u != w; u = par_[u]) res[i++] = u;
+        res[up] = w;
+        for (int i = len; v != w; v = par_[v]) res[i--] = v;
         return res;
     }
 
-    // --- セグ木・BIT連携用 (Euler Tour / HLD) ---
+    // DFS の訪問順。部分木は [tin(v), tout(v)) に対応する。
     int tin(int v) const {
         assert(0 <= v && v < n_);
         return tin_[v];
@@ -191,7 +171,7 @@ class Tree {
 
     int tout(int v) const {
         assert(0 <= v && v < n_);
-        return tout_[v];
+        return tin_[v] + sz_[v];
     }
 
     int vertex_at(int t) const {
@@ -201,12 +181,11 @@ class Tree {
 
     // 部分木 v に対応する半開区間 [l, r)
     std::pair<int, int> subtree_range(int v) const {
-        assert(0 <= v && v < n_);
-        return {tin_[v], tout_[v]};
+        return {tin(v), tout(v)};
     }
 
-    // u -> v パス上の HLD 区間列 (edge == true なら辺属性＝LCA を除く)
-    // 非可換モノイドでもそのまま畳み込めるよう順序と rev フラグを保持して返す
+    // u から v へ進む順に区間を返す。rev が真の区間は逆順に読む。
+    // edge が真なら各辺を子側の頂点で表し、LCA を除く（この場合 u == v なら空）。
     std::vector<PathSegment> path_segments(int u, int v, bool edge = false) const {
         assert(0 <= u && u < n_);
         assert(0 <= v && v < n_);
@@ -222,17 +201,12 @@ class Tree {
                 v = par_[head_[v]];
             }
         }
-        if (dep_[u] > dep_[v]) {
-            int l = tin_[v] + (edge ? 1 : 0);
-            int r = tin_[u] + 1;
-            if (l < r) up.push_back({l, r, true});
-        } else {
-            int l = tin_[u] + (edge ? 1 : 0);
-            int r = tin_[v] + 1;
-            if (l < r) down.push_back({l, r, false});
-        }
-        std::ranges::reverse(down);
-        up.insert(up.end(), down.begin(), down.end());
+        bool rev = dep_[u] > dep_[v];
+        if (rev) std::swap(u, v);
+        int l = tin_[u] + (edge ? 1 : 0);
+        int r = tin_[v] + 1;
+        if (l < r) up.push_back({l, r, rev});
+        up.insert(up.end(), down.rbegin(), down.rend());
         return up;
     }
 
@@ -272,14 +246,25 @@ class Tree {
         assert(0 <= v && v < n_);
         int c = root_[v];
         int total = sz_[c];
-        while (!children_[c].empty() && sz_[children_[c][0]] * 2 > total) {
-            c = children_[c][0];
+        while (!children_[c].empty()) {
+            int child = children_[c][0];
+            int rest = total - sz_[child];
+            if (sz_[child] < rest) break;
+            if (sz_[child] == rest) return {c, child};
+            c = child;
         }
-        std::vector<int> res = {c};
-        if (!children_[c].empty() && sz_[children_[c][0]] * 2 == total) {
-            res.push_back(children_[c][0]);
+        return {c};
+    }
+
+    void dump() const {
+#ifdef LOCAL
+        std::cerr << '[';
+        for (int v = 0; v < n_; ++v) {
+            if (v > 0) std::cerr << ' ';
+            std::cerr << par_[v];
         }
-        return res;
+        std::cerr << "]\n";
+#endif
     }
 
    private:
@@ -292,6 +277,5 @@ class Tree {
     std::vector<int> root_;
     std::vector<int> head_;
     std::vector<int> tin_;
-    std::vector<int> tout_;
     std::vector<int> inv_;
 };

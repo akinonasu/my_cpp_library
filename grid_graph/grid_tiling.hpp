@@ -1,12 +1,15 @@
 #pragma once
 #include <algorithm>
 #include <cassert>
+#include <compare>
+#include <initializer_list>
 #include <iostream>
-#include <print>
 #include <string>
+#include <type_traits>
 #include <utility>
 #include <vector>
 
+// 半開区間 [r1, r2) × [c1, c2)。空なら各座標は -1。各操作・空間 O(1)。
 struct GridRect {
     int r1 = -1, c1 = -1, r2 = -1, c2 = -1;
     bool is_empty() const { return r1 == -1; }
@@ -14,8 +17,18 @@ struct GridRect {
     int width() const { return is_empty() ? 0 : c2 - c1; }
 };
 
-class StringGrid {
-   public:
+// 盤面の空き文字とピースの透明文字は別々に指定できる。反転のみなら上下・左右とその合成を許す。
+struct TilingOptions {
+    char empty_char = '.';
+    bool allow_rotate = true;
+    bool allow_flip = true;
+    char transparent_char = '.';
+};
+
+// 長方形の文字盤面。添字は (行, 列)、全行同じ幅で、変形後も各寸法・マス数は int に収まること。
+// 構築・走査・回転・反転は時間 O(HW)、盤面の空間 O(HW)、1 マスの参照・更新は O(1)。
+// 切り出し・拡大・繰り返しは出力サイズに比例する時間・空間。変形は新しい盤面を返す。
+struct StringGrid {
     int H = 0;
     int W = 0;
     std::vector<std::string> g;
@@ -26,22 +39,30 @@ class StringGrid {
     static constexpr int DC8[8] = {-1, 0, 1, -1, 1, -1, 0, 1};
 
     StringGrid() = default;
-    StringGrid(int h, int w, char fill = '.') : H(h), W(w), g(h, std::string(w, fill)) { assert(h >= 0 && w >= 0); }
-    StringGrid(const std::vector<std::string>& grid) : g(grid) {
-        H = static_cast<int>(grid.size());
-        W = H > 0 ? static_cast<int>(grid[0].size()) : 0;
-        for (const auto& row : g) {
-            assert(static_cast<int>(row.size()) == W && "All rows must have the same length");
-        }
+    StringGrid(int h, int w, char fill = '.') : H(h), W(w) {
+        assert(h >= 0 && w >= 0);
+        if (h > 0) g.assign(h, std::string(w, fill));
+    }
+    StringGrid(const std::vector<std::string>& grid)
+        : H(int(grid.size())), W(H ? int(grid[0].size()) : 0), g(grid) {
+        for (int r = 0; r < H; ++r) assert(int(g[r].size()) == W);
+    }
+    // {"ab", "cd"} と {{"ab", "cd"}} のどちらも 2 行として受け取る。
+    template <class Row>
+        requires std::is_constructible_v<std::string, const Row&>
+    StringGrid(std::initializer_list<Row> rows) : H(int(rows.size())), g(rows.begin(), rows.end()) {
+        W = H ? int(g[0].size()) : 0;
+        for (int r = 0; r < H; ++r) assert(int(g[r].size()) == W);
     }
 
     static StringGrid read(int h, int w) {
-        assert(h >= 0 && w >= 0);
-        std::vector<std::string> s(h);
-        for (int i = 0; i < h; ++i) {
-            std::cin >> s[i];
+        StringGrid res(h, w);
+        if (w == 0) return res;
+        for (auto& row : res.g) {
+            std::cin >> row;
+            assert(int(row.size()) == w);
         }
-        return StringGrid(s);
+        return res;
     }
 
     static StringGrid from_coordinates(const std::vector<std::pair<int, int>>& coords) {
@@ -63,6 +84,12 @@ class StringGrid {
         return res;
     }
 
+    bool empty() const { return H == 0 || W == 0; }
+    int count(char ch) const {
+        int res = 0;
+        for (const auto& row : g) res += int(std::count(row.begin(), row.end(), ch));
+        return res;
+    }
     bool in_bounds(int r, int c) const { return 0 <= r && r < H && 0 <= c && c < W; }
     std::string& operator[](int r) { return g[r]; }
     const std::string& operator[](int r) const { return g[r]; }
@@ -70,45 +97,48 @@ class StringGrid {
     char operator()(int r, int c) const { return g[r][c]; }
     auto operator<=>(const StringGrid&) const = default;
 
-    // ==================== 幾何操作 (基本) ====================
-
-    StringGrid rotate90() const {
-        std::vector<std::string> res(W, std::string(H, ' '));
+    // 時計回りに 90 度ずつ回転する。rotate(-1) は反時計回りに 90 度。
+    StringGrid rotate(int turns = 1) const {
+        int k = (turns % 4 + 4) % 4;
+        if (k == 0) return *this;
+        if (k == 2) return rotate180();
+        StringGrid res(W, H);
         for (int r = 0; r < H; ++r) {
-            for (int c = 0; c < W; ++c)
-                res[c][H - 1 - r] = g[r][c];
+            for (int c = 0; c < W; ++c) {
+                if (k == 1) res[c][H - 1 - r] = g[r][c];
+                else res[W - 1 - c][r] = g[r][c];
+            }
         }
-        return StringGrid(res);
+        return res;
     }
 
+    StringGrid rotate90() const { return rotate(1); }
+    StringGrid rotate270() const { return rotate(3); }
     StringGrid rotate180() const {
-        std::vector<std::string> res = g;
-        std::ranges::reverse(res);
-        for (auto& row : res)
-            std::ranges::reverse(row);
-        return StringGrid(res);
+        StringGrid res = flip_h();
+        std::reverse(res.g.begin(), res.g.end());
+        return res;
     }
 
-    StringGrid rotate270() const {
-        std::vector<std::string> res(W, std::string(H, ' '));
+    StringGrid transpose() const {
+        StringGrid res(W, H);
         for (int r = 0; r < H; ++r) {
-            for (int c = 0; c < W; ++c)
-                res[W - 1 - c][r] = g[r][c];
+            for (int c = 0; c < W; ++c) res[c][r] = g[r][c];
         }
-        return StringGrid(res);
+        return res;
     }
 
+    // flip_h は左右反転、flip_v は上下反転。
     StringGrid flip_h() const {
-        std::vector<std::string> res = g;
-        for (auto& row : res)
-            std::ranges::reverse(row);
-        return StringGrid(res);
+        StringGrid res = *this;
+        for (auto& row : res.g) std::reverse(row.begin(), row.end());
+        return res;
     }
 
     StringGrid flip_v() const {
-        std::vector<std::string> res = g;
-        std::ranges::reverse(res);
-        return StringGrid(res);
+        StringGrid res = *this;
+        std::reverse(res.g.begin(), res.g.end());
+        return res;
     }
 
     std::vector<StringGrid> all_transformations(bool unique = false) const {
@@ -121,9 +151,8 @@ class StringGrid {
             cur = cur.rotate90();
         }
         if (unique) {
-            std::ranges::sort(res);
-            auto [first, last] = std::ranges::unique(res);
-            res.erase(first, last);
+            std::sort(res.begin(), res.end());
+            res.erase(std::unique(res.begin(), res.end()), res.end());
         }
         return res;
     }
@@ -131,10 +160,9 @@ class StringGrid {
     StringGrid subgrid(int r1, int c1, int r2, int c2) const {
         assert(0 <= r1 && r1 <= r2 && r2 <= H);
         assert(0 <= c1 && c1 <= c2 && c2 <= W);
-        std::vector<std::string> sub(r2 - r1);
-        for (int r = r1; r < r2; ++r)
-            sub[r - r1] = g[r].substr(c1, c2 - c1);
-        return StringGrid(sub);
+        StringGrid res(r2 - r1, c2 - c1);
+        for (int r = r1; r < r2; ++r) res[r - r1] = g[r].substr(c1, c2 - c1);
+        return res;
     }
 
     GridRect bounding_box(char ignore_char = '.') const {
@@ -159,33 +187,60 @@ class StringGrid {
         return subgrid(rect.r1, rect.c1, rect.r2, rect.c2);
     }
 
+    // 透明でないマスを行・列の辞書順で列挙する。
+    std::vector<std::pair<int, int>> coordinates(char ignore_char = '.') const {
+        std::vector<std::pair<int, int>> cells;
+        for (int r = 0; r < H; ++r) {
+            for (int c = 0; c < W; ++c) {
+                if (g[r][c] != ignore_char) cells.emplace_back(r, c);
+            }
+        }
+        return cells;
+    }
+
+    // 左上を (r, c) に合わせたとき、透明でない全マスが盤内の空きマスに収まるか。
+    // can_place, paste, place は相手の盤面サイズに比例する時間、追加空間 O(1)。
+    // 自身を貼り付けるときだけコピーに O(HW) の追加空間を使う。
+    bool can_place(int r, int c, const StringGrid& piece, char empty_char = '.', char transparent_char = '.') const {
+        for (int i = 0; i < piece.H; ++i) {
+            for (int j = 0; j < piece.W; ++j) {
+                if (piece[i][j] == transparent_char) continue;
+                if (r < -i || r >= H - i || c < -j || c >= W - j || g[r + i][c + j] != empty_char) return false;
+            }
+        }
+        return true;
+    }
+
+    // 盤外を切り捨てて上書きする。既定では '.' もコピーする。
     void paste(int r, int c, const StringGrid& other, char transparent_char = '\0') {
+        if (this == &other) {
+            paste(r, c, StringGrid(other), transparent_char);
+            return;
+        }
         for (int dr = 0; dr < other.H; ++dr) {
+            if (r < -dr || r >= H - dr) continue;
             for (int dc = 0; dc < other.W; ++dc) {
-                int nr = r + dr, nc = c + dc;
-                if (in_bounds(nr, nc)) {
-                    char ch = other(dr, dc);
-                    if (ch != transparent_char) g[nr][nc] = ch;
-                }
+                if (c < -dc || c >= W - dc) continue;
+                char ch = other[dr][dc];
+                if (ch != transparent_char) g[r + dr][c + dc] = ch;
             }
         }
     }
 
-    // ==================== 拡大・周期的充填 (Scale & Tiling) ====================
+    // 置ける場合のみ盤面を更新する。失敗時は変更しない。
+    bool place(int r, int c, const StringGrid& piece, char empty_char = '.', char transparent_char = '.') {
+        if (!can_place(r, c, piece, empty_char, transparent_char)) return false;
+        paste(r, c, piece, transparent_char);
+        return true;
+    }
 
     // 各マスを縦 kr 倍、横 kc 倍に拡大
     StringGrid scale(int kr, int kc) const {
         assert(kr >= 1 && kc >= 1);
         StringGrid res(H * kr, W * kc);
-        for (int r = 0; r < H; ++r) {
-            for (int c = 0; c < W; ++c) {
-                char ch = g[r][c];
-                for (int dr = 0; dr < kr; ++dr) {
-                    for (int dc = 0; dc < kc; ++dc) {
-                        res[r * kr + dr][c * kc + dc] = ch;
-                    }
-                }
-            }
+        for (int r = 0; r < res.H; ++r) {
+            const auto& row = g[r / kr];
+            for (int c = 0; c < W; ++c) std::fill_n(res[r].begin() + c * kc, kc, row[c]);
         }
         return res;
     }
@@ -195,14 +250,9 @@ class StringGrid {
     StringGrid repeat(int rep_r, int rep_c) const {
         assert(rep_r >= 1 && rep_c >= 1);
         StringGrid res(H * rep_r, W * rep_c);
-        for (int rr = 0; rr < rep_r; ++rr) {
-            for (int rc = 0; rc < rep_c; ++rc) {
-                for (int r = 0; r < H; ++r) {
-                    for (int c = 0; c < W; ++c) {
-                        res[rr * H + r][rc * W + c] = g[r][c];
-                    }
-                }
-            }
+        for (int r = 0; r < res.H; ++r) {
+            const auto& row = g[r % H];
+            for (int c = 0; c < res.W; c += W) std::copy(row.begin(), row.end(), res[r].begin() + c);
         }
         return res;
     }
@@ -212,177 +262,56 @@ class StringGrid {
         assert(target_h >= 0 && target_w >= 0 && H > 0 && W > 0);
         StringGrid res(target_h, target_w);
         for (int r = 0; r < target_h; ++r) {
-            int orig_r = ((r + offset_r) % H + H) % H;
+            int orig_r = int(((long(r) + offset_r) % H + H) % H);
             for (int c = 0; c < target_w; ++c) {
-                int orig_c = ((c + offset_c) % W + W) % W;
+                int orig_c = int(((long(c) + offset_c) % W + W) % W);
                 res[r][c] = g[orig_r][orig_c];
             }
         }
         return res;
     }
 
-    // ==================== 小盤面での平面充填ソルバー (Exact Tiling) ====================
-
-   private:
-    // ピースの相対座標（辞書順最小マスを (0, 0) としたもの）
-    using PieceShape = std::vector<std::pair<int, int>>;
-
-    static PieceShape extract_normalized_shape(const StringGrid& piece, char ignore_char = '.') {
-        std::vector<std::pair<int, int>> pts;
-        for (int r = 0; r < piece.H; ++r) {
-            for (int c = 0; c < piece.W; ++c) {
-                if (piece(r, c) != ignore_char) pts.emplace_back(r, c);
-            }
-        }
-        if (pts.empty()) return {};
-        std::ranges::sort(pts);
-        auto [base_r, base_c] = pts[0];
-        for (auto& [r, c] : pts) {
-            r -= base_r;
-            c -= base_c;
-        }
-        return pts;
+    // 小盤面の敷き詰め。全ピースを 1 回ずつ使う。透明マスだけのピースは不可。
+    // 空きがなくピースもなければ成功。失敗は {false, {}}。元の盤面は変更しない。
+    // 盤面とピースの総マス数 S、ピース数 k、探索状態数 T として時間 O((T+1)(S+k))、
+    // 追加空間 O(S+k)。最悪 T は O(8^k × k!)。同じピースの繰り返しでは k は必要個数。
+    // 成功時はマスごとの 0 始まりのピース番号を返す。元から埋まっていたマスは -1。
+    std::pair<bool, std::vector<std::vector<int>>> solve_tiling_ids(
+        const std::vector<StringGrid>& pieces, TilingOptions options = {}) const {
+        return search_tiling(pieces, options, false);
     }
 
-   public:
-    // 盤面上の empty_char マスを、pieces の全パーツで過不足なく敷き詰められるか判定
-    // 返り値: {成否, 敷き詰め結果のグリッド}
-    std::pair<bool, StringGrid> solve_tiling(const std::vector<StringGrid>& pieces, char empty_char = '.', bool allow_rotate = true, bool allow_flip = true) const {
-        int empty_cells = 0;
-        for (int r = 0; r < H; ++r) {
-            for (int c = 0; c < W; ++c) {
-                if (g[r][c] == empty_char) empty_cells++;
-            }
-        }
-
-        int n_pieces = static_cast<int>(pieces.size());
-        std::vector<std::vector<PieceShape>> piece_variants(n_pieces);
-        int total_piece_cells = 0;
-
-        for (int i = 0; i < n_pieces; ++i) {
-            std::vector<StringGrid> forms;
-            if (allow_rotate && allow_flip)
-                forms = pieces[i].all_transformations(true);
-            else if (allow_rotate) {
-                StringGrid cur = pieces[i];
-                for (int rot = 0; rot < 4; ++rot) {
-                    forms.push_back(cur);
-                    cur = cur.rotate90();
-                }
-            } else if (allow_flip) {
-                forms = {pieces[i], pieces[i].flip_h(), pieces[i].flip_v(), pieces[i].flip_h().flip_v()};
-            } else {
-                forms = {pieces[i]};
-            }
-
-            for (const auto& form : forms) {
-                PieceShape shape = extract_normalized_shape(form, '.');
-                if (!shape.empty()) piece_variants[i].push_back(shape);
-            }
-            std::ranges::sort(piece_variants[i]);
-            auto [first, last] = std::ranges::unique(piece_variants[i]);
-            piece_variants[i].erase(first, last);
-
-            if (!piece_variants[i].empty()) {
-                total_piece_cells += static_cast<int>(piece_variants[i][0].size());
-            }
-        }
-
-        // マス数の合計が合わなければ即座に不可
-        if (empty_cells != total_piece_cells) {
-            return {false, StringGrid(0, 0)};
-        }
-
-        StringGrid cur_grid = *this;
-        std::vector<bool> used(n_pieces, false);
-
-        // ラベル文字（A, B, ..., Z, a, b, ..., 0, 1, ...）
-        auto get_label = [](int idx) -> char {
-            if (idx < 26) return static_cast<char>('A' + idx);
-            if (idx < 52) return static_cast<char>('a' + (idx - 26));
-            return static_cast<char>('0' + (idx % 10));
-        };
-
-        // バックトラッキング探索（左上優先の枝刈り）
-        auto dfs = [&](auto self, int start_r, int start_c, int placed_cnt) -> bool {
-            if (placed_cnt == n_pieces) return true;
-
-            // 辞書順で最初の空きマスを探す
-            int target_r = -1, target_c = -1;
-            for (int r = start_r; r < H; ++r) {
-                int c_begin = (r == start_r) ? start_c : 0;
-                for (int c = c_begin; c < W; ++c) {
-                    if (cur_grid(r, c) == empty_char) {
-                        target_r = r;
-                        target_c = c;
-                        break;
-                    }
-                }
-                if (target_r != -1) break;
-            }
-
-            if (target_r == -1) return (placed_cnt == n_pieces);
-
-            for (int i = 0; i < n_pieces; ++i) {
-                if (used[i]) continue;
-                // 同一形状ピースの順序固定（対称性の枝刈り）
-                if (i > 0 && !used[i - 1] && piece_variants[i] == piece_variants[i - 1]) {
-                    continue;
-                }
-
-                used[i] = true;
-                char label = get_label(i);
-
-                for (const auto& shape : piece_variants[i]) {
-                    bool can_place = true;
-                    for (const auto& [dr, dc] : shape) {
-                        int nr = target_r + dr;
-                        int nc = target_c + dc;
-                        if (!cur_grid.in_bounds(nr, nc) || cur_grid(nr, nc) != empty_char) {
-                            can_place = false;
-                            break;
-                        }
-                    }
-
-                    if (can_place) {
-                        for (const auto& [dr, dc] : shape)
-                            cur_grid(target_r + dr, target_c + dc) = label;
-                        if (self(self, target_r, target_c, placed_cnt + 1)) return true;
-                        for (const auto& [dr, dc] : shape)
-                            cur_grid(target_r + dr, target_c + dc) = empty_char;
-                    }
-                }
-                used[i] = false;
-            }
-            return false;
-        };
-
-        if (dfs(dfs, 0, 0, 0)) {
-            return {true, cur_grid};
-        }
-        return {false, StringGrid(0, 0)};
+    bool can_tile(const std::vector<StringGrid>& pieces, TilingOptions options = {}) const {
+        return solve_tiling_ids(pieces, options).first;
     }
 
-    // 指定の単一ピース複数個で盤面の空きマス (empty_char) を過不足なく埋められるか
-    std::pair<bool, StringGrid> tile_with_single_piece(const StringGrid& piece, char empty_char = '.', bool allow_rotate = true, bool allow_flip = true) const {
-        int empty_cnt = 0;
-        for (int r = 0; r < H; ++r) {
-            for (int c = 0; c < W; ++c) {
-                if (g[r][c] == empty_char) empty_cnt++;
-            }
-        }
-        int piece_cnt = 0;
-        for (int r = 0; r < piece.H; ++r) {
-            for (int c = 0; c < piece.W; ++c) {
-                if (piece(r, c) != '.') piece_cnt++;
-            }
-        }
-        if (piece_cnt == 0 || empty_cnt % piece_cnt != 0) {
-            return {false, StringGrid(0, 0)};
-        }
-        int need = empty_cnt / piece_cnt;
-        std::vector<StringGrid> pieces(need, piece);
-        return solve_tiling(pieces, empty_char, allow_rotate, allow_flip);
+    // 結果を英大文字・英小文字・数字の順に表示する。空き文字を除き、使い切ると先頭に戻る。
+    std::pair<bool, StringGrid> solve_tiling(const std::vector<StringGrid>& pieces, TilingOptions options = {}) const {
+        auto [ok, ids] = solve_tiling_ids(pieces, options);
+        if (!ok) return {false, {}};
+        return {true, labeled(ids, options.empty_char)};
+    }
+
+    // 必要な個数を空き面積から求める。回転・反転の候補は 1 個分だけ作る。
+    std::pair<bool, StringGrid> tile_with_single_piece(const StringGrid& piece, TilingOptions options = {}) const {
+        auto [ok, ids] = search_tiling({piece}, options, true);
+        if (!ok) return {false, {}};
+        return {true, labeled(ids, options.empty_char)};
+    }
+
+    // 従来の位置引数も使用可能。第 2 引数の {} は TilingOptions として扱う。
+    template <class C>
+        requires std::is_convertible_v<C, char>
+    std::pair<bool, StringGrid> solve_tiling(const std::vector<StringGrid>& pieces, C empty_char,
+                                             bool allow_rotate = true, bool allow_flip = true) const {
+        return solve_tiling(pieces, TilingOptions{char(empty_char), allow_rotate, allow_flip});
+    }
+
+    template <class C>
+        requires std::is_convertible_v<C, char>
+    std::pair<bool, StringGrid> tile_with_single_piece(const StringGrid& piece, C empty_char,
+                                                       bool allow_rotate = true, bool allow_flip = true) const {
+        return tile_with_single_piece(piece, TilingOptions{char(empty_char), allow_rotate, allow_flip});
     }
 
     // ==================== 定番ピースのプリセット生成 ====================
@@ -412,8 +341,112 @@ class StringGrid {
     }
 
     void print() const {
-        for (const auto& row : g) {
-            std::println("{}", row);
+        for (const auto& row : g) std::cout << row << '\n';
+    }
+
+    void dump() const {
+#ifdef LOCAL
+        for (const auto& row : g) std::cerr << row << '\n';
+#endif
+    }
+
+private:
+    using PieceShape = std::vector<std::pair<int, int>>;
+
+    // 一番上の行の左端の実マスを原点にする。下の行の列座標は負になることもある。
+    std::vector<PieceShape> variants(TilingOptions options) const {
+        std::vector<PieceShape> forms;
+        auto add = [&](const StringGrid& piece) {
+            auto pts = piece.coordinates(options.transparent_char);
+            if (pts.empty()) return;
+            auto [r0, c0] = pts.front();
+            for (auto& [r, c] : pts) {
+                r -= r0;
+                c -= c0;
+            }
+            forms.push_back(std::move(pts));
+        };
+        if (options.allow_rotate) {
+            for (int i = 0; i < 4; ++i) {
+                StringGrid piece = rotate(i);
+                add(piece);
+                if (options.allow_flip) add(piece.flip_h());
+            }
+        } else {
+            add(*this);
+            if (options.allow_flip) {
+                add(flip_h());
+                add(flip_v());
+                add(rotate180());
+            }
         }
+        std::sort(forms.begin(), forms.end());
+        forms.erase(std::unique(forms.begin(), forms.end()), forms.end());
+        return forms;
+    }
+
+    std::pair<bool, std::vector<std::vector<int>>> search_tiling(
+        const std::vector<StringGrid>& pieces, TilingOptions options, bool repeat_one) const {
+        int n = int(pieces.size());
+        int area = count(options.empty_char);
+        std::vector<int> left(n, 1);
+        for (int i = 0; i < n; ++i) {
+            const auto& piece = pieces[i];
+            int size = piece.H * piece.W - piece.count(options.transparent_char);
+            if (size == 0 || (!repeat_one && size > area)) return {false, {}};
+            if (repeat_one) left[i] = area / size;
+            area -= size * left[i];
+        }
+        if (area != 0) return {false, {}};
+
+        std::vector<std::vector<PieceShape>> forms(n);
+        for (int i = 0; i < n; ++i) forms[i] = pieces[i].variants(options);
+
+        // -1 は障害物、-2 は空き。表示文字と独立に管理する。
+        std::vector<std::vector<int>> ids(H, std::vector<int>(W, -1));
+        for (int r = 0; r < H; ++r) {
+            for (int c = 0; c < W; ++c) {
+                if (g[r][c] == options.empty_char) ids[r][c] = -2;
+            }
+        }
+        auto dfs = [&](auto&& self, int pos, int depth) -> bool {
+            while (pos < H * W && ids[pos / W][pos % W] != -2) ++pos;
+            if (pos == H * W) return true;
+            int r = pos / W, c = pos % W;
+            for (int i = 0; i < n; ++i) {
+                if (left[i] == 0) continue;
+                if (i > 0 && left[i - 1] && forms[i] == forms[i - 1]) continue;
+                for (const auto& shape : forms[i]) {
+                    bool fits = true;
+                    for (auto [dr, dc] : shape) {
+                        if (dr >= H - r || dc < -c || dc >= W - c || ids[r + dr][c + dc] != -2) {
+                            fits = false;
+                            break;
+                        }
+                    }
+                    if (!fits) continue;
+                    --left[i];
+                    for (auto [dr, dc] : shape) ids[r + dr][c + dc] = repeat_one ? depth : i;
+                    if (self(self, pos + 1, depth + 1)) return true;
+                    for (auto [dr, dc] : shape) ids[r + dr][c + dc] = -2;
+                    ++left[i];
+                }
+            }
+            return false;
+        };
+        if (!dfs(dfs, 0, 0)) return {false, {}};
+        return {true, std::move(ids)};
+    }
+
+    StringGrid labeled(const std::vector<std::vector<int>>& ids, char empty_char) const {
+        std::string labels = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+        std::erase(labels, empty_char);
+        StringGrid res = *this;
+        for (int r = 0; r < H; ++r) {
+            for (int c = 0; c < W; ++c) {
+                if (ids[r][c] >= 0) res[r][c] = labels[ids[r][c] % int(labels.size())];
+            }
+        }
+        return res;
     }
 };
