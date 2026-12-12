@@ -1,8 +1,10 @@
 #pragma once
 #include <algorithm>
+#include <cassert>
 #include <chrono>
+#include <cstddef>
 #include <functional>
-#include <string>
+#include <iostream>
 #include <tuple>
 #include <type_traits>
 #include <utility>
@@ -17,7 +19,7 @@ struct FastHash {
         return static_cast<long>(z ^ (z >> 31));
     }
 
-    template <typename T>
+    template <class T>
     long operator()(const T& x) const {
         static const unsigned long FIXED_RANDOM = std::chrono::steady_clock::now().time_since_epoch().count();
         if constexpr (std::is_integral_v<T>) {
@@ -28,7 +30,7 @@ struct FastHash {
     }
 };
 
-template <typename Key, typename Val>
+template <class Key, class Val>
 struct UnorderedBucket {
     Key first{};
     Val second{};
@@ -37,27 +39,27 @@ struct UnorderedBucket {
 
 // 構造化束縛用設定
 namespace std {
-template <typename K, typename V>
-struct tuple_size<UnorderedBucket<K, V>> : std::integral_constant<size_t, 2> {};
-template <typename K, typename V>
-struct tuple_size<const UnorderedBucket<K, V>> : std::integral_constant<size_t, 2> {};
-template <size_t I, typename K, typename V>
+template <class K, class V>
+struct tuple_size<UnorderedBucket<K, V>> : std::integral_constant<std::size_t, 2> {};
+template <class K, class V>
+struct tuple_size<const UnorderedBucket<K, V>> : std::integral_constant<std::size_t, 2> {};
+template <std::size_t I, class K, class V>
 struct tuple_element<I, UnorderedBucket<K, V>> {
     using type = std::conditional_t<I == 0, const K, V>;
 };
-template <size_t I, typename K, typename V>
+template <std::size_t I, class K, class V>
 struct tuple_element<I, const UnorderedBucket<K, V>> {
     using type = std::conditional_t<I == 0, const K, const V>;
 };
 }  // namespace std
-template <size_t I, typename K, typename V>
+template <std::size_t I, class K, class V>
 decltype(auto) get(UnorderedBucket<K, V>& b) {
     if constexpr (I == 0)
         return (b.first);
     else
         return (b.second);
 }
-template <size_t I, typename K, typename V>
+template <std::size_t I, class K, class V>
 decltype(auto) get(const UnorderedBucket<K, V>& b) {
     if constexpr (I == 0)
         return (b.first);
@@ -65,93 +67,106 @@ decltype(auto) get(const UnorderedBucket<K, V>& b) {
         return (b.second);
 }
 
-// ------------------- FastUnorderedMap -------------------
-template <typename Key, typename Val, typename Hash = FastHash>
+template <std::size_t I, class K, class V>
+decltype(auto) get(UnorderedBucket<K, V>&& b) {
+    return std::move(get<I>(b));
+}
+
+// 線形探索法のハッシュ表。キーにはハッシュと == が必要。再確保時は参照・イテレータが無効。
+// 容量 C は 2^30 以下。初期化・空間・全走査・clear は O(C)。
+// 均等なハッシュを仮定して検索は期待 O(1)、挿入は償却期待 O(1)、reserve は新容量に比例する期待時間。
+template <class Key, class Val, class Hash = FastHash>
 class FastUnorderedMap {
    public:
     using Bucket = UnorderedBucket<Key, Val>;
 
    private:
-    int cap;
-    int mask;
-    int num_entries;
-    std::vector<Bucket> table;
-    Hash hasher;
+    int cap_;
+    int mask_;
+    int num_entries_;
+    std::vector<Bucket> table_;
+    Hash hasher_;
 
     void rehash(int new_cap) {
-        std::vector<Bucket> old_table = std::move(table);
-        cap = new_cap;
-        mask = cap - 1;
-        num_entries = 0;
-        table.assign(cap, Bucket{});
+        std::vector<Bucket> old_table = std::move(table_);
+        cap_ = new_cap;
+        mask_ = cap_ - 1;
+        num_entries_ = 0;
+        table_.assign(cap_, Bucket{});
         for (auto& b : old_table) {
             if (b.occupied) {
-                int idx = hasher(b.first) & mask;
-                while (table[idx].occupied)
-                    idx = (idx + 1) & mask;
-                table[idx].occupied = true;
-                table[idx].first = std::move(b.first);
-                table[idx].second = std::move(b.second);
-                num_entries++;
+                int idx = hasher_(b.first) & mask_;
+                while (table_[idx].occupied)
+                    idx = (idx + 1) & mask_;
+                table_[idx].occupied = true;
+                table_[idx].first = std::move(b.first);
+                table_[idx].second = std::move(b.second);
+                num_entries_++;
             }
         }
     }
 
    public:
-    FastUnorderedMap(int initial_cap = 8) : num_entries(0) {
+    FastUnorderedMap(int initial_cap = 8) : num_entries_(0) {
+        assert(0 <= initial_cap && initial_cap <= (1 << 30));
         int c = 1;
         while (c < initial_cap)
             c <<= 1;
-        cap = std::max(8, c);
-        mask = cap - 1;
-        table.resize(cap);
+        cap_ = std::max(8, c);
+        mask_ = cap_ - 1;
+        table_.resize(cap_);
     }
 
     void reserve(int expected_size) {
+        assert(0 <= expected_size && expected_size <= (1 << 29));
         int target_cap = 8;
-        while (target_cap < expected_size * 2)
+        while (target_cap < expected_size * 2L)
             target_cap <<= 1;
-        if (target_cap > cap) rehash(target_cap);
+        if (target_cap > cap_) rehash(target_cap);
     }
 
-    int size() const { return num_entries; }
-    bool empty() const { return num_entries == 0; }
+    int size() const { return num_entries_; }
+    bool empty() const { return num_entries_ == 0; }
     void clear() {
-        for (auto& b : table)
+        for (auto& b : table_)
             b.occupied = false;
-        num_entries = 0;
+        num_entries_ = 0;
     }
 
     Val& operator[](const Key& key) {
-        if (num_entries * 2 >= cap) rehash(cap * 2);
-        int idx = hasher(key) & mask;
-        while (table[idx].occupied) {
-            if (table[idx].first == key) return table[idx].second;
-            idx = (idx + 1) & mask;
+        int idx = hasher_(key) & mask_;
+        while (table_[idx].occupied) {
+            if (table_[idx].first == key) return table_[idx].second;
+            idx = (idx + 1) & mask_;
         }
-        table[idx].occupied = true;
-        table[idx].first = key;
-        table[idx].second = Val{};
-        num_entries++;
-        return table[idx].second;
+        Bucket entry{key, Val{}, true};
+        if (num_entries_ == cap_ / 2) {
+            assert(cap_ < (1 << 30));
+            rehash(cap_ * 2);
+            idx = hasher_(entry.first) & mask_;
+            while (table_[idx].occupied) idx = (idx + 1) & mask_;
+        }
+        table_[idx] = std::move(entry);
+        num_entries_++;
+        return table_[idx].second;
     }
 
     bool contains(const Key& key) const {
-        if (num_entries == 0) return false;
-        int idx = hasher(key) & mask;
-        while (table[idx].occupied) {
-            if (table[idx].first == key) return true;
-            idx = (idx + 1) & mask;
+        if (num_entries_ == 0) return false;
+        int idx = hasher_(key) & mask_;
+        while (table_[idx].occupied) {
+            if (table_[idx].first == key) return true;
+            idx = (idx + 1) & mask_;
         }
         return false;
     }
 
     Val* find_ptr(const Key& key) {
-        if (num_entries == 0) return nullptr;
-        int idx = hasher(key) & mask;
-        while (table[idx].occupied) {
-            if (table[idx].first == key) return &table[idx].second;
-            idx = (idx + 1) & mask;
+        if (num_entries_ == 0) return nullptr;
+        int idx = hasher_(key) & mask_;
+        while (table_[idx].occupied) {
+            if (table_[idx].first == key) return &table_[idx].second;
+            idx = (idx + 1) & mask_;
         }
         return nullptr;
     }
@@ -175,6 +190,14 @@ class FastUnorderedMap {
         bool operator!=(const Iterator& o) const { return ptr != o.ptr; }
     };
 
-    Iterator begin() { return Iterator(table.data(), table.data() + cap); }
-    Iterator end() { return Iterator(table.data() + cap, table.data() + cap); }
+    Iterator begin() { return Iterator(table_.data(), table_.data() + cap_); }
+    Iterator end() { return Iterator(table_.data() + cap_, table_.data() + cap_); }
+
+    void dump() const {
+#ifdef LOCAL
+        for (const auto& b : table_) {
+            if (b.occupied) std::cerr << b.first << ' ' << b.second << '\n';
+        }
+#endif
+    }
 };

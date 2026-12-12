@@ -1,11 +1,15 @@
 #pragma once
 
 #include <algorithm>
+#include <cstdint>
 #include <limits>
+#include <ostream>
 #include <vector>
 
-#include "data_structure/segtree.hpp"
+#include "../segtree.hpp"
 
+// 区間集計用の SegTree。構築・空間 O(n)、set, prod は O(log(n+1))、get, all_prod は O(1)。
+// ArgMin, ArgMax は同値なら左を優先し、空区間は idx = -1。部分和は T に収まること。
 namespace applied_seg {
 
 // =========================================================================
@@ -16,8 +20,11 @@ struct ArgMin {
     struct S {
         T val;
         int idx;
+        friend std::ostream& operator<<(std::ostream& os, S x) { return os << '(' << x.val << ',' << x.idx << ')'; }
     };
     static constexpr S op(S a, S b) {
+        if (a.idx == -1) return b;
+        if (b.idx == -1) return a;
         if (a.val <= b.val) return a;
         return b;
     }
@@ -29,8 +36,11 @@ struct ArgMax {
     struct S {
         T val;
         int idx;
+        friend std::ostream& operator<<(std::ostream& os, S x) { return os << '(' << x.val << ',' << x.idx << ')'; }
     };
     static constexpr S op(S a, S b) {
+        if (a.idx == -1) return b;
+        if (b.idx == -1) return a;
         if (a.val >= b.val) return a;
         return b;
     }
@@ -51,8 +61,9 @@ struct MaxSubarraySum {
         T rmax;     // 右端で終わる最大サフィックス和
         T max_sum;  // 区間内の最大部分配列和
 
-        // 単位元判定
-        constexpr bool is_empty() const { return max_sum <= -INF / 2; }
+        // 空でない列の総和が 0 なら少なくとも列全体の和 0 を選べる。
+        constexpr bool is_empty() const { return sum == 0 && max_sum == -INF; }
+        friend std::ostream& operator<<(std::ostream& os, S x) { return os << x.sum; }
     };
 
     static constexpr S make(T val) { return S{val, val, val, val}; }
@@ -75,11 +86,12 @@ template <typename T = long, T Mod = 998244353>
 struct Affine {
     struct S {
         T a, b;  // f(x) = a * x + b
-        constexpr T eval(T x) const { return (a * x + b) % Mod; }
+        constexpr T eval(T x) const { return T((__int128_t(a) * x + b) % Mod); }
+        friend std::ostream& operator<<(std::ostream& os, S x) { return os << '(' << x.a << ',' << x.b << ')'; }
     };
 
     // f の後に g を適用: g(f(x))
-    static constexpr S op(S f, S g) { return S{(g.a * f.a) % Mod, (g.a * f.b + g.b) % Mod}; }
+    static constexpr S op(S f, S g) { return S{T(__int128_t(g.a) * f.a % Mod), g.eval(f.b)}; }
 
     // 恒等写像: id(x) = 1 * x + 0
     static constexpr S e() { return S{1, 0}; }
@@ -94,6 +106,9 @@ struct BracketSequence {
         int open;     // 未マッチの '('
         int close;    // 未マッチの ')'
         int matched;  // マッチしたペア数
+        friend std::ostream& operator<<(std::ostream& os, S x) {
+            return os << '(' << x.open << ',' << x.close << ',' << x.matched << ')';
+        }
     };
 
     static constexpr S make(char c) {

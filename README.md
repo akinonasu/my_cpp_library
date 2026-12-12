@@ -4,6 +4,32 @@
 
 ## 配列と集合
 
+| やりたいこと | ヘッダ | 主な型 |
+|---|---|---|
+| 一点加算・区間和・累積和の境界探索 | [fenwick_tree.hpp](data_structure/fenwick_tree.hpp) | `FenwickTree` |
+| 二次元の一点加算・矩形和 | [fenwick_tree_2d.hpp](data_structure/fenwick_tree_2d.hpp) | `FenwickTree2D` |
+| 大きい座標の点集合で矩形和 | [compressed_fenwick_tree_2d.hpp](data_structure/compressed_fenwick_tree_2d.hpp) | `CompressedFenwickTree2D` |
+| 静的な区間最小値・最大値・GCD | [sparse_table.hpp](data_structure/sparse_table.hpp) | `SparseMin`, `SparseMax`, `SparseGcd` |
+| 静的な列で結合的な演算の区間積 | [disjoint_sparse_table.hpp](data_structure/disjoint_sparse_table.hpp) | `DisjointSparseTable` |
+| 一点更新・区間積・境界探索 | [segtree.hpp](data_structure/segtree.hpp) | `SegTree`, `RangeMin`, `RangeSum` |
+| 最小値の位置・最大部分列和・関数合成・括弧列 | [applied_segtree.hpp](data_structure/segtree/applied_segtree.hpp) | `RangeArgMin`, `RangeMaxSubarraySum`, `RangeAffine`, `RangeBracket` |
+| 区間更新・区間積 | [lazy_segtree.hpp](data_structure/lazy_segtree.hpp) | `LazySegTree`, `RangeAddSum`, `RangeUpdateSum`, `RangeAffineSum` |
+| 等差数列の加算 | [arithmetic.hpp](data_structure/lazy_segtree/arithmetic.hpp) | `RangeArithmetic` |
+| 添字で重み付けした区間和 | [index_sum.hpp](data_structure/lazy_segtree/index_sum.hpp) | `RangeIndexSum` |
+| 2 列の区間内積 | [inner_product.hpp](data_structure/lazy_segtree/inner_product.hpp) | `RangeInnerProduct` |
+| 挿入・削除・区間反転・区間積 | [lazy_reversible_treap.hpp](data_structure/lazy_reversible_treap.hpp) | `LazyReversibleTreap` |
+| 両端から追加・削除しながら総積 | [swag.hpp](data_structure/swag.hpp) | `AggregateDeque` |
+| 区間内の順位・頻度・重み和 | [wavelet_matrix.hpp](data_structure/wavelet_matrix.hpp) | `WaveletMatrix` |
+| 順位を取得できる集合・多重集合 | [ordered_set.hpp](data_structure/ordered_set.hpp) | `OrderedSet`, `OrderedMultiset` |
+| 小さい方・大きい方から k 個の和 | [k_smallest_sum.hpp](data_structure/k_smallest_sum.hpp) | `KSmallestSum`, `KLargestSum` |
+| 整数の多重集合・一括 XOR・最小 XOR | [binary_trie.hpp](data_structure/binary_trie.hpp) | `BinaryTrie` |
+| 直線・線分の追加と最小値 | [li_chao_tree.hpp](data_structure/li_chao_tree.hpp) | `LiChaoTree` |
+| 区間の挿入・削除・mex | [interval_set.hpp](data_structure/interval_set.hpp) | `IntervalSet` |
+| 区間の被覆長・重なり | [interval_overlap.hpp](data_structure/interval_overlap.hpp) | `IntervalOverlap` |
+| キー順に走査できる連想配列 | [fast_ordered_map.hpp](data_structure/fast_ordered_map.hpp) | `FastOrderedMap` |
+| ハッシュ表 | [fast_unordered_map.hpp](data_structure/fast_unordered_map.hpp) | `FastUnorderedMap` |
+| 集合の併合・連結判定・巻き戻し | [unionfind.hpp](data_structure/unionfind.hpp) | `UnionFind`, `WeightedUnionFind`, `UndoUnionFind`, `PartiallyPersistentUnionFind` |
+
 ### 一点加算と区間和（Fenwick 木）
 
 ```cpp
@@ -17,6 +43,9 @@ int main() {
     assert(bit.sum(2) == 9);
     assert(bit.sum(1, 3) == 12);
     assert(bit.get(1) == 7);
+    // 各要素が非負のとき、先頭からの和が初めて 10 以上になる要素の添字
+    assert(bit.lower_bound(10) == 2);
+    assert(bit.lower_bound(15) == -1);
     bit.dump();  // -DLOCAL で [2 7 5] を標準エラーに出力
 }
 ```
@@ -38,6 +67,8 @@ int main() {
 
 ### 区間加算と区間和（遅延セグメント木）
 
+`RangeAddSum<>`, `RangeUpdateSum<>`, `RangeAffineSum<>` を長さだけで構築すると各要素は 0 です。区間代入は `apply(l, r, x)` と書きます。更新を行わない作用を明示する場合は `{}` を使います。
+
 ```cpp
 #include "data_structure/lazy_segtree.hpp"
 #include <cassert>
@@ -47,6 +78,115 @@ int main() {
     RangeAddSum<> seg(std::vector<long>{1, 2, 3});
     seg.apply(0, 2, 5);  // [6, 7, 3]
     assert(seg.prod(1, 3).sum == 10);
+    RangeAddSum<> zeros(3);
+    zeros.apply(0, 3, 5);
+    assert(zeros.all_prod().sum == 15);
+}
+```
+
+### 更新のない配列で区間積を求める
+
+最小値・最大値・GCD には Sparse Table を使えます。和や関数合成のように同じ要素を二度使えない演算には Disjoint Sparse Table が使えます。どちらも構築は O(n log n)、問い合わせは O(1) です。
+
+```cpp
+#include "data_structure/sparse_table.hpp"
+#include "data_structure/disjoint_sparse_table.hpp"
+#include <cassert>
+#include <functional>
+#include <vector>
+
+int main() {
+    std::vector<long> a{12, 6, 9, 5};
+    SparseMin<> mn(a);
+    SparseGcd<> gcd(a);
+    DisjointSparseTable<long, std::plus<long>{}, [] { return 0L; }> sum(a);
+    assert(mn.prod(1, 4) == 5);
+    assert(gcd.prod(0, 3) == 3);
+    assert(sum.prod(1, 4) == 20 && sum.prod(2, 2) == 0);
+}
+```
+
+### 一点を更新しながら矩形和を求める
+
+どちらも `sum(x1, y1, x2, y2)` は `[x1, x2) × [y1, y2)` の和です。格子では x が行、y が列です。座標圧縮版では更新する点だけを事前登録し、矩形の境界は自由に指定できます。
+
+```cpp
+#include "data_structure/fenwick_tree_2d.hpp"
+#include "data_structure/compressed_fenwick_tree_2d.hpp"
+#include <cassert>
+
+int main() {
+    FenwickTree2D grid(3, 4);
+    grid.add(0, 1, 5);
+    grid.set(2, 3, 7);
+    assert(grid.sum(0, 1, 3, 4) == 12);
+
+    CompressedFenwickTree2D<> points({{-5, 2}, {4'000'000'000L, 3}});
+    points.add(-5, 2, 8);
+    points.set(4'000'000'000L, 3, 9);
+    assert(points.sum(-10, 0, 100, 4) == 8);
+}
+```
+
+### 多重集合の小さい方・大きい方から k 個の和を求める
+
+`erase(x)` は 1 個だけ削除します。要素数が k 未満なら `sum()` は全要素の和です。
+
+```cpp
+#include "data_structure/k_smallest_sum.hpp"
+#include <cassert>
+#include <initializer_list>
+
+int main() {
+    KSmallestSum small(2);
+    KLargestSum large(2);
+    for (long x : {4, 1, 1, 8}) {
+        small.insert(x);
+        large.insert(x);
+    }
+    assert(small.sum() == 2 && large.sum() == 12);
+    small.erase(1);
+    assert(small.sum() == 5);
+    small.set_k(1);
+    assert(small.sum() == 1);
+}
+```
+
+### 整数の多重集合で XOR を最小化する
+
+`BinaryTrie<B>` は B ビットの非負整数を扱います。既定は 63 ビットです。`min_xor(x)` と `max_xor(x)` は XOR を取った結果を返し、空なら `-1` です。
+
+```cpp
+#include "data_structure/binary_trie.hpp"
+#include <cassert>
+
+int main() {
+    BinaryTrie<30> trie;
+    trie.insert(3);
+    trie.insert(6);
+    trie.insert(6);
+    assert(trie.min_xor(7) == 1);
+    trie.xor_all(2);  // 現在の要素は 1, 4, 4
+    trie.erase(4);
+    assert(trie.count(4) == 1 && trie.kth_smallest(0) == 1);
+}
+```
+
+### 直線・線分を追加して指定した x で最小値を求める
+
+問い合わせる x を最初に登録します。未登録の座標や、直線・線分が 1 本も通らない座標への `query` は `{false, 0}` を返します。
+
+```cpp
+#include "data_structure/li_chao_tree.hpp"
+#include <cassert>
+
+int main() {
+    LiChaoTree lines({-1, 0, 2, 3});
+    lines.add_line(2, 1);            // y = 2x + 1
+    lines.add_segment(0, 3, -1, 4);  // [0, 3) だけ y = -x + 4
+    auto [ok, y] = lines.query(2);
+    assert(ok && y == 2);
+    assert(lines.query(3).second == 7);
 }
 ```
 

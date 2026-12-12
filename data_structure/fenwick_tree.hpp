@@ -1,10 +1,11 @@
 #pragma once
+#include <bit>
 #include <cassert>
 #include <iostream>
 #include <vector>
 
 // 一点加算と半開区間の総和。T{} は加法単位元で、途中の和も T に収まること。
-// サイズまたは配列からの構築・空間 O(n)、add, sum, get は O(log(n+1))。
+// サイズまたは配列からの構築・空間 O(n)、更新・区間和・境界探索は O(log(n+1))。
 // sum(r) は [0, r)、sum(l, r) は [l, r) の和。空区間の和は T{}。
 template <class T = long>
 struct FenwickTree {
@@ -43,6 +44,20 @@ struct FenwickTree {
     T get(int i) const {
         assert(0 <= i && i < size());
         return sum(i, i + 1);
+    }
+
+    void set(int i, T x) { add(i, x - get(i)); }
+
+    // 全要素が非負のとき、sum(i + 1) >= x となる最小の添字 i。存在しなければ -1。
+    int lower_bound(T x) const {
+        int i = 0;
+        for (int step = int(std::bit_floor(unsigned(size()))); step; step >>= 1) {
+            if (step <= size() - i && data_[i + step - 1] < x) {
+                i += step;
+                x -= data_[i - 1];
+            }
+        }
+        return i == size() ? -1 : i;
     }
 
     void dump() const {

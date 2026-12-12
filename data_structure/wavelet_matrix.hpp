@@ -5,12 +5,13 @@
 #include <cassert>
 #include <concepts>
 #include <cstdint>
+#include <iostream>
 #include <queue>
 #include <type_traits>
 #include <utility>
 #include <vector>
 
-namespace wm_detail {
+namespace internal::wavelet_matrix {
 
 template <typename T>
 struct DefaultSumTypeHelper {
@@ -84,9 +85,12 @@ struct SumStorage {
 template <>
 struct SumStorage<void> {};
 
-}  // namespace wm_detail
+}  // namespace internal::wavelet_matrix
 
-template <typename T, typename SumT = wm_detail::DefaultSumType<T>>
+// 座標圧縮した静的な列の順位・頻度・重み和を求める。区間は [l, r)、順位は 0 始まり。
+// 異なる値が σ 個のとき構築 O(n log(n+1))、空間 O(n log(σ+2))、順位・個数は O(log(σ+2))。
+// 重みの累積和と差は SumT に収まること。SumT = void なら重みを保持しない。
+template <typename T, typename SumT = internal::wavelet_matrix::DefaultSumType<T>>
     requires std::totally_ordered<T> && std::default_initializable<T>
 class WaveletMatrix {
    public:
@@ -142,6 +146,17 @@ class WaveletMatrix {
     }
 
     T operator[](int i) const { return access(i); }
+
+    void dump() const {
+#ifdef LOCAL
+        std::cerr << '[';
+        for (int i = 0; i < n_; ++i) {
+            if (i) std::cerr << ' ';
+            std::cerr << access(i);
+        }
+        std::cerr << "]\n";
+#endif
+    }
 
     // i 番目の重みを取得: O(1)
     SumT weight_at(int i) const
@@ -272,6 +287,7 @@ class WaveletMatrix {
         requires has_sum
     {
         assert(0 <= l && l <= r && r <= n_);
+        if (l == r) return SumT{};
         return sums_.pref_sum[bit_len_][r] - sums_.pref_sum[bit_len_][l];
     }
 
@@ -424,8 +440,8 @@ class WaveletMatrix {
             int id;
             bool operator<(const Node& o) const {
                 if (cnt != o.cnt) return cnt < o.cnt;
-                if (depth != o.depth) return depth > o.depth;  // -1 (葉) を優先
-                return id > o.id;                              // 小さい ID を優先
+                // 内部節点の id は取り得る最小 ID。同数なら小さい値の候補から展開する。
+                return id > o.id;
             }
         };
 
@@ -494,9 +510,9 @@ class WaveletMatrix {
     int sigma_ = 0;
     int bit_len_ = 0;
     std::vector<T> vals_;
-    std::vector<wm_detail::BitVector> bv_;
+    std::vector<internal::wavelet_matrix::BitVector> bv_;
     std::vector<int> mid_;
-    wm_detail::SumStorage<SumT> sums_;
+    internal::wavelet_matrix::SumStorage<SumT> sums_;
 
     void init_compression(const std::vector<T>& a, std::vector<int>& ids) {
         n_ = static_cast<int>(a.size());
@@ -516,7 +532,7 @@ class WaveletMatrix {
         for (int i = 0; i < n_; ++i) {
             ids[i] = static_cast<int>(std::ranges::lower_bound(vals_, a[i]) - vals_.begin());
         }
-        bv_.assign(bit_len_, wm_detail::BitVector(n_));
+        bv_.assign(bit_len_, internal::wavelet_matrix::BitVector(n_));
         mid_.assign(bit_len_, 0);
     }
 

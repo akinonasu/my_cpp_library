@@ -8,7 +8,6 @@
 #include <iostream>
 #include <iterator>
 #include <limits>
-#include <optional>
 #include <vector>
 
 // Lazy Segment Tree (0-indexed, [l, r))
@@ -17,37 +16,37 @@
 //   - (S, op, e) がモノイド、F が S 上の準同型写像の集合で id() が恒等写像であること
 //   - composition(f, g) は f(g(x))（f が後、g が先）を表すこと
 //   - max_right / min_left では g(e()) == true かつ g に単調性があること
+//   - 長さ n だけを指定したときは leaf() で初期化する。既定値は e()。空区間の積は e()。
+//   - RangeAddSum, RangeUpdateSum, RangeAffineSum の初期値は各要素 0、長さ 1。
 // 計算量:
 //   - 構築: 時間 O(N), 空間 O(N)
 //   - set, get, prod, apply, max_right, min_left: 時間 O(log N)
 //   - all_prod: 時間 O(1)
-template <class S, auto op, auto e, class F, auto mapping, auto composition, auto id>
+template <class S, auto op, auto e, class F, auto mapping, auto composition, auto id, auto leaf = e>
 struct LazySegTree {
     LazySegTree() : LazySegTree(0) {}
 
     explicit LazySegTree(int n) : n_(n) {
-        assert(0 <= n && n < (1 << 30));
-        size_ = static_cast<int>(std::bit_ceil(static_cast<unsigned>(n_)));
-        log_ = std::countr_zero(static_cast<unsigned>(size_));
-        d_.assign(2L * size_, e());
-        lz_.assign(size_, id());
+        init();
+        std::fill_n(d_.begin() + size_, n_, leaf());
+        build();
     }
 
-    explicit LazySegTree(const std::vector<S>& v) : LazySegTree(int(v.size())) {
-        for (int i = 0; i < n_; ++i)
-            d_[size_ + i] = v[i];
-        for (int i = size_ - 1; i >= 1; --i)
-            update(i);
+    explicit LazySegTree(const std::vector<S>& v) : n_(int(v.size())) {
+        init();
+        std::copy(v.begin(), v.end(), d_.begin() + size_);
+        build();
     }
 
     template <class U>
         requires(!std::same_as<U, S> && std::constructible_from<S, U>)
-    explicit LazySegTree(const std::vector<U>& v) : LazySegTree(int(v.size())) {
-        for (int i = 0; i < n_; ++i)
-            d_[size_ + i] = S(v[i]);
-        for (int i = size_ - 1; i >= 1; --i)
-            update(i);
+    explicit LazySegTree(const std::vector<U>& v) : n_(int(v.size())) {
+        init();
+        for (int i = 0; i < n_; ++i) d_[size_ + i] = S(v[i]);
+        build();
     }
+
+    int size() const { return n_; }
 
     void set(int p, S x) {
         assert(0 <= p && p < n_);
@@ -204,6 +203,18 @@ struct LazySegTree {
     std::vector<S> d_;
     std::vector<F> lz_;
 
+    void init() {
+        assert(0 <= n_ && n_ < (1 << 30));
+        size_ = static_cast<int>(std::bit_ceil(static_cast<unsigned>(n_)));
+        log_ = std::countr_zero(static_cast<unsigned>(size_));
+        d_.assign(2L * size_, e());
+        lz_.assign(size_, id());
+    }
+
+    void build() {
+        for (int i = size_ - 1; i >= 1; --i) update(i);
+    }
+
     void update(int k) { d_[k] = op(d_[2 * k], d_[2 * k + 1]); }
 
     void all_apply(int k, F f) {
@@ -224,6 +235,7 @@ struct SumNode {
     T sum = 0;
     T size = 0;
     SumNode() = default;
+    static SumNode zero_leaf() { return {0, 1}; }
     SumNode(T val) : sum(val), size(1) {}
     SumNode(T sum, T size) : sum(sum), size(size) {}
     operator T() const { return sum; }
@@ -274,37 +286,46 @@ struct AddSum {
     static constexpr T id() { return 0; }
 };
 
+// 組み込みの区間代入では空の作用と値 0 の代入を区別する。
+template <class T>
+struct Assignment {
+    T value{};
+    bool active = false;
+    constexpr Assignment() = default;
+    template <class U>
+    constexpr Assignment(const U& x) : value(x), active(true) {}
+};
+
 template <class T>
 struct UpdateMin {
-    static constexpr T inf = std::numeric_limits<T>::max() / 4;
-    using F = std::optional<T>;
+    static constexpr T inf = std::numeric_limits<T>::max();
+    using F = Assignment<T>;
     static constexpr T op(T a, T b) { return std::min(a, b); }
     static constexpr T e() { return inf; }
-    static constexpr T mapping(F f, T s) { return f.value_or(s); }
-    static constexpr F composition(F f, F g) { return f.has_value() ? f : g; }
-    static constexpr F id() { return std::nullopt; }
+    static constexpr T mapping(F f, T s) { return f.active ? f.value : s; }
+    static constexpr F composition(F f, F g) { return f.active ? f : g; }
+    static constexpr F id() { return {}; }
 };
 
 template <class T>
 struct UpdateMax {
-    static constexpr T inf = std::numeric_limits<T>::max() / 4;
-    using F = std::optional<T>;
+    using F = Assignment<T>;
     static constexpr T op(T a, T b) { return std::max(a, b); }
-    static constexpr T e() { return -inf; }
-    static constexpr T mapping(F f, T s) { return f.value_or(s); }
-    static constexpr F composition(F f, F g) { return f.has_value() ? f : g; }
-    static constexpr F id() { return std::nullopt; }
+    static constexpr T e() { return std::numeric_limits<T>::lowest(); }
+    static constexpr T mapping(F f, T s) { return f.active ? f.value : s; }
+    static constexpr F composition(F f, F g) { return f.active ? f : g; }
+    static constexpr F id() { return {}; }
 };
 
 template <class T>
 struct UpdateSum {
     using S = SumNode<T>;
-    using F = std::optional<T>;
+    using F = Assignment<T>;
     static constexpr S op(S a, S b) { return {a.sum + b.sum, a.size + b.size}; }
     static constexpr S e() { return {0, 0}; }
-    static constexpr S mapping(F f, S s) { return f.has_value() ? S{*f * s.size, s.size} : s; }
-    static constexpr F composition(F f, F g) { return f.has_value() ? f : g; }
-    static constexpr F id() { return std::nullopt; }
+    static constexpr S mapping(F f, S s) { return f.active ? S{f.value * s.size, s.size} : s; }
+    static constexpr F composition(F f, F g) { return f.active ? f : g; }
+    static constexpr F id() { return {}; }
 };
 
 template <class T>
@@ -320,7 +341,9 @@ struct AffineSum {
 
 }  // namespace internal::lazy_ops
 
-// 頻出 Lazy Segment Tree エイリアス (デフォルト型: long)
+// 頻出 Lazy Segment Tree エイリアス（既定は long）。途中の積と和は T に収まること。
+// RangeAddMin, RangeAddMax の要素の絶対値は更新後も numeric_limits<T>::max() / 4 未満とする。
+// RangeUpdate 系は apply(l, r, x) で区間代入、空の作用は {}。
 
 // 区間加算・区間最小値
 template <class T = long>
@@ -338,28 +361,28 @@ using RangeAddMax =
 template <class T = long>
 using RangeAddSum =
     LazySegTree<SumNode<T>, internal::lazy_ops::AddSum<T>::op, internal::lazy_ops::AddSum<T>::e, T, internal::lazy_ops::AddSum<T>::mapping,
-                internal::lazy_ops::AddSum<T>::composition, internal::lazy_ops::AddSum<T>::id>;
+                internal::lazy_ops::AddSum<T>::composition, internal::lazy_ops::AddSum<T>::id, SumNode<T>::zero_leaf>;
 
 // 区間変更・区間最小値
 template <class T = long>
-using RangeUpdateMin = LazySegTree<T, internal::lazy_ops::UpdateMin<T>::op, internal::lazy_ops::UpdateMin<T>::e, std::optional<T>,
+using RangeUpdateMin = LazySegTree<T, internal::lazy_ops::UpdateMin<T>::op, internal::lazy_ops::UpdateMin<T>::e, internal::lazy_ops::Assignment<T>,
                                    internal::lazy_ops::UpdateMin<T>::mapping, internal::lazy_ops::UpdateMin<T>::composition,
                                    internal::lazy_ops::UpdateMin<T>::id>;
 
 // 区間変更・区間最大値
 template <class T = long>
-using RangeUpdateMax = LazySegTree<T, internal::lazy_ops::UpdateMax<T>::op, internal::lazy_ops::UpdateMax<T>::e, std::optional<T>,
+using RangeUpdateMax = LazySegTree<T, internal::lazy_ops::UpdateMax<T>::op, internal::lazy_ops::UpdateMax<T>::e, internal::lazy_ops::Assignment<T>,
                                    internal::lazy_ops::UpdateMax<T>::mapping, internal::lazy_ops::UpdateMax<T>::composition,
                                    internal::lazy_ops::UpdateMax<T>::id>;
 
 // 区間変更・区間和
 template <class T = long>
-using RangeUpdateSum = LazySegTree<SumNode<T>, internal::lazy_ops::UpdateSum<T>::op, internal::lazy_ops::UpdateSum<T>::e, std::optional<T>,
+using RangeUpdateSum = LazySegTree<SumNode<T>, internal::lazy_ops::UpdateSum<T>::op, internal::lazy_ops::UpdateSum<T>::e, internal::lazy_ops::Assignment<T>,
                                    internal::lazy_ops::UpdateSum<T>::mapping, internal::lazy_ops::UpdateSum<T>::composition,
-                                   internal::lazy_ops::UpdateSum<T>::id>;
+                                   internal::lazy_ops::UpdateSum<T>::id, SumNode<T>::zero_leaf>;
 
 // 区間アフィン変換 (a * x + b)・区間和
 template <class T = long>
 using RangeAffineSum = LazySegTree<SumNode<T>, internal::lazy_ops::AffineSum<T>::op, internal::lazy_ops::AffineSum<T>::e, Affine<T>,
                                    internal::lazy_ops::AffineSum<T>::mapping, internal::lazy_ops::AffineSum<T>::composition,
-                                   internal::lazy_ops::AffineSum<T>::id>;
+                                   internal::lazy_ops::AffineSum<T>::id, SumNode<T>::zero_leaf>;

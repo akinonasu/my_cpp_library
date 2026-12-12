@@ -1,0 +1,118 @@
+#pragma once
+#include <cassert>
+#include <iostream>
+#include <vector>
+
+// 非負整数の多重集合。値・XOR マスクは B ビット以内、1 <= B <= 63。順位は 0 始まり。
+// 初期化・size・empty・xor_all は O(1)。挿入は償却 O(B)、削除・個数・順位・XOR 検索は O(B)。
+// 挿入回数 q に対し空間 O(1+qB)。削除しても節点は保持する。節点数・要素数は int に収まること。
+template <int B = 63>
+struct BinaryTrie {
+    static_assert(1 <= B && B <= 63);
+
+    int size() const { return nodes_[0].count; }
+    bool empty() const { return size() == 0; }
+
+    void insert(long x) {
+        assert(x >= 0 && (x >> B) == 0);
+        x ^= mask_;
+        int v = 0;
+        ++nodes_[v].count;
+        for (int i = B - 1; i >= 0; --i) {
+            int b = (x >> i) & 1;
+            if (nodes_[v].child[b] == -1) {
+                nodes_[v].child[b] = int(nodes_.size());
+                nodes_.emplace_back();
+            }
+            v = nodes_[v].child[b];
+            ++nodes_[v].count;
+        }
+    }
+
+    int count(long x) const {
+        if (x < 0 || (x >> B) != 0) return 0;
+        x ^= mask_;
+        int v = 0;
+        for (int i = B - 1; i >= 0; --i) {
+            v = nodes_[v].child[(x >> i) & 1];
+            if (v == -1) return 0;
+        }
+        return nodes_[v].count;
+    }
+
+    // 1 個だけ削除する。存在しなければ false。
+    bool erase(long x) {
+        if (count(x) == 0) return false;
+        x ^= mask_;
+        int v = 0;
+        --nodes_[v].count;
+        for (int i = B - 1; i >= 0; --i) {
+            v = nodes_[v].child[(x >> i) & 1];
+            --nodes_[v].count;
+        }
+        return true;
+    }
+
+    // 現在の全要素を x と XOR する。以後挿入する値には影響しない。
+    void xor_all(long x) {
+        assert(x >= 0 && (x >> B) == 0);
+        mask_ ^= x;
+    }
+
+    int count_less(long x) const {
+        if (x <= 0) return 0;
+        if ((x >> B) != 0) return size();
+        int v = 0, res = 0;
+        for (int i = B - 1; i >= 0 && v != -1; --i) {
+            int zero = (mask_ >> i) & 1, b = (x >> i) & 1;
+            if (b) res += subtree_size(nodes_[v].child[zero]);
+            v = nodes_[v].child[zero ^ b];
+        }
+        return res;
+    }
+
+    // 各要素と x の XOR のうち、小さい方から k 番目の値。範囲外なら -1。
+    long kth_smallest(int k, long x = 0) const {
+        assert(x >= 0 && (x >> B) == 0);
+        if (k < 0 || k >= size()) return -1;
+        x ^= mask_;
+        int v = 0;
+        long res = 0;
+        for (int i = B - 1; i >= 0; --i) {
+            int b = (x >> i) & 1;
+            int n = subtree_size(nodes_[v].child[b]);
+            if (k >= n) {
+                k -= n;
+                res |= 1L << i;
+                b ^= 1;
+            }
+            v = nodes_[v].child[b];
+        }
+        return res;
+    }
+
+    // XOR の最小値・最大値。空なら -1。
+    long min_xor(long x) const { return kth_smallest(0, x); }
+    long max_xor(long x) const { return kth_smallest(size() - 1, x); }
+
+    void dump() const {
+#ifdef LOCAL
+        std::cerr << '[';
+        for (int i = 0; i < size(); ++i) {
+            if (i) std::cerr << ' ';
+            std::cerr << kth_smallest(i);
+        }
+        std::cerr << "]\n";
+#endif
+    }
+
+private:
+    struct Node {
+        int child[2] = {-1, -1};
+        int count = 0;
+    };
+    std::vector<Node> nodes_{Node{}};
+    long mask_ = 0;
+
+    int subtree_size(int v) const { return v == -1 ? 0 : nodes_[v].count; }
+};

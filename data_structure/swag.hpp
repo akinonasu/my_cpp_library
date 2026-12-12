@@ -1,10 +1,13 @@
 #pragma once
 #include <cassert>
+#include <iostream>
 #include <limits>
 #include <utility>
 #include <vector>
 
-// Each half has a fold directed toward the logical sequence order.
+// 両端で追加・削除できる列の総積。op は結合的で e() は単位元。空の prod も e()。
+// 初期化 O(1)、追加・削除は償却 O(1)、参照・総積 O(1)、clear O(n)。空間は最大要素数に比例。
+// front, back, pop_front, pop_back は空でないときに使う。
 template <class S, auto op, auto e>
 class AggregateDeque {
     struct Entry {
@@ -21,10 +24,10 @@ class AggregateDeque {
             values.push_back(entry.value);
         left_.clear();
         right_.clear();
-        const auto split = need_left ? (values.size() + 1) / 2 : values.size() / 2;
-        for (auto i = split; i > 0; --i)
+        int n = int(values.size()), split = n / 2 + (need_left && n % 2);
+        for (int i = split; i > 0; --i)
             push_front(values[i - 1]);
-        for (auto i = split; i < values.size(); ++i)
+        for (int i = split; i < n; ++i)
             push_back(values[i]);
     }
 
@@ -74,6 +77,18 @@ class AggregateDeque {
         return right_.empty() ? left_.front().value : right_.back().value;
     }
     S prod() const { return op(left_.empty() ? e() : left_.back().aggregate, right_.empty() ? e() : right_.back().aggregate); }
+    S all_prod() const { return prod(); }
+    void dump() const {
+#ifdef LOCAL
+        std::cerr << '[';
+        int n = int(left_.size());
+        for (int i = 0; i < size(); ++i) {
+            if (i) std::cerr << ' ';
+            std::cerr << (i < n ? left_[n - i - 1].value : right_[i - n].value);
+        }
+        std::cerr << "]\n";
+#endif
+    }
     void clear() {
         std::vector<Entry>().swap(left_);
         std::vector<Entry>().swap(right_);
