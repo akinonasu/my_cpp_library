@@ -68,7 +68,189 @@ int main() {
 
 ## グラフと木
 
-頂点番号は `int`、重みと木の距離は `long` です。1 始まりの辺を入力する場合は [utility/input.hpp](utility/input.hpp) の `read_graph(n, m)` と `read_weighted_graph(n, m)` が以下の形式に変換します。
+頂点番号は `int`、辺の重みは `long` です。重みなしの隣接リストには行き先を、重み付きには `{行き先, 重み}` を入れます。無向辺は両方向に記録します。[utility/input.hpp](utility/input.hpp) の `read_graph(n, m)` と `read_weighted_graph(n, m)` は 1 始まりの入力をこの形式に変換します。有向グラフなら第 3 引数を `true` にします。
+
+| やりたいこと | ヘッダ | 主な関数・型 |
+|---|---|---|
+| 重みなし・重み 0/1 の最短路 | [bfs.hpp](graph/bfs.hpp) | `bfs`, `zero_one_bfs`, `bfs_path`, `zero_one_bfs_path` |
+| 非負重みの最短路 | [dijkstra.hpp](graph/dijkstra.hpp) | `dijkstra`, `Dijkstra` |
+| 負辺があるときの最短路・負閉路の影響範囲 | [bellman_ford.hpp](graph/bellman_ford.hpp) | `bellman_ford` |
+| 全点対最短路・辺の追加 | [warshall_floyd.hpp](graph/warshall_floyd.hpp) | `DynamicFloydWarshall` |
+| 無向グラフの連結成分 | [connected_components.hpp](graph/connected_components.hpp) | `connected_components`, `connected_component_ids` |
+| 橋・関節点・二重辺連結成分 | [lowlink.hpp](graph/lowlink.hpp) | `lowlink` |
+| 強連結成分と縮約グラフ | [scc.hpp](graph/scc.hpp) | `StronglyConnectedComponents` |
+| DAG の処理順・辞書順最小の処理順 | [topological_sort.hpp](graph/topological_sort.hpp) | `topological_sort` |
+| 閉路の復元 | [cycle_detection.hpp](graph/cycle_detection.hpp) | `CycleDetector` |
+| 最小全域木・最小全域森 | [minimum_spanning_tree.hpp](graph/minimum_spanning_tree.hpp) | `minimum_spanning_tree`, `minimum_spanning_forest` |
+| 最大流・最小カット | [max_flow.hpp](graph/max_flow.hpp) | `MaxFlow` |
+| 二部グラフの判定・彩色 | [bipartite_coloring.hpp](graph/bipartite_coloring.hpp) | `bipartite_coloring` |
+| 二部グラフの最大マッチング | [bipartite_matching.hpp](graph/bipartite_matching.hpp) | `bipartite_matching` |
+| 無向グラフの形状判定 | [graph_type.hpp](graph/graph_type.hpp) | `UndirectedGraphClassifier` |
+| 各頂点から出る辺が 1 本のグラフ | [functional_graph.hpp](graph/functional_graph.hpp) | `FunctionalGraph` |
+| 一般グラフの同型判定 | [graph_isomorphism.hpp](graph/graph_isomorphism.hpp) | `graph_isomorphism` |
+| 木・森の同型判定 | [tree_isomorphism.hpp](graph/tree_isomorphism.hpp) | `tree_isomorphism`, `forest_isomorphism` |
+| 親配列から祖先・LCA・経路を取得 | [parent_tree.hpp](graph/parent_tree.hpp) | `Tree` |
+| 木のパスを区間に分解 | [heavy_light_decomposition.hpp](graph/heavy_light_decomposition.hpp) | `HeavyLightDecomposition` |
+| 木の直径 | [tree_diameter.hpp](graph/tree_diameter.hpp) | `tree_diameter` |
+| 木 DP・全方位木 DP | [tree_dp.hpp](graph/tree_dp.hpp) | `tree_dp`, `rerooting` |
+
+### 最も近い始点からの距離と経路の復元
+
+`bfs`, `zero_one_bfs`, `dijkstra` には始点を 1 つでも複数でも渡せます。到達不能の距離は `-1`、経路は空です。整数の Dijkstra では型の最大値を既定の `inf` として予約するため、有限の最短距離はそれ未満にします。旧 `DIJKSTRA_INF` を参照していた箇所では `Dijkstra<>::default_inf()` を使います。
+
+```cpp
+#include "graph/bfs.hpp"
+#include "graph/dijkstra.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1}, {2}, {}, {2}};
+    assert((bfs(g, {0, 3}) == std::vector{0, 1, 1, 0}));
+    assert((bfs_path(g, 0, 2) == std::vector{0, 1, 2}));
+
+    std::vector<std::vector<std::pair<int, long>>> w{{{1, 0}, {2, 1}}, {{2, 0}}, {}};
+    assert(zero_one_bfs(w, 0)[2] == 0);
+    w[1][0].second = 5;
+    Dijkstra d(w);
+    d.build(0);
+    assert(d.get_dist(2) == 1);
+    assert((d.restore_path(2) == std::vector{0, 2}));
+}
+```
+
+### 負閉路の影響と到達不能を区別する
+
+```cpp
+#include "graph/bellman_ford.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<std::pair<int, long>>> g{
+        {{1, 2}, {3, -1}}, {{1, -1}, {2, 1}}, {}, {}, {}
+    };
+    auto a = bellman_ford(g, 0);
+    assert(a.negative[2]);                      // 1 の負閉路を経由できる
+    assert((a.get_dist(3) == std::pair{true, -1L}));  // 有限の距離が -1
+    assert(!a.reachable[4]);
+}
+```
+
+### 全点対最短路を辺の追加後に更新する
+
+```cpp
+#include "graph/warshall_floyd.hpp"
+#include <cassert>
+
+int main() {
+    DynamicFloydWarshall fw(3);
+    fw.add_edge(0, 1, 4);        // 既定は無向辺
+    fw.build();
+    fw.update(1, 2, -1, true);   // 有向辺 1 → 2 を追加
+    assert(!fw.has_negative_cycle());
+    assert((fw[0, 2] == 3));
+    assert(!fw.is_reachable(2, 0));
+}
+```
+
+### 橋と関節点を求める
+
+```cpp
+#include "graph/connected_components.hpp"
+#include "graph/lowlink.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1, 1}, {0, 0, 2}, {1}, {}};
+    assert(connected_components(g).size() == 2);
+    auto a = lowlink(g);
+    assert(a.bridges.size() == 1);  // 1 と 2 の間だけが橋
+    assert(a.articulation_points == std::vector{1});
+    assert(a.component[0] == a.component[1] && a.component[1] != a.component[2]);
+}
+```
+
+### 閉路を強連結成分にまとめて処理順を求める
+
+```cpp
+#include "graph/scc.hpp"
+#include "graph/topological_sort.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1}, {0, 2}, {}};
+    assert(!topological_sort(g).first);
+    StronglyConnectedComponents s(g);
+    assert(s[0] == s[1] && s[1] < s[2]);  // 成分 ID 自体がトポロジカル順
+    auto [ok, order] = topological_sort(s.build_dag(), true);  // 辞書順最小
+    assert(ok && (order == std::vector{0, 1}));
+    s.add_edge(2, 0);
+    assert(s.size() == 1);  // 辺の追加後は自動で再計算
+}
+```
+
+### 最小全域木のコストと採用した辺を求める
+
+```cpp
+#include "graph/minimum_spanning_tree.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<std::pair<int, long>>> g{
+        {{1, 4}, {2, 2}}, {{0, 4}, {2, -1}}, {{0, 2}, {1, -1}}
+    };
+    auto [ok, cost] = minimum_spanning_tree(g);
+    assert(ok && cost == 1);
+    g.emplace_back();  // 孤立点を追加
+    assert(!minimum_spanning_tree(g).first);
+    auto forest = minimum_spanning_forest(g);
+    assert(forest.components == 2 && forest.cost == 1 && forest.edges.size() == 2);
+}
+```
+
+### 最大流を求めて最小カットを復元する
+
+`flow(s, t, limit)` はその呼び出しで追加した流量を返します。最大流まで流した後、`min_cut(s)` が真の頂点が最小カットの始点側です。
+
+```cpp
+#include "graph/max_flow.hpp"
+#include <cassert>
+
+int main() {
+    MaxFlow f(3);
+    int id = f.add_edge(0, 1, 5);
+    f.add_edge(1, 2, 4);
+    f.add_edge(0, 2, 7);
+    long first = f.flow(0, 2, 3);
+    long rest = f.flow(0, 2);
+    assert(first + rest == 11 && f.get_edge(id).flow == 4);
+    auto side = f.min_cut(0);
+    assert(side[0] && side[1] && !side[2]);
+}
+```
+
+### 二部グラフから重複のない組を最大限選ぶ
+
+左側・右側の頂点はそれぞれ 0 から番号を付けます。左側から右側への隣接リストと右側の頂点数を渡すと、`{左, 右}` の組が左の昇順で返ります。
+
+```cpp
+#include "graph/bipartite_matching.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{0, 1}, {0}, {1, 2}};
+    auto pairs = bipartite_matching(g, 3);
+    assert(pairs.size() == 3 && pairs[0].second == 1);
+}
+```
 
 ### グラフの同型判定と頂点の対応
 

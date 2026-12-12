@@ -1,122 +1,96 @@
 #pragma once
 #include <algorithm>
-#include <type_traits>
+#include <cassert>
 #include <iostream>
 #include <limits>
+#include <utility>
 #include <vector>
 
-/**
- * @brief 動的更新対応 ワーシャルフロイド (Floyd-Warshall)
- * @tparam T コストの型 (デフォルト: long)
- */
-template <typename T = long>
-    requires std::is_arithmetic_v<T>
-class DynamicFloydWarshall {
-   public:
+// ワーシャルフロイド法。辺の重みと有限の最短距離の絶対値は INF 未満とする。
+// 初期化 O(n^2)、add_edge は O(1)。辺を追加してから build() を O(n^3) で 1 回行う。
+// 以降の辺追加・重み減少には update を使う。時間 O(n^2)。保持空間 O(n^2)。
+// 距離・到達判定 O(1)、負閉路判定 O(n)、経路復元は経路長に比例。
+// 負閉路がある場合は has_negative_cycle() のみ有効。空グラフも可。
+template <class T = long>
+struct DynamicFloydWarshall {
     static constexpr T INF = std::numeric_limits<T>::max() / 3;
 
-   private:
-    int n;
-    std::vector<std::vector<T>> d;
-    std::vector<std::vector<int>> nxt;
-
-    // 有向辺 (u -> v) の更新を O(V^2) で行う内部関数
-    bool update_directed(int u, int v, T cost) {
-        // 既存の距離より短くならなければ改善の見込みなし
-        if (cost >= d[u][v]) return false;
-
-        d[u][v] = cost;
-        nxt[u][v] = v;
-
-        // 全てのペア (i, j) に対し、i -> u -> v -> j のパスで短縮できるか検証
+    explicit DynamicFloydWarshall(int n) : n_(n), d_(n, std::vector<T>(n, INF)), next_(n, std::vector<int>(n, -1)) {
+        assert(n >= 0);
         for (int i = 0; i < n; ++i) {
-            if (d[i][u] >= INF) continue;
-            for (int j = 0; j < n; ++j) {
-                if (d[v][j] >= INF) continue;
-
-                T new_dist = d[i][u] + cost + d[v][j];
-                if (new_dist < d[i][j]) {
-                    d[i][j] = new_dist;
-                    nxt[i][j] = (i == u ? v : nxt[i][u]);
-                }
-            }
-        }
-        return true;
-    }
-
-   public:
-    explicit DynamicFloydWarshall(int n) : n(n), d(n, std::vector<T>(n, INF)), nxt(n, std::vector<int>(n, -1)) {
-        for (int i = 0; i < n; ++i) {
-            d[i][i] = 0;
-            nxt[i][i] = i;
+            d_[i][i] = 0;
+            next_[i][i] = i;
         }
     }
 
-    /**
-     * @brief 初期グラフへの辺の追加 (build() の前に呼ぶ)
-     */
+    // {行き先, 重み} の隣接リスト。無向辺は両方向に記録する。構築 O(n^2+m)。別途 build が必要。
+    explicit DynamicFloydWarshall(const std::vector<std::vector<std::pair<int, T>>>& g)
+        : DynamicFloydWarshall(int(g.size())) {
+        for (int v = 0; v < n_; ++v)
+            for (auto [u, cost] : g[v]) add_edge(v, u, cost, true);
+    }
+
+    // 既定は無向辺。directed が真なら from から to への有向辺。
     void add_edge(int from, int to, T cost, bool directed = false) {
-        if (cost < d[from][to]) {
-            d[from][to] = cost;
-            nxt[from][to] = to;
-        }
-        if (!directed) {
-            if (cost < d[to][from]) {
-                d[to][from] = cost;
-                nxt[to][from] = from;
-            }
-        }
+        assert(valid_edge(from, to, cost));
+        relax(from, to, cost, to);
+        if (!directed) relax(to, from, cost, from);
     }
 
-    /**
-     * @brief 全点対間最短経路の初期構築 O(V^3)
-     */
     void build() {
-        for (int k = 0; k < n; ++k) {
-            for (int i = 0; i < n; ++i) {
-                if (d[i][k] >= INF) continue;
-                for (int j = 0; j < n; ++j) {
-                    if (d[k][j] >= INF) continue;
-                    if (d[i][k] + d[k][j] < d[i][j]) {
-                        d[i][j] = d[i][k] + d[k][j];
-                        nxt[i][j] = nxt[i][k];
-                    }
+        for (int k = 0; k < n_; ++k) {
+            for (int i = 0; i < n_; ++i) {
+                if (d_[i][k] == INF) continue;
+                for (int j = 0; j < n_; ++j) {
+                    if (d_[k][j] == INF) continue;
+                    relax(i, j, d_[i][k] + d_[k][j], next_[i][k]);
                 }
             }
         }
     }
 
-    /**
-     * @brief 辺の追加 / コスト短縮による動的更新 O(V^2)
-     * @return 最短距離の更新が発生したかどうか
-     */
+    // 既定は無向辺。いずれかの距離が短くなったかを返す。
     bool update(int from, int to, T cost, bool directed = false) {
-        if (directed) {
-            return update_directed(from, to, cost);
-        } else {
-            bool r1 = update_directed(from, to, cost);
-            bool r2 = update_directed(to, from, cost);
-            return r1 || r2;
-        }
+        assert(valid_edge(from, to, cost));
+        bool changed = update_directed(from, to, cost);
+        if (!directed) changed |= update_directed(to, from, cost);
+        return changed;
     }
 
-    /**
-     * @brief C++23 多次元添字演算子: fw[u, v] で距離取得 O(1)
-     */
-    [[nodiscard]] constexpr T operator[](int from, int to) const noexcept { return d[from][to]; }
+    // 到達不能なら INF。fw[from, to] でも取得できる。
+    T dist(int from, int to) const {
+        assert(0 <= from && from < n_ && 0 <= to && to < n_);
+        return d_[from][to];
+    }
 
-    [[nodiscard]] constexpr T dist(int from, int to) const noexcept { return d[from][to]; }
+    T operator[](int from, int to) const { return dist(from, to); }
 
-    /**
-     * @brief 到達可能か判定
-     */
-    [[nodiscard]] bool is_reachable(int from, int to) const noexcept { return d[from][to] < INF; }
+    bool is_reachable(int from, int to) const { return dist(from, to) != INF; }
+
+    bool has_negative_cycle() const {
+        for (int i = 0; i < n_; ++i) {
+            if (d_[i][i] < 0) return true;
+        }
+        return false;
+    }
+
+    // 到達不能なら空。同じ頂点ならその頂点のみ。
+    std::vector<int> get_path(int from, int to) const {
+        if (!is_reachable(from, to)) return {};
+        std::vector<int> path{from};
+        while (from != to) {
+            from = next_[from][to];
+            if (from == -1 || int(path.size()) == n_) return {};
+            path.push_back(from);
+        }
+        return path;
+    }
 
     void dump() const {
 #ifdef LOCAL
-        for (const auto& row : d) {
+        for (const auto& row : d_) {
             std::cerr << '[';
-            for (int j = 0; j < n; ++j) {
+            for (int j = 0; j < n_; ++j) {
                 if (j) std::cerr << ' ';
                 if (row[j] == INF) std::cerr << "INF";
                 else std::cerr << row[j];
@@ -126,33 +100,33 @@ class DynamicFloydWarshall {
 #endif
     }
 
-    /**
-     * @brief 負閉路が存在するか判定
-     */
-    [[nodiscard]] bool has_negative_cycle() const noexcept {
-        for (int i = 0; i < n; ++i) {
-            if (d[i][i] < 0) return true;
-        }
-        return false;
+private:
+    int n_;
+    std::vector<std::vector<T>> d_;
+    std::vector<std::vector<int>> next_;
+
+    bool valid_edge(int u, int v, T cost) const {
+        return 0 <= u && u < n_ && 0 <= v && v < n_
+            && cost < INF && (!std::numeric_limits<T>::is_signed || cost > -INF);
     }
 
-    /**
-     * @brief 最短経路の頂点列を取得 (到達不能時は空配列)
-     */
-    [[nodiscard]] std::vector<int> get_path(int from, int to) const {
-        if (!is_reachable(from, to)) return {};
-        std::vector<int> path;
-        int curr = from;
-        path.push_back(curr);
-        while (curr != to) {
-            curr = nxt[curr][to];
-            if (curr == -1) return {};
-            path.push_back(curr);
-            if (static_cast<int>(path.size()) > n) {
-                // 負閉路による無限ループの検出
-                return {};
+    void relax(int u, int v, T cost, int first) {
+        if (cost >= d_[u][v]) return;
+        // 負閉路で値が減り続けても、次の緩和で最大 3 項を安全に足せるようにする。
+        if constexpr (std::numeric_limits<T>::is_signed) cost = std::max(cost, T(-INF));
+        d_[u][v] = cost;
+        next_[u][v] = first;
+    }
+
+    bool update_directed(int u, int v, T cost) {
+        if (cost >= d_[u][v]) return false;
+        for (int i = 0; i < n_; ++i) {
+            if (d_[i][u] == INF) continue;
+            for (int j = 0; j < n_; ++j) {
+                if (d_[v][j] == INF) continue;
+                relax(i, j, d_[i][u] + cost + d_[v][j], i == u ? v : next_[i][u]);
             }
         }
-        return path;
+        return true;
     }
 };

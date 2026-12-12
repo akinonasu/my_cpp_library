@@ -2,123 +2,126 @@
 #include <algorithm>
 #include <cassert>
 #include <iostream>
-#include <ranges>
 #include <vector>
 
-class StronglyConnectedComponents {
-   private:
-    int n_;
-    std::vector<std::vector<int>> g_;      // 順方向
-    std::vector<std::vector<int>> rev_g_;  // 逆方向
+// 有向グラフの強連結成分分解。成分 ID は 0 始まりのトポロジカル順。空グラフも可。
+// 初期化・空間 O(n+m)、辺追加は償却 O(1)。追加後の最初の問い合わせで O(n+m) で再構築する。
+// 以後 scc, ids, size, operator[] は O(1)。build_dag は重複除去を含め O(n+m log(m+2))。
+// scc, ids の戻り値は次の再構築まで有効。
+struct StronglyConnectedComponents {
+    explicit StronglyConnectedComponents(int n) : g_(n), rev_(n) { assert(n >= 0); }
 
-    std::vector<int> comp_id_;              // 各頂点が属する成分ID (0-indexed, トポロジカル順)
-    std::vector<std::vector<int>> groups_;  // 成分ごとの頂点リスト
-    bool is_built_ = false;
-
-    void dfs(int v, std::vector<bool>& visited, std::vector<int>& order) {
-        visited[v] = true;
-        for (int to : g_[v]) {
-            if (!visited[to]) dfs(to, visited, order);
-        }
-        order.push_back(v);
+    explicit StronglyConnectedComponents(const std::vector<std::vector<int>>& g)
+        : StronglyConnectedComponents(int(g.size())) {
+        for (int v = 0; v < int(g.size()); ++v)
+            for (int u : g[v]) add_edge(v, u);
     }
 
-    void rdfs(int v, int cur_id, std::vector<int>& group) {
-        comp_id_[v] = cur_id;
-        group.push_back(v);
-        for (int to : rev_g_[v]) {
-            if (comp_id_[to] == -1) rdfs(to, cur_id, group);
-        }
-    }
-
-    void build() {
-        if (is_built_) return;
-        is_built_ = true;
-
-        std::vector<bool> visited(n_, false);
-        std::vector<int> order;
-        order.reserve(n_);
-
-        for (int i = 0; i < n_; ++i) {
-            if (!visited[i]) dfs(i, visited, order);
-        }
-
-        comp_id_.assign(n_, -1);
-        int cur_id = 0;
-
-        // 帰りがけ順の逆から探索することで、トポロジカル順に成分が構築される
-        for (int v : order | std::views::reverse) {
-            if (comp_id_[v] == -1) {
-                groups_.emplace_back();
-                rdfs(v, cur_id, groups_.back());
-                cur_id++;
-            }
-        }
-    }
-
-   public:
-    explicit StronglyConnectedComponents(int n) : n_(n), g_(n), rev_g_(n) {}
-
-    // 有向辺 (from -> to) を追加
     void add_edge(int from, int to) {
-        assert(0 <= from && from < n_);
-        assert(0 <= to && to < n_);
+        assert(0 <= from && from < int(g_.size()));
+        assert(0 <= to && to < int(g_.size()));
         g_[from].push_back(to);
-        rev_g_[to].push_back(from);
-        is_built_ = false;  // 辺が追加されたらキャッシュを無効化
+        rev_[to].push_back(from);
+        built_ = false;
     }
 
-    // 強連結成分に分解した頂点群のリストを返す (トポロジカル順)
-    // 戻り値: std::vector<std::vector<int>>
-    const std::vector<std::vector<int>>& scc() {
+    const std::vector<std::vector<int>>& scc() const {
         build();
         return groups_;
     }
 
-    // 各頂点がどの強連結成分に属するか（ID）を返す
-    // 戻り値: 各頂点の成分ID (0 <= id < 成分数)
-    const std::vector<int>& ids() {
+    const std::vector<int>& ids() const {
         build();
-        return comp_id_;
+        return id_;
     }
 
-    // 縮約後のDAG（有向非巡回グラフ）を構築して返す
-    // 重複した辺は自動的に除去されます
-    std::vector<std::vector<int>> build_dag() {
-        build();
-        int num_groups = static_cast<int>(groups_.size());
-        std::vector<std::vector<int>> dag(num_groups);
+    int size() const { return int(scc().size()); }
 
-        for (int from = 0; from < n_; ++from) {
-            for (int to : g_[from]) {
-                int u = comp_id_[from];
-                int v = comp_id_[to];
-                if (u != v) {
-                    dag[u].push_back(v);
-                }
+    int operator[](int v) const {
+        assert(0 <= v && v < int(g_.size()));
+        return ids()[v];
+    }
+
+    // 各成分を 1 頂点に縮約し、行き先を昇順に並べる。
+    std::vector<std::vector<int>> build_dag() const {
+        std::vector<std::vector<int>> dag(size());
+        for (int v = 0; v < int(g_.size()); ++v) {
+            for (int u : g_[v]) {
+                if (id_[v] != id_[u]) dag[id_[v]].push_back(id_[u]);
             }
         }
-
-        // 多重辺の削除 (C++20/23 ranges)
         for (auto& adj : dag) {
-            std::ranges::sort(adj);
-            auto ret = std::ranges::unique(adj);
-            adj.erase(ret.begin(), ret.end());
+            std::sort(adj.begin(), adj.end());
+            adj.erase(std::unique(adj.begin(), adj.end()), adj.end());
         }
-
         return dag;
     }
 
-    // 成分の総数を返す
-    int size() {
-        build();
-        return static_cast<int>(groups_.size());
+    void dump() const {
+#ifdef LOCAL
+        for (const auto& group : scc()) {
+            std::cerr << '[';
+            for (int i = 0; i < int(group.size()); ++i) {
+                if (i) std::cerr << ' ';
+                std::cerr << group[i];
+            }
+            std::cerr << "]\n";
+        }
+#endif
     }
 
-    // 特定の頂点が属する成分IDを返す
-    int operator[](int v) {
-        build();
-        assert(0 <= v && v < n_);
-        return comp_id_[v];
+private:
+    std::vector<std::vector<int>> g_, rev_;
+    mutable std::vector<int> id_;
+    mutable std::vector<std::vector<int>> groups_;
+    mutable bool built_ = false;
+
+    void build() const {
+        if (built_) return;
+        int n = int(g_.size());
+        groups_.clear();
+        id_.assign(n, -1);
+
+        // 非再帰 DFS の帰りがけ順を記録する。
+        std::vector<int> next(n), stack, order;
+        std::vector<char> seen(n);
+        for (int s = 0; s < n; ++s) {
+            if (seen[s]) continue;
+            stack.push_back(s);
+            seen[s] = true;
+            while (!stack.empty()) {
+                int v = stack.back();
+                if (next[v] == int(g_[v].size())) {
+                    order.push_back(v);
+                    stack.pop_back();
+                    continue;
+                }
+                int u = g_[v][next[v]++];
+                if (seen[u]) continue;
+                seen[u] = true;
+                stack.push_back(u);
+            }
+        }
+
+        // 逆グラフを帰りがけ順の後ろから探索する。
+        for (int i = n - 1; i >= 0; --i) {
+            int s = order[i];
+            if (id_[s] != -1) continue;
+            int id = int(groups_.size());
+            auto& group = groups_.emplace_back();
+            id_[s] = id;
+            stack.push_back(s);
+            while (!stack.empty()) {
+                int v = stack.back();
+                stack.pop_back();
+                group.push_back(v);
+                for (int u : rev_[v]) {
+                    if (id_[u] != -1) continue;
+                    id_[u] = id;
+                    stack.push_back(u);
+                }
+            }
+        }
+        built_ = true;
     }
 };

@@ -2,22 +2,25 @@
 
 #include <algorithm>
 #include <cassert>
-#include <cstddef>
-#include <cstdint>
 #include <functional>
+#include <initializer_list>
+#include <iostream>
 #include <limits>
 #include <queue>
 #include <type_traits>
 #include <utility>
 #include <vector>
 
-#include "components/RadixHeap.hpp"
+#if __has_include("../components/RadixHeap.hpp")
+#include "../components/RadixHeap.hpp"
+#endif
 
-inline constexpr std::int64_t DIJKSTRA_INF = 1'000'000'000'000'000'000;  // 1e18
-
-template <class T = std::int64_t>
-class Dijkstra {
-   public:
+// 非負重みの単一・複数始点最短路。有限の最短距離は inf 未満とする。辺追加後に build を呼ぶ。
+// 初期化 O(n+m)、辺追加は償却 O(1)。始点数 k として二分ヒープの build は O(k+(n+m) log(n+m+2))。
+// 整数で RadixHeap が使える場合はキーのビット数を B として O(k+(n+m)B)。空間 O(n+m)。
+// 距離・到達判定 O(1)、全距離取得 O(n)、経路復元は経路長に比例。到達不能なら復元結果は空。
+template <class T = long>
+struct Dijkstra {
     struct Edge {
         int to;
         T cost;
@@ -35,13 +38,21 @@ class Dijkstra {
         if constexpr (std::is_floating_point_v<T>) {
             return std::numeric_limits<T>::infinity();
         } else {
-            return static_cast<T>(std::min<std::int64_t>(DIJKSTRA_INF, std::numeric_limits<T>::max()));
+            return std::numeric_limits<T>::max();
         }
     }
 
     explicit Dijkstra(int n, T inf = default_inf()) : n(n), inf(inf), g(n), dist(n, inf), prev_vertex(n, -1), prev_edge(n, -1) {
         assert(n >= 0);
         assert(inf > 0);
+    }
+
+    explicit Dijkstra(const std::vector<std::vector<std::pair<int, T>>>& graph, T inf = default_inf())
+        : Dijkstra(int(graph.size()), inf) {
+        for (int u = 0; u < n; ++u) {
+            g[u].reserve(graph[u].size());
+            for (auto [v, cost] : graph[u]) add_edge(u, v, cost);
+        }
     }
 
     // 有向辺の追加 (id: 辺番号を持たせたい場合に指定)
@@ -52,7 +63,7 @@ class Dijkstra {
         g[from].push_back(Edge{to, cost, id});
     }
 
-    void add_directed_edge(int from, int to, T cost, int id = -1) { add_edge(from, to, cost, id); };
+    void add_directed_edge(int from, int to, T cost, int id = -1) { add_edge(from, to, cost, id); }
 
     // 無向辺の追加
     void add_undirected_edge(int u, int v, T cost, int id = -1) {
@@ -62,6 +73,7 @@ class Dijkstra {
 
     // 単一始点ダイクストラの実行
     void build(int st) { build(std::vector<int>{st}); }
+    void build(std::initializer_list<int> starts) { build(std::vector<int>(starts)); }
 
     // 複数始点ダイクストラの実行
     void build(const std::vector<int>& starts) {
@@ -70,26 +82,24 @@ class Dijkstra {
         prev_edge.assign(n, -1);
 
         using State = std::pair<T, int>;
+        using Heap = std::priority_queue<State, std::vector<State>, std::greater<State>>;
+#if __has_include("../components/RadixHeap.hpp")
         constexpr bool radix = std::is_integral_v<T> && sizeof(T) <= 8;
-        std::conditional_t<radix, RadixHeap<T>, std::priority_queue<State, std::vector<State>, std::greater<State>>> pq;
+        std::conditional_t<radix, RadixHeap<T>, Heap> pq;
+#else
+        Heap pq;
+#endif
 
         for (int st : starts) {
             assert(0 <= st && st < n);
+            if (dist[st] == 0) continue;
             dist[st] = 0;
             pq.push({0, st});
         }
 
         while (!pq.empty()) {
-            const auto [cost, v] = [&] {
-                if constexpr (radix) {
-                    return pq.pop_value();
-                } else {
-                    State s = pq.top();
-                    pq.pop();
-                    return s;
-                }
-            }();
-
+            auto [cost, v] = pq.top();
+            pq.pop();
             if (dist[v] < cost) continue;
 
             for (const auto& [to, c, id] : g[v]) {
@@ -140,32 +150,51 @@ class Dijkstra {
         for (int v = goal; v != -1; v = prev_vertex[v]) {
             path.push_back(v);
         }
-        std::ranges::reverse(path);
+        std::reverse(path.begin(), path.end());
         return path;
     }
 
-    // 辺IDの経路復元 (使用した辺のID列)
+    // 辺 ID の復元。ID を指定しなかった辺は -1。
     std::vector<int> restore_edge_path(int goal) const {
         assert(0 <= goal && goal < n);
         if (!reachable(goal)) return {};
         std::vector<int> path;
-        for (int v = goal; prev_edge[v] != -1; v = prev_vertex[v]) {
+        for (int v = goal; prev_vertex[v] != -1; v = prev_vertex[v]) {
             path.push_back(prev_edge[v]);
         }
-        std::ranges::reverse(path);
+        std::reverse(path.begin(), path.end());
         return path;
+    }
+
+    void dump() const {
+#ifdef LOCAL
+        std::cerr << '[';
+        for (int v = 0; v < n; ++v) {
+            if (v) std::cerr << ' ';
+            if (reachable(v)) std::cerr << dist[v];
+            else std::cerr << "INF";
+        }
+        std::cerr << "]\n";
+#endif
     }
 };
 
-// 従来の関数インターフェース（後方互換用）
+// 非負重みの最短距離。到達不能は -1。計算量は Dijkstra の構築と build の合計。
+template <class T>
+std::vector<T> dijkstra(const std::vector<std::vector<std::pair<int, T>>>& g, const std::vector<int>& starts,
+                        T inf = Dijkstra<T>::default_inf()) {
+    Dijkstra<T> dij(g, inf);
+    dij.build(starts);
+    return dij.get_distances(-1);
+}
+
 template <class T>
 std::vector<T> dijkstra(const std::vector<std::vector<std::pair<int, T>>>& g, int st, T inf = Dijkstra<T>::default_inf()) {
-    Dijkstra<T> dij(static_cast<int>(g.size()), inf);
-    for (int u = 0; u < static_cast<int>(g.size()); ++u) {
-        for (const auto& [v, c] : g[u]) {
-            dij.add_edge(u, v, c);
-        }
-    }
-    dij.build(st);
-    return dij.get_distances(-1);
+    return dijkstra(g, std::vector<int>{st}, inf);
+}
+
+template <class T>
+std::vector<T> dijkstra(const std::vector<std::vector<std::pair<int, T>>>& g, std::initializer_list<int> starts,
+                        T inf = Dijkstra<T>::default_inf()) {
+    return dijkstra(g, std::vector<int>(starts), inf);
 }
