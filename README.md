@@ -363,27 +363,306 @@ int main() {
 }
 ```
 
-### 組合せを 998244353 で割った余り
+## 数学
+
+| やりたいこと | ヘッダ | 主な関数・型 |
+|---|---|---|
+| 固定法・実行時に決める法での計算 | [modint.hpp](math/modint.hpp) | `mint`, `mint1000000007`, `dmint` |
+| 998244353 での Montgomery 乗算 | [modint_fast.hpp](math/modint_fast.hpp) | `fps_mint` |
+| 組合せ・多項係数・カタラン数 | [combination.hpp](math/combination.hpp) | `Combination`, `PascalCombination` |
+| 拡張 GCD・逆元・合同式 | [ext_gcd.hpp](math/ext_gcd.hpp) | `ext_gcd`, `mod_inv`, `linear_congruence`, `crt` |
+| 一次式を割って切り捨てた値の和 | [floor_sum.hpp](math/floor_sum.hpp) | `floor_sum` |
+| 整数除算の商が一定の区間 | [quotient_ranges.hpp](math/quotient_ranges.hpp) | `for_each_quotient` |
+| 素数判定・素因数分解・約数・数論関数 | [prime.hpp](math/prime.hpp) | `PrimeSieve`, `prime::factorize`, `prime::divisor_sum` |
+| 半開区間の素数列挙・個数 | [fast_prime_sieve.hpp](math/fast_prime_sieve.hpp) | `segmented_sieve`, `count_primes` |
+| 大きな n 以下の素数の個数 | [fast_prime_count.hpp](math/fast_prime_count.hpp) | `prime_pi` |
+| 整数の k 乗根・累乗数判定 | [kth_root_integer.hpp](math/kth_root_integer.hpp), [perfect_power.hpp](math/perfect_power.hpp) | `kth_root_integer`, `is_perfect_power` |
+| 等差数列・等比数列の列挙 | [enumerate_sequence.hpp](math/enumerate_sequence.hpp) | `seq::ap_range`, `seq::gp_take` |
+| 行列累乗・行列式・階数・連立方程式 | [matrix.hpp](math/matrix.hpp) | `Matrix<T>` |
+| 線形漸化式の第 n 項・係数復元 | [linear_recurrence.hpp](math/linear_recurrence.hpp) | `linear_recurrence`, `berlekamp_massey` |
+| 多項式の積・数論変換 | [convolution.hpp](math/convolution.hpp) | `convolution`, `ntt` |
+| OR・AND・XOR 畳み込み、集合のゼータ変換 | [bitwise_convolution.hpp](math/bitwise_convolution.hpp) | `or_convolution`, `and_convolution`, `xor_convolution` |
+| XOR 基底・部分集合 XOR の最大化 | [xor_basis.hpp](math/xor_basis.hpp) | `XorBasis64` |
+
+### 法と組合せの選び方
+
+`mint` の法は 998244353 です。高速版だけを読み込んで `mint` と書いていたコードでは、型名を `fps_mint` に変更してください。両ヘッダを同時に使えます。動的な法は値や階乗表を作る前に設定し、使用中は変更しません。
+
+素数法 p で n < p なら `C`、min(k, n-k) が小さく p 未満なら `C_large`、p 自体が小さいときは `C_lucas` が使えます。`C_lucas` の階乗表は最大 p 要素です。小さい n で法が合成数なら `PascalCombination` を使えます。
 
 ```cpp
 #include "math/combination.hpp"
+#include "math/modint_fast.hpp"
 #include <cassert>
 
 int main() {
-    Combination<mint998244353> comb;
-    assert(comb.C(5, 2).val() == 10);
+    Combination<mint> comb;
+    assert(comb.C(5, 2) == 10);
+    assert(comb.multinomial({2, 1, 2}) == 30);
+    assert(comb.C_large(1'000'000'000'000L, 1) == mint(1'000'000'000'000L));
+    Combination<StaticModInt<7>> small;
+    assert(small.C_lucas(10, 8) == 3);
+    dmint::set_mod(12);
+    PascalCombination<dmint> table(10);
+    assert(table.C(10, 2) == 9);
+    assert(fps_mint(2).inv().val() == mint(2).inv().val());
 }
 ```
 
-### 各位置から先頭と何文字一致するか（Z アルゴリズム）
+### 合同式を解く
+
+解は最小非負解と周期の組です。法が互いに素でなくても使えます。解なしは `{-1, 0}`、空の連立合同式は `{0, 1}` です。法の最小公倍数が `long` に収まることが条件です。
 
 ```cpp
-#include "string/z_algorithm.hpp"
+#include "math/ext_gcd.hpp"
 #include <cassert>
-#include <string>
 
 int main() {
-    auto z = z_algorithm(std::string("ababa"));
+    assert(mod_inv(3, 11) == 4 && mod_inv(6, 9) == -1);
+    auto [x, period] = linear_congruence(6, 8, 14);  // 6x ≡ 8 (mod 14)
+    assert(x == 6 && period == 7);
+    auto [r, m] = crt({2, 4}, {6, 8});  // x ≡ 2 (mod 6), x ≡ 4 (mod 8)
+    assert(r == 20 && m == 24);
+    assert(crt({0, 1}, {2, 4}).first == -1);
+}
+```
+
+### 切り捨ての和と商が一定の区間
+
+```cpp
+#include "math/floor_sum.hpp"
+#include "math/quotient_ranges.hpp"
+#include <cassert>
+
+int main() {
+    // i = 0, 1, 2, 3 について floor((6i+3)/10) を足す
+    assert(floor_sum(4, 10, 6, 3) == 3);
+    assert(floor_sum(3, 2, -1, 0) == -2);
+    long sum = 0;
+    for_each_quotient(10, [&](long l, long r, long q) {
+        sum += (r - l) * q;  // [l, r) の全 i で 10/i == q
+    });
+    assert(sum == 27);
+}
+```
+
+### 素因数分解・約数・数論関数
+
+上限が小さく問い合わせが多いときは `PrimeSieve`、大きな整数を単発で扱うときは `prime::` の関数を使えます。
+
+```cpp
+#include "math/prime.hpp"
+#include <cassert>
+
+int main() {
+    PrimeSieve sieve(100);
+    auto phi = sieve.totient_table();
+    auto mu = sieve.mobius_table();
+    assert(phi[12] == 4 && mu[12] == 0 && mu[30] == -1);
+    assert(prime::divisor_count(12) == 6 && prime::divisor_sum(12) == 28);
+    assert(prime::factorize(1'000'000'007L * 13).size() == 2);
+}
+```
+
+### 行列累乗と連立一次方程式
+
+`rank`・`det`・`solve` には素数法の ModInt など、正確に除算できる型を使います。`solve` は解が複数あるとき自由変数を 0 にして 1 つ返します。
+
+```cpp
+#include "math/matrix.hpp"
+#include "math/modint.hpp"
+#include <cassert>
+
+int main() {
+    Matrix<mint> a{{1, 1}, {1, 0}};
+    assert(a.pow(10)[0][1] == 55);
+    assert(a.rank() == 2 && a.det() == -1);
+    auto [ok, x] = a.solve({5, 3});
+    assert(ok && x[0] == 3 && x[1] == 2);
+}
+```
+
+### 線形漸化式の第 n 項を求める
+
+係数は直前の項から順に並べます。次数 k のとき第 n 項を O(k² log(n+2)) で求められます。係数が未知で次数が高々 k と分かる場合は、先頭 2k 項から `berlekamp_massey` で復元できます。
+
+```cpp
+#include "math/linear_recurrence.hpp"
+#include "math/modint.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<mint> a{0, 1, 1, 2, 3, 5, 8, 13};
+    auto c = berlekamp_massey(a);
+    assert((c == std::vector<mint>{1, 1}));
+    assert(linear_recurrence({0, 1}, c, 10) == 55);
+}
+```
+
+### 多項式とビット演算の畳み込み
+
+`convolution` は添字の和で集計し、法は 998244353、結果は最大 2²³ 項です。ビット演算の畳み込みは長さが同じ 2 冪の配列を使い、添字の OR・AND・XOR で集計します。整数では変換途中の値も型に収まるようにしてください。
+
+```cpp
+#include "math/convolution.hpp"
+#include "math/bitwise_convolution.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    assert((convolution({1, 2, 3}, {4, 5}) == std::vector{4, 13, 22, 15}));
+    std::vector<long> a{1, 2}, b{3, 4};
+    assert((or_convolution(a, b) == std::vector<long>{3, 18}));
+    assert((and_convolution(a, b) == std::vector<long>{13, 8}));
+    assert((xor_convolution(a, b) == std::vector<long>{11, 10}));
+}
+```
+
+## 文字列
+
+文字位置と長さはバイト単位です。**部分文字列**は連続した区間、**部分列**は順番を保って文字を選んだものです。
+
+| やりたいこと | ヘッダ | 主な関数・型 |
+|---|---|---|
+| 1 パターンの出現位置・周期 | [kmp.hpp](string/kmp.hpp) | `kmp_search`, `prefix_function`, `minimum_period` |
+| 先頭との一致長 | [z_algorithm.hpp](string/z_algorithm.hpp) | `z_algorithm` |
+| 複数パターンを一括検索 | [aho_corasick.hpp](string/aho_corasick.hpp) | `AhoCorasick` |
+| 単語の追加・削除、接頭辞の個数 | [trie.hpp](string/trie.hpp) | `Trie` |
+| 区間の回文判定・最長回文・回文の個数 | [manacher.hpp](string/manacher.hpp) | `Manacher`, `manacher` |
+| 部分列判定・種類数 | [subsequence.hpp](string/subsequence.hpp) | `is_subsequence`, `SubsequenceIndex`, `count_distinct_subsequences` |
+| 最長共通部分列の長さ・復元 | [lcs.hpp](string/lcs.hpp) | `lcs_length`, `longest_common_subsequence` |
+| 接尾辞の辞書順・最長共通部分文字列 | [suffix_array.hpp](string/suffix_array.hpp) | `suffix_array`, `lcp_array`, `longest_common_substring` |
+| 辞書順最小の巡回シフト | [minimum_rotation.hpp](string/minimum_rotation.hpp) | `minimum_rotation_index`, `minimum_rotation` |
+| 部分文字列のハッシュ比較・連結 | [rolling_hash.hpp](string/rolling_hash.hpp) | `RollingHash` |
+| 文字の一対一の置換で一致するか | [string_isomorphism.hpp](string/string_isomorphism.hpp) | `is_string_isomorphic`, `string_pattern` |
+| 挿入・削除・置換の最小回数 | [edit_distance.hpp](string/edit_distance.hpp) | `edit_distance` |
+
+### 重なりを含む出現位置と周期を求める
+
+KMP は本文とパターンの合計長に対して線形時間です。空パターンは末尾も含む全境界に一致します。最小周期は末尾の繰り返しが途中で終わってもよく、空でない文字列を同じブロックに分けられるかは長さが周期で割り切れるかで判定できます。
+
+```cpp
+#include "string/kmp.hpp"
+#include "string/z_algorithm.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    assert((kmp_search("ababa", "aba") == std::vector{0, 2}));
+    assert(minimum_period("ababa") == 2);
+    auto z = z_algorithm("ababa");
     assert(z[0] == 5 && z[2] == 3 && z[4] == 1);
+}
+```
+
+### 複数のパターンを一度に検索する
+
+既定は英小文字です。パターン配列から構築するとすぐ検索できます。個別に `add` した場合は登録後に `build()` を 1 回呼びます。同じパターンを複数回登録しても ID は別です。
+
+```cpp
+#include "string/aho_corasick.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    AhoCorasick<> ac({"a", "aba", "ba"});
+    assert((ac.count("ababa") == std::vector{3, 2, 2}));
+    std::vector<int> starts;
+    ac.for_each_match("ababa", [&](int id, int l, int r) {
+        if (id == 1 && r - l == 3) starts.push_back(l);
+    });
+    assert((starts == std::vector{0, 2}));
+}
+```
+
+### 区間が回文か判定する
+
+Manacher 法で O(n) の前処理後、各問い合わせは O(1) です。`manacher(s)` は文字上と文字間を交互に並べた各中心の最長回文長を返します。
+
+```cpp
+#include "string/manacher.hpp"
+#include <cassert>
+
+int main() {
+    Manacher p("abbax");
+    assert(p.is_palindrome(0, 4) && !p.is_palindrome(1, 4));
+    auto [l, r] = p.longest();
+    assert(l == 0 && r == 4);
+    assert(p.count() == 7);  // 1 文字が 5 個と bb, abba
+}
+```
+
+### 部分列の判定・数え上げ・最長共通部分列の復元
+
+1 回の判定には `is_subsequence(探す列, 本文)`、同じ本文に何度も問い合わせる場合は `SubsequenceIndex` を使えます。長さ n, m の 2 列からの LCS 復元は時間 O(nm) で、DP 表は行単位で保持します。
+
+```cpp
+#include "string/lcs.hpp"
+#include "string/subsequence.hpp"
+#include <cassert>
+
+int main() {
+    assert(is_subsequence("ace", "abcde"));
+    SubsequenceIndex index("abcde");
+    assert(index.next(1, 'c') == 2 && !index.contains("ca"));
+    assert(count_distinct_subsequences("aba", 998244353) == 6);
+    assert(count_substrings_containing_subsequence("abc", "ac") == 1);
+    assert(lcs_length("abcde", "ace") == 3);
+    assert(longest_common_subsequence("abcde", "ace") == "ace");
+}
+```
+
+### 接尾辞を辞書順に並べて検索する
+
+接尾辞配列は O(n log(n+1))、隣接する接尾辞の一致長は O(n) で構築できます。`suffix_array_range` は空でない接尾辞のうち指定したパターンで始まるものの範囲を返します。
+
+```cpp
+#include "string/suffix_array.hpp"
+#include <cassert>
+#include <string>
+#include <vector>
+
+int main() {
+    std::string s = "banana";
+    auto sa = suffix_array(s);
+    assert((sa == std::vector{5, 3, 1, 0, 4, 2}));
+    auto lcp = lcp_array(s, sa);
+    assert(lcp[1] == 3);  // "ana" と "anana"
+    auto [l, r] = suffix_array_range(s, sa, "ana");
+    assert(r - l == 2 && sa[l] == 3 && sa[l + 1] == 1);
+    assert(count_distinct_substrings(s) == 15);
+    assert(longest_common_substring(s, "ananas") == "anana");
+}
+```
+
+### 回転や文字の置換で一致する文字列を分類する
+
+```cpp
+#include "string/minimum_rotation.hpp"
+#include "string/string_isomorphism.hpp"
+#include <cassert>
+
+int main() {
+    assert(minimum_rotation_index("baba") == 1);  // 同率なら最小の位置
+    assert(minimum_rotation("bca") == minimum_rotation("cab"));
+    assert(is_string_isomorphic("abac", "xyxz"));
+    assert(string_pattern("abac") != string_pattern("xyzz"));
+}
+```
+
+### 部分文字列の比較と連結
+
+`RollingHash` は O(n) で構築し、区間ハッシュの取得と連結は O(1) です。基数は同じ実行内で共通です。比較する区間の長さを揃えてください。ハッシュ衝突の可能性があるため、厳密な出現位置検索には KMP や接尾辞配列を使えます。
+
+```cpp
+#include "string/rolling_hash.hpp"
+#include <cassert>
+
+int main() {
+    RollingHash a("ababa"), b("baba");
+    assert(a.get(0, 3) == a.get(2, 5));
+    assert(a.lcp(0, 2) == 3 && a.lcp(1, b, 0) == 4);
+    assert(a.concat(a.get(0, 1), b.get(0, 4), 4) == a.get(0, 5));
 }
 ```

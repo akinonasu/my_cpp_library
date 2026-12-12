@@ -1,58 +1,69 @@
 #pragma once
-// 拡張ユークリッドの互助法の結果を格納する構造体
+#include <cassert>
+#include <cstdint>
+#include <limits>
+#include <utility>
+#include <vector>
+
+// 拡張ユークリッドの互除法。a*x + b*y = gcd(a,b) を満たす係数と非負の gcd を返す。
+// gcd が long に収まること。両方 0 なら {0, 1, 0}。時間 O(log(max(|a|,|b|)+2))、追加空間 O(1)。
 struct ExtGCDResult {
-    long gcd;
-    long x;
-    long y;
+    long gcd, x, y;
 };
 
-/**
- * @brief 拡張ユークリッドの互助法
- * a * x + b * y = gcd(a, b) を満たす整数解 (x, y) および gcd(a, b) を求めます。
- * gcd は常に非負になるよう正規化されます。
- *
- * @param a 整数1
- * @param b 整数2
- * @return ExtGCDResult {gcd, x, y}
- */
 constexpr ExtGCDResult ext_gcd(long a, long b) {
-    long x0 = 1, x1 = 0;
-    long y0 = 0, y1 = 1;
-    while (b != 0) {
-        long q = a / b;
-        long r = a % b;
-        a = b;
-        b = r;
-
-        long next_x = x0 - q * x1;
-        x0 = x1;
-        x1 = next_x;
-
-        long next_y = y0 - q * y1;
-        y0 = y1;
-        y1 = next_y;
+    __int128_t s = a, t = b, x = 1, y = 0, u = 0, v = 1;
+    while (t != 0) {
+        __int128_t q = s / t;
+        s -= q * t;
+        x -= q * u;
+        y -= q * v;
+        std::swap(s, t);
+        std::swap(x, u);
+        std::swap(y, v);
     }
-    // gcd を正の値に正規化
-    if (a < 0) {
-        a = -a;
-        x0 = -x0;
-        y0 = -y0;
+    if (s < 0) {
+        s = -s;
+        x = -x;
+        y = -y;
     }
-    return {a, x0, y0};
+    assert(s <= std::numeric_limits<long>::max());
+    return {long(s), long(x), long(y)};
 }
 
-/**
- * @brief mod m における a の乗法逆元を求めます (a * x ≡ 1 (mod m))
- * gcd(a, m) == 1 である必要があります。
- *
- * @param a
- * @param m 法
- * @return long 逆元 (0 <= x < m)。存在しない場合は -1
- */
-constexpr long mod_inv(long a, long m) {
+// a*x ≡ b (mod m) の解を {最小非負解, 周期} で返す。解なしは {-1, 0}。
+// m > 0。時間 O(log(m+1))、追加空間 O(1)。
+constexpr std::pair<long, long> linear_congruence(long a, long b, long m) {
+    assert(m > 0);
     auto [g, x, y] = ext_gcd(a, m);
-    if (g != 1) return -1;  // 互いに素でない場合は逆元が存在しない
-    long res = x % m;
-    if (res < 0) res += m;
-    return res;
+    if (b % g != 0) return {-1, 0};
+    long period = m / g;
+    long r = long(__int128_t(x) * (b / g) % period);
+    if (r < 0) r += period;
+    return {r, period};
+}
+
+// 正の法 m における a の逆元。存在しなければ -1。時間 O(log(m+1))、追加空間 O(1)。
+constexpr long mod_inv(long a, long m) {
+    return linear_congruence(a, 1, m).first;
+}
+
+// 中国剰余定理。すべての x ≡ r[i] (mod m[i]) を満たす {最小非負解, 周期} を返す。
+// 解なしは {-1, 0}、空なら {0, 1}。法は正で、最小公倍数が long に収まること。
+// 法は互いに素でなくてもよい。法の最大値 M、式の数 n として時間 O(n log(M+1))、追加空間 O(1)。
+inline std::pair<long, long> crt(const std::vector<long>& r, const std::vector<long>& m) {
+    assert(r.size() == m.size());
+    long x = 0, period = 1;
+    for (int i = 0; i < int(m.size()); ++i) {
+        assert(m[i] > 0);
+        long target = r[i] % m[i];
+        if (target < 0) target += m[i];
+        // 現在の解 x + period*k に次の制約を課す。
+        auto [k, step] = linear_congruence(period, target - x, m[i]);
+        if (k == -1) return {-1, 0};
+        assert(period <= std::numeric_limits<long>::max() / step);
+        x += period * k;
+        period *= step;
+    }
+    return {x, period};
 }

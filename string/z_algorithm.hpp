@@ -1,5 +1,6 @@
 #pragma once
 #include <algorithm>
+#include <string_view>
 #include <vector>
 
 // z[i] に列 s と位置 i から始まる接尾辞の最長共通接頭辞長を返す。
@@ -22,4 +23,9 @@ std::vector<int> z_algorithm(const T& s) {
         }
     }
     return z;
+}
+
+// 文字列リテラルでは終端のヌル文字を含めない。
+inline std::vector<int> z_algorithm(const char* s) {
+    return z_algorithm(std::string_view(s));
 }

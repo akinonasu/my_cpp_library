@@ -4,6 +4,7 @@
 #include <cassert>
 #include <cmath>
 #include <cstddef>
+#include <iostream>
 #include <iterator>
 #include <limits>
 #include <numeric>
@@ -11,11 +12,9 @@
 #include <utility>
 #include <vector>
 
-// ============================================================================
-// 前計算あり・高速クエリ用（目安: N <= 10^7, int型）
-// ============================================================================
-class PrimeSieve {
-   public:
+// 0 以上 n 以下を対象に最小素因数を線形篩で求める。n+1 は int に収まること。
+// 構築時間・空間 O(n)、素数判定・最小素因数 O(1)、素因数分解 O(log(x+1))。
+struct PrimeSieve {
     explicit PrimeSieve(int n) : n_(n) {
         assert(0 <= n && n < std::numeric_limits<int>::max());
         spf_.assign(n_ + 1, 0);
@@ -25,7 +24,7 @@ class PrimeSieve {
                 primes_.push_back(i);
             }
             for (int p : primes_) {
-                if (p > spf_[i] || static_cast<long>(i) * p > n_) break;
+                if (p > spf_[i] || long(i) * p > n_) break;
                 spf_[i * p] = p;
             }
         }
@@ -123,6 +122,39 @@ class PrimeSieve {
         return res;
     }
 
+    // [1, n] のオイラー関数を一括計算する。添字 0 は 0。時間・空間 O(n)。
+    std::vector<int> totient_table() const {
+        std::vector<int> phi(n_ + 1);
+        if (n_ >= 1) phi[1] = 1;
+        for (int i = 2; i <= n_; ++i) {
+            int p = spf_[i], q = i / p;
+            phi[i] = phi[q] * (q % p == 0 ? p : p - 1);
+        }
+        return phi;
+    }
+
+    // [1, n] のメビウス関数を一括計算する。添字 0 は 0。時間・空間 O(n)。
+    std::vector<int> mobius_table() const {
+        std::vector<int> mu(n_ + 1);
+        if (n_ >= 1) mu[1] = 1;
+        for (int i = 2; i <= n_; ++i) {
+            int p = spf_[i], q = i / p;
+            mu[i] = q % p == 0 ? 0 : -mu[q];
+        }
+        return mu;
+    }
+
+    void dump() const {
+#ifdef LOCAL
+        std::cerr << '[';
+        for (int i = 0; i < int(primes_.size()); ++i) {
+            if (i > 0) std::cerr << ' ';
+            std::cerr << primes_[i];
+        }
+        std::cerr << "]\n";
+#endif
+    }
+
    private:
     int n_;
     std::vector<int> spf_;
@@ -144,7 +176,7 @@ inline long mul_mod(long a, long b, long mod) {
 inline long isqrt(long n) {
     assert(n >= 0);
     if (n == 0) return 0;
-    long x = static_cast<long>(std::sqrt(static_cast<double>(n)));
+    long x = long(std::sqrt(static_cast<long double>(n)));
     while (x + 1 <= n / (x + 1))
         ++x;
     while (x > n / x)
@@ -311,6 +343,36 @@ inline std::vector<long> divisors(long n) {
     }
     std::ranges::sort(res);
     return res;
+}
+
+// n >= 1 の正の約数の個数。以下の 3 関数は素因数分解に加え時間 O(log(n+1))、追加空間 O(1)。
+inline int divisor_count(long n) {
+    int ans = 1;
+    for (auto [p, e] : factorize(n))
+        ans *= e + 1;
+    return ans;
+}
+
+// n >= 1 の正の約数の総和。答えが long に収まること。
+inline long divisor_sum(long n) {
+    long ans = 1;
+    for (auto [p, e] : factorize(n)) {
+        long sum = 1;
+        for (int i = 0; i < e; ++i)
+            sum = sum * p + 1;
+        ans *= sum;
+    }
+    return ans;
+}
+
+// n >= 1 のメビウス関数。平方因子を持てば 0、そうでなければ (-1)^(素因数の個数)。
+inline int mobius(long n) {
+    int ans = 1;
+    for (auto [p, e] : factorize(n)) {
+        if (e > 1) return 0;
+        ans = -ans;
+    }
+    return ans;
 }
 
 // n >= 1 のオイラーのトーシェント関数 phi(n)

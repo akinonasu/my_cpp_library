@@ -10,6 +10,8 @@
 #pragma GCC optimize("O3")
 #endif
 
+// 法 998244353 の Montgomery 乗算用 fps_mint。除算では分母が 0 でないこと。
+// 構築・四則演算は固定法で O(1)、非負指数 n の累乗は O(log(n+2))、追加空間 O(1)。
 namespace fps_detail {
 template <class I>
 constexpr bool mint_integral = std::is_integral_v<I>
@@ -142,7 +144,6 @@ struct Mint {
 }  // namespace fps_detail
 
 using fps_mint = fps_detail::Mint;
-using mint = fps_mint;
 
 #if defined(__GNUC__) && !defined(__clang__) && (defined(__x86_64__) || defined(__i386__))
 #pragma GCC pop_options

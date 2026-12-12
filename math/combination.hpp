@@ -77,14 +77,16 @@ struct Combination {
     // 重複組合せ: nHr = (n + r - 1) C r
     Mint H(std::int64_t n, std::int64_t r) {
         if (n < 0 || r < 0) return 0;
-        if (n == 0 && r == 0) return 1;
+        if (r == 0) return 1;
         if (n == 0) return 0;
-        return C(n + r - 1, r);
+        if constexpr (requires { Mint::mod(); }) assert(__int128_t(n) + r - 1 < Mint::mod());
+        return C(n - 1 + r, r);
     }
 
     // カタラン数: C_n = (2n)! / ( (n+1)! * n! )
     Mint catalan(std::int64_t n) {
         if (n < 0) return 0;
+        if constexpr (requires { Mint::mod(); }) assert(__int128_t(2) * n < Mint::mod());
         return C(2 * n, n) - C(2 * n, n - 1);
     }
 
@@ -116,15 +118,45 @@ struct Combination {
         return res * inv_fact(k);
     }
 
-    // N が巨大（最大 10^18）かつ K が小さい（最大 10^6 程度）場合の nCr (O(k))
+    // n が大きくても t = min(k, n-k) が小さく MOD 未満なら、表を t まで用意して O(t)。
     Mint C_large(std::int64_t n, std::int64_t k) {
         if (k < 0 || n < k) return 0;
+        k = std::min(k, n - k);
         extend(k);
         Mint num = 1;
         for (std::int64_t i = 0; i < k; ++i) {
             num *= (n - i);
         }
         return num * inv_fact_[k];
+    }
+
+    // 小さい素数 p = MOD 用の Lucas の定理。n, k は p 以上でもよい。
+    // 階乗表を最大 p-1 まで拡張後、1 回 O(1 + log_p(n+1))。
+    Mint C_lucas(long n, long k) {
+        if (k < 0 || k > n) return 0;
+        long p = Mint::mod();
+        assert(p >= 2);
+        Mint ans = 1;
+        while (k > 0) {
+            if (k % p > n % p) return 0;
+            ans *= C(n % p, k % p);
+            n /= p;
+            k /= p;
+        }
+        return ans;
+    }
+
+    // 各種類の個数が counts のときの並べ方。個数は非負、合計は MOD 未満。
+    // 空なら 1。階乗表を合計まで拡張後、時間 O(種類数)、追加空間 O(1)。
+    Mint multinomial(const std::vector<int>& counts) {
+        Mint ans = 1;
+        long total = 0;
+        for (int c : counts) {
+            assert(c >= 0);
+            total += c;
+            ans *= inv_fact(c);
+        }
+        return fact(total) * ans;
     }
 
     void dump() const {
@@ -165,11 +197,12 @@ struct PascalCombination {
         return rows_[n][r];
     }
 
-    Mint H(std::int64_t n, std::int64_t r) {
+    Mint H(std::int64_t n, std::int64_t r) const {
         if (n < 0 || r < 0) return 0;
-        if (n == 0 && r == 0) return 1;
+        if (r == 0) return 1;
         if (n == 0) return 0;
-        return C(n + r - 1, r);
+        assert(__int128_t(n) + r - 1 < int(rows_.size()));
+        return C(int(n + r - 1), int(r));
     }
 
     void dump() const {

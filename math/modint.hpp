@@ -1,5 +1,8 @@
 #pragma once
+#include <cassert>
 #include <concepts>
+#include <cstdio>
+#include <cstdlib>
 #include <cstdint>
 #include <format>
 #include <iostream>
@@ -33,9 +36,9 @@ struct Barrett {
 
     explicit constexpr Barrett(std::uint32_t m = 1) : _m(m), im(static_cast<std::uint64_t>(-1) / m + 1) {}
 
-    [[nodiscard]] constexpr std::uint32_t umod() const noexcept { return _m; }
+    constexpr std::uint32_t umod() const { return _m; }
 
-    [[nodiscard]] constexpr std::uint32_t mul(std::uint32_t a, std::uint32_t b) const noexcept {
+    constexpr std::uint32_t mul(std::uint32_t a, std::uint32_t b) const {
         std::uint64_t z = static_cast<std::uint64_t>(a) * b;
         std::uint64_t x = static_cast<std::uint64_t>((static_cast<unsigned __int128>(z) * im) >> 64);
         std::uint64_t v = z - x * _m;
@@ -46,79 +49,79 @@ struct Barrett {
 
 }  // namespace internal
 
-// ==========================================
-// 1. 静的 Modint (StaticModInt)
-// ==========================================
+// 固定法の剰余演算。1 <= Mod < 2^31。除算・負の累乗では逆元が存在すること。
+// 構築・加減乗算は O(1)、逆元・除算は O(log(Mod+1))、累乗は O(log(|n|+2)) と負なら逆元 1 回。
+// 追加空間 O(1)。pow(0) は 0 の 0 乗も含めて 1 を法で割った余り。
 template <std::uint32_t Mod>
 struct StaticModInt {
     static_assert(Mod >= 1, "Modulus must be at least 1");
     static_assert(Mod < (1u << 31), "Modulus must be less than 2^31 to prevent addition overflow");
 
    private:
-    std::uint32_t _v = 0;
+    std::uint32_t v_ = 0;
 
    public:
-    static constexpr std::uint32_t mod() noexcept { return Mod; }
+    static constexpr std::uint32_t mod() { return Mod; }
 
-    constexpr StaticModInt() noexcept : _v(0) {}
+    constexpr StaticModInt() : v_(0) {}
 
     template <std::integral T>
-    constexpr StaticModInt(T v) noexcept {
+    constexpr StaticModInt(T v) {
         std::int64_t x = static_cast<std::int64_t>(v % static_cast<std::int64_t>(Mod));
         if (x < 0) x += Mod;
-        _v = static_cast<std::uint32_t>(x);
+        v_ = static_cast<std::uint32_t>(x);
     }
 
-    [[nodiscard]] constexpr std::uint32_t val() const noexcept { return _v; }
+    constexpr std::uint32_t val() const { return v_; }
 
-    constexpr StaticModInt& operator++() noexcept {
-        _v++;
-        if (_v == Mod) _v = 0;
+    constexpr StaticModInt& operator++() {
+        v_++;
+        if (v_ == Mod) v_ = 0;
         return *this;
     }
-    constexpr StaticModInt& operator--() noexcept {
-        if (_v == 0) _v = Mod;
-        _v--;
+    constexpr StaticModInt& operator--() {
+        if (v_ == 0) v_ = Mod;
+        v_--;
         return *this;
     }
-    constexpr StaticModInt operator++(int) noexcept {
+    constexpr StaticModInt operator++(int) {
         StaticModInt res = *this;
         ++*this;
         return res;
     }
-    constexpr StaticModInt operator--(int) noexcept {
+    constexpr StaticModInt operator--(int) {
         StaticModInt res = *this;
         --*this;
         return res;
     }
 
-    constexpr StaticModInt& operator+=(const StaticModInt& rhs) noexcept {
-        _v += rhs._v;
-        if (_v >= Mod) _v -= Mod;
+    constexpr StaticModInt& operator+=(const StaticModInt& rhs) {
+        v_ += rhs.v_;
+        if (v_ >= Mod) v_ -= Mod;
         return *this;
     }
-    constexpr StaticModInt& operator-=(const StaticModInt& rhs) noexcept {
-        if (_v < rhs._v) _v += Mod;
-        _v -= rhs._v;
+    constexpr StaticModInt& operator-=(const StaticModInt& rhs) {
+        if (v_ < rhs.v_) v_ += Mod;
+        v_ -= rhs.v_;
         return *this;
     }
-    constexpr StaticModInt& operator*=(const StaticModInt& rhs) noexcept {
-        _v = static_cast<std::uint32_t>(static_cast<std::uint64_t>(_v) * rhs._v % Mod);
+    constexpr StaticModInt& operator*=(const StaticModInt& rhs) {
+        v_ = static_cast<std::uint32_t>(static_cast<std::uint64_t>(v_) * rhs.v_ % Mod);
         return *this;
     }
-    constexpr StaticModInt& operator/=(const StaticModInt& rhs) noexcept { return *this = *this * rhs.inv(); }
+    constexpr StaticModInt& operator/=(const StaticModInt& rhs) { return *this = *this * rhs.inv(); }
 
-    [[nodiscard]] constexpr StaticModInt operator+() const noexcept { return *this; }
-    [[nodiscard]] constexpr StaticModInt operator-() const noexcept { return StaticModInt() - *this; }
+    constexpr StaticModInt operator+() const { return *this; }
+    constexpr StaticModInt operator-() const { return StaticModInt() - *this; }
 
-    [[nodiscard]] friend constexpr StaticModInt operator+(StaticModInt lhs, const StaticModInt& rhs) noexcept { return lhs += rhs; }
-    [[nodiscard]] friend constexpr StaticModInt operator-(StaticModInt lhs, const StaticModInt& rhs) noexcept { return lhs -= rhs; }
-    [[nodiscard]] friend constexpr StaticModInt operator*(StaticModInt lhs, const StaticModInt& rhs) noexcept { return lhs *= rhs; }
-    [[nodiscard]] friend constexpr StaticModInt operator/(StaticModInt lhs, const StaticModInt& rhs) noexcept { return lhs /= rhs; }
+    friend constexpr StaticModInt operator+(StaticModInt lhs, const StaticModInt& rhs) { return lhs += rhs; }
+    friend constexpr StaticModInt operator-(StaticModInt lhs, const StaticModInt& rhs) { return lhs -= rhs; }
+    friend constexpr StaticModInt operator*(StaticModInt lhs, const StaticModInt& rhs) { return lhs *= rhs; }
+    friend constexpr StaticModInt operator/(StaticModInt lhs, const StaticModInt& rhs) { return lhs /= rhs; }
 
-    [[nodiscard]] friend constexpr bool operator==(const StaticModInt& lhs, const StaticModInt& rhs) noexcept { return lhs._v == rhs._v; }
+    friend constexpr bool operator==(const StaticModInt& lhs, const StaticModInt& rhs) { return lhs.v_ == rhs.v_; }
 
-    [[nodiscard]] constexpr StaticModInt pow(std::int64_t n) const noexcept {
+    constexpr StaticModInt pow(std::int64_t n) const {
         if (n == 0) return 1;
         StaticModInt res = 1, base = *this;
         std::uint64_t exp = (n < 0) ? -static_cast<std::uint64_t>(n) : static_cast<std::uint64_t>(n);
@@ -132,125 +135,130 @@ struct StaticModInt {
         return res;
     }
 
-    [[nodiscard]] constexpr StaticModInt inv() const {
-        auto [g, x] = internal::inv_gcd(_v, Mod);
+    constexpr StaticModInt inv() const {
+        auto [g, x] = internal::inv_gcd(v_, Mod);
+        assert(g == 1);
         return StaticModInt(x);
     }
 
     friend std::istream& operator>>(std::istream& is, StaticModInt& m) {
         std::int64_t val;
-        is >> val;
-        m = StaticModInt(val);
+        if (is >> val) m = StaticModInt(val);
         return is;
+    }
+
+    friend std::ostream& operator<<(std::ostream& os, const StaticModInt& m) {
+        return os << m.val();
     }
 };
 
-// ==========================================
-// 2. 動的 Modint (DynamicModInt)
-// ==========================================
+// 実行時に法を決める剰余演算。計算量と除算の条件は StaticModInt と同じ。
+// set_mod(m) は O(1)。同じ Id で法を共有し、変更前の値は再利用しない。初期値は 998244353。
 template <int Id = -1>
 struct DynamicModInt {
    private:
-    std::uint32_t _v = 0;
-    static inline internal::Barrett bt{998244353};  // デフォルト値
+    std::uint32_t v_ = 0;
+    static inline internal::Barrett bt_{998244353};  // デフォルト値
 
    public:
     static void set_mod(std::uint32_t m) {
         // 実行時に 2^31 未満であることを保証
         if (m < 1 || m >= (1u << 31)) {
-            std::println(stderr, "Error: Modulo must be between 1 and 2^31 - 1");
+            std::println(stderr, "Modulus must be between 1 and 2^31 - 1");
             std::abort();
         }
-        bt = internal::Barrett(m);
+        bt_ = internal::Barrett(m);
     }
 
-    [[nodiscard]] static std::uint32_t mod() noexcept { return bt.umod(); }
+    static std::uint32_t mod() { return bt_.umod(); }
 
-    constexpr DynamicModInt() noexcept : _v(0) {}
+    constexpr DynamicModInt() : v_(0) {}
 
     template <std::integral T>
-    DynamicModInt(T v) noexcept {
+    DynamicModInt(T v) {
         std::int64_t x = static_cast<std::int64_t>(v % static_cast<std::int64_t>(mod()));
         if (x < 0) x += mod();
-        _v = static_cast<std::uint32_t>(x);
+        v_ = static_cast<std::uint32_t>(x);
     }
 
-    [[nodiscard]] constexpr std::uint32_t val() const noexcept { return _v; }
+    constexpr std::uint32_t val() const { return v_; }
 
-    DynamicModInt& operator++() noexcept {
-        _v++;
-        if (_v == mod()) _v = 0;
+    DynamicModInt& operator++() {
+        v_++;
+        if (v_ == mod()) v_ = 0;
         return *this;
     }
-    DynamicModInt& operator--() noexcept {
-        if (_v == 0) _v = mod();
-        _v--;
+    DynamicModInt& operator--() {
+        if (v_ == 0) v_ = mod();
+        v_--;
         return *this;
     }
-    DynamicModInt operator++(int) noexcept {
+    DynamicModInt operator++(int) {
         DynamicModInt res = *this;
         ++*this;
         return res;
     }
-    DynamicModInt operator--(int) noexcept {
+    DynamicModInt operator--(int) {
         DynamicModInt res = *this;
         --*this;
         return res;
     }
 
-    DynamicModInt& operator+=(const DynamicModInt& rhs) noexcept {
-        _v += rhs._v;
-        if (_v >= mod()) _v -= mod();
+    DynamicModInt& operator+=(const DynamicModInt& rhs) {
+        v_ += rhs.v_;
+        if (v_ >= mod()) v_ -= mod();
         return *this;
     }
-    DynamicModInt& operator-=(const DynamicModInt& rhs) noexcept {
-        if (_v < rhs._v) _v += mod();
-        _v -= rhs._v;
+    DynamicModInt& operator-=(const DynamicModInt& rhs) {
+        if (v_ < rhs.v_) v_ += mod();
+        v_ -= rhs.v_;
         return *this;
     }
-    DynamicModInt& operator*=(const DynamicModInt& rhs) noexcept {
-        _v = bt.mul(_v, rhs._v);
+    DynamicModInt& operator*=(const DynamicModInt& rhs) {
+        v_ = bt_.mul(v_, rhs.v_);
         return *this;
     }
-    DynamicModInt& operator/=(const DynamicModInt& rhs) noexcept { return *this = *this * rhs.inv(); }
+    DynamicModInt& operator/=(const DynamicModInt& rhs) { return *this = *this * rhs.inv(); }
 
-    [[nodiscard]] constexpr DynamicModInt operator+() const noexcept { return *this; }
-    [[nodiscard]] DynamicModInt operator-() const noexcept { return DynamicModInt() - *this; }
+    constexpr DynamicModInt operator+() const { return *this; }
+    DynamicModInt operator-() const { return DynamicModInt() - *this; }
 
-    [[nodiscard]] friend DynamicModInt operator+(DynamicModInt lhs, const DynamicModInt& rhs) noexcept { return lhs += rhs; }
-    [[nodiscard]] friend DynamicModInt operator-(DynamicModInt lhs, const DynamicModInt& rhs) noexcept { return lhs -= rhs; }
-    [[nodiscard]] friend DynamicModInt operator*(DynamicModInt lhs, const DynamicModInt& rhs) noexcept { return lhs *= rhs; }
-    [[nodiscard]] friend DynamicModInt operator/(DynamicModInt lhs, const DynamicModInt& rhs) noexcept { return lhs /= rhs; }
+    friend DynamicModInt operator+(DynamicModInt lhs, const DynamicModInt& rhs) { return lhs += rhs; }
+    friend DynamicModInt operator-(DynamicModInt lhs, const DynamicModInt& rhs) { return lhs -= rhs; }
+    friend DynamicModInt operator*(DynamicModInt lhs, const DynamicModInt& rhs) { return lhs *= rhs; }
+    friend DynamicModInt operator/(DynamicModInt lhs, const DynamicModInt& rhs) { return lhs /= rhs; }
 
-    [[nodiscard]] friend constexpr bool operator==(const DynamicModInt& lhs, const DynamicModInt& rhs) noexcept { return lhs._v == rhs._v; }
+    friend constexpr bool operator==(const DynamicModInt& lhs, const DynamicModInt& rhs) { return lhs.v_ == rhs.v_; }
 
-    [[nodiscard]] DynamicModInt pow(std::int64_t n) const noexcept {
-        if (n < 0) return inv().pow(-n);
-        DynamicModInt res = 1, base = *this;
-        while (n > 0) {
-            if (n & 1) res *= base;
+    DynamicModInt pow(std::int64_t n) const {
+        DynamicModInt res = 1, base = n < 0 ? inv() : *this;
+        unsigned long exp = n < 0 ? -static_cast<unsigned long>(n) : static_cast<unsigned long>(n);
+        while (exp > 0) {
+            if (exp & 1) res *= base;
             base *= base;
-            n >>= 1;
+            exp >>= 1;
         }
         return res;
     }
 
-    [[nodiscard]] DynamicModInt inv() const {
-        auto [g, x] = internal::inv_gcd(_v, mod());
+    DynamicModInt inv() const {
+        auto [g, x] = internal::inv_gcd(v_, mod());
+        assert(g == 1);
         return DynamicModInt(x);
     }
 
     friend std::istream& operator>>(std::istream& is, DynamicModInt& m) {
         std::int64_t val;
-        is >> val;
-        m = DynamicModInt(val);
+        if (is >> val) m = DynamicModInt(val);
         return is;
+    }
+
+    friend std::ostream& operator<<(std::ostream& os, const DynamicModInt& m) {
+        return os << m.val();
     }
 };
 
-// ==========================================
-// 3. std::print / std::format 対応
-// ==========================================
+// std::print / std::format 対応
 template <std::uint32_t Mod>
 struct std::formatter<StaticModInt<Mod>> : std::formatter<std::uint32_t> {
     auto format(const StaticModInt<Mod>& m, std::format_context& ctx) const { return std::formatter<std::uint32_t>::format(m.val(), ctx); }

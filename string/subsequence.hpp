@@ -1,41 +1,103 @@
 #pragma once
+#include <algorithm>
 #include <array>
 #include <cassert>
+#include <iostream>
 #include <limits>
 #include <string_view>
 #include <vector>
 
-// s, t は英小文字列。時間 O(n + m + 一致する文字対の数)、追加空間 O(m)。
-// S の空でない部分文字列のうち、T を（連続するとは限らない）部分列として含むものの個数を求める
+// pattern が text の部分列かを判定する。空パターンは常に真。時間 O(|text|)、追加空間 O(1)。
+inline bool is_subsequence(std::string_view pattern, std::string_view text) {
+    int j = 0, m = int(pattern.size());
+    for (char ch : text) {
+        if (j == m) break;
+        if (ch == pattern[j]) ++j;
+    }
+    return j == m;
+}
+
+// 長さ n の同じ本文に対する部分列判定。各バイトの出現位置を昇順に記録する。
+// 構築時間・空間 O(n+256)、next は O(log(n+1))、長さ m の contains は O(m log(n+1))。
+struct SubsequenceIndex {
+    explicit SubsequenceIndex(std::string_view text) : n_(int(text.size())) {
+        for (int i = 0; i < n_; ++i) pos_[static_cast<unsigned char>(text[i])].push_back(i);
+    }
+
+    // [i, n) で最初に ch が現れる位置。なければ -1。
+    int next(int i, char ch) const {
+        assert(0 <= i && i <= n_);
+        const auto& p = pos_[static_cast<unsigned char>(ch)];
+        auto it = std::lower_bound(p.begin(), p.end(), i);
+        return it == p.end() ? -1 : *it;
+    }
+
+    bool contains(std::string_view pattern) const {
+        int i = 0;
+        for (char ch : pattern) {
+            int j = next(i, ch);
+            if (j == -1) return false;
+            i = j + 1;
+        }
+        return true;
+    }
+
+    void dump() const {
+#ifdef LOCAL
+        for (int c = 0; c < 256; ++c) {
+            if (pos_[c].empty()) continue;
+            std::cerr << c << " [";
+            for (int j = 0; j < int(pos_[c].size()); ++j) {
+                if (j) std::cerr << ' ';
+                std::cerr << pos_[c][j];
+            }
+            std::cerr << "]\n";
+        }
+#endif
+    }
+
+private:
+    int n_;
+    std::array<std::vector<int>, 256> pos_;
+};
+
+// 異なる空でない部分列の個数を正の mod で割った余り。時間 O(n+256)、追加空間 O(256)。
+inline int count_distinct_subsequences(std::string_view s, int mod) {
+    assert(mod > 0);
+    std::array<int, 256> last{};
+    int total = 1 % mod;  // 空列を含む
+    for (unsigned char c : s) {
+        int old = total;
+        // c の前回出現時にも作れた部分列を除く。
+        total = int((2L * total - last[c] + mod) % mod);
+        last[c] = old;
+    }
+    return int((long(total) + mod - 1) % mod);
+}
+
+// 長さ n の s の空でない部分文字列のうち、長さ m の t を部分列として含むものを数える。
+// t が空なら全区間。時間 O(n + m + 一致する文字対の数 + 256)、追加空間 O(m+256)。
 inline long count_substrings_containing_subsequence(std::string_view s, std::string_view t) {
-    assert(s.size() <= static_cast<std::size_t>(std::numeric_limits<int>::max()));
-    assert(t.size() <= static_cast<std::size_t>(std::numeric_limits<int>::max()));
+    assert(s.size() <= std::numeric_limits<int>::max() && t.size() <= std::numeric_limits<int>::max());
+    int n = int(s.size()), m = int(t.size());
+    if (m > n) return 0;
+    if (m == 0) return long(n) * (long(n) + 1) / 2;
 
-    int n = static_cast<int>(s.size());
-    int m = static_cast<int>(t.size());
-
-    if (n == 0 || m > n) {
-        return 0L;
-    }
-    if (m == 0) {
-        return long(n) * (long(n) + 1) / 2;
-    }
-
-    // 各英小文字が T のどの位置に現れるかを降順で保持する
-    std::array<std::vector<int>, 26> pos;
+    // 同じ位置を二度使わないよう、各文字の出現位置を降順に処理する。
+    std::array<std::vector<int>, 256> pos;
     for (int j = m - 1; j >= 0; --j) {
-        pos[t[j] - 'a'].push_back(j);
+        pos[static_cast<unsigned char>(t[j])].push_back(j);
     }
 
-    // dp[j]: 現在の右端 r に対して、T[0..j] を部分列として含む最大の左端 l（不可能なら -1）
+    // dp[j] は s[l, r+1) に t[0, j+1) を部分列として含む最大の左端 l（なければ -1）。
     std::vector<int> dp(m, -1);
     long ans = 0;
 
     for (int r = 0; r < n; ++r) {
-        for (int j : pos[s[r] - 'a']) {
+        for (int j : pos[static_cast<unsigned char>(s[r])]) {
             dp[j] = (j == 0) ? r : dp[j - 1];
         }
-        ans += static_cast<long>(dp[m - 1] + 1);
+        ans += dp[m - 1] + 1;
     }
 
     return ans;
