@@ -3,11 +3,17 @@
 #include <algorithm>
 #include <cassert>
 #include <cmath>
+#include <cstdint>
 #include <cstdlib>
+#ifdef LOCAL
+#include <format>
+#endif
 #include <iostream>
+#include <limits>
 #include <utility>
 #include <vector>
 
+// 整数の距離・座標変換は戻り値が long に収まること。
 // 2点間のマンハッタン距離 |x1 - x2| + |y1 - y2|
 // 時間計算量: O(1), 空間計算量: O(1)
 inline long manhattan_dist(long x1, long y1, long x2, long y2) {
@@ -156,18 +162,18 @@ struct Rect {
 // 中心 (x, y)、マンハッタン距離 r 以下の領域をチェビシェフ空間の半開矩形へ変換
 // 注意: 矩形内の整数点 (u, v) のうち、元の格子点に対応するのは u ≡ v (mod 2) の点のみ
 // 時間計算量: O(1), 空間計算量: O(1)
-// 事前条件: r >= 0
+// r >= 0 とし、変換後の各端点が long に収まること。
 inline Rect manhattan_disk_to_chebyshev_rect(long x, long y, long r) {
     assert(r >= 0);
     auto [u, v] = manhattan_to_chebyshev(x, y);
     return {u - r, u + r + 1, v - r, v + r + 1};
 }
 
-// 点集合に対する最大マンハッタン距離および直径を O(1) で求める構造体
-// 空間計算量: O(1)
+// 点集合に対する最大マンハッタン距離と直径を管理する。初期化・追加・問い合わせ・空間 O(1)。
+// 取得する距離は long に収まること。内部の x+y, x-y は 128 bit で保持する。
 struct ManhattanFarthest {
     void add(long x, long y) {
-        auto [u, v] = manhattan_to_chebyshev(x, y);
+        __int128_t u = __int128_t(x) + y, v = __int128_t(x) - y;
         if (cnt_ == 0) {
             min_u_ = max_u_ = u;
             min_v_ = max_v_ = v;
@@ -186,8 +192,10 @@ struct ManhattanFarthest {
     // 時間計算量: O(1), 事前条件: !empty()
     long max_dist(long x, long y) const {
         assert(cnt_ > 0);
-        auto [u, v] = manhattan_to_chebyshev(x, y);
-        return std::max({u - min_u_, max_u_ - u, v - min_v_, max_v_ - v});
+        __int128_t u = __int128_t(x) + y, v = __int128_t(x) - y;
+        auto d = std::max({u - min_u_, max_u_ - u, v - min_v_, max_v_ - v});
+        assert(d <= std::numeric_limits<long>::max());
+        return long(d);
     }
 
     long max_dist(std::pair<long, long> p) const { return max_dist(p.first, p.second); }
@@ -196,7 +204,9 @@ struct ManhattanFarthest {
     // 時間計算量: O(1), 事前条件: !empty()
     long diameter() const {
         assert(cnt_ > 0);
-        return std::max(max_u_ - min_u_, max_v_ - min_v_);
+        auto d = std::max(max_u_ - min_u_, max_v_ - min_v_);
+        assert(d <= std::numeric_limits<long>::max());
+        return long(d);
     }
 
     int size() const { return cnt_; }
@@ -209,14 +219,13 @@ struct ManhattanFarthest {
             std::cerr << "ManhattanFarthest(empty)\n";
             return;
         }
-        std::cerr << "ManhattanFarthest(n=" << cnt_ << ", u=[" << min_u_ << ", " << max_u_ << "]"
-                  << ", v=[" << min_v_ << ", " << max_v_ << "]"
-                  << ", diameter=" << diameter() << ")\n";
+        std::cerr << std::format("ManhattanFarthest(n={}, u=[{}, {}], v=[{}, {}], diameter={})\n",
+                                 cnt_, min_u_, max_u_, min_v_, max_v_, std::max(max_u_ - min_u_, max_v_ - min_v_));
 #endif
     }
 
    private:
     int cnt_ = 0;
-    long min_u_ = 0, max_u_ = 0;
-    long min_v_ = 0, max_v_ = 0;
+    __int128_t min_u_ = 0, max_u_ = 0;
+    __int128_t min_v_ = 0, max_v_ = 0;
 };

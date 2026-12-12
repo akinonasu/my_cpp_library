@@ -538,6 +538,135 @@ int main() {
 }
 ```
 
+## 整数幾何
+
+座標は `long` です。外積による向きの判定、面積の 2 倍、距離の二乗は整数のまま計算します。途中の差・積・和は符号付き 128 bit に収まる範囲で使います。各ヘッダは必要な共通型を読み込みます。
+
+| やりたいこと | ヘッダ | 主な型・関数 |
+|---|---|---|
+| 点・直線・内積・外積・線分交差 | [geometry.hpp](geometry/geometry.hpp) | `Point`, `Line`, `orientation`, `ccw`, `intersect` |
+| 点を偏角順に並べる | [arg_sort.hpp](geometry/arg_sort.hpp) | `ArgLess`, `arg_sort`, `arg_sort_indices` |
+| 凸包の頂点や元の添字を得る | [convex_hull.hpp](geometry/convex_hull.hpp) | `convex_hull`, `convex_hull_indices` |
+| 面積・凸性・点の内外判定 | [polygon.hpp](geometry/polygon.hpp) | `polygon_area2`, `is_convex`, `point_in_polygon`, `point_in_convex_polygon` |
+| 線分上・多角形の境界・内部の格子点数 | [lattice_points.hpp](geometry/lattice_points.hpp) | `segment_lattice_points`, `boundary_lattice_points`, `interior_lattice_points` |
+| 最も近い 2 点 | [closest_pair.hpp](geometry/closest_pair.hpp) | `closest_pair` |
+| 最も遠い 2 点・凸多角形の直径 | [farthest_pair.hpp](geometry/farthest_pair.hpp) | `farthest_pair`, `convex_diameter` |
+| マンハッタン距離・チェビシェフ距離と座標変換 | [chebyshev_manhattan_dist.hpp](geometry/chebyshev_manhattan_dist.hpp) | `manhattan_dist`, `chebyshev_dist`, `ManhattanFarthest` |
+
+### 点の向きと線分の交差を判定する
+
+`orientation(a, b, c)` は左折・右折・一直線に対してそれぞれ `1`, `-1`, `0` を返します。`ccw` は一直線上の前後関係も区別します。`dot`, `cross`, `Line::eval` の結果が `long` を超える場合は `dot_wide`, `cross_wide`, `eval_wide` を使います。
+
+```cpp
+#include "geometry/geometry.hpp"
+#include <cassert>
+
+int main() {
+    Point a{0, 0}, b{4, 4}, c{0, 4}, d{4, 0};
+    assert(orientation(a, b, c) == 1);
+    assert(intersect(a, b, c, d));
+    assert(on_segment(a, b, {2, 2}));
+    assert(!intersect(a, a, b, b));  // 異なる 2 点
+    assert(Line(a, b) == Line(1, -1, 0));
+    assert(Line(a, b).is_orthogonal(Line(c, d)));
+}
+```
+
+### 凸包を作り、面積と格子点数を求める
+
+凸包は辞書順最小の点から反時計回りに並び、末尾に始点を重ねません。辺の途中の点も欲しい場合は第 2 引数に `true` を渡します。同じ座標の点は最初の 1 点だけが残ります。
+
+```cpp
+#include "geometry/convex_hull.hpp"
+#include "geometry/lattice_points.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<Point> p{{0, 0}, {2, 0}, {4, 0}, {4, 3}, {0, 3}, {1, 2}, {0, 0}};
+    auto hull = convex_hull(p);
+    assert(hull.size() == 4 && convex_hull(p, true).size() == 5);
+    assert((convex_hull_indices(p) == std::vector{0, 2, 3, 4}));
+    assert(polygon_area2(hull) == 24);
+    assert(boundary_lattice_points(hull) == 14);
+    assert(interior_lattice_points(hull) == 6);
+    assert(segment_lattice_points({0, 0}, {6, 9}) == 4);  // 両端を含む
+}
+```
+
+### 点が多角形のどこにあるか調べる
+
+外部は 0、境界は 1、内部は 2 です。単純多角形には O(n) の `point_in_polygon` を使います。辺の途中の点を除いた凸多角形なら、O(log n) の `point_in_convex_polygon` が使えます。
+
+```cpp
+#include "geometry/polygon.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<Point> p{{0, 0}, {4, 0}, {4, 3}, {0, 3}};
+    assert(is_convex(p, true));
+    assert(point_in_polygon(p, {5, 1}) == 0);
+    assert(point_in_convex_polygon(p, {0, 1}) == 1);
+    assert(point_in_convex_polygon(p, {1, 1}) == 2);
+}
+```
+
+### 原点の周りで偏角順に並べる
+
+原点を先頭に置き、正の x 軸から反時計回りに並べます。同じ向きの点は原点に近い順です。
+
+```cpp
+#include "geometry/arg_sort.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<Point> p{{0, -1}, {0, 0}, {2, 0}, {-1, 0}, {0, 1}, {1, 0}};
+    auto order = arg_sort_indices(p);
+    assert((order == std::vector{1, 5, 2, 4, 3, 0}));
+    auto sorted = arg_sort(p);
+    assert(sorted[1] == Point(1, 0));
+}
+```
+
+### 最近点対と最遠点対を求める
+
+どちらも O(n log n) で元の添字 `{i, j}`（`i < j`）を返します。2 点未満なら `{-1, -1}`、同距離なら辞書順最小の組です。凸包が計算済みなら `convex_diameter(hull)` で凸包上の添字を O(h) で取得できます。
+
+```cpp
+#include "geometry/closest_pair.hpp"
+#include "geometry/farthest_pair.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<Point> p{{0, 0}, {3, 4}, {1, 0}, {1, 0}};
+    auto [a, b] = closest_pair(p);
+    auto [c, d] = farthest_pair(p);
+    assert(a == 2 && b == 3);
+    assert(c == 0 && d == 1);
+    assert(squared_distance(p[c], p[d]) == 25);
+}
+```
+
+`squared_distance`, `signed_area2`, `polygon_area2` は `__int128_t` を返します。出力時に `long` に収まる場合は `std::cout << long(ans)`、それを超える場合は GCC 15.2.0 で `<print>` の `std::println("{}", ans)` が使えます。
+
+### 点を追加しながらマンハッタン距離の最大値を求める
+
+```cpp
+#include "geometry/chebyshev_manhattan_dist.hpp"
+#include <cassert>
+
+int main() {
+    ManhattanFarthest points;
+    points.add(0, 0);
+    points.add(3, 4);
+    assert(points.diameter() == 7);
+    assert(points.max_dist(-1, 0) == 8);
+}
+```
+
 ## 文字グリッド
 
 ### 小さな盤面にピースを敷き詰める
