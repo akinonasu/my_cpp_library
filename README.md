@@ -2076,6 +2076,8 @@ int main() {
 | 形式的冪級数の逆元・対数・指数・整数べき・平方根 | [formal_power_series.hpp](math/polynomial/formal_power_series.hpp) | `fps_inv`, `fps_log`, `fps_exp`, `fps_pow`, `fps_sqrt` |
 | 任意の法での畳み込み | [convolution_mod.hpp](math/convolution/convolution_mod.hpp) | `convolution_mod` |
 | 凸・凹な列の min-plus 畳み込み | [min_plus_convolution.hpp](math/convolution/min_plus_convolution.hpp) | `min_plus_convolution_convex_arbitrary / convex_convex / concave_arbitrary` |
+| 多点評価・多項式補間（法 998244353） | [multipoint_evaluation.hpp](math/polynomial/multipoint_evaluation.hpp) | `multipoint_evaluation / polynomial_interpolation` |
+| 多項式の商と余り（法 998244353） | [polynomial_division.hpp](math/polynomial/polynomial_division.hpp) | `polynomial_divmod` |
 
 ### 法と組合せの選び方
 
@@ -2628,6 +2630,45 @@ int main() {
     assert((min_plus_convolution_convex_arbitrary(a, b) == std::vector<long>{4, 1, 2, 0, 1, 3}));
     assert((min_plus_convolution_convex_convex(a, {2, 0, 1}) == std::vector<long>{5, 2, 0, 1, 2}));
     assert((min_plus_convolution_concave_arbitrary({0, 3, 2}, b) == std::vector<long>{1, 4, 0, 2, 2, 4}));
+}
+```
+
+### 任意の点での多点評価と多項式補間
+
+`multipoint_evaluation(f, x)` は法 998244353 で各 `f(x[i])` を入力順に返します。評価点は重複しても構いません。逆に、法の下で相異なる n 点での値から `polynomial_interpolation(x, y)` で次数 n 未満の多項式を復元できます。係数は定数項から並び、補間結果は末尾の 0 も含めて n 項です。
+
+係数の個数 m、点数 n はそれぞれ 2²² 以下。評価は時間 O(m log(m+2) + n log²(n+2))、追加空間 O(m + n log(n+2))、補間は m = n の場合と同じ計算量です。
+
+```cpp
+#include "math/polynomial/multipoint_evaluation.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> f{1, 2, 3}, x{0, -1, 4};
+    auto y = multipoint_evaluation(f, x); // 1 + 2t + 3t²
+    assert((y == std::vector<int>{1, 2, 57}));
+    assert(polynomial_interpolation(x, y) == f);
+}
+```
+
+### 多項式の商と余り
+
+`polynomial_divmod(f, g)` は法 998244353 で `f = qg + r`、`deg(r) < deg(g)` となる `{q, r}` を返します。係数は定数項から並べ、除数には零でない多項式を指定します。出力の末尾の 0 は取り除くので、割り切れたかは `r.empty()` で判定できます。
+
+入力はそれぞれ 2²² 項以下。長い方の項数を n として時間 O(n log(n+2))、追加空間 O(n) です。
+
+```cpp
+#include "math/polynomial/polynomial_division.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // 3 + 2x + x² = (1 + x)(1 + x) + 2
+    auto [q, r] = polynomial_divmod({3, 2, 1}, {1, 1});
+    assert((q == std::vector<int>{1, 1}));
+    assert(r == std::vector<int>{2});
+    assert(polynomial_divmod({-1, 0, 1}, {1, 1}).second.empty());
 }
 ```
 
