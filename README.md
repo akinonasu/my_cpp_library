@@ -20,7 +20,7 @@
 | [string](string/) | [matching](string/matching/), [palindrome](string/palindrome/), [periodicity](string/periodicity/), [sequence](string/sequence/), [suffix](string/suffix/) |
 | [utility](utility/) | [diagnostics](utility/diagnostics/), [io](utility/io/) |
 
-テストは `tests/<大分類>/` にあり、`bash tests/run_added_library_tests.sh` でまとめて実行できます。個別に実行する例: `g++ -std=c++23 -O2 -I. tests/math/formal_power_series_test.cpp -o check && ./check`
+テストは `tests/<大分類>/` にあり、`bash tests/run_added_library_tests.sh` でまとめて実行できます。 [GitHub Actions](https://github.com/akinonasu/my_cpp_library/actions/workflows/cpp-regression.yml) では main への PR と main の更新時に、GCC 15.2／C++23 で同じ回帰テストと Library Checker 用ソースのコンパイルを行います。Library Checker への自動提出は行いません。個別に実行する例: `g++ -std=c++23 -O2 -I. tests/math/formal_power_series_test.cpp -o check && ./check`
 
 ## 配列と集合
 
