@@ -39,6 +39,8 @@
 | 大きな座標範囲での疎な一点更新・区間積 | [sparse_segtree.hpp](data_structure/sparse_segtree.hpp) | `SparseSegTree` |
 | 版ごとの直線・線分追加と最小値 | [persistent_li_chao_tree.hpp](data_structure/persistent_li_chao_tree.hpp) | `PersistentLiChaoTree` |
 | 過去の連結状態から分岐して併合 | [persistent_unionfind.hpp](data_structure/persistent_unionfind.hpp) | `PersistentUnionFind` |
+| 差分制約・矛盾判定・巻き戻し | [rollback_weighted_unionfind.hpp](data_structure/rollback_weighted_unionfind.hpp) | `RollbackWeightedUnionFind` |
+| 静的な二次元配列の矩形最小値・最大値・GCD | [sparse_table_2d.hpp](data_structure/sparse_table_2d.hpp) | `SparseMin2D, SparseMax2D, SparseGcd2D` |
 
 ### 一点加算と区間和（Fenwick 木）
 
@@ -411,6 +413,48 @@ int main() {
 }
 ```
 
+### 差分制約を追加して巻き戻す
+
+`merge(u, v, w)` で `x[v] - x[u] = w` を追加します。矛盾した制約も履歴に残り、`rollback(t)` で履歴の長さを `t` に戻せます。未連結か、成分内に矛盾があるときは `diff` の第 1 要素が偽です。差は符号付き 128 bit で返します。
+
+```cpp
+#include "data_structure/rollback_weighted_unionfind.hpp"
+#include <cassert>
+
+int main() {
+    RollbackWeightedUnionFind uf(3);
+    uf.merge(0, 1, 5);
+    uf.merge(1, 2, -2);
+    int t = uf.snapshot();
+    uf.merge(0, 2, 4);
+    assert(!uf.consistent() && !uf.diff(0, 2).first);
+    uf.rollback(t);
+    auto [ok, d] = uf.diff(0, 2);
+    assert(ok && d == 3);
+}
+```
+
+### 更新のない二次元配列の矩形最小値・最大値・GCD
+
+`prod(r1, c1, r2, c2)` は `[r1, r2) × [c1, c2)` の値を O(1) で返します。空矩形は単位元です。GCD には非負整数を渡します。表の領域は 1000 行 1000 列・`int` 型で 1 個あたり約 308 MiB になるので、メモリ制限に注意してください。
+
+```cpp
+#include "data_structure/sparse_table_2d.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> a{{3, 8, 6}, {5, 4, 2}};
+    SparseMin2D<int> mn(a);
+    SparseMax2D<int> mx(a);
+    SparseGcd2D<int> gcd(a);
+    assert(mn.prod(0, 1, 2, 3) == 2);
+    assert(mx.all_prod() == 8);
+    assert(gcd.prod(0, 1, 2, 2) == 4);
+    assert(gcd.prod(0, 1, 0, 3) == 0);
+}
+```
+
 ## グラフと木
 
 頂点番号は `int`、辺の重みは `long` です。重みなしの隣接リストには行き先を、重み付きには `{行き先, 重み}` を入れます。無向辺は両方向に記録します。[utility/input.hpp](utility/input.hpp) の `read_graph(n, m)` と `read_weighted_graph(n, m)` は 1 始まりの入力をこの形式に変換します。有向グラフなら第 3 引数を `true` にします。
@@ -454,6 +498,9 @@ int main() {
 | 有向最小全域木の費用 | [minimum_arborescence.hpp](graph/minimum_arborescence.hpp) | `minimum_arborescence` |
 | 長方形の割当問題の最小費用と復元 | [hungarian.hpp](graph/hungarian.hpp) | `hungarian` |
 | 希望順から左側に最適な安定マッチング | [stable_matching.hpp](graph/stable_matching.hpp) | `stable_matching` |
+| 最小全域森への各辺の採用可否・必須性 | [classify_msf_edges.hpp](graph/classify_msf_edges.hpp) | `classify_msf_edges` |
+| 重み付き DAG の最長路と復元 | [dag_longest_paths.hpp](graph/dag_longest_paths.hpp) | `dag_longest_paths` |
+| DAG の頂点を最少本数のパスに分割 | [dag_path_cover.hpp](graph/dag_path_cover.hpp) | `dag_path_cover` |
 
 ### 最も近い始点からの距離と経路の復元
 
@@ -1071,6 +1118,62 @@ int main() {
 }
 ```
 
+### 最小全域森に必ず使う辺と選択できる辺を区別する
+
+`classify_msf_edges(n, edges)` は無向辺 `{u, v, cost}` を入力順に分類します。`MsfEdge::All` はすべての最小全域森、`Some` は一部の最小全域森に含まれ、`None` はどれにも含まれません。非連結・負の重み・多重辺・自己ループも扱えます。時間 O(n+m log(m+2))、追加空間 O(n+m) です。
+
+```cpp
+#include "graph/classify_msf_edges.hpp"
+#include <cassert>
+#include <tuple>
+#include <vector>
+
+int main() {
+    std::vector<std::tuple<int, int, long>> edges{{0, 1, 1}, {0, 2, 2}, {1, 2, 2}, {0, 2, 3}};
+    auto type = classify_msf_edges(3, edges);
+    assert(type[0] == MsfEdge::All);
+    assert(type[1] == MsfEdge::Some && type[2] == MsfEdge::Some);
+    assert(type[3] == MsfEdge::None);
+}
+```
+
+### DAG の最長路と復元
+
+重み付き DAG で始点から全頂点への最長路を求めます。負の重みにも対応し、総距離は符号付き 128 bit です。到達可能な頂点から `parent` をたどれます。始点から届かない閉路も検出します。
+
+```cpp
+#include "graph/dag_longest_paths.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<std::pair<int, long>>> g{
+        {{1, -2}, {2, 1}}, {{2, 7}}, {}, {}};
+    auto res = dag_longest_paths(g, 0);
+    assert(res.acyclic && res.reachable[2] && res.dist[2] == 5);
+    assert(res.parent[2] == 1 && !res.reachable[3]);
+}
+```
+
+### DAG を最少本数のパスに分ける
+
+`dag_path_cover(g)` は、全頂点がちょうど 1 回ずつ現れる有向パスの組を復元します。孤立点も 1 本のパスです。隣り合う頂点には元のグラフの辺が必要です。閉路があれば失敗し、空グラフなら 0 本で成功します。時間 O((n+m)√n)、追加空間 O(n) です。
+
+```cpp
+#include "graph/dag_path_cover.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{2}, {3}, {4}, {}, {}};
+    auto [ok, paths] = dag_path_cover(g);
+    assert(ok && paths.size() == 2);
+    assert((paths[0] == std::vector<int>{0, 2, 4}));
+    assert((paths[1] == std::vector<int>{1, 3}));
+}
+```
+
 ## 整数幾何
 
 座標は `long` です。外積による向きの判定、面積の 2 倍、距離の二乗は整数のまま計算します。途中の差・積・和は符号付き 128 bit に収まる範囲で使います。各ヘッダは必要な共通型を読み込みます。
@@ -1093,6 +1196,8 @@ int main() {
 | 点集合を覆う最小の円 | [minimum_enclosing_circle.hpp](geometry/minimum_enclosing_circle.hpp) | `minimum_enclosing_circle` |
 | 直線で切った凸多角形の面積 | [convex_cut_area.hpp](geometry/convex_cut_area.hpp) | `convex_cut_area` |
 | 凸多角形で内積最大の頂点 | [convex_support.hpp](geometry/convex_support.hpp) | `convex_support` |
+| 円と円・円と直線の交点 | [circle_intersections.hpp](geometry/circle_intersections.hpp) | `circle_intersections, circle_line_intersections` |
+| マンハッタン距離が上限以下の点対数 | [count_manhattan_pairs.hpp](geometry/count_manhattan_pairs.hpp) | `count_manhattan_pairs` |
 
 ### 点の向きと線分の交差を判定する
 
@@ -1344,6 +1449,42 @@ int main() {
     std::vector<Point> poly{{0, 0}, {4, 0}, {4, 2}, {0, 2}};
     assert(convex_support(poly, {2, 1}) == 2);
     assert(convex_support(poly, {1, 0}) == 1);  // 右辺の両端のうち添字が小さい方
+}
+```
+
+### 円と円・円と直線の交点
+
+座標は絶対値が 10^9 以下の整数、半径は 0 以上 10^9 以下の整数です。交点数は誤差なしで判定し、座標は近似値で返します。正の半径の円が一致するときは `count == -1` です。
+
+```cpp
+#include "geometry/circle_intersections.hpp"
+#include <cassert>
+#include <cmath>
+
+int main() {
+    auto a = circle_intersections({0, 0}, 5, {6, 0}, 5);
+    assert(a.count == 2);
+    auto [x, y] = a.points[0];  // 2 点なら中心を結ぶ有向直線の左側が先
+    assert(std::abs(x - 3) < 1e-12L && std::abs(y - 4) < 1e-12L);
+    auto b = circle_line_intersections({0, 0}, 5, {0, 5}, {1, 5});
+    assert(b.count == 1);  // 直線 y = 5 に接する
+}
+```
+
+### マンハッタン距離が指定値以下の点対数
+
+`count_manhattan_pairs(points, d)` は順序を区別せず、異なる添字の組を数えます。座標は `long` 全域に対応し、距離の上限には 128 bit 整数も渡せます。
+
+```cpp
+#include "geometry/count_manhattan_pairs.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<Point> p{{0, 0}, {2, 0}, {0, 0}, {1, 2}};
+    assert(count_manhattan_pairs(p, 0) == 1);
+    assert(count_manhattan_pairs(p, 2) == 3);
+    assert(count_manhattan_pairs(p, 3) == 6);
 }
 ```
 
@@ -1770,6 +1911,62 @@ int main() {
 }
 ```
 
+### 長さを指定して増加部分列を数える
+
+最長に限らず、長さがちょうど `k` の部分列を数えます。値が同じでも選んだ位置が異なれば別の部分列です。個数が大きいときはテンプレート引数に剰余型を指定できます。
+
+```cpp
+#include "algorithm/count_increasing_subsequences.hpp"
+#include "math/modint.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a{1, 2, 2, 3};
+    assert(count_increasing_subsequences(a, 2) == 5);
+    assert(count_increasing_subsequences(a, 2, false) == 6);
+    assert(count_increasing_subsequences<mint998244353>(a, 3).val() == 2);
+}
+```
+
+### 共通の更新列に対する並列二分探索
+
+更新の先頭何個で条件を初めて満たすかを、全質問まとめて求めます。各質問の判定は時刻に対して単調である必要があります。初期状態は時刻 0、最後まで満たさなければ -1 です。
+
+```cpp
+#include "algorithm/parallel_binary_search.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> add{2, 3, 1}, target{0, 4, 6, 7};
+    int sum = 0;
+    auto ans = parallel_binary_search(int(add.size()), int(target.size()),
+        [&] { sum = 0; },
+        [&](int i) { sum += add[i]; },
+        [&](int j) { return sum >= target[j]; });
+    assert((ans == std::vector<int>{0, 2, 3, -1}));
+}
+```
+
+### 部分和をビット並列で判定・復元する
+
+非負整数列から各要素を高々 1 回使います。`subset_sum_bitset(a, limit)` は 0 から `limit` までの可否を一括で返し、`subset_sum_restore(a, target)` は和を作る添字を 1 組復元します。
+
+```cpp
+#include "algorithm/subset_sum_bitset.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a{3, 5, 9};
+    auto ok = subset_sum_bitset(a, 12);
+    assert(ok[0] && !ok[6] && ok[8] && ok[12]);
+    auto [found, ids] = subset_sum_restore(a, 12);
+    assert(found && ids == std::vector<int>({0, 2}));
+}
+```
+
 ## 数学
 
 | やりたいこと | ヘッダ | 主な関数・型 |
@@ -1802,6 +1999,8 @@ int main() {
 | 合同式の乗法位数 | [multiplicative_order.hpp](math/multiplicative_order.hpp) | `multiplicative_order` |
 | 巨大な周期を扱う中国剰余定理（指定した法で出力） | [crt_mod.hpp](math/crt_mod.hpp) | `crt_mod` |
 | オイラーのトーシェント関数の総和 | [summatory_totient.hpp](math/summatory_totient.hpp) | `summatory_totient` |
+| 大きな n の組合せを合成数の法で計算 | [composite_binomial.hpp](math/composite_binomial.hpp) | `CompositeBinomial` |
+| 長方形内の一次不定方程式の整数解数 | [count_diophantine.hpp](math/count_diophantine.hpp) | `count_diophantine` |
 
 ### 法と組合せの選び方
 
@@ -2251,6 +2450,40 @@ int main() {
 }
 ```
 
+### n が大きく法が合成数のときの組合せ
+
+`CompositeBinomial(m)` は正の `int` の法 m で `C(n, k)` を計算します。n が小さい場合の `PascalCombination` と異なり、n は `long` の最大値まで使えます。
+
+m を互いに素な素数冪 q = p^e に分け、S = Σq とすると構築 O(√m+S)、表は約 8S バイト、問い合わせは O(1+Σ(1+log_p(n+1))) です。**大きい素数冪を含む法はメモリに注意**してください。例えば 1,000,000,008 は 8 × 9 × 7 × 109² × 167 で、S は 12,072 です。
+
+```cpp
+#include "math/composite_binomial.hpp"
+#include <cassert>
+
+int main() {
+    CompositeBinomial comb(1'000'000'008);
+    assert(comb.C(100, 40) == 603856008);
+    assert(comb.C(1'000'000'000'000'000'000L, 37) == 813332016);
+    assert(comb.C(3, 4) == 0);
+}
+```
+
+### 長方形内の一次不定方程式の解の個数
+
+`count_diophantine(a, b, c, xl, xr, yl, yr)` は `ax + by = c` の整数解を `[xl, xr) × [yl, yr)` 内で数えます。係数が両方 0 でも使えます。戻り値は `__uint128_t`、時間 O(log(max(|a|, |b|)+2))、追加空間 O(1) です。
+
+```cpp
+#include "math/count_diophantine.hpp"
+#include <cassert>
+
+int main() {
+    // 2x + 3y = 12 の解は (0, 4), (3, 2), (6, 0)。
+    assert(count_diophantine(2, 3, 12, 0, 7, 0, 5) == 3);
+    assert(count_diophantine(2, 3, 12, 0, 6, 0, 5) == 2);
+    assert(count_diophantine(0, 0, 0, -1, 2, 0, 4) == 12);
+}
+```
+
 ## 文字列
 
 文字位置と長さはバイト単位です。**部分文字列**は連続した区間、**部分列**は順番を保って文字を選んだものです。
@@ -2280,6 +2513,8 @@ int main() {
 | 回文への最小分割と区間復元 | [minimum_palindrome_partition.hpp](string/minimum_palindrome_partition.hpp) | `minimum_palindrome_partition` |
 | 辞書順と長さ別の相異なる部分文字列検索 | [distinct_substring_index.hpp](string/distinct_substring_index.hpp) | `DistinctSubstringIndex` |
 | 極大な繰り返し区間の列挙 | [enumerate_runs.hpp](string/enumerate_runs.hpp) | `enumerate_runs` |
+| 最長回文部分列の添字を復元 | [longest_palindromic_subsequence.hpp](string/longest_palindromic_subsequence.hpp) | `longest_palindromic_subsequence` |
+| 各位置で始まる一意な部分文字列の最短長 | [shortest_unique_substring.hpp](string/shortest_unique_substring.hpp) | `shortest_unique_substring` |
 
 ### 重なりを含む出現位置と周期を求める
 
@@ -2609,5 +2844,37 @@ int main() {
     // 周期 1 の "xx" と、周期 2 の "ababa"。
     auto runs = enumerate_runs("ababaxx");
     assert((runs == std::vector<std::array<int, 3>>{{1, 5, 7}, {2, 0, 5}}));
+}
+```
+
+### 連続とは限らない最長回文部分列の復元
+
+文字をいくつか飛ばして作れる最長の回文の添字を返します。時間・追加空間は O(n²) で、復元用の表は 1 組の添字につき 1 ビットです。
+
+```cpp
+#include "string/longest_palindromic_subsequence.hpp"
+#include <cassert>
+#include <string>
+
+int main() {
+    std::string s = "bbbab", t;
+    for (int i : longest_palindromic_subsequence(s)) t += s[i];
+    assert(t == "bbbb");
+}
+```
+
+### 各位置から始まる一意な部分文字列の最短長
+
+`shortest_unique_substring(s)[i]` は、位置 i から何文字取れば他の位置と区別できるかを返します。末尾まで取っても他で出現するなら -1 です。時間 O(n log(n+1))、追加空間 O(n) です。
+
+```cpp
+#include "string/shortest_unique_substring.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    auto len = shortest_unique_substring("banana");
+    // 位置 1 の "ana" は位置 3 にも現れ、"anan" は一意。
+    assert((len == std::vector<int>{1, 4, 3, -1, -1, -1}));
 }
 ```
