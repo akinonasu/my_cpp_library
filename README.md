@@ -523,6 +523,7 @@ int main() {
 | DAG の頂点を最少本数のパスに分割 | [dag_path_cover.hpp](graph/dag/dag_path_cover.hpp) | `dag_path_cover` |
 | 辺の追加・削除と頂点加算を含む連結成分の総和 | [offline_dynamic_component_sum.hpp](graph/connectivity/offline_dynamic_component_sum.hpp) | `OfflineDynamicComponentSum` |
 | 辺を張り替えられる木のパス集約 | [link_cut_tree.hpp](graph/tree/link_cut_tree.hpp) | `LinkCutTree` |
+| 木の距離区間の重み和・距離区間加算 | [tree_distance_range.hpp](graph/tree/tree_distance_range.hpp) | `TreeDistanceRangeSum`, `TreeDistanceRangeAdd` |
 
 ### 最も近い始点からの距離と経路の復元
 
@@ -1244,6 +1245,32 @@ int main() {
     assert(tree.prod(0, 2) == 8);
 }
 ```
+
+### 木の距離区間の集計と加算
+
+辺の重みがすべて 1 の森で、頂点 `v` からの距離が `[l, r)` の頂点を扱います。別の連結成分は対象外です。点加算と距離区間和なら `TreeDistanceRangeSum`、距離区間加算と点取得なら `TreeDistanceRangeAdd` を使います。どちらも重心分解を使い、構築と空間が O(n log n)、更新と問い合わせが O(log² n) です。
+
+```cpp
+#include "graph/tree/tree_distance_range.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1}, {0, 2, 3}, {1}, {1}};
+    std::vector<long> a{1, 2, 3, 4};
+
+    TreeDistanceRangeSum sum(g, a);
+    assert(sum.sum(0, 1, 3) == 9); // 頂点 1, 2, 3
+    sum.add(2, 5);
+    assert(sum.sum(0, 2, 3) == 12); // 頂点 2, 3
+
+    TreeDistanceRangeAdd update(g, a);
+    update.add(0, 1, 3, 10);
+    assert(update.get(2) == 13);
+    assert(update.get(0) == 1);
+}
+```
+
 
 ## 整数幾何
 

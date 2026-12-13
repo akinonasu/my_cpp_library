@@ -35,6 +35,8 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 | [staticrmq](https://judge.yosupo.jp/problem/staticrmq) | [staticrmq.cpp](staticrmq.cpp) | [AC #423929](https://judge.yosupo.jp/submission/423929) |
 | [suffixarray](https://judge.yosupo.jp/problem/suffixarray) | [suffixarray.cpp](suffixarray.cpp) | [AC #423931](https://judge.yosupo.jp/submission/423931) |
 | [unionfind](https://judge.yosupo.jp/problem/unionfind) | [unionfind.cpp](unionfind.cpp) | [AC #423923](https://judge.yosupo.jp/submission/423923) |
+| [vertex_add_range_contour_sum_on_tree](https://judge.yosupo.jp/problem/vertex_add_range_contour_sum_on_tree) | [vertex_add_range_contour_sum_on_tree.cpp](vertex_add_range_contour_sum_on_tree.cpp) | [AC #423939](https://judge.yosupo.jp/submission/423939) |
+| [vertex_get_range_contour_add_on_tree](https://judge.yosupo.jp/problem/vertex_get_range_contour_add_on_tree) | [vertex_get_range_contour_add_on_tree.cpp](vertex_get_range_contour_add_on_tree.cpp) | [AC #423940](https://judge.yosupo.jp/submission/423940) |
 | [zalgorithm](https://judge.yosupo.jp/problem/zalgorithm) | [zalgorithm.cpp](zalgorithm.cpp) | [AC #423930](https://judge.yosupo.jp/submission/423930) |
 
 注: Bipartite Matching は、ライブラリの MaxFlow を使う帰着で検証しています。一般グラフの最大流を直接検証した結果ではありません。
