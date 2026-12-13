@@ -217,12 +217,14 @@ int main() {
 | 負辺があるときの最短路・負閉路の影響範囲 | [bellman_ford.hpp](graph/bellman_ford.hpp) | `bellman_ford` |
 | 全点対最短路・辺の追加 | [warshall_floyd.hpp](graph/warshall_floyd.hpp) | `DynamicFloydWarshall` |
 | 無向グラフの連結成分 | [connected_components.hpp](graph/connected_components.hpp) | `connected_components`, `connected_component_ids` |
+| 辺の追加・削除を含む連結性の一括処理 | [offline_dynamic_connectivity.hpp](graph/offline_dynamic_connectivity.hpp) | `OfflineDynamicConnectivity` |
 | 橋・関節点・二重辺連結成分 | [lowlink.hpp](graph/lowlink.hpp) | `lowlink` |
 | 強連結成分と縮約グラフ | [scc.hpp](graph/scc.hpp) | `StronglyConnectedComponents` |
 | DAG の処理順・辞書順最小の処理順 | [topological_sort.hpp](graph/topological_sort.hpp) | `topological_sort` |
 | 閉路の復元 | [cycle_detection.hpp](graph/cycle_detection.hpp) | `CycleDetector` |
 | 最小全域木・最小全域森 | [minimum_spanning_tree.hpp](graph/minimum_spanning_tree.hpp) | `minimum_spanning_tree`, `minimum_spanning_forest` |
 | 最大流・最小カット | [max_flow.hpp](graph/max_flow.hpp) | `MaxFlow` |
+| 最小費用流（負費用辺にも対応） | [min_cost_flow.hpp](graph/min_cost_flow.hpp) | `MinCostFlow` |
 | 二部グラフの判定・彩色 | [bipartite_coloring.hpp](graph/bipartite_coloring.hpp) | `bipartite_coloring` |
 | 二部グラフの最大マッチング | [bipartite_matching.hpp](graph/bipartite_matching.hpp) | `bipartite_matching` |
 | 無向グラフの形状判定 | [graph_type.hpp](graph/graph_type.hpp) | `UndirectedGraphClassifier` |
@@ -535,6 +537,50 @@ int main() {
     assert(to == 0 && sum == 9);
     auto best = d.max_jump(0, [](long x) { return x <= 7; });
     assert(best.step == 2 && best.to == 2 && best.val == 5);
+}
+```
+
+### 辺の追加・削除を挟む連結性の問い合わせ
+
+`query_same`（連結なら 1、非連結なら 0）・`query_size`（成分の頂点数）・`query_count`（成分数）は答えの添字を返します。最後に `solve()` で登録順にまとめて答えを取得します。多重辺と自己ループも使え、`remove_edge` は 1 本だけ削除します。存在しない場合は何もせず `false` を返します。
+
+```cpp
+#include "graph/offline_dynamic_connectivity.hpp"
+#include <cassert>
+
+int main() {
+    OfflineDynamicConnectivity dc(4);
+    dc.add_edge(0, 1);
+    dc.add_edge(1, 2);
+    int a = dc.query_same(0, 2);
+    int b = dc.query_size(0);
+    dc.remove_edge(2, 1);
+    int c = dc.query_same(0, 2);
+    int d = dc.query_count();
+    auto ans = dc.solve();
+    assert(ans[a] == 1 && ans[b] == 3 && ans[c] == 0 && ans[d] == 3);
+}
+```
+
+### 指定量を最小費用で流す
+
+`add_edge(始点, 終点, 容量, 単価)` で有向辺を登録します。単価が負でも使えますが、容量が正の辺だけでできる負閉路は禁止です。辺の追加は最初の `flow` より前に済ませます。頂点数と辺数の 2 倍は `int`、各容量・単価と返す費用は `long`、費用の積・累積は `__int128_t` に収まることが必要です。
+
+`flow(s, t, limit)` は上限まで**追加で流せた量**とその最小追加費用を返します。指定量が必須なら、流量が `limit` と一致したか確認してください。同じ始点・終点で続けて呼べます。
+
+```cpp
+#include "graph/min_cost_flow.hpp"
+#include <cassert>
+
+int main() {
+    MinCostFlow g(3);
+    int id = g.add_edge(0, 1, 2, -3);
+    g.add_edge(1, 2, 2, 4);
+    g.add_edge(0, 2, 1, 5);
+    auto [f, c] = g.flow(0, 2, 2);
+    assert(f == 2 && c == 2 && g.get_edge(id).flow == 2);
+    auto [more, cost] = g.flow(0, 2, 2);
+    assert(more == 1 && cost == 5);  // 残りは直通の 1 単位だけ
 }
 ```
 
@@ -926,6 +972,30 @@ int main() {
 }
 ```
 
+### 絶対誤差の合計を最小にして非減少列に直す（Slope Trick）
+
+[algorithm/slope_trick.hpp](algorithm/slope_trick.hpp) の `SlopeTrick` は初期値が全点で 0 の凸関数を管理します。次の例では、末尾を `x` にしたときの最小コストを `f(x)` とします。直前の値は `x` 以下なので、`prefix_min()` でその最小値を取り、今回の変更コスト `|x - a|` を足します。全体で時間 O(n log(n+2))、空間 O(n) です。
+
+```cpp
+#include "algorithm/slope_trick.hpp"
+#include <cassert>
+#include <initializer_list>
+
+int main() {
+    SlopeTrick dp;
+    for (long a : {5, 1, 2}) {
+        dp.prefix_min();
+        dp.add_abs(a);
+    }
+    assert(dp.min() == 4);  // 例: [1, 1, 2] に直す
+    auto [l, r] = dp.argmin();
+    assert(l == 2 && r == 2);
+    assert(dp.get(3) == 5);  // 末尾を 3 に固定した場合
+}
+```
+
+前後の差の絶対値を 1 以下にするなら `prefix_min()` を `shift(-1, 1)` に置き換えます。`shift(a, b)` は「現在値 − 直前の値」が a 以上 b 以下となる遷移です。`argmin()` は両端を含み、無限に続く側には `long` の下限・上限を返します。折れ点と取得する値は `long` の範囲内にしてください。`min()`・`argmin()` は O(1)、`get(x)` は全折れ点を走査します。
+
 ## 数学
 
 | やりたいこと | ヘッダ | 主な関数・型 |
@@ -946,6 +1016,7 @@ int main() {
 | 線形漸化式の第 n 項・係数復元 | [linear_recurrence.hpp](math/linear_recurrence.hpp) | `linear_recurrence`, `berlekamp_massey` |
 | 多項式の積・数論変換 | [convolution.hpp](math/convolution.hpp) | `convolution`, `ntt` |
 | OR・AND・XOR 畳み込み、集合のゼータ変換 | [bitwise_convolution.hpp](math/bitwise_convolution.hpp) | `or_convolution`, `and_convolution`, `xor_convolution` |
+| 互いに素な部分集合への分割を数え上げる畳み込み | [subset_convolution.hpp](math/subset_convolution.hpp) | `subset_convolution` |
 | XOR 基底・部分集合 XOR の最大化 | [xor_basis.hpp](math/xor_basis.hpp) | `XorBasis64` |
 
 ### 法と組合せの選び方
@@ -1211,6 +1282,25 @@ int main() {
 }
 ```
 
+### 部分集合畳み込み
+
+`subset_convolution(a, b)[s]` は、集合 `s` を重ならない 2 組に分け、片方を `a`、残りを `b` に割り当てた積の総和です。OR 畳み込みと違い、両方に同じビットが立つ組は数えません。空集合は添字 0 です。
+
+```cpp
+#include "math/subset_convolution.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<long> a{1, 2, 3, 4}, b{5, 6, 7, 8};
+    auto c = subset_convolution(a, b);
+    assert((c == std::vector<long>{5, 16, 22, 60}));
+    // c[3] = 1×8 + 2×7 + 3×6 + 4×5
+}
+```
+
+長さが等しい 2 冪の配列を使います。空配列同士なら空配列を返します。長さを n = 2ᵐ とすると時間 O(n(m+1)²)、追加空間 O(n(m+1))。作業表 2 枚の要素数は合計 (m+2)n です。整数では最終結果だけでなく変換中の和・差・積も型に収まることが必要です。除算はないので、合成数を法とする ModInt も使えます。
+
 ## 文字列
 
 文字位置と長さはバイト単位です。**部分文字列**は連続した区間、**部分列**は順番を保って文字を選んだものです。
@@ -1222,6 +1312,7 @@ int main() {
 | 複数パターンを一括検索 | [aho_corasick.hpp](string/aho_corasick.hpp) | `AhoCorasick` |
 | 単語の追加・削除、接頭辞の個数 | [trie.hpp](string/trie.hpp) | `Trie` |
 | 区間の回文判定・最長回文・回文の個数 | [manacher.hpp](string/manacher.hpp) | `Manacher`, `manacher` |
+| 異なる回文部分文字列・出現回数 | [palindromic_tree.hpp](string/palindromic_tree.hpp) | `PalindromicTree` |
 | 部分列判定・種類数 | [subsequence.hpp](string/subsequence.hpp) | `is_subsequence`, `SubsequenceIndex`, `count_distinct_subsequences` |
 | 最長共通部分列の長さ・復元 | [lcs.hpp](string/lcs.hpp) | `lcs_length`, `longest_common_subsequence` |
 | 接尾辞の辞書順・最長共通部分文字列 | [suffix_array.hpp](string/suffix_array.hpp) | `suffix_array`, `lcp_array`, `longest_common_substring` |
@@ -1356,5 +1447,26 @@ int main() {
     assert(a.get(0, 3) == a.get(2, 5));
     assert(a.lcp(0, 2) == 3 && a.lcp(1, b, 0) == 4);
     assert(a.concat(a.get(0, 1), b.get(0, 4), 4) == a.get(0, 5));
+}
+```
+
+### 異なる回文部分文字列と出現回数
+
+空でない回文に初出順の ID が付きます。既定は英小文字で、`PalindromicTree<10, '0'>` なら数字列に使えます。文字種数が定数なら 1 文字の追加は償却 O(1)、構築時間・空間は O(n) です。`occurrences()` は回文の種類数に比例する時間で、重なる出現も数えます。集計後も追加できます。
+
+```cpp
+#include "string/palindromic_tree.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    PalindromicTree t("ababa");
+    assert(t.distinct_count() == 5);  // a, b, aba, bab, ababa
+    assert((t.occurrences() == std::vector<int>{3, 2, 2, 1, 1}));
+    int id = t.longest_suffix();     // ababa
+    assert(t.first_occurrence(t.suffix_link(id)) == std::pair(0, 3));  // aba
+    t.push_back('b');
+    assert(t.length(t.longest_suffix()) == 5);  // babab
 }
 ```
