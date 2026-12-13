@@ -31,6 +31,8 @@
 | 集合の併合・連結判定・巻き戻し | [unionfind.hpp](data_structure/unionfind.hpp) | `UnionFind`, `WeightedUnionFind`, `UndoUnionFind`, `PartiallyPersistentUnionFind` |
 | 区間更新・一点取得 | [dual_segtree.hpp](data_structure/dual_segtree.hpp) | `DualSegTree` |
 | 世代を残した一点更新・区間積 | [persistent_segtree.hpp](data_structure/persistent_segtree.hpp) | `PersistentSegTree` |
+| 単調な傾き・質問で直線の最小値 | [monotone_cht.hpp](data_structure/monotone_cht.hpp) | `MonotoneCHT` |
+| XOR制約、矛盾判定、巻き戻し | [rollback_parity_unionfind.hpp](data_structure/rollback_parity_unionfind.hpp) | `RollbackParityUnionFind` |
 
 ### 一点加算と区間和（Fenwick 木）
 
@@ -250,6 +252,47 @@ int main() {
 }
 ```
 
+### 傾きと問い合わせ位置が単調な直線の最小値
+
+傾きが大きい順に直線を追加し、`x` が小さい順に問い合わせるなら、`MonotoneCHT` はどちらも償却 O(1) です。等しい傾き・同じ位置への問い合わせも可能です。`LiChaoTree` と違い、座標の事前登録は不要です。空のときは `{false, 0}`、直線があるときの最小値は `__int128_t` で返します。
+
+```cpp
+#include "data_structure/monotone_cht.hpp"
+#include <cassert>
+
+int main() {
+    MonotoneCHT cht;
+    cht.add_line(3, -1);  // 3x - 1
+    cht.add_line(1, 2);   // x + 2
+    auto [ok, y] = cht.query(1);
+    assert(ok && y == 2);
+    cht.add_line(-1, 7);  // -x + 7
+    assert(cht.query(2).second == 4);
+    assert(cht.query(5).second == 2);
+}
+```
+
+### XOR 制約の矛盾を調べ、追加前の状態に戻す
+
+`merge(u, v, w)` は 2 頂点の色が同じなら `w = 0`、異なるなら `w = 1` という制約を追加します。矛盾した制約も履歴に残ります。全辺に 1 を指定すると二部グラフ判定に使えます。`parity(u, v)` は未連結またはその成分に矛盾があるとき `-1` です。
+
+```cpp
+#include "data_structure/rollback_parity_unionfind.hpp"
+#include <cassert>
+
+int main() {
+    RollbackParityUnionFind uf(4);
+    uf.merge(0, 1, 1);
+    uf.merge(1, 2, 1);
+    int t = uf.snapshot();
+    assert(uf.parity(0, 2) == 0);
+    uf.merge(2, 0, 1);  // 三角形ができる
+    assert(!uf.consistent() && uf.consistent(3));
+    uf.rollback(t);
+    assert(uf.consistent() && uf.parity(0, 2) == 0);
+}
+```
+
 ## グラフと木
 
 頂点番号は `int`、辺の重みは `long` です。重みなしの隣接リストには行き先を、重み付きには `{行き先, 重み}` を入れます。無向辺は両方向に記録します。[utility/input.hpp](utility/input.hpp) の `read_graph(n, m)` と `read_weighted_graph(n, m)` は 1 始まりの入力をこの形式に変換します。有向グラフなら第 3 引数を `true` にします。
@@ -281,6 +324,10 @@ int main() {
 | 木 DP・全方位木 DP | [tree_dp.hpp](graph/tree_dp.hpp) | `tree_dp`, `rerooting` |
 | 木の重心分解 | [centroid_decomposition.hpp](graph/centroid_decomposition.hpp) | `centroid_decomposition` |
 | 指定頂点と必要なLCAを結ぶ補助木 | [virtual_tree.hpp](graph/virtual_tree.hpp) | `virtual_tree` |
+| 二重頂点連結成分とブロックカット森 | [block_cut_forest.hpp](graph/block_cut_forest.hpp) | `block_cut_forest` |
+| 全ての辺を一度ずつ通る道 | [eulerian_trail.hpp](graph/eulerian_trail.hpp) | `eulerian_trail` |
+| 一般グラフの最大マッチング | [general_matching.hpp](graph/general_matching.hpp) | `general_matching` |
+| 2-SATの充足判定・割り当て | [two_sat.hpp](graph/two_sat.hpp) | `TwoSat` |
 
 ### 最も近い始点からの距離と経路の復元
 
@@ -676,6 +723,82 @@ int main() {
 ```
 
 隣接リストから 1 回だけ作る場合は n 頂点・k 個の指定に対して時間 O(n+k)、追加空間 O(n) です。何度も作る場合は既存の `Tree` を再利用すると、各回の時間は O(k log(k+1) + k log(n+1))、追加空間は O(k) です。`Tree` に森を渡した場合は木ごとに処理されます。
+
+### 関節点で分かれるブロックと森を求める
+
+`lowlink` が返す二重辺連結成分と違い、関節点は複数のブロックに属します。`forest` では元の頂点をすべて残し、各ブロックを表す頂点と、そのブロックに属する頂点を辺で結びます。橋も 1 つのブロックです。時間 O(n+m)、追加空間 O(n) です。
+
+```cpp
+#include "graph/block_cut_forest.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1, 2}, {0, 2}, {0, 1, 3}, {2}, {}};
+    auto r = block_cut_forest(g);
+    assert(r.blocks.size() == 3);  // 三角形、橋、孤立点
+    assert(r.articulation_points == std::vector<int>{2});
+    assert(r.forest[2].size() == 2);
+    int id = r.forest[4][0] - int(g.size());
+    assert(r.blocks[id] == std::vector<int>{4});
+}
+```
+
+### 全辺を 1 回ずつ通るオイラー路を復元する
+
+`eulerian_trail(n, edges, directed, start)` は頂点列と入力順の辺 ID 列を返します。既定は無向で始点は自動選択です。隣接リストも渡せますが、入力時の辺 ID が必要な場合は辺の列を使います。時間・追加空間は O(n+m) です。
+
+```cpp
+#include "graph/eulerian_trail.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<std::pair<int, int>> edges{{1, 2}, {0, 1}, {1, 1}};
+    auto path = eulerian_trail(3, edges, true, 0);
+    assert(path.ok);
+    assert((path.vertices == std::vector<int>{0, 1, 1, 2}));
+    assert((path.edges == std::vector<int>{1, 2, 0}));
+    assert(!eulerian_trail(3, edges, true, 2).ok);  // 2 からは出発できない
+}
+```
+
+### 奇閉路のあるグラフで最大マッチングを求める
+
+二部グラフでなくても使えます。無向辺を両端に登録すると、端点を共有しない辺を最大本数だけ返します。単純グラフでの時間は O(n³)、追加空間は O(n) です。左右に分かれている場合は `bipartite_matching` の方が高速です。
+
+```cpp
+#include "graph/general_matching.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // 三角形 0-1-2 に、辺 0-3 を追加。
+    std::vector<std::vector<int>> g{{1, 2, 3}, {0, 2}, {0, 1}, {0}};
+    auto pairs = general_matching(g);
+    assert(pairs.size() == 2);  // (0, 3) と (1, 2)
+}
+```
+
+### 2-SAT で条件をすべて満たす割り当てを求める
+
+`add_clause(i, f, j, g)` は「`x[i] == f` または `x[j] == g`」を追加します。変数 n 個・節 m 個なら判定と復元は O(n+m) です。`answer()` は `satisfiable()` が真を返した後に使います。節を追加したら再判定してください。
+
+```cpp
+#include "graph/two_sat.hpp"
+#include <cassert>
+
+int main() {
+    TwoSat sat(2);
+    sat.add_clause(0, true, 0, true);   // x[0] を真に固定
+    sat.add_clause(0, false, 1, true);  // x[0] が真なら x[1] も真
+    bool ok = sat.satisfiable();
+    assert(ok && sat.answer()[0] && sat.answer()[1]);
+    sat.add_clause(1, false, 1, false);
+    assert(!sat.satisfiable());
+}
+```
 
 ## 整数幾何
 
@@ -1161,6 +1284,38 @@ int main() {
 }
 ```
 
+### 区間に含まれない最小の非負整数（mex）
+
+`range_mex` は更新のない整数列について、各区間 `[l, r)` の mex を問い合わせ順に返します。負数は無視し、空区間の答えは 0 です。長さ n、問い合わせ数 q に対して時間 O((n+q) log(n+2))、追加空間 O(n+q) です。
+
+```cpp
+#include "algorithm/range_mex.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a{0, 2, 1, 1};
+    auto ans = range_mex(a, {{0, 3}, {1, 4}, {2, 2}});
+    assert((ans == std::vector<int>{3, 0, 0}));
+}
+```
+
+### 同じ値が現れる最短間隔を区間ごとに求める
+
+`range_min_equal_distance` は、各区間 `[l, r)` にある同じ値の組 `i < j` のうち最小の `j - i` を返します。組がないときは -1 です。配列は更新せず、答えは問い合わせ順です。長さ n、問い合わせ数 q に対して時間 O((n+q) log(n+2))、追加空間 O(n+q) です。
+
+```cpp
+#include "algorithm/range_min_equal_distance.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a{5, 1, 5, 1, 1};
+    auto ans = range_min_equal_distance(a, {{0, 4}, {1, 5}, {1, 3}, {3, 3}});
+    assert((ans == std::vector<int>{2, 1, -1, -1}));
+}
+```
+
 ## 数学
 
 | やりたいこと | ヘッダ | 主な関数・型 |
@@ -1185,6 +1340,8 @@ int main() {
 | XOR 基底・部分集合 XOR の最大化 | [xor_basis.hpp](math/xor_basis.hpp) | `XorBasis64` |
 | 合同式の離散対数 | [discrete_log.hpp](math/discrete_log.hpp) | `discrete_log` |
 | 連続整数点からの多項式補間 | [interpolate_consecutive.hpp](math/interpolate_consecutive.hpp) | `interpolate_consecutive` |
+| 素数法での平方根 | [mod_sqrt.hpp](math/mod_sqrt.hpp) | `mod_sqrt` |
+| GF(2)上の連立一次方程式 | [solve_gf2.hpp](math/solve_gf2.hpp) | `solve_gf2` |
 
 ### 法と組合せの選び方
 
@@ -1500,6 +1657,40 @@ int main() {
 }
 ```
 
+### 素数を法とする平方根を求める
+
+`mod_sqrt(a, p)` は `x² ≡ a (mod p)` を満たす最小の非負整数を返します。解がない場合は `-1` です。法は素数に限ります。素数判定は行いません。
+
+```cpp
+#include "math/mod_sqrt.hpp"
+#include <cassert>
+
+int main() {
+    assert(mod_sqrt(10, 13) == 6);  // 6 と 7 のうち小さい方
+    assert(mod_sqrt(-3, 13) == 6);
+    assert(mod_sqrt(2, 13) == -1);
+    assert(mod_sqrt(0, 2) == 0);
+}
+```
+
+### XOR の連立方程式を解く
+
+`solve_gf2(n, a, b)` は、変数の個数を `n`、係数の各行を 01 文字列、右辺を 0 または 1 の配列で受け取ります。行を 64 ビットずつまとめて消去するため、変数が 64 個を超えても使えます。解があるときの解の個数は 2 の `n - rank` 乗です。
+
+```cpp
+#include "math/solve_gf2.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // x[0] XOR x[1] = 1, x[1] XOR x[2] = 0
+    auto [rank, ok, x] = solve_gf2(3, {"110", "011"}, {1, 0});
+    assert(rank == 2 && ok);
+    assert((x == std::vector<int>{1, 0, 0}));  // 自由変数 x[2] を 0 にした解
+    assert(!solve_gf2(1, {"1", "1"}, {0, 1}).solvable);
+}
+```
+
 ## 文字列
 
 文字位置と長さはバイト単位です。**部分文字列**は連続した区間、**部分列**は順番を保って文字を選んだものです。
@@ -1521,6 +1712,8 @@ int main() {
 | 挿入・削除・置換の最小回数 | [edit_distance.hpp](string/edit_distance.hpp) | `edit_distance` |
 | Lyndon分解 | [lyndon_factorization.hpp](string/lyndon_factorization.hpp) | `lyndon_factorization` |
 | 異なる部分文字列・出現回数 | [suffix_automaton.hpp](string/suffix_automaton.hpp) | `SuffixAutomaton` |
+| 接尾辞配列でのパターン検索・LCP | [suffix_array_index.hpp](string/suffix_array_index.hpp) | `SuffixArrayIndex` |
+| ワイルドカード付きの完全一致 | [wildcard_search.hpp](string/wildcard_search.hpp) | `wildcard_search` |
 
 ### 重なりを含む出現位置と周期を求める
 
@@ -1709,3 +1902,39 @@ int main() {
 ```
 
 長さ m のパターンの検索は O(m+1) です。ただし、`count` は構築や追加の後に一度だけ O(n+1) の集計が必要なので、出現回数はまとめて問い合わせると効率的です。空パターンは全 n+1 箇所に出現します。
+
+### 任意の 2 位置の LCP とパターンの出現区間
+
+`SuffixArrayIndex` は本文を保持し、接尾辞配列と隣り合う接尾辞の LCP から区間最小値表を作ります。構築時間と空間は O((n+1) log(n+2))。位置を指定する LCP と部分文字列の辞書順比較は O(1)、長さ m のパターン検索は O(m+log(n+2)) です。`sa()` は空の接尾辞を含まず、空パターンの区間は [0, n) です。
+
+```cpp
+#include "string/suffix_array_index.hpp"
+#include <cassert>
+
+int main() {
+    SuffixArrayIndex index("banana");
+    assert(index.lcp(1, 3) == 3);         // anana と ana
+    assert(index.compare(1, 4, 3, 6) == 0);
+    auto [l, r] = index.equal_range("ana");
+    assert(r - l == 2);
+    assert(index.sa()[l] == 3 && index.sa()[l + 1] == 1);
+}
+```
+
+### ワイルドカードを含むパターンの一致位置
+
+`wildcard_search(text, pattern)` は、パターン側の `?` だけを任意の 1 バイトとみなします。第 3 引数で別の記号を指定できます。空パターンなら末尾を含む全境界を返します。
+
+本文長 n とパターン長 m が 0 < m ≤ n のとき、n+m−1 ≤ 2²³ が必要です。各バイトを上下の 4 ビットに分け、固定文字の平方差の総和が両方の桁で 0 か判定します。桁ごとの総和は 225m ≤ 225×2²² < 998244353 なので、畳み込みの法で判定が変わることはありません。時間 O((n+m+1) log(n+m+2))、追加空間 O(n+m+1) です。
+
+```cpp
+#include "string/wildcard_search.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    assert((wildcard_search("abacaba", "a?a") == std::vector<int>{0, 2, 4}));
+    assert((wildcard_search("a?ax", "a*x", '*') == std::vector<int>{}));
+    assert((wildcard_search("a?ax", "a?*", '*') == std::vector<int>{0}));
+}
+```
