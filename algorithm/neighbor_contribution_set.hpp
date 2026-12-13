@@ -10,7 +10,7 @@
 #include <utility>
 
 // 評価関数1: 最近傍までの距離（要素数1のときは 0）
-template <typename T, typename Res = long>
+template <class T, class Res = long>
 struct NearestNeighborDist {
     Res operator()(const T* L, const T& cur, const T* R) const {
         if (!L && !R) return Res{0};
@@ -21,7 +21,7 @@ struct NearestNeighborDist {
 };
 
 // 評価関数2: 右隣との差の2乗（隣接区間の関数の総和の例）
-template <typename T, typename Res = long>
+template <class T, class Res = long>
 struct AdjacentDiffSq {
     Res operator()(const T* /*L*/, const T& cur, const T* R) const {
         if (!R) return Res{0};
@@ -30,7 +30,7 @@ struct AdjacentDiffSq {
     }
 };
 
-template <typename T, typename SumT = long, typename Eval = NearestNeighborDist<T, SumT>, typename Compare = std::less<T>, bool AllowDuplicate = true, bool TrackMinMax = false>
+template <class T, class SumT = long, class Eval = NearestNeighborDist<T, SumT>, class Compare = std::less<T>, bool AllowDuplicate = true, bool TrackMinMax = false>
 class NeighborContributionSet {
    private:
     using SetType = std::multiset<T, Compare>;

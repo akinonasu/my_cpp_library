@@ -17,7 +17,7 @@
 using i128 = __int128;
 
 // valの符号を返す。正なら1、負なら-1、0は0を返す。
-template <typename T>
+template <class T>
 int sign(T val) {
     return (T(0) < val) - (val < T(0));
 }

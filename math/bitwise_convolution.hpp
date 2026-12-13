@@ -1,6 +1,6 @@
 #pragma once
-#include <cassert>
 #include <bit>
+#include <cassert>
 #include <vector>
 
 namespace internal {

@@ -63,7 +63,7 @@ struct KSmallestSum {
 #endif
     }
 
-private:
+   private:
     int k_;
     __int128_t sum_ = 0;
     std::multiset<long, Compare> chosen_, rest_;

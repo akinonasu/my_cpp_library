@@ -52,7 +52,7 @@ struct DisjointSparseTable {
 #endif
     }
 
-private:
+   private:
     int n_;
     std::vector<std::vector<S>> table_;
 };

@@ -1,8 +1,8 @@
 #pragma once
 
 #include <cassert>
-#include <iostream>
 #include <format>
+#include <iostream>
 #include <vector>
 
 #include "../lazy_segtree.hpp"

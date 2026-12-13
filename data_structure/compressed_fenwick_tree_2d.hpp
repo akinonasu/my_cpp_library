@@ -76,7 +76,7 @@ struct CompressedFenwickTree2D {
 #endif
     }
 
-private:
+   private:
     std::vector<std::pair<long, long>> points_;
     std::vector<std::vector<long>> ys_;
     std::vector<std::vector<T>> bit_;
