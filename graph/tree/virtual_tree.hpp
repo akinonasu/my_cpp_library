@@ -12,7 +12,7 @@ struct VirtualTree {
     std::vector<char> marked;  // 指定された頂点なら 1、追加した LCA なら 0
 };
 
-// 同じ森に何度も問い合わせる場合。graph/parent_tree.hpp の Tree などを渡す。
+// 同じ森に何度も問い合わせる場合。graph/tree/parent_tree.hpp の Tree などを渡す。
 // k 個の指定に対し、Tree では時間 O(k log(k+1) + k log(n+1))、追加空間 O(k)。
 template <class T>
 VirtualTree virtual_tree(const T& tree, const std::vector<int>& vertices) {
