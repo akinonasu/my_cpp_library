@@ -2003,6 +2003,7 @@ int main() {
 | 等差数列・等比数列の列挙 | [enumerate_sequence.hpp](math/integer/enumerate_sequence.hpp) | `seq::ap_range`, `seq::gp_take` |
 | 行列累乗・行列式・階数・連立方程式 | [matrix.hpp](math/linear_algebra/matrix.hpp) | `Matrix<T>` |
 | 線形漸化式の第 n 項・係数復元 | [linear_recurrence.hpp](math/polynomial/linear_recurrence.hpp) | `linear_recurrence`, `berlekamp_massey` |
+| 線形漸化式の高速な第 n 項・先頭列からの外挿 | [bostan_mori.hpp](math/polynomial/bostan_mori.hpp) | `bostan_mori`, `linear_recurrence_nth`, `infer_linear_recurrence_nth` |
 | 多項式の積・数論変換 | [convolution.hpp](math/convolution/convolution.hpp) | `convolution`, `ntt` |
 | OR・AND・XOR 畳み込み、集合のゼータ変換 | [bitwise_convolution.hpp](math/convolution/bitwise_convolution.hpp) | `or_convolution`, `and_convolution`, `xor_convolution` |
 | 互いに素な部分集合への分割を数え上げる畳み込み | [subset_convolution.hpp](math/convolution/subset_convolution.hpp) | `subset_convolution` |
@@ -2262,6 +2263,23 @@ int main() {
     auto c = berlekamp_massey(a);
     assert((c == std::vector<mint>{1, 1}));
     assert(linear_recurrence({0, 1}, c, 10) == 55);
+}
+```
+
+### ボスタン–モリ法で遠い項を求める
+
+法が `998244353` なら、次数 d の漸化式の第 n 項を、畳み込みを使って O(d log(d+2) log(n+2)) で求められます。添字は 0 始まりです。係数が未知なら `infer_linear_recurrence_nth` がベルレカンプ–マッセイ法で推定します。真の次数が高々 d なら先頭 2d 項で復元できますが、十分な項がないと外挿は保証されません。別の法や除算を使えない型で係数が既知なら、上の `linear_recurrence` を使えます。
+
+```cpp
+#include "math/polynomial/bostan_mori.hpp"
+#include <cassert>
+
+int main() {
+    // a[i] = a[i-1] + a[i-2]、a[0] = 0、a[1] = 1。
+    assert(linear_recurrence_nth({0, 1}, {1, 1}, 10) == 55);
+    assert(infer_linear_recurrence_nth({0, 1, 1, 2}, 10) == 55);
+    // 生成関数 x / (1 - x - x^2) の x^10 の係数を直接求める。
+    assert(bostan_mori({0, 1}, {1, -1, -1}, 10) == 55);
 }
 ```
 
