@@ -1,7 +1,7 @@
 #pragma once
 #include <algorithm>
-#include <utility>
 #include <ranges>
+#include <utility>
 #include <vector>
 #include "../data_structure/fenwick_tree.hpp"
 
@@ -10,7 +10,7 @@
  * @note 最大値が N*(N-1)/2 に達し 32bit を超えるため戻り値は long 型
  * @complexity O(N log N)
  */
-template <typename T>
+template <class T>
 long inversion_number(const std::vector<T>& a) {
     int n = int(a.size());
     if (n <= 1) return 0;
@@ -40,7 +40,7 @@ long inversion_number(const std::vector<T>& a) {
  *       ※重複要素がある場合、同値の要素は元の相対順序を保つ（安定ソート）として計算します。
  * @complexity O(N log N)
  */
-template <typename T>
+template <class T>
 int min_swaps_to_sort(const std::vector<T>& a) {
     int n = int(a.size());
     if (n <= 1) return 0;

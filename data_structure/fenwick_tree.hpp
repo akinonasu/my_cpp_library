@@ -71,6 +71,6 @@ struct FenwickTree {
 #endif
     }
 
-private:
+   private:
     std::vector<T> data_;
 };

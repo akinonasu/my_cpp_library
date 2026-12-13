@@ -1,10 +1,10 @@
 #pragma once
-#include <iostream>
-#include <vector>
-#include <queue>
-#include <bit>
 #include <algorithm>
+#include <bit>
 #include <cassert>
+#include <iostream>
+#include <queue>
+#include <vector>
 
 // 各頂点から出る辺を 1 本ずつ追加し、build() を 1 回呼んでから問い合わせる。
 // 初期化 O(n)、辺追加 O(1)、構築・空間 O(n log(n+1))、jump, dist は O(log(n+1))。

@@ -1,5 +1,4 @@
 #pragma once
-
 #include <algorithm>
 #include <cassert>
 #include <utility>
@@ -11,7 +10,7 @@ struct TileRun {
 };
 
 // 区間列 [l, r] をマージし、ソート済みかつ互いに素な区間列を返す
-template <typename T>
+template <class T>
 inline std::vector<std::pair<T, T>> merge_intervals(std::vector<std::pair<T, T>> intervals) {
     for (const auto& [l, r] : intervals) {
         assert(l <= r);

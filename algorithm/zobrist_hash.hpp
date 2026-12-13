@@ -1,5 +1,4 @@
 #pragma once
-
 #include <bit>
 #include <cassert>
 #include <chrono>
@@ -38,7 +37,7 @@ inline unsigned long hash_combine(unsigned long h1, unsigned long h2) {
     return splitmix64(h1 ^ (h2 + 0x9e3779b97f4a7c15UL + (h1 << 6) + (h1 >> 2)));
 }
 
-template <typename T>
+template <class T>
 inline unsigned long hash_value(const T& x, unsigned long seed = default_seed()) {
     using U = std::decay_t<T>;
     if constexpr (std::integral<U>) {
@@ -77,7 +76,7 @@ struct ZobristHasher {
 
     explicit ZobristHasher(unsigned long s = default_seed()) : seed(s) {}
 
-    template <typename T>
+    template <class T>
     unsigned long operator()(const T& x) const {
         return hash_value(x, seed);
     }
@@ -88,7 +87,7 @@ class ZobristSet {
    public:
     explicit ZobristSet(unsigned long seed = default_seed()) : seed_(seed) {}
 
-    template <typename T>
+    template <class T>
     void toggle(const T& x) {
         val_ ^= hash_value(x, seed_);
     }
@@ -111,12 +110,12 @@ class ZobristMultiset {
    public:
     explicit ZobristMultiset(unsigned long seed = default_seed()) : seed_(seed) {}
 
-    template <typename T>
+    template <class T>
     void add(const T& x, long cnt = 1) {
         val_ += hash_value(x, seed_) * static_cast<unsigned long>(cnt);
     }
 
-    template <typename T>
+    template <class T>
     void remove(const T& x, long cnt = 1) {
         val_ -= hash_value(x, seed_) * static_cast<unsigned long>(cnt);
     }

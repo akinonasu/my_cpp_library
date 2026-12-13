@@ -1,5 +1,4 @@
 #pragma once
-
 #include <algorithm>
 #include <bit>
 #include <cassert>
@@ -13,7 +12,7 @@
 
 namespace internal::wavelet_matrix {
 
-template <typename T>
+template <class T>
 struct DefaultSumTypeHelper {
     using type = void;
 };
@@ -28,7 +27,7 @@ struct DefaultSumTypeHelper<T> {
     using type = T;
 };
 
-template <typename T>
+template <class T>
 using DefaultSumType = typename DefaultSumTypeHelper<T>::type;
 
 // 簡潔ビットベクトル (Succinct BitVector)
@@ -77,7 +76,7 @@ class BitVector {
     std::vector<int> sum_;
 };
 
-template <typename SumT>
+template <class SumT>
 struct SumStorage {
     std::vector<std::vector<SumT>> pref_sum;
 };
@@ -90,7 +89,7 @@ struct SumStorage<void> {};
 // 座標圧縮した静的な列の順位・頻度・重み和を求める。区間は [l, r)、順位は 0 始まり。
 // 異なる値が σ 個のとき構築 O(n log(n+1))、空間 O(n log(σ+2))、順位・個数は O(log(σ+2))。
 // 重みの累積和と差は SumT に収まること。SumT = void なら重みを保持しない。
-template <typename T, typename SumT = internal::wavelet_matrix::DefaultSumType<T>>
+template <class T, class SumT = internal::wavelet_matrix::DefaultSumType<T>>
     requires std::totally_ordered<T> && std::default_initializable<T>
 class WaveletMatrix {
    public:
@@ -665,8 +664,8 @@ class WaveletMatrix {
 };
 
 // CTAD (クラステンプレート引数推論) ガイド
-template <typename T>
+template <class T>
 WaveletMatrix(std::vector<T>) -> WaveletMatrix<T>;
 
-template <typename T, typename SumT>
+template <class T, class SumT>
 WaveletMatrix(std::vector<T>, std::vector<SumT>) -> WaveletMatrix<T, SumT>;

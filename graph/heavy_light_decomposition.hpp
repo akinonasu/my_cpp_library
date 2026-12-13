@@ -131,7 +131,7 @@ class HeavyLightDecomposition {
     // 可換演算用パスクエリ
     // edge = false : 頂点クエリ
     // edge = true  : 辺クエリ (LCA が除外される)
-    template <typename F>
+    template <class F>
     void path_query(int u, int v, bool edge, F&& f) const {
         while (head_[u] != head_[v]) {
             if (depth_[head_[u]] > depth_[head_[v]]) std::swap(u, v);
@@ -149,7 +149,7 @@ class HeavyLightDecomposition {
     // 非可換演算用パスクエリ (u -> v の向きを考慮)
     // f_up(l, r):   u -> lca 方向 (逆順・右から左に合成)
     // f_down(l, r): lca -> v 方向 (正順・左から右に合成)
-    template <typename F1, typename F2>
+    template <class F1, class F2>
     void path_non_commutative_query(int u, int v, bool edge, F1&& f_up, F2&& f_down) const {
         int l = lca(u, v);
         int curr_u = u;
@@ -181,7 +181,7 @@ class HeavyLightDecomposition {
     // 部分木クエリ
     // edge = false : 頂点クエリ
     // edge = true  : 辺クエリ (根 u に入る辺が除外される)
-    template <typename F>
+    template <class F>
     void subtree_query(int u, bool edge, F&& f) const {
         int l = in_[u] + (edge ? 1 : 0);
         int r = out_[u];

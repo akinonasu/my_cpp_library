@@ -54,7 +54,7 @@ struct is_plus1_supported<
 template <class T1, class T2>
 struct is_plus1_supported<std::pair<T1, T2>> : std::bool_constant<is_plus1_supported<T1>::value && is_plus1_supported<T2>::value> {};
 
-template <typename... Args>
+template <class... Args>
 struct is_plus1_supported<std::tuple<Args...>> : std::bool_constant<(is_plus1_supported<Args>::value && ...)> {};
 
 template <class T>
@@ -81,7 +81,7 @@ void print_val(const T& val);
 template <class T, class U>
 void print_val(const std::pair<T, U>& p);
 
-template <typename... Args>
+template <class... Args>
 void print_val(const std::tuple<Args...>& t);
 
 template <class T>
@@ -90,7 +90,7 @@ void print_val(const std::optional<T>& opt);
 template <class T, class U>
 void print_val(const Plus1Wrapper<std::pair<T, U>>& w);
 
-template <typename... Args>
+template <class... Args>
 void print_val(const Plus1Wrapper<std::tuple<Args...>>& w);
 
 template <class T>
@@ -98,7 +98,7 @@ void print_val(const Plus1Wrapper<T>& w);
 
 namespace internal::output {
 
-template <class Func, typename... Args>
+template <class Func, class... Args>
 void print_separated(Func&& print_one, const Args&... args) {
     bool first = true;
     [[maybe_unused]] auto emit = [&](const auto& x) {
@@ -146,7 +146,7 @@ void print_tuple_impl(const Tuple& t, std::index_sequence<I...>) {
 
 }  // namespace internal::output
 
-template <typename... Args>
+template <class... Args>
 void print_val(const std::tuple<Args...>& t) {
     internal::output::print_tuple_impl(t, std::index_sequence_for<Args...>{});
 }
@@ -176,7 +176,7 @@ void print_plus1_tuple_impl(const Tuple& t, std::index_sequence<I...>) {
 
 }  // namespace internal::output
 
-template <typename... Args>
+template <class... Args>
 void print_val(const Plus1Wrapper<std::tuple<Args...>>& w) {
     internal::output::print_plus1_tuple_impl(w.val, std::index_sequence_for<Args...>{});
 }
@@ -211,14 +211,14 @@ inline void out() {
     std::println();
 }
 
-template <typename... Args>
+template <class... Args>
 void out(const Args&... args) {
     internal::output::print_separated([](const auto& x) { print_val(x); }, args...);
 
     std::println();
 }
 
-template <typename... Args>
+template <class... Args>
 void pr(const Args&... args) {
     out(args...);
 }

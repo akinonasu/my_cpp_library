@@ -1,9 +1,9 @@
 #pragma once
 #include <cassert>
 #include <concepts>
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
-#include <cstdint>
 #include <format>
 #include <iostream>
 #include <print>

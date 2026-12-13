@@ -1,9 +1,8 @@
 #pragma once
-
 #include <array>
 #include <cassert>
-#include <iostream>
 #include <functional>
+#include <iostream>
 #include <utility>
 #include <vector>
 
@@ -413,7 +412,7 @@ struct OrderedSet {
 #endif
     }
 
-private:
+   private:
     static constexpr int T_MIN = 16;
     static constexpr int MAX_KEYS = 2 * T_MIN - 1;
     static constexpr int MAX_CH = 2 * T_MIN;

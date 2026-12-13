@@ -1,4 +1,5 @@
 #pragma once
+
 #include <cassert>
 #include <iostream>
 #include <vector>
@@ -106,7 +107,7 @@ struct BinaryTrie {
 #endif
     }
 
-private:
+   private:
     struct Node {
         int child[2] = {-1, -1};
         int count = 0;

@@ -72,7 +72,7 @@ struct LiChaoTree {
 #endif
     }
 
-private:
+   private:
     struct Line {
         long a = 0, b = 0;
         bool valid = false;

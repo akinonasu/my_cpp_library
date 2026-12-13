@@ -15,7 +15,7 @@ namespace applied_seg {
 // =========================================================================
 // 1. ArgMin / ArgMax (値とそのインデックスを同時に管理)
 // =========================================================================
-template <typename T = long>
+template <class T = long>
 struct ArgMin {
     struct S {
         T val;
@@ -31,7 +31,7 @@ struct ArgMin {
     static constexpr S e() { return S{std::numeric_limits<T>::max(), -1}; }
 };
 
-template <typename T = long>
+template <class T = long>
 struct ArgMax {
     struct S {
         T val;
@@ -51,7 +51,7 @@ struct ArgMax {
 // 2. 最大部分配列和 (Maximum Subarray Sum)
 // 区間内の空でない連続する部分列の総和の最大値を O(log N) で取得
 // =========================================================================
-template <typename T = long>
+template <class T = long>
 struct MaxSubarraySum {
     static constexpr T INF = std::numeric_limits<T>::max() / 4;
 
@@ -82,7 +82,7 @@ struct MaxSubarraySum {
 // 3. アフィン変換 / 一次関数の合成 (Composite Functions)
 // f(x) = a * x + b の合成: (g ∘ f)(x) = g(f(x)) = c*(a*x + b) + d
 // =========================================================================
-template <typename T = long, T Mod = 998244353>
+template <class T = long, T Mod = 998244353>
 struct Affine {
     struct S {
         T a, b;  // f(x) = a * x + b
@@ -128,16 +128,16 @@ struct BracketSequence {
 }  // namespace applied_seg
 
 // --- エイリアス定義 ---
-template <typename T = long>
+template <class T = long>
 using RangeArgMin = SegTree<typename applied_seg::ArgMin<T>::S, applied_seg::ArgMin<T>::op, applied_seg::ArgMin<T>::e>;
 
-template <typename T = long>
+template <class T = long>
 using RangeArgMax = SegTree<typename applied_seg::ArgMax<T>::S, applied_seg::ArgMax<T>::op, applied_seg::ArgMax<T>::e>;
 
-template <typename T = long>
+template <class T = long>
 using RangeMaxSubarraySum = SegTree<typename applied_seg::MaxSubarraySum<T>::S, applied_seg::MaxSubarraySum<T>::op, applied_seg::MaxSubarraySum<T>::e>;
 
-template <typename T = long, T Mod = 998244353>
+template <class T = long, T Mod = 998244353>
 using RangeAffine = SegTree<typename applied_seg::Affine<T, Mod>::S, applied_seg::Affine<T, Mod>::op, applied_seg::Affine<T, Mod>::e>;
 
 using RangeBracket = SegTree<applied_seg::BracketSequence::S, applied_seg::BracketSequence::op, applied_seg::BracketSequence::e>;
