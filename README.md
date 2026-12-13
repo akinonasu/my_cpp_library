@@ -2001,6 +2001,7 @@ int main() {
 | オイラーのトーシェント関数の総和 | [summatory_totient.hpp](math/summatory_totient.hpp) | `summatory_totient` |
 | 大きな n の組合せを合成数の法で計算 | [composite_binomial.hpp](math/composite_binomial.hpp) | `CompositeBinomial` |
 | 長方形内の一次不定方程式の整数解数 | [count_diophantine.hpp](math/count_diophantine.hpp) | `count_diophantine` |
+| 形式的冪級数の逆元・対数・指数・整数べき・平方根 | [formal_power_series.hpp](math/formal_power_series.hpp) | `fps_inv`, `fps_log`, `fps_exp`, `fps_pow`, `fps_sqrt` |
 
 ### 法と組合せの選び方
 
@@ -2481,6 +2482,24 @@ int main() {
     assert(count_diophantine(2, 3, 12, 0, 7, 0, 5) == 3);
     assert(count_diophantine(2, 3, 12, 0, 6, 0, 5) == 2);
     assert(count_diophantine(0, 0, 0, -1, 2, 0, 4) == 12);
+}
+```
+
+### 形式的冪級数（FPS）
+
+法は `998244353`、係数は定数項から順に並べます。出力は指定した長さの係数列です。逆元は定数項が非零、対数は定数項が 1、指数は定数項が 0 のとき使えます。平方根がなければ `{false, {}}` を返します。
+
+```cpp
+#include "math/formal_power_series.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    assert((fps_inv({1, -1}, 4) == std::vector<int>{1, 1, 1, 1}));
+    assert((fps_exp(fps_log({1, 2}, 4), 4) == std::vector<int>{1, 2, 0, 0}));
+    assert((fps_pow({0, 1, 1}, 2, 5) == std::vector<int>{0, 0, 1, 2, 1}));
+    auto [ok, root] = fps_sqrt({0, 0, 1, 2, 1}, 5);
+    assert(ok && (root == std::vector<int>{0, 1, 1, 0, 0}));
 }
 ```
 
