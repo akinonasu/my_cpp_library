@@ -2,6 +2,8 @@
 
 各例を `main.cpp` にコピーし、リポジトリのルートで `g++ -std=c++23 -O2 -I. main.cpp -o main` でビルドできます。入力は不要です。添字は 0 始まり、区間は半開区間 `[l, r)` です。
 
+[Library Checker の検証結果と提出用ソース](tests/library_checker/README.md)も公開しています。
+
 ## フォルダ構成
 
 用途別のサブフォルダは大分類の直下にだけ作ります。ヘッダは下の使用例にあるパスで読み込んでください。以前のパスを使っている場合は、対応するサブフォルダのパスに変更してください。
@@ -519,6 +521,8 @@ int main() {
 | 最小全域森への各辺の採用可否・必須性 | [classify_msf_edges.hpp](graph/spanning_tree/classify_msf_edges.hpp) | `classify_msf_edges` |
 | 重み付き DAG の最長路と復元 | [dag_longest_paths.hpp](graph/dag/dag_longest_paths.hpp) | `dag_longest_paths` |
 | DAG の頂点を最少本数のパスに分割 | [dag_path_cover.hpp](graph/dag/dag_path_cover.hpp) | `dag_path_cover` |
+| 辺の追加・削除と頂点加算を含む連結成分の総和 | [offline_dynamic_component_sum.hpp](graph/connectivity/offline_dynamic_component_sum.hpp) | `OfflineDynamicComponentSum` |
+| 辺を張り替えられる木のパス集約 | [link_cut_tree.hpp](graph/tree/link_cut_tree.hpp) | `LinkCutTree` |
 
 ### 最も近い始点からの距離と経路の復元
 
@@ -1189,6 +1193,55 @@ int main() {
     assert(ok && paths.size() == 2);
     assert((paths[0] == std::vector<int>{0, 2, 4}));
     assert((paths[1] == std::vector<int>{1, 3}));
+}
+```
+
+### 辺の追加・削除と頂点加算を含む連結成分の総和
+
+`OfflineDynamicComponentSum` に操作を順に登録し、最後に `solve()` でまとめて答えを得ます。初期値と加算値は `long`、総和は `__int128_t` です。同じ辺を複数本追加したとき、`remove_edge` は 1 本だけ削除します。存在しなければ何もせず `false` を返します。
+
+```cpp
+#include "graph/connectivity/offline_dynamic_component_sum.hpp"
+#include <cassert>
+
+int main() {
+    OfflineDynamicComponentSum g({2, 5, 10});
+    g.add_edge(0, 1);
+    g.add_edge(1, 2);
+    int a = g.query_sum(0);
+    g.add_weight(1, -3);
+    g.remove_edge(1, 2);
+    int b = g.query_sum(0);
+    int c = g.query_sum(2);
+    auto ans = g.solve();
+    assert(ans[a] == 17);
+    assert(ans[b] == 4);
+    assert(ans[c] == 10);
+}
+```
+
+### 辺をつなぎ替えながらパス上の頂点の積を求める（Link-Cut Tree）
+
+`LinkCutTree<S, op, e>` は、頂点の初期値の配列（またはすべて `e()` で初期化する頂点数）から、辺のない森を作ります。`link(u, v)` は既に連結なら、`cut(u, v)` はその辺がなければ、森を変更せず `false` を返します。`same(u, v)` が真のとき、`prod(u, v)` は **u から v へ** 両端を含む順で `op` を適用するので、一次関数の合成など非可換な演算にも使えます。構築・空間 O(n)、`get` は O(1)、`set` と辺の操作・連結判定・パス積は償却 O(log n) です。
+
+```cpp
+#include "graph/tree/link_cut_tree.hpp"
+#include <cassert>
+#include <vector>
+
+long op(long x, long y) { return x + y; }
+long e() { return 0; }
+
+int main() {
+    LinkCutTree<long, op, e> tree(std::vector<long>{2, 3, 5});
+    tree.link(0, 1);
+    tree.link(1, 2);
+    assert(tree.prod(0, 2) == 10);
+    tree.cut(1, 2);
+    assert(!tree.same(0, 2));
+    tree.link(0, 2);
+    tree.set(2, tree.get(2) + 1);
+    assert(tree.prod(0, 2) == 8);
 }
 ```
 
@@ -2021,6 +2074,8 @@ int main() {
 | 大きな n の組合せを合成数の法で計算 | [composite_binomial.hpp](math/combinatorics/composite_binomial.hpp) | `CompositeBinomial` |
 | 長方形内の一次不定方程式の整数解数 | [count_diophantine.hpp](math/integer/count_diophantine.hpp) | `count_diophantine` |
 | 形式的冪級数の逆元・対数・指数・整数べき・平方根 | [formal_power_series.hpp](math/polynomial/formal_power_series.hpp) | `fps_inv`, `fps_log`, `fps_exp`, `fps_pow`, `fps_sqrt` |
+| 任意の法での畳み込み | [convolution_mod.hpp](math/convolution/convolution_mod.hpp) | `convolution_mod` |
+| 凸・凹な列の min-plus 畳み込み | [min_plus_convolution.hpp](math/convolution/min_plus_convolution.hpp) | `min_plus_convolution_convex_arbitrary / convex_convex / concave_arbitrary` |
 
 ### 法と組合せの選び方
 
@@ -2536,6 +2591,43 @@ int main() {
     assert((fps_pow({0, 1, 1}, 2, 5) == std::vector<int>{0, 0, 1, 2, 1}));
     auto [ok, root] = fps_sqrt({0, 0, 1, 2, 1}, 5);
     assert(ok && (root == std::vector<int>{0, 1, 1, 0, 0}));
+}
+```
+
+### 任意の法での畳み込み
+
+`convolution_mod(a, b, mod)` は多項式の積の各係数を `[0, mod)` に直して `std::vector<int>` で返します。係数は `int` または `long` で、負の値も使えます。法は正の `int` なら合成数でもよく、省略時は 1,000,000,007 です。片方が空なら空配列を返します。
+
+結果の長さ `n = |a| + |b| - 1` は 2²⁴ 以下。時間 O(n log(n+1))、追加空間 O(n) です。法が 998244353 で 2²³ 項以内なら専用の `convolution` の方が高速です。
+
+```cpp
+#include "math/convolution/convolution_mod.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a = {1, -2, 3}, b = {4, 5};
+    assert((convolution_mod(a, b, 12) == std::vector<int>{4, 9, 2, 3}));
+    assert((convolution_mod({-1}, {2}) == std::vector<int>{1'000'000'005}));
+}
+```
+
+### 凸列・凹列の min-plus 畳み込み
+
+`c[k] = min_{i+j=k} (a[i] + b[j])` を求めます。隣接差が広義単調増加なら凸、広義単調減少なら凹です。片方だけが凸・凹なら、その列を第 1 引数にします。
+
+長さを `n, m` として、凸 × 任意は O(n + m log(n+m))、凸 × 凸は O(n+m)、凹 × 任意は O(n + m log(n+1))。どちらかが空なら空配列を返します。出力の長さは `int`、各最小値は `long` に収まる必要があります。
+
+```cpp
+#include "math/convolution/min_plus_convolution.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<long> a{3, 0, 1}, b{1, 4, 0, 2};
+    assert((min_plus_convolution_convex_arbitrary(a, b) == std::vector<long>{4, 1, 2, 0, 1, 3}));
+    assert((min_plus_convolution_convex_convex(a, {2, 0, 1}) == std::vector<long>{5, 2, 0, 1, 2}));
+    assert((min_plus_convolution_concave_arbitrary({0, 3, 2}, b) == std::vector<long>{1, 4, 0, 2, 2, 4}));
 }
 ```
 
