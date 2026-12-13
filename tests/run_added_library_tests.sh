@@ -5,9 +5,9 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cxx=${CXX:-g++}
 shopt -s nullglob
-sources=(tests/*_test.cpp)
+sources=(tests/*_test.cpp tests/*/*_test.cpp)
 if (( ${#sources[@]} == 0 )); then
-    echo "No tests/*_test.cpp found" >&2
+    echo "No *_test.cpp found under tests/" >&2
     exit 1
 fi
 echo "$("$cxx" --version | head -1)"

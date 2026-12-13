@@ -2,50 +2,68 @@
 
 各例を `main.cpp` にコピーし、リポジトリのルートで `g++ -std=c++23 -O2 -I. main.cpp -o main` でビルドできます。入力は不要です。添字は 0 始まり、区間は半開区間 `[l, r)` です。
 
+## フォルダ構成
+
+用途別のサブフォルダは大分類の直下にだけ作ります。新しいコードは下の使用例にある移動先を使ってください。既存のヘッダパスは互換用として残しています。
+
+| 大分類 | サブフォルダ |
+|---|---|
+| [algorithm](algorithm/) | [doubling](algorithm/doubling/), [dp](algorithm/dp/), [interval](algorithm/interval/), [range_query](algorithm/range_query/), [rectangle_sum](algorithm/rectangle_sum/), [sequence](algorithm/sequence/), [set](algorithm/set/) |
+| [data_structure](data_structure/) | [binary_trie](data_structure/binary_trie/), [convex_hull_trick](data_structure/convex_hull_trick/), [fenwick_tree](data_structure/fenwick_tree/), [interval](data_structure/interval/), [lazy_segtree](data_structure/lazy_segtree/), [map](data_structure/map/), [ordered_set](data_structure/ordered_set/), [range_query](data_structure/range_query/), [segtree](data_structure/segtree/), [sequence](data_structure/sequence/), [sparse_table](data_structure/sparse_table/), [unionfind](data_structure/unionfind/) |
+| [geometry](geometry/) | [circle](geometry/circle/), [convex](geometry/convex/), [distance](geometry/distance/), [polygon](geometry/polygon/), [sweep](geometry/sweep/) |
+| [graph](graph/) | [connectivity](graph/connectivity/), [constraints](graph/constraints/), [dag](graph/dag/), [flow](graph/flow/), [matching](graph/matching/), [shortest_path](graph/shortest_path/), [spanning_tree](graph/spanning_tree/), [structure](graph/structure/), [traversal](graph/traversal/), [tree](graph/tree/) |
+| [grid_graph](grid_graph/) | [core](grid_graph/core/), [rectangle](grid_graph/rectangle/), [search](grid_graph/search/) |
+| [heuristic](heuristic/) | [examples](heuristic/examples/) |
+| [math](math/) | [combinatorics](math/combinatorics/), [convolution](math/convolution/), [integer](math/integer/), [linear_algebra](math/linear_algebra/), [modular](math/modular/), [polynomial](math/polynomial/), [power](math/power/), [prime](math/prime/) |
+| [string](string/) | [matching](string/matching/), [palindrome](string/palindrome/), [periodicity](string/periodicity/), [sequence](string/sequence/), [suffix](string/suffix/) |
+| [utility](utility/) | [diagnostics](utility/diagnostics/), [io](utility/io/) |
+
+テストは `tests/<大分類>/` にあり、`bash tests/run_added_library_tests.sh` でまとめて実行できます。個別に実行する例: `g++ -std=c++23 -O2 -I. tests/math/formal_power_series_test.cpp -o check && ./check`
+
 ## 配列と集合
 
 | やりたいこと | ヘッダ | 主な型 |
 |---|---|---|
-| 一点加算・区間和・累積和の境界探索 | [fenwick_tree.hpp](data_structure/fenwick_tree.hpp) | `FenwickTree` |
-| 二次元の一点加算・矩形和 | [fenwick_tree_2d.hpp](data_structure/fenwick_tree_2d.hpp) | `FenwickTree2D` |
-| 大きい座標の点集合で矩形和 | [compressed_fenwick_tree_2d.hpp](data_structure/compressed_fenwick_tree_2d.hpp) | `CompressedFenwickTree2D` |
-| 静的な区間最小値・最大値・GCD | [sparse_table.hpp](data_structure/sparse_table.hpp) | `SparseMin`, `SparseMax`, `SparseGcd` |
-| 静的な列で結合的な演算の区間積 | [disjoint_sparse_table.hpp](data_structure/disjoint_sparse_table.hpp) | `DisjointSparseTable` |
-| 一点更新・区間積・境界探索 | [segtree.hpp](data_structure/segtree.hpp) | `SegTree`, `RangeMin`, `RangeSum` |
+| 一点加算・区間和・累積和の境界探索 | [fenwick_tree.hpp](data_structure/fenwick_tree/fenwick_tree.hpp) | `FenwickTree` |
+| 二次元の一点加算・矩形和 | [fenwick_tree_2d.hpp](data_structure/fenwick_tree/fenwick_tree_2d.hpp) | `FenwickTree2D` |
+| 大きい座標の点集合で矩形和 | [compressed_fenwick_tree_2d.hpp](data_structure/fenwick_tree/compressed_fenwick_tree_2d.hpp) | `CompressedFenwickTree2D` |
+| 静的な区間最小値・最大値・GCD | [sparse_table.hpp](data_structure/sparse_table/sparse_table.hpp) | `SparseMin`, `SparseMax`, `SparseGcd` |
+| 静的な列で結合的な演算の区間積 | [disjoint_sparse_table.hpp](data_structure/sparse_table/disjoint_sparse_table.hpp) | `DisjointSparseTable` |
+| 一点更新・区間積・境界探索 | [segtree.hpp](data_structure/segtree/segtree.hpp) | `SegTree`, `RangeMin`, `RangeSum` |
 | 最小値の位置・最大部分列和・関数合成・括弧列 | [applied_segtree.hpp](data_structure/segtree/applied_segtree.hpp) | `RangeArgMin`, `RangeMaxSubarraySum`, `RangeAffine`, `RangeBracket` |
-| 区間更新・区間積 | [lazy_segtree.hpp](data_structure/lazy_segtree.hpp) | `LazySegTree`, `RangeAddSum`, `RangeUpdateSum`, `RangeAffineSum` |
+| 区間更新・区間積 | [lazy_segtree.hpp](data_structure/lazy_segtree/lazy_segtree.hpp) | `LazySegTree`, `RangeAddSum`, `RangeUpdateSum`, `RangeAffineSum` |
 | 等差数列の加算 | [arithmetic.hpp](data_structure/lazy_segtree/arithmetic.hpp) | `RangeArithmetic` |
 | 添字で重み付けした区間和 | [index_sum.hpp](data_structure/lazy_segtree/index_sum.hpp) | `RangeIndexSum` |
 | 2 列の区間内積 | [inner_product.hpp](data_structure/lazy_segtree/inner_product.hpp) | `RangeInnerProduct` |
-| 挿入・削除・区間反転・区間積 | [lazy_reversible_treap.hpp](data_structure/lazy_reversible_treap.hpp) | `LazyReversibleTreap` |
-| 両端から追加・削除しながら総積 | [swag.hpp](data_structure/swag.hpp) | `AggregateDeque` |
-| 区間内の順位・頻度・重み和 | [wavelet_matrix.hpp](data_structure/wavelet_matrix.hpp) | `WaveletMatrix` |
-| 順位を取得できる集合・多重集合 | [ordered_set.hpp](data_structure/ordered_set.hpp) | `OrderedSet`, `OrderedMultiset` |
-| 小さい方・大きい方から k 個の和 | [k_smallest_sum.hpp](data_structure/k_smallest_sum.hpp) | `KSmallestSum`, `KLargestSum` |
-| 整数の多重集合・一括 XOR・最小 XOR | [binary_trie.hpp](data_structure/binary_trie.hpp) | `BinaryTrie` |
-| 直線・線分の追加と最小値 | [li_chao_tree.hpp](data_structure/li_chao_tree.hpp) | `LiChaoTree` |
-| 区間の挿入・削除・mex | [interval_set.hpp](data_structure/interval_set.hpp) | `IntervalSet` |
-| 区間の被覆長・重なり | [interval_overlap.hpp](data_structure/interval_overlap.hpp) | `IntervalOverlap` |
-| キー順に走査できる連想配列 | [fast_ordered_map.hpp](data_structure/fast_ordered_map.hpp) | `FastOrderedMap` |
-| ハッシュ表 | [fast_unordered_map.hpp](data_structure/fast_unordered_map.hpp) | `FastUnorderedMap` |
-| 集合の併合・連結判定・巻き戻し | [unionfind.hpp](data_structure/unionfind.hpp) | `UnionFind`, `WeightedUnionFind`, `UndoUnionFind`, `PartiallyPersistentUnionFind` |
-| 区間更新・一点取得 | [dual_segtree.hpp](data_structure/dual_segtree.hpp) | `DualSegTree` |
-| 世代を残した一点更新・区間積 | [persistent_segtree.hpp](data_structure/persistent_segtree.hpp) | `PersistentSegTree` |
-| 単調な傾き・質問で直線の最小値 | [monotone_cht.hpp](data_structure/monotone_cht.hpp) | `MonotoneCHT` |
-| XOR制約、矛盾判定、巻き戻し | [rollback_parity_unionfind.hpp](data_structure/rollback_parity_unionfind.hpp) | `RollbackParityUnionFind` |
-| 区間の上下限・加算・総和 | [segtree_beats.hpp](data_structure/segtree_beats.hpp) | `SegTreeBeats` |
-| 永続多重集合と版の差のXOR最小・最大 | [persistent_binary_trie.hpp](data_structure/persistent_binary_trie.hpp) | `PersistentBinaryTrie` |
-| 区間の厳密な過半数要素 | [range_majority.hpp](data_structure/range_majority.hpp) | `RangeMajority` |
-| 大きな座標範囲での疎な一点更新・区間積 | [sparse_segtree.hpp](data_structure/sparse_segtree.hpp) | `SparseSegTree` |
-| 版ごとの直線・線分追加と最小値 | [persistent_li_chao_tree.hpp](data_structure/persistent_li_chao_tree.hpp) | `PersistentLiChaoTree` |
-| 過去の連結状態から分岐して併合 | [persistent_unionfind.hpp](data_structure/persistent_unionfind.hpp) | `PersistentUnionFind` |
-| 差分制約・矛盾判定・巻き戻し | [rollback_weighted_unionfind.hpp](data_structure/rollback_weighted_unionfind.hpp) | `RollbackWeightedUnionFind` |
-| 静的な二次元配列の矩形最小値・最大値・GCD | [sparse_table_2d.hpp](data_structure/sparse_table_2d.hpp) | `SparseMin2D, SparseMax2D, SparseGcd2D` |
+| 挿入・削除・区間反転・区間積 | [lazy_reversible_treap.hpp](data_structure/sequence/lazy_reversible_treap.hpp) | `LazyReversibleTreap` |
+| 両端から追加・削除しながら総積 | [swag.hpp](data_structure/sequence/swag.hpp) | `AggregateDeque` |
+| 区間内の順位・頻度・重み和 | [wavelet_matrix.hpp](data_structure/range_query/wavelet_matrix.hpp) | `WaveletMatrix` |
+| 順位を取得できる集合・多重集合 | [ordered_set.hpp](data_structure/ordered_set/ordered_set.hpp) | `OrderedSet`, `OrderedMultiset` |
+| 小さい方・大きい方から k 個の和 | [k_smallest_sum.hpp](data_structure/ordered_set/k_smallest_sum.hpp) | `KSmallestSum`, `KLargestSum` |
+| 整数の多重集合・一括 XOR・最小 XOR | [binary_trie.hpp](data_structure/binary_trie/binary_trie.hpp) | `BinaryTrie` |
+| 直線・線分の追加と最小値 | [li_chao_tree.hpp](data_structure/convex_hull_trick/li_chao_tree.hpp) | `LiChaoTree` |
+| 区間の挿入・削除・mex | [interval_set.hpp](data_structure/interval/interval_set.hpp) | `IntervalSet` |
+| 区間の被覆長・重なり | [interval_overlap.hpp](data_structure/interval/interval_overlap.hpp) | `IntervalOverlap` |
+| キー順に走査できる連想配列 | [fast_ordered_map.hpp](data_structure/map/fast_ordered_map.hpp) | `FastOrderedMap` |
+| ハッシュ表 | [fast_unordered_map.hpp](data_structure/map/fast_unordered_map.hpp) | `FastUnorderedMap` |
+| 集合の併合・連結判定・巻き戻し | [unionfind.hpp](data_structure/unionfind/unionfind.hpp) | `UnionFind`, `WeightedUnionFind`, `UndoUnionFind`, `PartiallyPersistentUnionFind` |
+| 区間更新・一点取得 | [dual_segtree.hpp](data_structure/segtree/dual_segtree.hpp) | `DualSegTree` |
+| 世代を残した一点更新・区間積 | [persistent_segtree.hpp](data_structure/segtree/persistent_segtree.hpp) | `PersistentSegTree` |
+| 単調な傾き・質問で直線の最小値 | [monotone_cht.hpp](data_structure/convex_hull_trick/monotone_cht.hpp) | `MonotoneCHT` |
+| XOR制約、矛盾判定、巻き戻し | [rollback_parity_unionfind.hpp](data_structure/unionfind/rollback_parity_unionfind.hpp) | `RollbackParityUnionFind` |
+| 区間の上下限・加算・総和 | [segtree_beats.hpp](data_structure/segtree/segtree_beats.hpp) | `SegTreeBeats` |
+| 永続多重集合と版の差のXOR最小・最大 | [persistent_binary_trie.hpp](data_structure/binary_trie/persistent_binary_trie.hpp) | `PersistentBinaryTrie` |
+| 区間の厳密な過半数要素 | [range_majority.hpp](data_structure/range_query/range_majority.hpp) | `RangeMajority` |
+| 大きな座標範囲での疎な一点更新・区間積 | [sparse_segtree.hpp](data_structure/segtree/sparse_segtree.hpp) | `SparseSegTree` |
+| 版ごとの直線・線分追加と最小値 | [persistent_li_chao_tree.hpp](data_structure/convex_hull_trick/persistent_li_chao_tree.hpp) | `PersistentLiChaoTree` |
+| 過去の連結状態から分岐して併合 | [persistent_unionfind.hpp](data_structure/unionfind/persistent_unionfind.hpp) | `PersistentUnionFind` |
+| 差分制約・矛盾判定・巻き戻し | [rollback_weighted_unionfind.hpp](data_structure/unionfind/rollback_weighted_unionfind.hpp) | `RollbackWeightedUnionFind` |
+| 静的な二次元配列の矩形最小値・最大値・GCD | [sparse_table_2d.hpp](data_structure/sparse_table/sparse_table_2d.hpp) | `SparseMin2D, SparseMax2D, SparseGcd2D` |
 
 ### 一点加算と区間和（Fenwick 木）
 
 ```cpp
-#include "data_structure/fenwick_tree.hpp"
+#include "data_structure/fenwick_tree/fenwick_tree.hpp"
 #include <cassert>
 #include <vector>
 
@@ -65,7 +83,7 @@ int main() {
 ### 一点更新と区間最小値（セグメント木）
 
 ```cpp
-#include "data_structure/segtree.hpp"
+#include "data_structure/segtree/segtree.hpp"
 #include <cassert>
 #include <vector>
 
@@ -82,7 +100,7 @@ int main() {
 `RangeAddSum<>`, `RangeUpdateSum<>`, `RangeAffineSum<>` を長さだけで構築すると各要素は 0 です。区間代入は `apply(l, r, x)` と書きます。更新を行わない作用を明示する場合は `{}` を使います。
 
 ```cpp
-#include "data_structure/lazy_segtree.hpp"
+#include "data_structure/lazy_segtree/lazy_segtree.hpp"
 #include <cassert>
 #include <vector>
 
@@ -101,8 +119,8 @@ int main() {
 最小値・最大値・GCD には Sparse Table を使えます。和や関数合成のように同じ要素を二度使えない演算には Disjoint Sparse Table が使えます。どちらも構築は O(n log n)、問い合わせは O(1) です。
 
 ```cpp
-#include "data_structure/sparse_table.hpp"
-#include "data_structure/disjoint_sparse_table.hpp"
+#include "data_structure/sparse_table/sparse_table.hpp"
+#include "data_structure/sparse_table/disjoint_sparse_table.hpp"
 #include <cassert>
 #include <functional>
 #include <vector>
@@ -123,8 +141,8 @@ int main() {
 どちらも `sum(x1, y1, x2, y2)` は `[x1, x2) × [y1, y2)` の和です。格子では x が行、y が列です。座標圧縮版では更新する点だけを事前登録し、矩形の境界は自由に指定できます。
 
 ```cpp
-#include "data_structure/fenwick_tree_2d.hpp"
-#include "data_structure/compressed_fenwick_tree_2d.hpp"
+#include "data_structure/fenwick_tree/fenwick_tree_2d.hpp"
+#include "data_structure/fenwick_tree/compressed_fenwick_tree_2d.hpp"
 #include <cassert>
 
 int main() {
@@ -145,7 +163,7 @@ int main() {
 `erase(x)` は 1 個だけ削除します。要素数が k 未満なら `sum()` は全要素の和です。
 
 ```cpp
-#include "data_structure/k_smallest_sum.hpp"
+#include "data_structure/ordered_set/k_smallest_sum.hpp"
 #include <cassert>
 #include <initializer_list>
 
@@ -169,7 +187,7 @@ int main() {
 `BinaryTrie<B>` は B ビットの非負整数を扱います。既定は 63 ビットです。`min_xor(x)` と `max_xor(x)` は XOR を取った結果を返し、空なら `-1` です。
 
 ```cpp
-#include "data_structure/binary_trie.hpp"
+#include "data_structure/binary_trie/binary_trie.hpp"
 #include <cassert>
 
 int main() {
@@ -189,7 +207,7 @@ int main() {
 問い合わせる x を最初に登録します。未登録の座標や、直線・線分が 1 本も通らない座標への `query` は `{false, 0}` を返します。
 
 ```cpp
-#include "data_structure/li_chao_tree.hpp"
+#include "data_structure/convex_hull_trick/li_chao_tree.hpp"
 #include <cassert>
 
 int main() {
@@ -205,7 +223,7 @@ int main() {
 ### 連結判定（Union-Find）
 
 ```cpp
-#include "data_structure/unionfind.hpp"
+#include "data_structure/unionfind/unionfind.hpp"
 #include <cassert>
 
 int main() {
@@ -223,7 +241,7 @@ int main() {
 区間の集約が不要なら、`LazySegTree` と違って値同士の演算を定義せずに使えます。`composition(f, g)` の順序は「先に g、後に f」です。`apply`・`set`・`get` は O(log(n+2)) です。
 
 ```cpp
-#include "data_structure/dual_segtree.hpp"
+#include "data_structure/segtree/dual_segtree.hpp"
 #include <cassert>
 
 struct Affine { long a, b; };
@@ -245,7 +263,7 @@ int main() {
 初期版は 0 です。`set(v, p, x)` は版 `v` の位置 `p` を `x` にした新しい版番号を返します。どの版からでも分岐でき、更新は償却 O(log(n+2))、区間積は O(log(n+2)) です。長さだけ指定した場合は全要素が単位元で、更新するまで節点を展開しません。
 
 ```cpp
-#include "data_structure/persistent_segtree.hpp"
+#include "data_structure/segtree/persistent_segtree.hpp"
 #include <cassert>
 #include <functional>
 #include <vector>
@@ -265,7 +283,7 @@ int main() {
 傾きが大きい順に直線を追加し、`x` が小さい順に問い合わせるなら、`MonotoneCHT` はどちらも償却 O(1) です。等しい傾き・同じ位置への問い合わせも可能です。`LiChaoTree` と違い、座標の事前登録は不要です。空のときは `{false, 0}`、直線があるときの最小値は `__int128_t` で返します。
 
 ```cpp
-#include "data_structure/monotone_cht.hpp"
+#include "data_structure/convex_hull_trick/monotone_cht.hpp"
 #include <cassert>
 
 int main() {
@@ -285,7 +303,7 @@ int main() {
 `merge(u, v, w)` は 2 頂点の色が同じなら `w = 0`、異なるなら `w = 1` という制約を追加します。矛盾した制約も履歴に残ります。全辺に 1 を指定すると二部グラフ判定に使えます。`parity(u, v)` は未連結またはその成分に矛盾があるとき `-1` です。
 
 ```cpp
-#include "data_structure/rollback_parity_unionfind.hpp"
+#include "data_structure/unionfind/rollback_parity_unionfind.hpp"
 #include <cassert>
 
 int main() {
@@ -306,7 +324,7 @@ int main() {
 `chmin(l, r, x)` は各要素を `x` 以下に、`chmax(l, r, x)` は `x` 以上にします。加算後の各要素は `long` に収めてください。区間和は `__int128_t` で返します。更新は償却 O(log²(n+2))、区間和の取得は O(log(n+2)) です。
 
 ```cpp
-#include "data_structure/segtree_beats.hpp"
+#include "data_structure/segtree/segtree_beats.hpp"
 #include <cassert>
 
 int main() {
@@ -323,7 +341,7 @@ int main() {
 版 0 を空とし、版 i に配列の先頭 i 個を入れると、版 r から版 l を引いた多重集合が区間 `[l, r)` に対応します。過去の版から分岐する場合、**全ての値について版 l の個数が版 r 以下**のときだけ差を取れます。値とマスクは非負の B ビット整数（1 ≤ B ≤ 63）です。挿入は償却 O(B)、検索は O(B) で、空の検索や範囲外の順位は `-1` を返します。
 
 ```cpp
-#include "data_structure/persistent_binary_trie.hpp"
+#include "data_structure/binary_trie/persistent_binary_trie.hpp"
 #include <cassert>
 #include <vector>
 
@@ -344,7 +362,7 @@ int main() {
 `RangeMajority(a)` を構築すると、`query(l, r)` は `[l, r)` の長さの半分**より多く**現れる値の、区間内で最初の添字を返します。ちょうど半分では足りません。該当なし・空区間は `-1` です。値は `<` で比較し、構築 O(n log(n+2))、問い合わせ O(log(n+2))、空間 O(n) です。更新はできません。
 
 ```cpp
-#include "data_structure/range_majority.hpp"
+#include "data_structure/range_query/range_majority.hpp"
 #include <cassert>
 #include <vector>
 
@@ -363,7 +381,7 @@ int main() {
 入力を先読みして座標圧縮できないときに使えます。初期値は `e()` で、`prod(l, r)` は半開区間を座標の小さい順に畳み込みます。既定は `long` 全域で、右端に `__int128_t(LONG_MAX) + 1` も指定できます。幅 W に対して更新は償却 O(log(W+2))、取得は O(log(W+2))。更新した異なる座標ごとに 1 節点しか使いません。
 
 ```cpp
-#include "data_structure/sparse_segtree.hpp"
+#include "data_structure/segtree/sparse_segtree.hpp"
 #include <cassert>
 
 int main() {
@@ -381,7 +399,7 @@ int main() {
 `PersistentLiChaoTree` は座標を先に登録し、空の版 0 から任意の版に直線や線分を追加できます。未登録の座標や有効な直線がない場合、`query` は `{false, 0}` を返します。座標数を n として、直線追加は償却 O(log(n+2))、半開区間への線分追加は償却 O(log²(n+2))、最小値の取得は O(log(n+2)) です。係数と座標は `long`、最小値は `__int128_t` です。
 
 ```cpp
-#include "data_structure/persistent_li_chao_tree.hpp"
+#include "data_structure/convex_hull_trick/persistent_li_chao_tree.hpp"
 #include <cassert>
 
 int main() {
@@ -400,7 +418,7 @@ int main() {
 `PersistentUnionFind` は版 0 から始まり、`merge(v, a, b)` で好きな版を元に新しい版を作れます。既に連結でも新しい版番号が返ります。過去の状態の参照だけでなく、そこから別の辺を追加したいときに使います。構築は O(1)、併合は償却 O(log²(n+2))、連結判定・代表元・成分サイズの取得は O(log²(n+2))、成分数の取得は O(1) です。
 
 ```cpp
-#include "data_structure/persistent_unionfind.hpp"
+#include "data_structure/unionfind/persistent_unionfind.hpp"
 #include <cassert>
 
 int main() {
@@ -418,7 +436,7 @@ int main() {
 `merge(u, v, w)` で `x[v] - x[u] = w` を追加します。矛盾した制約も履歴に残り、`rollback(t)` で履歴の長さを `t` に戻せます。未連結か、成分内に矛盾があるときは `diff` の第 1 要素が偽です。差は符号付き 128 bit で返します。
 
 ```cpp
-#include "data_structure/rollback_weighted_unionfind.hpp"
+#include "data_structure/unionfind/rollback_weighted_unionfind.hpp"
 #include <cassert>
 
 int main() {
@@ -439,7 +457,7 @@ int main() {
 `prod(r1, c1, r2, c2)` は `[r1, r2) × [c1, c2)` の値を O(1) で返します。空矩形は単位元です。GCD には非負整数を渡します。表の領域は 1000 行 1000 列・`int` 型で 1 個あたり約 308 MiB になるので、メモリ制限に注意してください。
 
 ```cpp
-#include "data_structure/sparse_table_2d.hpp"
+#include "data_structure/sparse_table/sparse_table_2d.hpp"
 #include <cassert>
 #include <vector>
 
@@ -457,58 +475,58 @@ int main() {
 
 ## グラフと木
 
-頂点番号は `int`、辺の重みは `long` です。重みなしの隣接リストには行き先を、重み付きには `{行き先, 重み}` を入れます。無向辺は両方向に記録します。[utility/input.hpp](utility/input.hpp) の `read_graph(n, m)` と `read_weighted_graph(n, m)` は 1 始まりの入力をこの形式に変換します。有向グラフなら第 3 引数を `true` にします。
+頂点番号は `int`、辺の重みは `long` です。重みなしの隣接リストには行き先を、重み付きには `{行き先, 重み}` を入れます。無向辺は両方向に記録します。[utility/io/input.hpp](utility/io/input.hpp) の `read_graph(n, m)` と `read_weighted_graph(n, m)` は 1 始まりの入力をこの形式に変換します。有向グラフなら第 3 引数を `true` にします。
 
 | やりたいこと | ヘッダ | 主な関数・型 |
 |---|---|---|
-| 重みなし・重み 0/1 の最短路 | [bfs.hpp](graph/bfs.hpp) | `bfs`, `zero_one_bfs`, `bfs_path`, `zero_one_bfs_path` |
-| 非負重みの最短路 | [dijkstra.hpp](graph/dijkstra.hpp) | `dijkstra`, `Dijkstra` |
-| 負辺があるときの最短路・負閉路の影響範囲 | [bellman_ford.hpp](graph/bellman_ford.hpp) | `bellman_ford` |
-| 全点対最短路・辺の追加 | [warshall_floyd.hpp](graph/warshall_floyd.hpp) | `DynamicFloydWarshall` |
-| 無向グラフの連結成分 | [connected_components.hpp](graph/connected_components.hpp) | `connected_components`, `connected_component_ids` |
-| 辺の追加・削除を含む連結性の一括処理 | [offline_dynamic_connectivity.hpp](graph/offline_dynamic_connectivity.hpp) | `OfflineDynamicConnectivity` |
-| 橋・関節点・二重辺連結成分 | [lowlink.hpp](graph/lowlink.hpp) | `lowlink` |
-| 強連結成分と縮約グラフ | [scc.hpp](graph/scc.hpp) | `StronglyConnectedComponents` |
-| DAG の処理順・辞書順最小の処理順 | [topological_sort.hpp](graph/topological_sort.hpp) | `topological_sort` |
-| 閉路の復元 | [cycle_detection.hpp](graph/cycle_detection.hpp) | `CycleDetector` |
-| 最小全域木・最小全域森 | [minimum_spanning_tree.hpp](graph/minimum_spanning_tree.hpp) | `minimum_spanning_tree`, `minimum_spanning_forest` |
-| 最大流・最小カット | [max_flow.hpp](graph/max_flow.hpp) | `MaxFlow` |
-| 最小費用流（負費用辺にも対応） | [min_cost_flow.hpp](graph/min_cost_flow.hpp) | `MinCostFlow` |
-| 二部グラフの判定・彩色 | [bipartite_coloring.hpp](graph/bipartite_coloring.hpp) | `bipartite_coloring` |
-| 二部グラフの最大マッチング | [bipartite_matching.hpp](graph/bipartite_matching.hpp) | `bipartite_matching` |
-| 無向グラフの形状判定 | [graph_type.hpp](graph/graph_type.hpp) | `UndirectedGraphClassifier` |
-| 各頂点から出る辺が 1 本のグラフ | [functional_graph.hpp](graph/functional_graph.hpp) | `FunctionalGraph` |
-| 一般グラフの同型判定 | [graph_isomorphism.hpp](graph/graph_isomorphism.hpp) | `graph_isomorphism` |
-| 木・森の同型判定 | [tree_isomorphism.hpp](graph/tree_isomorphism.hpp) | `tree_isomorphism`, `forest_isomorphism` |
-| 親配列から祖先・LCA・経路を取得 | [parent_tree.hpp](graph/parent_tree.hpp) | `Tree` |
-| 木のパスを区間に分解 | [heavy_light_decomposition.hpp](graph/heavy_light_decomposition.hpp) | `HeavyLightDecomposition` |
-| 木の直径 | [tree_diameter.hpp](graph/tree_diameter.hpp) | `tree_diameter` |
-| 木 DP・全方位木 DP | [tree_dp.hpp](graph/tree_dp.hpp) | `tree_dp`, `rerooting` |
-| 木の重心分解 | [centroid_decomposition.hpp](graph/centroid_decomposition.hpp) | `centroid_decomposition` |
-| 指定頂点と必要なLCAを結ぶ補助木 | [virtual_tree.hpp](graph/virtual_tree.hpp) | `virtual_tree` |
-| 二重頂点連結成分とブロックカット森 | [block_cut_forest.hpp](graph/block_cut_forest.hpp) | `block_cut_forest` |
-| 全ての辺を一度ずつ通る道 | [eulerian_trail.hpp](graph/eulerian_trail.hpp) | `eulerian_trail` |
-| 一般グラフの最大マッチング | [general_matching.hpp](graph/general_matching.hpp) | `general_matching` |
-| 2-SATの充足判定・割り当て | [two_sat.hpp](graph/two_sat.hpp) | `TwoSat` |
-| 配列のカルテジアン木 | [cartesian_tree.hpp](graph/cartesian_tree.hpp) | `cartesian_tree` |
-| トポロジカル順序の個数 | [count_topological_orders.hpp](graph/count_topological_orders.hpp) | `count_topological_orders` |
-| 有向グラフの直接支配点 | [dominator_tree.hpp](graph/dominator_tree.hpp) | `dominator_tree` |
-| 辺の追加・削除を含む二部グラフ判定 | [offline_dynamic_bipartiteness.hpp](graph/offline_dynamic_bipartiteness.hpp) | `OfflineDynamicBipartiteness` |
-| 最大独立集合の復元 | [maximum_independent_set.hpp](graph/maximum_independent_set.hpp) | `maximum_independent_set` |
-| 有向最小全域木の費用 | [minimum_arborescence.hpp](graph/minimum_arborescence.hpp) | `minimum_arborescence` |
-| 長方形の割当問題の最小費用と復元 | [hungarian.hpp](graph/hungarian.hpp) | `hungarian` |
-| 希望順から左側に最適な安定マッチング | [stable_matching.hpp](graph/stable_matching.hpp) | `stable_matching` |
-| 最小全域森への各辺の採用可否・必須性 | [classify_msf_edges.hpp](graph/classify_msf_edges.hpp) | `classify_msf_edges` |
-| 重み付き DAG の最長路と復元 | [dag_longest_paths.hpp](graph/dag_longest_paths.hpp) | `dag_longest_paths` |
-| DAG の頂点を最少本数のパスに分割 | [dag_path_cover.hpp](graph/dag_path_cover.hpp) | `dag_path_cover` |
+| 重みなし・重み 0/1 の最短路 | [bfs.hpp](graph/shortest_path/bfs.hpp) | `bfs`, `zero_one_bfs`, `bfs_path`, `zero_one_bfs_path` |
+| 非負重みの最短路 | [dijkstra.hpp](graph/shortest_path/dijkstra.hpp) | `dijkstra`, `Dijkstra` |
+| 負辺があるときの最短路・負閉路の影響範囲 | [bellman_ford.hpp](graph/shortest_path/bellman_ford.hpp) | `bellman_ford` |
+| 全点対最短路・辺の追加 | [warshall_floyd.hpp](graph/shortest_path/warshall_floyd.hpp) | `DynamicFloydWarshall` |
+| 無向グラフの連結成分 | [connected_components.hpp](graph/connectivity/connected_components.hpp) | `connected_components`, `connected_component_ids` |
+| 辺の追加・削除を含む連結性の一括処理 | [offline_dynamic_connectivity.hpp](graph/connectivity/offline_dynamic_connectivity.hpp) | `OfflineDynamicConnectivity` |
+| 橋・関節点・二重辺連結成分 | [lowlink.hpp](graph/connectivity/lowlink.hpp) | `lowlink` |
+| 強連結成分と縮約グラフ | [scc.hpp](graph/connectivity/scc.hpp) | `StronglyConnectedComponents` |
+| DAG の処理順・辞書順最小の処理順 | [topological_sort.hpp](graph/dag/topological_sort.hpp) | `topological_sort` |
+| 閉路の復元 | [cycle_detection.hpp](graph/traversal/cycle_detection.hpp) | `CycleDetector` |
+| 最小全域木・最小全域森 | [minimum_spanning_tree.hpp](graph/spanning_tree/minimum_spanning_tree.hpp) | `minimum_spanning_tree`, `minimum_spanning_forest` |
+| 最大流・最小カット | [max_flow.hpp](graph/flow/max_flow.hpp) | `MaxFlow` |
+| 最小費用流（負費用辺にも対応） | [min_cost_flow.hpp](graph/flow/min_cost_flow.hpp) | `MinCostFlow` |
+| 二部グラフの判定・彩色 | [bipartite_coloring.hpp](graph/constraints/bipartite_coloring.hpp) | `bipartite_coloring` |
+| 二部グラフの最大マッチング | [bipartite_matching.hpp](graph/matching/bipartite_matching.hpp) | `bipartite_matching` |
+| 無向グラフの形状判定 | [graph_type.hpp](graph/structure/graph_type.hpp) | `UndirectedGraphClassifier` |
+| 各頂点から出る辺が 1 本のグラフ | [functional_graph.hpp](graph/structure/functional_graph.hpp) | `FunctionalGraph` |
+| 一般グラフの同型判定 | [graph_isomorphism.hpp](graph/structure/graph_isomorphism.hpp) | `graph_isomorphism` |
+| 木・森の同型判定 | [tree_isomorphism.hpp](graph/tree/tree_isomorphism.hpp) | `tree_isomorphism`, `forest_isomorphism` |
+| 親配列から祖先・LCA・経路を取得 | [parent_tree.hpp](graph/tree/parent_tree.hpp) | `Tree` |
+| 木のパスを区間に分解 | [heavy_light_decomposition.hpp](graph/tree/heavy_light_decomposition.hpp) | `HeavyLightDecomposition` |
+| 木の直径 | [tree_diameter.hpp](graph/tree/tree_diameter.hpp) | `tree_diameter` |
+| 木 DP・全方位木 DP | [tree_dp.hpp](graph/tree/tree_dp.hpp) | `tree_dp`, `rerooting` |
+| 木の重心分解 | [centroid_decomposition.hpp](graph/tree/centroid_decomposition.hpp) | `centroid_decomposition` |
+| 指定頂点と必要なLCAを結ぶ補助木 | [virtual_tree.hpp](graph/tree/virtual_tree.hpp) | `virtual_tree` |
+| 二重頂点連結成分とブロックカット森 | [block_cut_forest.hpp](graph/connectivity/block_cut_forest.hpp) | `block_cut_forest` |
+| 全ての辺を一度ずつ通る道 | [eulerian_trail.hpp](graph/traversal/eulerian_trail.hpp) | `eulerian_trail` |
+| 一般グラフの最大マッチング | [general_matching.hpp](graph/matching/general_matching.hpp) | `general_matching` |
+| 2-SATの充足判定・割り当て | [two_sat.hpp](graph/constraints/two_sat.hpp) | `TwoSat` |
+| 配列のカルテジアン木 | [cartesian_tree.hpp](graph/tree/cartesian_tree.hpp) | `cartesian_tree` |
+| トポロジカル順序の個数 | [count_topological_orders.hpp](graph/dag/count_topological_orders.hpp) | `count_topological_orders` |
+| 有向グラフの直接支配点 | [dominator_tree.hpp](graph/structure/dominator_tree.hpp) | `dominator_tree` |
+| 辺の追加・削除を含む二部グラフ判定 | [offline_dynamic_bipartiteness.hpp](graph/connectivity/offline_dynamic_bipartiteness.hpp) | `OfflineDynamicBipartiteness` |
+| 最大独立集合の復元 | [maximum_independent_set.hpp](graph/constraints/maximum_independent_set.hpp) | `maximum_independent_set` |
+| 有向最小全域木の費用 | [minimum_arborescence.hpp](graph/spanning_tree/minimum_arborescence.hpp) | `minimum_arborescence` |
+| 長方形の割当問題の最小費用と復元 | [hungarian.hpp](graph/matching/hungarian.hpp) | `hungarian` |
+| 希望順から左側に最適な安定マッチング | [stable_matching.hpp](graph/matching/stable_matching.hpp) | `stable_matching` |
+| 最小全域森への各辺の採用可否・必須性 | [classify_msf_edges.hpp](graph/spanning_tree/classify_msf_edges.hpp) | `classify_msf_edges` |
+| 重み付き DAG の最長路と復元 | [dag_longest_paths.hpp](graph/dag/dag_longest_paths.hpp) | `dag_longest_paths` |
+| DAG の頂点を最少本数のパスに分割 | [dag_path_cover.hpp](graph/dag/dag_path_cover.hpp) | `dag_path_cover` |
 
 ### 最も近い始点からの距離と経路の復元
 
 `bfs`, `zero_one_bfs`, `dijkstra` には始点を 1 つでも複数でも渡せます。到達不能の距離は `-1`、経路は空です。整数の Dijkstra では型の最大値を既定の `inf` として予約するため、有限の最短距離はそれ未満にします。旧 `DIJKSTRA_INF` を参照していた箇所では `Dijkstra<>::default_inf()` を使います。
 
 ```cpp
-#include "graph/bfs.hpp"
-#include "graph/dijkstra.hpp"
+#include "graph/shortest_path/bfs.hpp"
+#include "graph/shortest_path/dijkstra.hpp"
 #include <cassert>
 #include <utility>
 #include <vector>
@@ -531,7 +549,7 @@ int main() {
 ### 負閉路の影響と到達不能を区別する
 
 ```cpp
-#include "graph/bellman_ford.hpp"
+#include "graph/shortest_path/bellman_ford.hpp"
 #include <cassert>
 #include <utility>
 #include <vector>
@@ -550,7 +568,7 @@ int main() {
 ### 全点対最短路を辺の追加後に更新する
 
 ```cpp
-#include "graph/warshall_floyd.hpp"
+#include "graph/shortest_path/warshall_floyd.hpp"
 #include <cassert>
 
 int main() {
@@ -567,8 +585,8 @@ int main() {
 ### 橋と関節点を求める
 
 ```cpp
-#include "graph/connected_components.hpp"
-#include "graph/lowlink.hpp"
+#include "graph/connectivity/connected_components.hpp"
+#include "graph/connectivity/lowlink.hpp"
 #include <cassert>
 #include <vector>
 
@@ -585,8 +603,8 @@ int main() {
 ### 閉路を強連結成分にまとめて処理順を求める
 
 ```cpp
-#include "graph/scc.hpp"
-#include "graph/topological_sort.hpp"
+#include "graph/connectivity/scc.hpp"
+#include "graph/dag/topological_sort.hpp"
 #include <cassert>
 #include <vector>
 
@@ -605,7 +623,7 @@ int main() {
 ### 最小全域木のコストと採用した辺を求める
 
 ```cpp
-#include "graph/minimum_spanning_tree.hpp"
+#include "graph/spanning_tree/minimum_spanning_tree.hpp"
 #include <cassert>
 #include <utility>
 #include <vector>
@@ -628,7 +646,7 @@ int main() {
 `flow(s, t, limit)` はその呼び出しで追加した流量を返します。最大流まで流した後、`min_cut(s)` が真の頂点が最小カットの始点側です。
 
 ```cpp
-#include "graph/max_flow.hpp"
+#include "graph/flow/max_flow.hpp"
 #include <cassert>
 
 int main() {
@@ -649,7 +667,7 @@ int main() {
 左側・右側の頂点はそれぞれ 0 から番号を付けます。左側から右側への隣接リストと右側の頂点数を渡すと、`{左, 右}` の組が左の昇順で返ります。
 
 ```cpp
-#include "graph/bipartite_matching.hpp"
+#include "graph/matching/bipartite_matching.hpp"
 #include <cassert>
 #include <vector>
 
@@ -665,7 +683,7 @@ int main() {
 小規模なグラフ向けで、最悪計算時間は O(n! × n² + m) です。有向辺は始点に 1 回、無向辺は両端に 1 回ずつ記録します。自己ループや多重辺の本数も区別します。
 
 ```cpp
-#include "graph/graph_isomorphism.hpp"
+#include "graph/structure/graph_isomorphism.hpp"
 #include <cassert>
 #include <vector>
 
@@ -685,7 +703,7 @@ int main() {
 重みなし無向木・森を時間 O(n log(n+1))、追加空間 O(n) で比較します。同型なら `p[v]` が `g` の頂点 `v` に対応する `h` の頂点です。
 
 ```cpp
-#include "graph/tree_isomorphism.hpp"
+#include "graph/tree/tree_isomorphism.hpp"
 #include <cassert>
 #include <vector>
 
@@ -709,9 +727,9 @@ int main() {
 ### 同じ木で二部彩色・直径・部分木サイズを求める
 
 ```cpp
-#include "graph/bipartite_coloring.hpp"
-#include "graph/tree_diameter.hpp"
-#include "graph/tree_dp.hpp"
+#include "graph/constraints/bipartite_coloring.hpp"
+#include "graph/tree/tree_diameter.hpp"
+#include "graph/tree/tree_dp.hpp"
 #include <cassert>
 #include <functional>
 #include <vector>
@@ -732,8 +750,8 @@ int main() {
 ### 重み付き木の最短距離と直径
 
 ```cpp
-#include "graph/dijkstra.hpp"
-#include "graph/tree_diameter.hpp"
+#include "graph/shortest_path/dijkstra.hpp"
+#include "graph/tree/tree_diameter.hpp"
 #include <cassert>
 #include <utility>
 #include <vector>
@@ -751,7 +769,7 @@ int main() {
 ### すべての頂点から最遠点までの距離を求める（全方位木 DP）
 
 ```cpp
-#include "graph/tree_dp.hpp"
+#include "graph/tree/tree_dp.hpp"
 #include <algorithm>
 #include <cassert>
 #include <vector>
@@ -769,7 +787,7 @@ int main() {
 ### 大きな回数だけ遷移する（ダブリング）
 
 ```cpp
-#include "algorithm/doubling.hpp"
+#include "algorithm/doubling/doubling.hpp"
 #include <cassert>
 #include <vector>
 
@@ -790,7 +808,7 @@ int main() {
 ### 予算内で何歩進めるか（重み付きダブリング）
 
 ```cpp
-#include "algorithm/doubling.hpp"
+#include "algorithm/doubling/doubling.hpp"
 #include <cassert>
 #include <functional>
 #include <vector>
@@ -811,7 +829,7 @@ int main() {
 `query_same`（連結なら 1、非連結なら 0）・`query_size`（成分の頂点数）・`query_count`（成分数）は答えの添字を返します。最後に `solve()` で登録順にまとめて答えを取得します。多重辺と自己ループも使え、`remove_edge` は 1 本だけ削除します。存在しない場合は何もせず `false` を返します。
 
 ```cpp
-#include "graph/offline_dynamic_connectivity.hpp"
+#include "graph/connectivity/offline_dynamic_connectivity.hpp"
 #include <cassert>
 
 int main() {
@@ -835,7 +853,7 @@ int main() {
 `flow(s, t, limit)` は上限まで**追加で流せた量**とその最小追加費用を返します。指定量が必須なら、流量が `limit` と一致したか確認してください。同じ始点・終点で続けて呼べます。
 
 ```cpp
-#include "graph/min_cost_flow.hpp"
+#include "graph/flow/min_cost_flow.hpp"
 #include <cassert>
 
 int main() {
@@ -855,7 +873,7 @@ int main() {
 `centroid_decomposition(g)` は無向森の各木を重心分解します。元の頂点番号をそのまま使い、`parent[v]` は重心木での親（根は `-1`）、`depth[v]` はその深さ、`component_size[v]` は分割時の成分の大きさです。各分割で残る成分は半分以下になるため、重心木で祖先をたどる回数は O(log(n+1)) です。構築は非再帰で、時間 O(n log(n+1))、追加空間 O(n) です。
 
 ```cpp
-#include "graph/centroid_decomposition.hpp"
+#include "graph/tree/centroid_decomposition.hpp"
 #include <cassert>
 #include <vector>
 
@@ -876,8 +894,8 @@ int main() {
 `virtual_tree(g, vertices, root)` は無向木の指定頂点とその分岐点だけを残し、経路を圧縮します。`vertex[i]` は元の頂点番号、`parent[i]` は補助木での親の**添字**、`length[i]` は親までの元の辺数です。根では親が `-1`、長さは 0 です。`marked[i]` で指定頂点かどうかが分かります。重複指定は 1 回だけ扱い、空なら空を返します。
 
 ```cpp
-#include "graph/virtual_tree.hpp"
-#include "graph/parent_tree.hpp"
+#include "graph/tree/virtual_tree.hpp"
+#include "graph/tree/parent_tree.hpp"
 #include <cassert>
 #include <numeric>
 #include <vector>
@@ -902,7 +920,7 @@ int main() {
 `lowlink` が返す二重辺連結成分と違い、関節点は複数のブロックに属します。`forest` では元の頂点をすべて残し、各ブロックを表す頂点と、そのブロックに属する頂点を辺で結びます。橋も 1 つのブロックです。時間 O(n+m)、追加空間 O(n) です。
 
 ```cpp
-#include "graph/block_cut_forest.hpp"
+#include "graph/connectivity/block_cut_forest.hpp"
 #include <cassert>
 #include <vector>
 
@@ -922,7 +940,7 @@ int main() {
 `eulerian_trail(n, edges, directed, start)` は頂点列と入力順の辺 ID 列を返します。既定は無向で始点は自動選択です。隣接リストも渡せますが、入力時の辺 ID が必要な場合は辺の列を使います。時間・追加空間は O(n+m) です。
 
 ```cpp
-#include "graph/eulerian_trail.hpp"
+#include "graph/traversal/eulerian_trail.hpp"
 #include <cassert>
 #include <utility>
 #include <vector>
@@ -942,7 +960,7 @@ int main() {
 二部グラフでなくても使えます。無向辺を両端に登録すると、端点を共有しない辺を最大本数だけ返します。単純グラフでの時間は O(n³)、追加空間は O(n) です。左右に分かれている場合は `bipartite_matching` の方が高速です。
 
 ```cpp
-#include "graph/general_matching.hpp"
+#include "graph/matching/general_matching.hpp"
 #include <cassert>
 #include <vector>
 
@@ -959,7 +977,7 @@ int main() {
 `add_clause(i, f, j, g)` は「`x[i] == f` または `x[j] == g`」を追加します。変数 n 個・節 m 個なら判定と復元は O(n+m) です。`answer()` は `satisfiable()` が真を返した後に使います。節を追加したら再判定してください。
 
 ```cpp
-#include "graph/two_sat.hpp"
+#include "graph/constraints/two_sat.hpp"
 #include <cassert>
 
 int main() {
@@ -978,7 +996,7 @@ int main() {
 各区間で最小値を取る最も左の添字を根とし、その左右を部分木にします。構築時間と空間は O(n) です。空の木の根、存在しない親や子は `-1` です。
 
 ```cpp
-#include "graph/cartesian_tree.hpp"
+#include "graph/tree/cartesian_tree.hpp"
 #include <cassert>
 #include <vector>
 
@@ -995,7 +1013,7 @@ int main() {
 順序を 1 つ得るだけなら `topological_sort`、全通りを数えるなら `count_topological_orders` を使います。頂点数は 20 以下で、個数を `long` で正確に返します。閉路があれば 0、空グラフなら 1 です。
 
 ```cpp
-#include "graph/count_topological_orders.hpp"
+#include "graph/dag/count_topological_orders.hpp"
 #include <cassert>
 #include <vector>
 
@@ -1012,7 +1030,7 @@ int main() {
 `dominator_tree(g, s)` は有向グラフの支配木の親配列を返します。始点の親は始点自身、到達不能なら `-1` です。到達できる頂点から始点へ親をたどると、全ての経路に共通する頂点が分かります。
 
 ```cpp
-#include "graph/dominator_tree.hpp"
+#include "graph/structure/dominator_tree.hpp"
 #include <cassert>
 #include <vector>
 
@@ -1030,7 +1048,7 @@ int main() {
 `query_all()` はグラフ全体、`query_component(v)` は頂点 `v` を含む連結成分を対象にします。戻り値は回答の添字です。最後に `solve()` を呼ぶと、二部なら 1、そうでなければ 0 が登録順に並びます。自己ループがある成分は二部ではありません。多重辺は 1 本ずつ削除します。
 
 ```cpp
-#include "graph/offline_dynamic_bipartiteness.hpp"
+#include "graph/connectivity/offline_dynamic_bipartiteness.hpp"
 #include <cassert>
 
 int main() {
@@ -1053,7 +1071,7 @@ int main() {
 `maximum_independent_set(g)` は 44 頂点以下の無向グラフから、最大独立集合を 1 つ昇順で返します。辺は片方向だけ記録しても構いません。自己ループがある頂点は選べません。半分全列挙を使い、44 頂点のときの DP 表は 16 MiB です。
 
 ```cpp
-#include "graph/maximum_independent_set.hpp"
+#include "graph/constraints/maximum_independent_set.hpp"
 #include <cassert>
 #include <vector>
 
@@ -1070,7 +1088,7 @@ int main() {
 `minimum_arborescence(g, root)` は各辺を `{行き先, 重み}` として受け取り、成否と最小コスト（`__int128_t`）を返します。根以外の各頂点に入る辺を 1 本ずつ選びます。負辺や負閉路があっても使え、空グラフや根から届かない頂点がある場合は `{false, 0}` です。
 
 ```cpp
-#include "graph/minimum_arborescence.hpp"
+#include "graph/spanning_tree/minimum_arborescence.hpp"
 #include <cassert>
 #include <utility>
 #include <vector>
@@ -1090,7 +1108,7 @@ int main() {
 `hungarian(cost)` は行と列が重ならないように短い側の全員を対応させ、最小費用（`__int128_t`）と各行に割り当てた列の番号を返します。行の方が多い場合、余った行の番号には `-1` が入ります。費用は負でも構いません。短い側を n、長い側を m とすると、空でない表での時間は O(n²m)、追加空間は O(n+m) です。
 
 ```cpp
-#include "graph/hungarian.hpp"
+#include "graph/matching/hungarian.hpp"
 #include <cassert>
 #include <vector>
 
@@ -1106,7 +1124,7 @@ int main() {
 `stable_matching(left, right)` は、今の相手より互いを好むペアが残らない組み合わせのうち、左側の各人にとって最も良いものを返します。各行には相手全員の番号を希望順に並べます。同順位はなく、誰と組んでも未成立より良いものとします。左右の人数 n, m が異なっても使え、時間・追加空間は O(nm+n+m) です。
 
 ```cpp
-#include "graph/stable_matching.hpp"
+#include "graph/matching/stable_matching.hpp"
 #include <cassert>
 #include <vector>
 
@@ -1123,7 +1141,7 @@ int main() {
 `classify_msf_edges(n, edges)` は無向辺 `{u, v, cost}` を入力順に分類します。`MsfEdge::All` はすべての最小全域森、`Some` は一部の最小全域森に含まれ、`None` はどれにも含まれません。非連結・負の重み・多重辺・自己ループも扱えます。時間 O(n+m log(m+2))、追加空間 O(n+m) です。
 
 ```cpp
-#include "graph/classify_msf_edges.hpp"
+#include "graph/spanning_tree/classify_msf_edges.hpp"
 #include <cassert>
 #include <tuple>
 #include <vector>
@@ -1142,7 +1160,7 @@ int main() {
 重み付き DAG で始点から全頂点への最長路を求めます。負の重みにも対応し、総距離は符号付き 128 bit です。到達可能な頂点から `parent` をたどれます。始点から届かない閉路も検出します。
 
 ```cpp
-#include "graph/dag_longest_paths.hpp"
+#include "graph/dag/dag_longest_paths.hpp"
 #include <cassert>
 #include <utility>
 #include <vector>
@@ -1161,7 +1179,7 @@ int main() {
 `dag_path_cover(g)` は、全頂点がちょうど 1 回ずつ現れる有向パスの組を復元します。孤立点も 1 本のパスです。隣り合う頂点には元のグラフの辺が必要です。閉路があれば失敗し、空グラフなら 0 本で成功します。時間 O((n+m)√n)、追加空間 O(n) です。
 
 ```cpp
-#include "graph/dag_path_cover.hpp"
+#include "graph/dag/dag_path_cover.hpp"
 #include <cassert>
 #include <vector>
 
@@ -1182,22 +1200,22 @@ int main() {
 |---|---|---|
 | 点・直線・内積・外積・線分交差 | [geometry.hpp](geometry/geometry.hpp) | `Point`, `Line`, `orientation`, `ccw`, `intersect` |
 | 点を偏角順に並べる | [arg_sort.hpp](geometry/arg_sort.hpp) | `ArgLess`, `arg_sort`, `arg_sort_indices` |
-| 凸包の頂点や元の添字を得る | [convex_hull.hpp](geometry/convex_hull.hpp) | `convex_hull`, `convex_hull_indices` |
-| 面積・凸性・点の内外判定 | [polygon.hpp](geometry/polygon.hpp) | `polygon_area2`, `is_convex`, `point_in_polygon`, `point_in_convex_polygon` |
-| 線分上・多角形の境界・内部の格子点数 | [lattice_points.hpp](geometry/lattice_points.hpp) | `segment_lattice_points`, `boundary_lattice_points`, `interior_lattice_points` |
-| 最も近い 2 点 | [closest_pair.hpp](geometry/closest_pair.hpp) | `closest_pair` |
-| 最も遠い 2 点・凸多角形の直径 | [farthest_pair.hpp](geometry/farthest_pair.hpp) | `farthest_pair`, `convex_diameter` |
-| マンハッタン距離・チェビシェフ距離と座標変換 | [chebyshev_manhattan_dist.hpp](geometry/chebyshev_manhattan_dist.hpp) | `manhattan_dist`, `chebyshev_dist`, `ManhattanFarthest` |
-| マンハッタン距離での最小全域木 | [manhattan_mst.hpp](geometry/manhattan_mst.hpp) | `manhattan_mst` |
-| 軸平行長方形の和集合の周長 | [rectangle_union_perimeter.hpp](geometry/rectangle_union_perimeter.hpp) | `rectangle_union_perimeter` |
-| 凸多角形のミンコフスキー和 | [minkowski_sum.hpp](geometry/minkowski_sum.hpp) | `minkowski_sum` |
-| 長方形に指定回数以上覆われる面積 | [rectangle_coverage_areas.hpp](geometry/rectangle_coverage_areas.hpp) | `rectangle_coverage_areas` |
-| 軸平行線分の直交ペア数 | [count_orthogonal_intersections.hpp](geometry/count_orthogonal_intersections.hpp) | `count_orthogonal_intersections` |
-| 点集合を覆う最小の円 | [minimum_enclosing_circle.hpp](geometry/minimum_enclosing_circle.hpp) | `minimum_enclosing_circle` |
-| 直線で切った凸多角形の面積 | [convex_cut_area.hpp](geometry/convex_cut_area.hpp) | `convex_cut_area` |
-| 凸多角形で内積最大の頂点 | [convex_support.hpp](geometry/convex_support.hpp) | `convex_support` |
-| 円と円・円と直線の交点 | [circle_intersections.hpp](geometry/circle_intersections.hpp) | `circle_intersections, circle_line_intersections` |
-| マンハッタン距離が上限以下の点対数 | [count_manhattan_pairs.hpp](geometry/count_manhattan_pairs.hpp) | `count_manhattan_pairs` |
+| 凸包の頂点や元の添字を得る | [convex_hull.hpp](geometry/convex/convex_hull.hpp) | `convex_hull`, `convex_hull_indices` |
+| 面積・凸性・点の内外判定 | [polygon.hpp](geometry/polygon/polygon.hpp) | `polygon_area2`, `is_convex`, `point_in_polygon`, `point_in_convex_polygon` |
+| 線分上・多角形の境界・内部の格子点数 | [lattice_points.hpp](geometry/polygon/lattice_points.hpp) | `segment_lattice_points`, `boundary_lattice_points`, `interior_lattice_points` |
+| 最も近い 2 点 | [closest_pair.hpp](geometry/distance/closest_pair.hpp) | `closest_pair` |
+| 最も遠い 2 点・凸多角形の直径 | [farthest_pair.hpp](geometry/distance/farthest_pair.hpp) | `farthest_pair`, `convex_diameter` |
+| マンハッタン距離・チェビシェフ距離と座標変換 | [chebyshev_manhattan_dist.hpp](geometry/distance/chebyshev_manhattan_dist.hpp) | `manhattan_dist`, `chebyshev_dist`, `ManhattanFarthest` |
+| マンハッタン距離での最小全域木 | [manhattan_mst.hpp](geometry/distance/manhattan_mst.hpp) | `manhattan_mst` |
+| 軸平行長方形の和集合の周長 | [rectangle_union_perimeter.hpp](geometry/sweep/rectangle_union_perimeter.hpp) | `rectangle_union_perimeter` |
+| 凸多角形のミンコフスキー和 | [minkowski_sum.hpp](geometry/convex/minkowski_sum.hpp) | `minkowski_sum` |
+| 長方形に指定回数以上覆われる面積 | [rectangle_coverage_areas.hpp](geometry/sweep/rectangle_coverage_areas.hpp) | `rectangle_coverage_areas` |
+| 軸平行線分の直交ペア数 | [count_orthogonal_intersections.hpp](geometry/sweep/count_orthogonal_intersections.hpp) | `count_orthogonal_intersections` |
+| 点集合を覆う最小の円 | [minimum_enclosing_circle.hpp](geometry/circle/minimum_enclosing_circle.hpp) | `minimum_enclosing_circle` |
+| 直線で切った凸多角形の面積 | [convex_cut_area.hpp](geometry/convex/convex_cut_area.hpp) | `convex_cut_area` |
+| 凸多角形で内積最大の頂点 | [convex_support.hpp](geometry/convex/convex_support.hpp) | `convex_support` |
+| 円と円・円と直線の交点 | [circle_intersections.hpp](geometry/circle/circle_intersections.hpp) | `circle_intersections, circle_line_intersections` |
+| マンハッタン距離が上限以下の点対数 | [count_manhattan_pairs.hpp](geometry/distance/count_manhattan_pairs.hpp) | `count_manhattan_pairs` |
 
 ### 点の向きと線分の交差を判定する
 
@@ -1223,8 +1241,8 @@ int main() {
 凸包は辞書順最小の点から反時計回りに並び、末尾に始点を重ねません。辺の途中の点も欲しい場合は第 2 引数に `true` を渡します。同じ座標の点は最初の 1 点だけが残ります。
 
 ```cpp
-#include "geometry/convex_hull.hpp"
-#include "geometry/lattice_points.hpp"
+#include "geometry/convex/convex_hull.hpp"
+#include "geometry/polygon/lattice_points.hpp"
 #include <cassert>
 #include <vector>
 
@@ -1245,7 +1263,7 @@ int main() {
 外部は 0、境界は 1、内部は 2 です。単純多角形には O(n) の `point_in_polygon` を使います。辺の途中の点を除いた凸多角形なら、O(log n) の `point_in_convex_polygon` が使えます。
 
 ```cpp
-#include "geometry/polygon.hpp"
+#include "geometry/polygon/polygon.hpp"
 #include <cassert>
 #include <vector>
 
@@ -1281,8 +1299,8 @@ int main() {
 どちらも O(n log n) で元の添字 `{i, j}`（`i < j`）を返します。2 点未満なら `{-1, -1}`、同距離なら辞書順最小の組です。凸包が計算済みなら `convex_diameter(hull)` で凸包上の添字を O(h) で取得できます。
 
 ```cpp
-#include "geometry/closest_pair.hpp"
-#include "geometry/farthest_pair.hpp"
+#include "geometry/distance/closest_pair.hpp"
+#include "geometry/distance/farthest_pair.hpp"
 #include <cassert>
 #include <vector>
 
@@ -1301,7 +1319,7 @@ int main() {
 ### 点を追加しながらマンハッタン距離の最大値を求める
 
 ```cpp
-#include "geometry/chebyshev_manhattan_dist.hpp"
+#include "geometry/distance/chebyshev_manhattan_dist.hpp"
 #include <cassert>
 
 int main() {
@@ -1318,7 +1336,7 @@ int main() {
 `manhattan_mst` はすべての点対を列挙せず、時間 O(n log(n+1))、追加空間 O(n) で最小全域木を求めます。辺の両端は入力の添字です。座標が同じ点も別の頂点として結びます。空または 1 点なら辺はなく、総距離は 0 です。
 
 ```cpp
-#include "geometry/manhattan_mst.hpp"
+#include "geometry/distance/manhattan_mst.hpp"
 #include <cassert>
 #include <vector>
 
@@ -1336,7 +1354,7 @@ int main() {
 `rectangle_union_perimeter` には各長方形を `{xl, xr, yl, yr}` の順で渡します。重なる部分や共有辺は数えず、穴があればその境界も含めます。幅または高さが 0 の長方形は無視します。時間 O(n log(n+1))、追加空間 O(n) です。
 
 ```cpp
-#include "geometry/rectangle_union_perimeter.hpp"
+#include "geometry/sweep/rectangle_union_perimeter.hpp"
 #include <array>
 #include <cassert>
 #include <vector>
@@ -1356,7 +1374,7 @@ int main() {
 `minkowski_sum(a, b)` は、各多角形から 1 点ずつ取ったベクトル和の領域を返します。入力は周上の順に並べます。時計回り、辺上の点、点や線分も扱えます。出力の各座標は `long` に収まる必要があります。頂点数を n, m として時間・追加空間 O(n+m) です。
 
 ```cpp
-#include "geometry/minkowski_sum.hpp"
+#include "geometry/convex/minkowski_sum.hpp"
 #include <cassert>
 #include <vector>
 
@@ -1373,7 +1391,7 @@ int main() {
 `rectangle_coverage_areas(rects, k)` の `i` 番目（0 始まり）は、`i+1` 枚以上に覆われる面積です。矩形の順は `{xl, xr, yl, yr}` です。座標は `long`、面積は `__uint128_t` で扱います。矩形数 n、d = min(n, k) として時間 O(k + nd log(n+1))、追加空間 O(k + nd) なので、小さい k に向きます。
 
 ```cpp
-#include "geometry/rectangle_coverage_areas.hpp"
+#include "geometry/sweep/rectangle_coverage_areas.hpp"
 #include <array>
 #include <cassert>
 #include <vector>
@@ -1391,7 +1409,7 @@ int main() {
 `count_orthogonal_intersections(horizontal, vertical)` に水平線分を `{xl, xr, y}`、垂直線分を `{x, yl, yr}` の順で渡します。両端を含み、長さ 0 の線分も入力した向きで扱います。交点が同じでも組ごとに数え、同方向の線分同士は数えません。座標は `long` 全域で、合計 n 本に対して時間 O(n log(n+1))、追加空間 O(n) です。
 
 ```cpp
-#include "geometry/count_orthogonal_intersections.hpp"
+#include "geometry/sweep/count_orthogonal_intersections.hpp"
 #include <array>
 #include <cassert>
 #include <vector>
@@ -1409,7 +1427,7 @@ int main() {
 `minimum_enclosing_circle(points)` は中心と半径を `long double` で返します。各座標の絶対値は 10⁹ 以下とし、円の内外は整数で厳密に判定します。重複点や一直線上の点も扱えます。空なら中心は原点、半径は 0 です。ランダムな挿入順で期待時間 O(n)、最悪 O(n³)、追加空間 O(n) です。第 2 引数に乱数のシードを渡すと挿入順を再現できます。
 
 ```cpp
-#include "geometry/minimum_enclosing_circle.hpp"
+#include "geometry/circle/minimum_enclosing_circle.hpp"
 #include <cassert>
 #include <cmath>
 
@@ -1425,7 +1443,7 @@ int main() {
 `convex_cut_area(poly, a, b)` は、有向直線 `a → b` の左側に残る面積を `long double` で返します。端点を入れ替えると反対側が求まります。`a != b` で、外積と途中の積が符号付き 128 bit に収まることが必要です。時間は `O(n)`、追加空間は `O(1)` です。
 
 ```cpp
-#include "geometry/convex_cut_area.hpp"
+#include "geometry/convex/convex_cut_area.hpp"
 #include <cassert>
 #include <vector>
 
@@ -1441,7 +1459,7 @@ int main() {
 `convex_support(poly, dir)` は、方向 `dir` との内積が最大になる頂点の最小添字を返します。空なら `-1`。辺上の余分な点や重複のない凸包を渡します。時計回り・反時計回りのどちらでも、1 回の問い合わせは時間 `O(log(n+2))`、追加空間 `O(1)` です。
 
 ```cpp
-#include "geometry/convex_support.hpp"
+#include "geometry/convex/convex_support.hpp"
 #include <cassert>
 #include <vector>
 
@@ -1457,7 +1475,7 @@ int main() {
 座標は絶対値が 10^9 以下の整数、半径は 0 以上 10^9 以下の整数です。交点数は誤差なしで判定し、座標は近似値で返します。正の半径の円が一致するときは `count == -1` です。
 
 ```cpp
-#include "geometry/circle_intersections.hpp"
+#include "geometry/circle/circle_intersections.hpp"
 #include <cassert>
 #include <cmath>
 
@@ -1476,7 +1494,7 @@ int main() {
 `count_manhattan_pairs(points, d)` は順序を区別せず、異なる添字の組を数えます。座標は `long` 全域に対応し、距離の上限には 128 bit 整数も渡せます。
 
 ```cpp
-#include "geometry/count_manhattan_pairs.hpp"
+#include "geometry/distance/count_manhattan_pairs.hpp"
 #include <cassert>
 #include <vector>
 
@@ -1492,27 +1510,27 @@ int main() {
 
 下表の個別ヘッダを 1 つ読み込むと、必要な型も一緒に使えます。まとめて使う場合は従来どおり [grid_graph/grid.hpp](grid_graph/grid.hpp) を読み込みます。
 
-入力が `std::vector<std::string> rows` なら `Grid g(rows);`、[utility/input.hpp](utility/input.hpp) で H 行読むなら `Grid g(read_vec<std::string>(H));` と書けます。
+入力が `std::vector<std::string> rows` なら `Grid g(rows);`、[utility/io/input.hpp](utility/io/input.hpp) で H 行読むなら `Grid g(read_vec<std::string>(H));` と書けます。
 
 座標 `GridPos` は 0 始まりの `std::pair<int, int>`（行、列）です。`g[p]`、`g(r, c)`、`g[r][c]` で同じマスを参照・更新できます。既定は上下左右の 4 近傍で、`<8>` を付けると斜めにも移動できます。斜め移動の際に両脇の壁は調べません。
 
 | やりたいこと | ヘッダ | 主な操作 |
 |---|---|---|
-| 座標・方向・近傍列挙 | [neighbors.hpp](grid_graph/neighbors.hpp) | `GridPos`, `dir_index`, `in_grid`, `adj4`, `adj8` |
-| 盤面の操作・値の検索・回転 | [grid_base.hpp](grid_graph/grid_base.hpp) | `Grid<T>`, `g.find`, `g.find_all`, `g.adj<8>`, `g.rotate_cw` |
-| 単位コスト・0/1 の最短路 | [bfs.hpp](grid_graph/bfs.hpp) | `grid_bfs`, `grid_01bfs`, `grid_bfs_path`, `grid_01bfs_path` |
-| 非負コストの最短路 | [dijkstra.hpp](grid_graph/dijkstra.hpp) | `grid_dijkstra`, `grid_dijkstra_path` |
-| 経路を移動文字列に変換 | [path.hpp](grid_graph/path.hpp) | `grid_path_string`（BFS と Dijkstra からも読み込み済み） |
-| 島や部屋の個数・大きさ | [connected_components.hpp](grid_graph/connected_components.hpp) | `grid_components`, `GridComponents` |
-| 通常のグラフに変換 | [to_graph.hpp](grid_graph/to_graph.hpp) | `grid_to_graph`, `grid_to_weighted_graph` |
-| 2 次元累積和・いもす法 | [prefix_sum_2d.hpp](grid_graph/prefix_sum_2d.hpp) | `PrefixSum2D`, `add` → `build` → `sum` または `add_rect` → `build` → `get` |
+| 座標・方向・近傍列挙 | [neighbors.hpp](grid_graph/core/neighbors.hpp) | `GridPos`, `dir_index`, `in_grid`, `adj4`, `adj8` |
+| 盤面の操作・値の検索・回転 | [grid_base.hpp](grid_graph/core/grid_base.hpp) | `Grid<T>`, `g.find`, `g.find_all`, `g.adj<8>`, `g.rotate_cw` |
+| 単位コスト・0/1 の最短路 | [bfs.hpp](grid_graph/search/bfs.hpp) | `grid_bfs`, `grid_01bfs`, `grid_bfs_path`, `grid_01bfs_path` |
+| 非負コストの最短路 | [dijkstra.hpp](grid_graph/search/dijkstra.hpp) | `grid_dijkstra`, `grid_dijkstra_path` |
+| 経路を移動文字列に変換 | [path.hpp](grid_graph/search/path.hpp) | `grid_path_string`（BFS と Dijkstra からも読み込み済み） |
+| 島や部屋の個数・大きさ | [connected_components.hpp](grid_graph/search/connected_components.hpp) | `grid_components`, `GridComponents` |
+| 通常のグラフに変換 | [to_graph.hpp](grid_graph/core/to_graph.hpp) | `grid_to_graph`, `grid_to_weighted_graph` |
+| 2 次元累積和・いもす法 | [prefix_sum_2d.hpp](grid_graph/rectangle/prefix_sum_2d.hpp) | `PrefixSum2D`, `add` → `build` → `sum` または `add_rect` → `build` → `get` |
 
 ### 迷路の最短経路を移動文字列にする
 
 文字盤面では `#` が壁です。別の文字を壁にするには `grid_bfs(g, s, 'X')` と書きます。`find` は行優先で最初の座標を返し、見つからなければ `{-1, -1}` を返します。探索の始点と終点には盤内の座標を渡してください。
 
 ```cpp
-#include "grid_graph/bfs.hpp"
+#include "grid_graph/search/bfs.hpp"
 #include <cassert>
 
 int main() {
@@ -1533,8 +1551,8 @@ int main() {
 距離を返す関数は `std::vector<GridPos>` も受け取ります。各マスの距離は最も近い始点から測り、始点がなければすべて `-1` になります。文字盤面の BFS で壁にある始点は無視します。判定関数を渡した場合は始点を距離 0 とし、移動先だけを判定します。
 
 ```cpp
-#include "grid_graph/bfs.hpp"
-#include "grid_graph/connected_components.hpp"
+#include "grid_graph/search/bfs.hpp"
+#include "grid_graph/search/connected_components.hpp"
 #include <cassert>
 
 int main() {
@@ -1560,8 +1578,8 @@ int main() {
 `cost(r, c, nr, nc)` に移動元と移動先が渡ります。負の値は移動不可です。重み付き探索では壁の扱いもこの関数で決めます。盤面を持たない場合は `grid_dijkstra(h, w, start, cost)` のように寸法だけでも距離を求められます。
 
 ```cpp
-#include "grid_graph/bfs.hpp"
-#include "grid_graph/dijkstra.hpp"
+#include "grid_graph/search/bfs.hpp"
+#include "grid_graph/search/dijkstra.hpp"
 #include <cassert>
 
 int main() {
@@ -1586,8 +1604,8 @@ int main() {
 通常の探索は盤面上で直接動きます。[graph/](graph/) の関数を使うときは `g.id(r, c) = r * g.w() + c` の番号で変換できます。壁の分も頂点番号は残ります。`grid_to_graph(g, can_move)` なら移動元と移動先の 4 引数で有向辺を選べます。`grid_to_weighted_graph(g, cost)` は重み付きの `{行き先, 重み}` を返します。
 
 ```cpp
-#include "grid_graph/to_graph.hpp"
-#include "graph/bfs.hpp"
+#include "grid_graph/core/to_graph.hpp"
+#include "graph/shortest_path/bfs.hpp"
 #include <cassert>
 
 int main() {
@@ -1607,7 +1625,7 @@ int main() {
 盤面の `.` を全ピースで過不足なく埋めます。ピース側の `.` は透明です。既定では回転・反転を両方許します。探索時間は最悪でピース数に対して階乗的に増えます。
 
 ```cpp
-#include "grid_graph/grid_tiling.hpp"
+#include "grid_graph/rectangle/grid_tiling.hpp"
 #include <cassert>
 #include <vector>
 
@@ -1633,7 +1651,7 @@ int main() {
 ### 回転・切り出し・衝突を確認して配置
 
 ```cpp
-#include "grid_graph/grid_tiling.hpp"
+#include "grid_graph/rectangle/grid_tiling.hpp"
 #include <cassert>
 
 int main() {
@@ -1653,7 +1671,7 @@ int main() {
 ### 異なる値が 2 種類以下の最長区間（尺取り法）
 
 ```cpp
-#include "algorithm/two_pointers.hpp"
+#include "algorithm/interval/two_pointers.hpp"
 #include <cassert>
 #include <vector>
 
@@ -1671,7 +1689,7 @@ int main() {
 ### 非負の列で総和が 7 以上の最短区間を探す
 
 ```cpp
-#include "algorithm/two_pointers.hpp"
+#include "algorithm/interval/two_pointers.hpp"
 #include <cassert>
 #include <vector>
 
@@ -1688,7 +1706,7 @@ int main() {
 ### 非負の列で総和が 10 以下の区間を数える
 
 ```cpp
-#include "algorithm/two_pointers.hpp"
+#include "algorithm/interval/two_pointers.hpp"
 #include <cassert>
 #include <vector>
 
@@ -1705,7 +1723,7 @@ int main() {
 ### 負の値を含む列で総和が指定範囲に入る区間の個数と最短長
 
 ```cpp
-#include "algorithm/zero_sum_ranges.hpp"
+#include "algorithm/interval/zero_sum_ranges.hpp"
 #include <cassert>
 #include <vector>
 
@@ -1719,8 +1737,8 @@ int main() {
 ### 転倒数と最長増加部分列の復元
 
 ```cpp
-#include "algorithm/inversion_num.hpp"
-#include "algorithm/lis.hpp"
+#include "algorithm/sequence/inversion_num.hpp"
+#include "algorithm/sequence/lis.hpp"
 #include <cassert>
 #include <vector>
 
@@ -1735,7 +1753,7 @@ int main() {
 ### 長方形の一括加算と領域の総和
 
 ```cpp
-#include "algorithm/cumulative_sum_2D.hpp"
+#include "algorithm/rectangle_sum/cumulative_sum_2D.hpp"
 #include <cassert>
 
 int main() {
@@ -1749,10 +1767,10 @@ int main() {
 
 ### 絶対誤差の合計を最小にして非減少列に直す（Slope Trick）
 
-[algorithm/slope_trick.hpp](algorithm/slope_trick.hpp) の `SlopeTrick` は初期値が全点で 0 の凸関数を管理します。次の例では、末尾を `x` にしたときの最小コストを `f(x)` とします。直前の値は `x` 以下なので、`prefix_min()` でその最小値を取り、今回の変更コスト `|x - a|` を足します。全体で時間 O(n log(n+2))、空間 O(n) です。
+[algorithm/dp/slope_trick.hpp](algorithm/dp/slope_trick.hpp) の `SlopeTrick` は初期値が全点で 0 の凸関数を管理します。次の例では、末尾を `x` にしたときの最小コストを `f(x)` とします。直前の値は `x` 以下なので、`prefix_min()` でその最小値を取り、今回の変更コスト `|x - a|` を足します。全体で時間 O(n log(n+2))、空間 O(n) です。
 
 ```cpp
-#include "algorithm/slope_trick.hpp"
+#include "algorithm/dp/slope_trick.hpp"
 #include <cassert>
 #include <initializer_list>
 
@@ -1776,7 +1794,7 @@ int main() {
 `range_distinct` は、配列を変更しない場合の問い合わせをまとめて処理します。区間は 0 始まりの半開区間で、答えは問い合わせ順に並びます。長さ n、問い合わせ数 q に対して時間 O((n+q) log(n+2))、追加空間 O(n+q) です。
 
 ```cpp
-#include "algorithm/range_distinct.hpp"
+#include "algorithm/range_query/range_distinct.hpp"
 #include <cassert>
 #include <vector>
 
@@ -1792,7 +1810,7 @@ int main() {
 `range_inversions` は Mo 法と Fenwick 木で、各半開区間の転倒数をまとめて求めます。等しい値の組は数えません。長さ n、問い合わせ数 q に対して時間 O((n√(q+1)+q) log(n+2) + q log(q+1))、追加空間 O(n+q) です。配列全体を 1 回だけ調べる場合は `inversion_number` が使えます。
 
 ```cpp
-#include "algorithm/range_inversions.hpp"
+#include "algorithm/range_query/range_inversions.hpp"
 #include <cassert>
 #include <vector>
 
@@ -1808,7 +1826,7 @@ int main() {
 `range_mex` は更新のない整数列について、各区間 `[l, r)` の mex を問い合わせ順に返します。負数は無視し、空区間の答えは 0 です。長さ n、問い合わせ数 q に対して時間 O((n+q) log(n+2))、追加空間 O(n+q) です。
 
 ```cpp
-#include "algorithm/range_mex.hpp"
+#include "algorithm/range_query/range_mex.hpp"
 #include <cassert>
 #include <vector>
 
@@ -1824,7 +1842,7 @@ int main() {
 `range_min_equal_distance` は、各区間 `[l, r)` にある同じ値の組 `i < j` のうち最小の `j - i` を返します。組がないときは -1 です。配列は更新せず、答えは問い合わせ順です。長さ n、問い合わせ数 q に対して時間 O((n+q) log(n+2))、追加空間 O(n+q) です。
 
 ```cpp
-#include "algorithm/range_min_equal_distance.hpp"
+#include "algorithm/range_query/range_min_equal_distance.hpp"
 #include <cassert>
 #include <vector>
 
@@ -1840,7 +1858,7 @@ int main() {
 静的な配列への問い合わせを Mo 法でまとめて処理します。同率なら最小の値を選び、その区間内で最初に出る添字を返します。空区間では添字が `-1`、出現回数が `0` です。
 
 ```cpp
-#include "algorithm/range_mode.hpp"
+#include "algorithm/range_query/range_mode.hpp"
 #include <cassert>
 #include <vector>
 
@@ -1858,7 +1876,7 @@ int main() {
 `RangeDistinctEvent<T>::set(p, x)` で 1 要素を代入し、`query(l, r)` でその時点の `[l, r)` に何種類の値があるかを調べます。更新付き Mo 法で一括処理し、問い合わせの答えだけを入力順に返します。空区間は 0 です。値は `T{}` で初期化でき、`<` で比較できるものを使います。列長と操作数の和を N として時間 O(N^(5/3))、追加空間 O(N) です。代入がなければ `range_distinct` が高速です。
 
 ```cpp
-#include "algorithm/range_distinct_with_updates.hpp"
+#include "algorithm/range_query/range_distinct_with_updates.hpp"
 #include <cassert>
 #include <vector>
 
@@ -1878,7 +1896,7 @@ int main() {
 `range_count_at_least(a, queries, k)` は、各半開区間 `[l, r)` で出現回数が `k` 以上の値が何種類あるかを入力順に返します。`k` は全区間共通の正整数です。各値について右から `k` 番目の出現位置を Fenwick 木で管理し、時間 `O((n+q) log(n+2))`、追加空間 `O(n+q)` で一括処理します。
 
 ```cpp
-#include "algorithm/range_count_at_least.hpp"
+#include "algorithm/range_query/range_count_at_least.hpp"
 #include <cassert>
 #include <utility>
 #include <vector>
@@ -1900,7 +1918,7 @@ int main() {
 値と初期値は同じ整数型の非負値で、`std::uint64_t` なら最上位ビットも使えます。位置付きの XOR 基底を更新しながら右端を走査します。符号を除くビット数を B とすると、時間 `O((n+q+1)B)`、追加空間 `O(n+q+B)` です。
 
 ```cpp
-#include "algorithm/range_max_subset_xor.hpp"
+#include "algorithm/range_query/range_max_subset_xor.hpp"
 #include <cassert>
 #include <vector>
 
@@ -1916,8 +1934,8 @@ int main() {
 最長に限らず、長さがちょうど `k` の部分列を数えます。値が同じでも選んだ位置が異なれば別の部分列です。個数が大きいときはテンプレート引数に剰余型を指定できます。
 
 ```cpp
-#include "algorithm/count_increasing_subsequences.hpp"
-#include "math/modint.hpp"
+#include "algorithm/sequence/count_increasing_subsequences.hpp"
+#include "math/modular/modint.hpp"
 #include <cassert>
 #include <vector>
 
@@ -1954,7 +1972,7 @@ int main() {
 非負整数列から各要素を高々 1 回使います。`subset_sum_bitset(a, limit)` は 0 から `limit` までの可否を一括で返し、`subset_sum_restore(a, target)` は和を作る添字を 1 組復元します。
 
 ```cpp
-#include "algorithm/subset_sum_bitset.hpp"
+#include "algorithm/dp/subset_sum_bitset.hpp"
 #include <cassert>
 #include <vector>
 
@@ -1971,37 +1989,37 @@ int main() {
 
 | やりたいこと | ヘッダ | 主な関数・型 |
 |---|---|---|
-| 固定法・実行時に決める法での計算 | [modint.hpp](math/modint.hpp) | `mint`, `mint1000000007`, `dmint` |
-| 998244353 での Montgomery 乗算 | [modint_fast.hpp](math/modint_fast.hpp) | `fps_mint` |
-| 組合せ・多項係数・カタラン数 | [combination.hpp](math/combination.hpp) | `Combination`, `PascalCombination` |
-| 拡張 GCD・逆元・合同式 | [ext_gcd.hpp](math/ext_gcd.hpp) | `ext_gcd`, `mod_inv`, `linear_congruence`, `crt` |
-| 一次式を割って切り捨てた値の和 | [floor_sum.hpp](math/floor_sum.hpp) | `floor_sum` |
-| 整数除算の商が一定の区間 | [quotient_ranges.hpp](math/quotient_ranges.hpp) | `for_each_quotient` |
-| 素数判定・素因数分解・約数・数論関数 | [prime.hpp](math/prime.hpp) | `PrimeSieve`, `prime::factorize`, `prime::divisor_sum` |
-| 半開区間の素数列挙・個数 | [fast_prime_sieve.hpp](math/fast_prime_sieve.hpp) | `segmented_sieve`, `count_primes` |
-| 大きな n 以下の素数の個数 | [fast_prime_count.hpp](math/fast_prime_count.hpp) | `prime_pi` |
-| 整数の k 乗根・累乗数判定 | [kth_root_integer.hpp](math/kth_root_integer.hpp), [perfect_power.hpp](math/perfect_power.hpp) | `kth_root_integer`, `is_perfect_power` |
-| 平方根・有理数・実数の分数近似 | [stern_brocot_tree.hpp](math/stern_brocot_tree.hpp) | `sqrt_approximation`, `sqrt_bounds`, `limit_denominator`, `stern_brocot_search`, `SternBrocotTree` |
-| 等差数列・等比数列の列挙 | [enumerate_sequence.hpp](math/enumerate_sequence.hpp) | `seq::ap_range`, `seq::gp_take` |
-| 行列累乗・行列式・階数・連立方程式 | [matrix.hpp](math/matrix.hpp) | `Matrix<T>` |
-| 線形漸化式の第 n 項・係数復元 | [linear_recurrence.hpp](math/linear_recurrence.hpp) | `linear_recurrence`, `berlekamp_massey` |
-| 多項式の積・数論変換 | [convolution.hpp](math/convolution.hpp) | `convolution`, `ntt` |
-| OR・AND・XOR 畳み込み、集合のゼータ変換 | [bitwise_convolution.hpp](math/bitwise_convolution.hpp) | `or_convolution`, `and_convolution`, `xor_convolution` |
-| 互いに素な部分集合への分割を数え上げる畳み込み | [subset_convolution.hpp](math/subset_convolution.hpp) | `subset_convolution` |
-| XOR 基底・部分集合 XOR の最大化 | [xor_basis.hpp](math/xor_basis.hpp) | `XorBasis64` |
-| 合同式の離散対数 | [discrete_log.hpp](math/discrete_log.hpp) | `discrete_log` |
-| 連続整数点からの多項式補間 | [interpolate_consecutive.hpp](math/interpolate_consecutive.hpp) | `interpolate_consecutive` |
-| 素数法での平方根 | [mod_sqrt.hpp](math/mod_sqrt.hpp) | `mod_sqrt` |
-| GF(2)上の連立一次方程式 | [solve_gf2.hpp](math/solve_gf2.hpp) | `solve_gf2` |
-| 約数・倍数変換、GCD・LCM畳み込み | [divisor_convolution.hpp](math/divisor_convolution.hpp) | `gcd_convolution` |
-| 多項式 f(x+c) の係数 | [taylor_shift.hpp](math/taylor_shift.hpp) | `taylor_shift` |
-| 剰余がしきい値未満になる個数 | [count_mod_less.hpp](math/count_mod_less.hpp) | `count_mod_less` |
-| 合同式の乗法位数 | [multiplicative_order.hpp](math/multiplicative_order.hpp) | `multiplicative_order` |
-| 巨大な周期を扱う中国剰余定理（指定した法で出力） | [crt_mod.hpp](math/crt_mod.hpp) | `crt_mod` |
-| オイラーのトーシェント関数の総和 | [summatory_totient.hpp](math/summatory_totient.hpp) | `summatory_totient` |
-| 大きな n の組合せを合成数の法で計算 | [composite_binomial.hpp](math/composite_binomial.hpp) | `CompositeBinomial` |
-| 長方形内の一次不定方程式の整数解数 | [count_diophantine.hpp](math/count_diophantine.hpp) | `count_diophantine` |
-| 形式的冪級数の逆元・対数・指数・整数べき・平方根 | [formal_power_series.hpp](math/formal_power_series.hpp) | `fps_inv`, `fps_log`, `fps_exp`, `fps_pow`, `fps_sqrt` |
+| 固定法・実行時に決める法での計算 | [modint.hpp](math/modular/modint.hpp) | `mint`, `mint1000000007`, `dmint` |
+| 998244353 での Montgomery 乗算 | [modint_fast.hpp](math/modular/modint_fast.hpp) | `fps_mint` |
+| 組合せ・多項係数・カタラン数 | [combination.hpp](math/combinatorics/combination.hpp) | `Combination`, `PascalCombination` |
+| 拡張 GCD・逆元・合同式 | [ext_gcd.hpp](math/integer/ext_gcd.hpp) | `ext_gcd`, `mod_inv`, `linear_congruence`, `crt` |
+| 一次式を割って切り捨てた値の和 | [floor_sum.hpp](math/integer/floor_sum.hpp) | `floor_sum` |
+| 整数除算の商が一定の区間 | [quotient_ranges.hpp](math/integer/quotient_ranges.hpp) | `for_each_quotient` |
+| 素数判定・素因数分解・約数・数論関数 | [prime.hpp](math/prime/prime.hpp) | `PrimeSieve`, `prime::factorize`, `prime::divisor_sum` |
+| 半開区間の素数列挙・個数 | [fast_prime_sieve.hpp](math/prime/fast_prime_sieve.hpp) | `segmented_sieve`, `count_primes` |
+| 大きな n 以下の素数の個数 | [fast_prime_count.hpp](math/prime/fast_prime_count.hpp) | `prime_pi` |
+| 整数の k 乗根・累乗数判定 | [kth_root_integer.hpp](math/power/kth_root_integer.hpp), [perfect_power.hpp](math/power/perfect_power.hpp) | `kth_root_integer`, `is_perfect_power` |
+| 平方根・有理数・実数の分数近似 | [stern_brocot_tree.hpp](math/integer/stern_brocot_tree.hpp) | `sqrt_approximation`, `sqrt_bounds`, `limit_denominator`, `stern_brocot_search`, `SternBrocotTree` |
+| 等差数列・等比数列の列挙 | [enumerate_sequence.hpp](math/integer/enumerate_sequence.hpp) | `seq::ap_range`, `seq::gp_take` |
+| 行列累乗・行列式・階数・連立方程式 | [matrix.hpp](math/linear_algebra/matrix.hpp) | `Matrix<T>` |
+| 線形漸化式の第 n 項・係数復元 | [linear_recurrence.hpp](math/polynomial/linear_recurrence.hpp) | `linear_recurrence`, `berlekamp_massey` |
+| 多項式の積・数論変換 | [convolution.hpp](math/convolution/convolution.hpp) | `convolution`, `ntt` |
+| OR・AND・XOR 畳み込み、集合のゼータ変換 | [bitwise_convolution.hpp](math/convolution/bitwise_convolution.hpp) | `or_convolution`, `and_convolution`, `xor_convolution` |
+| 互いに素な部分集合への分割を数え上げる畳み込み | [subset_convolution.hpp](math/convolution/subset_convolution.hpp) | `subset_convolution` |
+| XOR 基底・部分集合 XOR の最大化 | [xor_basis.hpp](math/linear_algebra/xor_basis.hpp) | `XorBasis64` |
+| 合同式の離散対数 | [discrete_log.hpp](math/modular/discrete_log.hpp) | `discrete_log` |
+| 連続整数点からの多項式補間 | [interpolate_consecutive.hpp](math/polynomial/interpolate_consecutive.hpp) | `interpolate_consecutive` |
+| 素数法での平方根 | [mod_sqrt.hpp](math/modular/mod_sqrt.hpp) | `mod_sqrt` |
+| GF(2)上の連立一次方程式 | [solve_gf2.hpp](math/linear_algebra/solve_gf2.hpp) | `solve_gf2` |
+| 約数・倍数変換、GCD・LCM畳み込み | [divisor_convolution.hpp](math/convolution/divisor_convolution.hpp) | `gcd_convolution` |
+| 多項式 f(x+c) の係数 | [taylor_shift.hpp](math/polynomial/taylor_shift.hpp) | `taylor_shift` |
+| 剰余がしきい値未満になる個数 | [count_mod_less.hpp](math/integer/count_mod_less.hpp) | `count_mod_less` |
+| 合同式の乗法位数 | [multiplicative_order.hpp](math/modular/multiplicative_order.hpp) | `multiplicative_order` |
+| 巨大な周期を扱う中国剰余定理（指定した法で出力） | [crt_mod.hpp](math/modular/crt_mod.hpp) | `crt_mod` |
+| オイラーのトーシェント関数の総和 | [summatory_totient.hpp](math/prime/summatory_totient.hpp) | `summatory_totient` |
+| 大きな n の組合せを合成数の法で計算 | [composite_binomial.hpp](math/combinatorics/composite_binomial.hpp) | `CompositeBinomial` |
+| 長方形内の一次不定方程式の整数解数 | [count_diophantine.hpp](math/integer/count_diophantine.hpp) | `count_diophantine` |
+| 形式的冪級数の逆元・対数・指数・整数べき・平方根 | [formal_power_series.hpp](math/polynomial/formal_power_series.hpp) | `fps_inv`, `fps_log`, `fps_exp`, `fps_pow`, `fps_sqrt` |
 
 ### 法と組合せの選び方
 
@@ -2010,8 +2028,8 @@ int main() {
 素数法 p で n < p なら `C`、min(k, n-k) が小さく p 未満なら `C_large`、p 自体が小さいときは `C_lucas` が使えます。`C_lucas` の階乗表は最大 p 要素です。小さい n で法が合成数なら `PascalCombination` を使えます。
 
 ```cpp
-#include "math/combination.hpp"
-#include "math/modint_fast.hpp"
+#include "math/combinatorics/combination.hpp"
+#include "math/modular/modint_fast.hpp"
 #include <cassert>
 
 int main() {
@@ -2033,7 +2051,7 @@ int main() {
 解は最小非負解と周期の組です。法が互いに素でなくても使えます。解なしは `{-1, 0}`、空の連立合同式は `{0, 1}` です。法の最小公倍数が `long` に収まることが条件です。
 
 ```cpp
-#include "math/ext_gcd.hpp"
+#include "math/integer/ext_gcd.hpp"
 #include <cassert>
 
 int main() {
@@ -2049,8 +2067,8 @@ int main() {
 ### 切り捨ての和と商が一定の区間
 
 ```cpp
-#include "math/floor_sum.hpp"
-#include "math/quotient_ranges.hpp"
+#include "math/integer/floor_sum.hpp"
+#include "math/integer/quotient_ranges.hpp"
 #include <cassert>
 
 int main() {
@@ -2070,7 +2088,7 @@ int main() {
 `sqrt_approximation(n, m)` は、`1 <= q <= m` の範囲で `|√n - p/q|` が最小になる既約分数を `{p, q}` で返します。平方根を浮動小数点数に変換せず、Stern–Brocot 木の同じ向きへの移動を連分数でまとめます。時間 O(log(n+2) + log(m+1))、追加空間 O(1) です。
 
 ```cpp
-#include "math/stern_brocot_tree.hpp"
+#include "math/integer/stern_brocot_tree.hpp"
 #include <cassert>
 #include <utility>
 
@@ -2093,7 +2111,7 @@ int main() {
 Python の `Fraction.limit_denominator` と同様に、同じ誤差なら分母が小さい方、それも同じなら値が小さい方を選びます。整数の比は `limit_denominator(分子, 分母, 上限)` または `limit_denominator({分子, 分母}, 上限)` と書けます。実数版は渡された `long double` の二進値を近似します。
 
 ```cpp
-#include "math/stern_brocot_tree.hpp"
+#include "math/integer/stern_brocot_tree.hpp"
 #include <cassert>
 #include <numbers>
 #include <utility>
@@ -2123,7 +2141,7 @@ int main() {
 非負の分数では `p/q < √2` と `p² < 2q²` が同値です。整数のまま比較できるので、平方根の丸め誤差が入りません。
 
 ```cpp
-#include "math/stern_brocot_tree.hpp"
+#include "math/integer/stern_brocot_tree.hpp"
 #include <cassert>
 #include <cstdint>
 #include <utility>
@@ -2150,7 +2168,7 @@ int main() {
 ∛5 には `p³ − 5q³`、黄金比には方程式 `x² − x − 1 = 0` に `x = p/q` を代入して得られる `p² − pq − q²` を使います。候補を小さい順に見たとき、戻り値の符号が負から正へ一度だけ切り替わるようにします。途中の積や差が `__int128_t` に収まる範囲で使ってください。
 
 ```cpp
-#include "math/stern_brocot_tree.hpp"
+#include "math/integer/stern_brocot_tree.hpp"
 #include <cassert>
 #include <cstdint>
 #include <utility>
@@ -2174,7 +2192,7 @@ int main() {
 木の移動を自分で指定する場合は `SternBrocotTree` を使います。
 
 ```cpp
-#include "math/stern_brocot_tree.hpp"
+#include "math/integer/stern_brocot_tree.hpp"
 #include <cassert>
 #include <cstdint>
 #include <utility>
@@ -2198,7 +2216,7 @@ int main() {
 上限が小さく問い合わせが多いときは `PrimeSieve`、大きな整数を単発で扱うときは `prime::` の関数を使えます。
 
 ```cpp
-#include "math/prime.hpp"
+#include "math/prime/prime.hpp"
 #include <cassert>
 
 int main() {
@@ -2216,8 +2234,8 @@ int main() {
 `rank`・`det`・`solve` には素数法の ModInt など、正確に除算できる型を使います。`solve` は解が複数あるとき自由変数を 0 にして 1 つ返します。
 
 ```cpp
-#include "math/matrix.hpp"
-#include "math/modint.hpp"
+#include "math/linear_algebra/matrix.hpp"
+#include "math/modular/modint.hpp"
 #include <cassert>
 
 int main() {
@@ -2234,8 +2252,8 @@ int main() {
 係数は直前の項から順に並べます。次数 k のとき第 n 項を O(k² log(n+2)) で求められます。係数が未知で次数が高々 k と分かる場合は、先頭 2k 項から `berlekamp_massey` で復元できます。
 
 ```cpp
-#include "math/linear_recurrence.hpp"
-#include "math/modint.hpp"
+#include "math/polynomial/linear_recurrence.hpp"
+#include "math/modular/modint.hpp"
 #include <cassert>
 #include <vector>
 
@@ -2252,8 +2270,8 @@ int main() {
 `convolution` は添字の和で集計し、法は 998244353、結果は最大 2²³ 項です。ビット演算の畳み込みは長さが同じ 2 冪の配列を使い、添字の OR・AND・XOR で集計します。整数では変換途中の値も型に収まるようにしてください。
 
 ```cpp
-#include "math/convolution.hpp"
-#include "math/bitwise_convolution.hpp"
+#include "math/convolution/convolution.hpp"
+#include "math/convolution/bitwise_convolution.hpp"
 #include <cassert>
 #include <vector>
 
@@ -2271,7 +2289,7 @@ int main() {
 `subset_convolution(a, b)[s]` は、集合 `s` を重ならない 2 組に分け、片方を `a`、残りを `b` に割り当てた積の総和です。OR 畳み込みと違い、両方に同じビットが立つ組は数えません。空集合は添字 0 です。
 
 ```cpp
-#include "math/subset_convolution.hpp"
+#include "math/convolution/subset_convolution.hpp"
 #include <cassert>
 #include <vector>
 
@@ -2290,7 +2308,7 @@ int main() {
 `discrete_log(a, b, m)` は `a^x ≡ b (mod m)` を満たす最小の非負整数を返します。解がなければ `-1` です。正の法なら、底と法が互いに素でなくても使えます。期待時間・追加空間は O(√m) で、大きな法ではメモリに注意してください。
 
 ```cpp
-#include "math/discrete_log.hpp"
+#include "math/modular/discrete_log.hpp"
 #include <cassert>
 
 int main() {
@@ -2305,8 +2323,8 @@ int main() {
 `interpolate_consecutive(y, x)` は `y[i] = f(i)` を満たす次数 `n` 未満の多項式の `f(x)` を求めます。空列なら 0 です。加減乗算は O(n)、除算は高々 1 回、追加空間は O(n) です。`(n-1)!` が可逆な型を使います。素数法 `p` の場合は `n <= p` が条件です。
 
 ```cpp
-#include "math/interpolate_consecutive.hpp"
-#include "math/modint.hpp"
+#include "math/polynomial/interpolate_consecutive.hpp"
+#include "math/modular/modint.hpp"
 #include <cassert>
 #include <vector>
 
@@ -2322,7 +2340,7 @@ int main() {
 `mod_sqrt(a, p)` は `x² ≡ a (mod p)` を満たす最小の非負整数を返します。解がない場合は `-1` です。法は素数に限ります。素数判定は行いません。
 
 ```cpp
-#include "math/mod_sqrt.hpp"
+#include "math/modular/mod_sqrt.hpp"
 #include <cassert>
 
 int main() {
@@ -2338,7 +2356,7 @@ int main() {
 `solve_gf2(n, a, b)` は、変数の個数を `n`、係数の各行を 01 文字列、右辺を 0 または 1 の配列で受け取ります。行を 64 ビットずつまとめて消去するため、変数が 64 個を超えても使えます。解があるときの解の個数は 2 の `n - rank` 乗です。
 
 ```cpp
-#include "math/solve_gf2.hpp"
+#include "math/linear_algebra/solve_gf2.hpp"
 #include <cassert>
 #include <vector>
 
@@ -2356,7 +2374,7 @@ int main() {
 正整数 `i` に対する値は `a[i-1]` に置きます。長さは揃え、最小公倍数が長さを超える組は捨てます。約数和・倍数和のゼータ変換は第 2 引数を `true` にすると逆変換になります。いずれも時間 O(n log log(n+3))、追加空間 O(n) です。
 
 ```cpp
-#include "math/divisor_convolution.hpp"
+#include "math/convolution/divisor_convolution.hpp"
 #include <cassert>
 #include <vector>
 
@@ -2377,7 +2395,7 @@ int main() {
 `taylor_shift(a, c)` は `f(x+c)` の係数を定数項から順に返します。法は 998244353、入力長は 2²² 以下です。係数と移動量には `int`、`long` または同じ法の ModInt を使えます。時間 O(n log(n+1))、追加空間 O(n) です。
 
 ```cpp
-#include "math/taylor_shift.hpp"
+#include "math/polynomial/taylor_shift.hpp"
 #include <cassert>
 #include <vector>
 
@@ -2394,7 +2412,7 @@ int main() {
 `count_mod_less(n, m, a, b, x)` は `0 <= i < n` で `(a*i+b) mod m < x` となる個数を返します。`n >= 0, m > 0` とし、負の値の剰余も `[0, m)` に取ります。時間 O(log(m+1))、追加空間 O(1) です。
 
 ```cpp
-#include "math/count_mod_less.hpp"
+#include "math/integer/count_mod_less.hpp"
 #include <cassert>
 
 int main() {
@@ -2410,7 +2428,7 @@ int main() {
 `multiplicative_order(a, m)` は `a^k ≡ 1 (mod m)` となる最小の正整数を返します。法は正の整数で、合成数でも使えます。法が 1 なら 1、互いに素でない場合は `-1` です。`m` と `φ(m)` の素因数分解に加え、時間 O(log²(m+1))、追加空間 O(log(m+1)) です。
 
 ```cpp
-#include "math/multiplicative_order.hpp"
+#include "math/modular/multiplicative_order.hpp"
 #include <cassert>
 
 int main() {
@@ -2425,7 +2443,7 @@ int main() {
 `crt_mod(r, m, mod)` は最小非負解と周期をそれぞれ `mod` で割って返します。すべての法は正で、互いに素でなくても構いません。解がなければ `residue == -1`、解があって元の周期が `long` を超えるときだけ `overflow == true` です。法の最大値を M として時間 O(n² log(M+1))、追加空間 O(n)。周期が `long` に収まるなら `crt` の方が高速です。
 
 ```cpp
-#include "math/crt_mod.hpp"
+#include "math/modular/crt_mod.hpp"
 #include <cassert>
 
 int main() {
@@ -2441,7 +2459,7 @@ int main() {
 `summatory_totient(n)` は 1 以上 n 以下の φ(i) の総和を `__int128_t` で返します。0 ≤ n ≤ 10¹²。線形篩で小さい範囲を前計算し、残りは n を整数で割った商に絞って求めます。時間・追加空間 O(n^(2/3)+1) で、上限では前計算に約 240 MB 必要です。
 
 ```cpp
-#include "math/summatory_totient.hpp"
+#include "math/prime/summatory_totient.hpp"
 #include <cassert>
 
 int main() {
@@ -2458,7 +2476,7 @@ int main() {
 m を互いに素な素数冪 q = p^e に分け、S = Σq とすると構築 O(√m+S)、表は約 8S バイト、問い合わせは O(1+Σ(1+log_p(n+1))) です。**大きい素数冪を含む法はメモリに注意**してください。例えば 1,000,000,008 は 8 × 9 × 7 × 109² × 167 で、S は 12,072 です。
 
 ```cpp
-#include "math/composite_binomial.hpp"
+#include "math/combinatorics/composite_binomial.hpp"
 #include <cassert>
 
 int main() {
@@ -2474,7 +2492,7 @@ int main() {
 `count_diophantine(a, b, c, xl, xr, yl, yr)` は `ax + by = c` の整数解を `[xl, xr) × [yl, yr)` 内で数えます。係数が両方 0 でも使えます。戻り値は `__uint128_t`、時間 O(log(max(|a|, |b|)+2))、追加空間 O(1) です。
 
 ```cpp
-#include "math/count_diophantine.hpp"
+#include "math/integer/count_diophantine.hpp"
 #include <cassert>
 
 int main() {
@@ -2490,7 +2508,7 @@ int main() {
 法は `998244353`、係数は定数項から順に並べます。出力は指定した長さの係数列です。逆元は定数項が非零、対数は定数項が 1、指数は定数項が 0 のとき使えます。平方根がなければ `{false, {}}` を返します。
 
 ```cpp
-#include "math/formal_power_series.hpp"
+#include "math/polynomial/formal_power_series.hpp"
 #include <cassert>
 #include <vector>
 
@@ -2509,39 +2527,39 @@ int main() {
 
 | やりたいこと | ヘッダ | 主な関数・型 |
 |---|---|---|
-| 1 パターンの出現位置・周期 | [kmp.hpp](string/kmp.hpp) | `kmp_search`, `prefix_function`, `minimum_period` |
-| 先頭との一致長 | [z_algorithm.hpp](string/z_algorithm.hpp) | `z_algorithm` |
-| 複数パターンを一括検索 | [aho_corasick.hpp](string/aho_corasick.hpp) | `AhoCorasick` |
+| 1 パターンの出現位置・周期 | [kmp.hpp](string/matching/kmp.hpp) | `kmp_search`, `prefix_function`, `minimum_period` |
+| 先頭との一致長 | [z_algorithm.hpp](string/matching/z_algorithm.hpp) | `z_algorithm` |
+| 複数パターンを一括検索 | [aho_corasick.hpp](string/matching/aho_corasick.hpp) | `AhoCorasick` |
 | 単語の追加・削除、接頭辞の個数 | [trie.hpp](string/trie.hpp) | `Trie` |
-| 区間の回文判定・最長回文・回文の個数 | [manacher.hpp](string/manacher.hpp) | `Manacher`, `manacher` |
-| 異なる回文部分文字列・出現回数 | [palindromic_tree.hpp](string/palindromic_tree.hpp) | `PalindromicTree` |
-| 部分列判定・種類数 | [subsequence.hpp](string/subsequence.hpp) | `is_subsequence`, `SubsequenceIndex`, `count_distinct_subsequences` |
-| 最長共通部分列の長さ・復元 | [lcs.hpp](string/lcs.hpp) | `lcs_length`, `longest_common_subsequence` |
-| 接尾辞の辞書順・最長共通部分文字列 | [suffix_array.hpp](string/suffix_array.hpp) | `suffix_array`, `lcp_array`, `longest_common_substring` |
-| 辞書順最小の巡回シフト | [minimum_rotation.hpp](string/minimum_rotation.hpp) | `minimum_rotation_index`, `minimum_rotation` |
+| 区間の回文判定・最長回文・回文の個数 | [manacher.hpp](string/palindrome/manacher.hpp) | `Manacher`, `manacher` |
+| 異なる回文部分文字列・出現回数 | [palindromic_tree.hpp](string/palindrome/palindromic_tree.hpp) | `PalindromicTree` |
+| 部分列判定・種類数 | [subsequence.hpp](string/sequence/subsequence.hpp) | `is_subsequence`, `SubsequenceIndex`, `count_distinct_subsequences` |
+| 最長共通部分列の長さ・復元 | [lcs.hpp](string/sequence/lcs.hpp) | `lcs_length`, `longest_common_subsequence` |
+| 接尾辞の辞書順・最長共通部分文字列 | [suffix_array.hpp](string/suffix/suffix_array.hpp) | `suffix_array`, `lcp_array`, `longest_common_substring` |
+| 辞書順最小の巡回シフト | [minimum_rotation.hpp](string/periodicity/minimum_rotation.hpp) | `minimum_rotation_index`, `minimum_rotation` |
 | 部分文字列のハッシュ比較・連結 | [rolling_hash.hpp](string/rolling_hash.hpp) | `RollingHash` |
 | 文字の一対一の置換で一致するか | [string_isomorphism.hpp](string/string_isomorphism.hpp) | `is_string_isomorphic`, `string_pattern` |
-| 挿入・削除・置換の最小回数 | [edit_distance.hpp](string/edit_distance.hpp) | `edit_distance` |
-| Lyndon分解 | [lyndon_factorization.hpp](string/lyndon_factorization.hpp) | `lyndon_factorization` |
-| 異なる部分文字列・出現回数 | [suffix_automaton.hpp](string/suffix_automaton.hpp) | `SuffixAutomaton` |
-| 接尾辞配列でのパターン検索・LCP | [suffix_array_index.hpp](string/suffix_array_index.hpp) | `SuffixArrayIndex` |
-| ワイルドカード付きの完全一致 | [wildcard_search.hpp](string/wildcard_search.hpp) | `wildcard_search` |
-| 編集距離での近似文字列検索 | [approximate_search.hpp](string/approximate_search.hpp) | `approximate_search` |
-| 最短の存在しない部分列 | [shortest_absent_subsequence.hpp](string/shortest_absent_subsequence.hpp) | `shortest_absent_subsequence` |
-| 複数文字列に共通する最長部分文字列 | [longest_common_substring_many.hpp](string/longest_common_substring_many.hpp) | `longest_common_substring_many` |
-| 回文への最小分割と区間復元 | [minimum_palindrome_partition.hpp](string/minimum_palindrome_partition.hpp) | `minimum_palindrome_partition` |
-| 辞書順と長さ別の相異なる部分文字列検索 | [distinct_substring_index.hpp](string/distinct_substring_index.hpp) | `DistinctSubstringIndex` |
-| 極大な繰り返し区間の列挙 | [enumerate_runs.hpp](string/enumerate_runs.hpp) | `enumerate_runs` |
-| 最長回文部分列の添字を復元 | [longest_palindromic_subsequence.hpp](string/longest_palindromic_subsequence.hpp) | `longest_palindromic_subsequence` |
-| 各位置で始まる一意な部分文字列の最短長 | [shortest_unique_substring.hpp](string/shortest_unique_substring.hpp) | `shortest_unique_substring` |
+| 挿入・削除・置換の最小回数 | [edit_distance.hpp](string/sequence/edit_distance.hpp) | `edit_distance` |
+| Lyndon分解 | [lyndon_factorization.hpp](string/periodicity/lyndon_factorization.hpp) | `lyndon_factorization` |
+| 異なる部分文字列・出現回数 | [suffix_automaton.hpp](string/suffix/suffix_automaton.hpp) | `SuffixAutomaton` |
+| 接尾辞配列でのパターン検索・LCP | [suffix_array_index.hpp](string/suffix/suffix_array_index.hpp) | `SuffixArrayIndex` |
+| ワイルドカード付きの完全一致 | [wildcard_search.hpp](string/matching/wildcard_search.hpp) | `wildcard_search` |
+| 編集距離での近似文字列検索 | [approximate_search.hpp](string/matching/approximate_search.hpp) | `approximate_search` |
+| 最短の存在しない部分列 | [shortest_absent_subsequence.hpp](string/sequence/shortest_absent_subsequence.hpp) | `shortest_absent_subsequence` |
+| 複数文字列に共通する最長部分文字列 | [longest_common_substring_many.hpp](string/suffix/longest_common_substring_many.hpp) | `longest_common_substring_many` |
+| 回文への最小分割と区間復元 | [minimum_palindrome_partition.hpp](string/palindrome/minimum_palindrome_partition.hpp) | `minimum_palindrome_partition` |
+| 辞書順と長さ別の相異なる部分文字列検索 | [distinct_substring_index.hpp](string/suffix/distinct_substring_index.hpp) | `DistinctSubstringIndex` |
+| 極大な繰り返し区間の列挙 | [enumerate_runs.hpp](string/periodicity/enumerate_runs.hpp) | `enumerate_runs` |
+| 最長回文部分列の添字を復元 | [longest_palindromic_subsequence.hpp](string/palindrome/longest_palindromic_subsequence.hpp) | `longest_palindromic_subsequence` |
+| 各位置で始まる一意な部分文字列の最短長 | [shortest_unique_substring.hpp](string/suffix/shortest_unique_substring.hpp) | `shortest_unique_substring` |
 
 ### 重なりを含む出現位置と周期を求める
 
 KMP は本文とパターンの合計長に対して線形時間です。空パターンは末尾も含む全境界に一致します。最小周期は末尾の繰り返しが途中で終わってもよく、空でない文字列を同じブロックに分けられるかは長さが周期で割り切れるかで判定できます。
 
 ```cpp
-#include "string/kmp.hpp"
-#include "string/z_algorithm.hpp"
+#include "string/matching/kmp.hpp"
+#include "string/matching/z_algorithm.hpp"
 #include <cassert>
 #include <vector>
 
@@ -2558,7 +2576,7 @@ int main() {
 既定は英小文字です。パターン配列から構築するとすぐ検索できます。個別に `add` した場合は登録後に `build()` を 1 回呼びます。同じパターンを複数回登録しても ID は別です。
 
 ```cpp
-#include "string/aho_corasick.hpp"
+#include "string/matching/aho_corasick.hpp"
 #include <cassert>
 #include <vector>
 
@@ -2578,7 +2596,7 @@ int main() {
 Manacher 法で O(n) の前処理後、各問い合わせは O(1) です。`manacher(s)` は文字上と文字間を交互に並べた各中心の最長回文長を返します。
 
 ```cpp
-#include "string/manacher.hpp"
+#include "string/palindrome/manacher.hpp"
 #include <cassert>
 
 int main() {
@@ -2595,8 +2613,8 @@ int main() {
 1 回の判定には `is_subsequence(探す列, 本文)`、同じ本文に何度も問い合わせる場合は `SubsequenceIndex` を使えます。長さ n, m の 2 列からの LCS 復元は時間 O(nm) で、DP 表は行単位で保持します。
 
 ```cpp
-#include "string/lcs.hpp"
-#include "string/subsequence.hpp"
+#include "string/sequence/lcs.hpp"
+#include "string/sequence/subsequence.hpp"
 #include <cassert>
 
 int main() {
@@ -2615,7 +2633,7 @@ int main() {
 接尾辞配列は O(n log(n+1))、隣接する接尾辞の一致長は O(n) で構築できます。`suffix_array_range` は空でない接尾辞のうち指定したパターンで始まるものの範囲を返します。
 
 ```cpp
-#include "string/suffix_array.hpp"
+#include "string/suffix/suffix_array.hpp"
 #include <cassert>
 #include <string>
 #include <vector>
@@ -2636,7 +2654,7 @@ int main() {
 ### 回転や文字の置換で一致する文字列を分類する
 
 ```cpp
-#include "string/minimum_rotation.hpp"
+#include "string/periodicity/minimum_rotation.hpp"
 #include "string/string_isomorphism.hpp"
 #include <cassert>
 
@@ -2669,7 +2687,7 @@ int main() {
 空でない回文に初出順の ID が付きます。既定は英小文字で、`PalindromicTree<10, '0'>` なら数字列に使えます。文字種数が定数なら 1 文字の追加は償却 O(1)、構築時間・空間は O(n) です。`occurrences()` は回文の種類数に比例する時間で、重なる出現も数えます。集計後も追加できます。
 
 ```cpp
-#include "string/palindromic_tree.hpp"
+#include "string/palindrome/palindromic_tree.hpp"
 #include <cassert>
 #include <utility>
 #include <vector>
@@ -2690,7 +2708,7 @@ int main() {
 Lyndon 語は、先頭から 1 文字以上削って残る空でない接尾辞のどれよりも辞書順で小さい語です。`lyndon_factorization` は因子が辞書順で前の因子以下になるように分解し、各因子の半開区間を返します。比較は符号なしバイト順で、時間 O(n)、結果を除く追加空間 O(1) です。
 
 ```cpp
-#include "string/lyndon_factorization.hpp"
+#include "string/periodicity/lyndon_factorization.hpp"
 #include <cassert>
 #include <utility>
 #include <vector>
@@ -2707,7 +2725,7 @@ int main() {
 `SuffixAutomaton` は既定で英小文字を扱います。文字種数が定数なら構築時間・空間は O(n)、1 文字の追加は償却 O(1) です。`distinct_count()` は空を除く部分文字列の種類数を O(1) で返します。
 
 ```cpp
-#include "string/suffix_automaton.hpp"
+#include "string/suffix/suffix_automaton.hpp"
 #include <cassert>
 
 int main() {
@@ -2728,7 +2746,7 @@ int main() {
 `SuffixArrayIndex` は本文を保持し、接尾辞配列と隣り合う接尾辞の LCP から区間最小値表を作ります。構築時間と空間は O((n+1) log(n+2))。位置を指定する LCP と部分文字列の辞書順比較は O(1)、長さ m のパターン検索は O(m+log(n+2)) です。`sa()` は空の接尾辞を含まず、空パターンの区間は [0, n) です。
 
 ```cpp
-#include "string/suffix_array_index.hpp"
+#include "string/suffix/suffix_array_index.hpp"
 #include <cassert>
 
 int main() {
@@ -2748,7 +2766,7 @@ int main() {
 本文長 n とパターン長 m が 0 < m ≤ n のとき、n+m−1 ≤ 2²³ が必要です。各バイトを上下の 4 ビットに分け、固定文字の平方差の総和が両方の桁で 0 か判定します。桁ごとの総和は 225m ≤ 225×2²² < 998244353 なので、畳み込みの法で判定が変わることはありません。時間 O((n+m+1) log(n+m+2))、追加空間 O(n+m+1) です。
 
 ```cpp
-#include "string/wildcard_search.hpp"
+#include "string/matching/wildcard_search.hpp"
 #include <cassert>
 #include <vector>
 
@@ -2764,7 +2782,7 @@ int main() {
 `approximate_search(text, pattern, k)` は、パターンから挿入・削除・置換を合計 `k` 回以内で行って作れる部分文字列の**右端**を返します。開始位置が複数あっても、同じ右端は 1 回だけ返します。長さ 64 バイト以下のパターン用で、本文長に対して線形時間です。空区間も対象です。
 
 ```cpp
-#include "string/approximate_search.hpp"
+#include "string/matching/approximate_search.hpp"
 #include <cassert>
 #include <vector>
 
@@ -2780,7 +2798,7 @@ int main() {
 `shortest_absent_subsequence(text, alphabet)` は、本文から文字を飛ばしながら読んでも作れない最短の語を返します。同じ長さなら、指定した文字順で辞書順最小のものを選びます。文字集合は空でなく、重複のないバイト列です。省略時は英小文字を使います。時間は本文長に対して線形です。
 
 ```cpp
-#include "string/shortest_absent_subsequence.hpp"
+#include "string/sequence/shortest_absent_subsequence.hpp"
 #include <cassert>
 
 int main() {
@@ -2795,7 +2813,7 @@ int main() {
 `longest_common_substring_many(texts)` は、全ての入力に**連続して**現れる最長の文字列の長さと、各入力での開始位置を返します。2 本だけで文字列そのものが欲しい場合は `longest_common_substring(s, t)` が使えます。全入力の長さの和に本数を加えた値を `N` として、時間は `O(N log(N+1))`、空間は `O(N)` です。
 
 ```cpp
-#include "string/longest_common_substring_many.hpp"
+#include "string/suffix/longest_common_substring_many.hpp"
 #include <cassert>
 #include <string>
 #include <vector>
@@ -2813,7 +2831,7 @@ int main() {
 `minimum_palindrome_partition(s)` は、元の文字列を覆う回文の区間 `[l, r)` を左から順に返します。最小個数は戻り値の `size()` です。既定の文字集合は英小文字で、任意のバイト列には `<256, 0>` を指定します。回文木で長さの差が等しい接尾辞をまとめるため、文字集合が固定なら時間は `O(n log(n+1))`、空間は `O(n)` です。
 
 ```cpp
-#include "string/minimum_palindrome_partition.hpp"
+#include "string/palindrome/minimum_palindrome_partition.hpp"
 #include <cassert>
 #include <string>
 
@@ -2832,7 +2850,7 @@ int main() {
 `DistinctSubstringIndex(s)` は、空でない部分文字列の重複を除いて辞書順に並べます。`kth(k)` は 0 始まりの順位に対応する元の区間 `[l, r)` を 1 つ返し、範囲外なら `{-1, -1}` を返します。構築は `O(n log(n+1))`、1 回の検索は `O(log(n+2))`、長さごとの種類数の取得は `O(n+1)` です。
 
 ```cpp
-#include "string/distinct_substring_index.hpp"
+#include "string/suffix/distinct_substring_index.hpp"
 
 #include <cassert>
 #include <string>
@@ -2853,7 +2871,7 @@ int main() {
 `enumerate_runs(s)` は、最小周期 `p` のまま左右に延ばせず、長さが `2p` 以上ある区間 `[l, r)` を `{p, l, r}` の辞書順で返します。長さが周期の整数倍でなくても対象です。時間・追加空間は `O((n+1) log(n+2))` です。
 
 ```cpp
-#include "string/enumerate_runs.hpp"
+#include "string/periodicity/enumerate_runs.hpp"
 
 #include <array>
 #include <cassert>
@@ -2871,7 +2889,7 @@ int main() {
 文字をいくつか飛ばして作れる最長の回文の添字を返します。時間・追加空間は O(n²) で、復元用の表は 1 組の添字につき 1 ビットです。
 
 ```cpp
-#include "string/longest_palindromic_subsequence.hpp"
+#include "string/palindrome/longest_palindromic_subsequence.hpp"
 #include <cassert>
 #include <string>
 
@@ -2887,7 +2905,7 @@ int main() {
 `shortest_unique_substring(s)[i]` は、位置 i から何文字取れば他の位置と区別できるかを返します。末尾まで取っても他で出現するなら -1 です。時間 O(n log(n+1))、追加空間 O(n) です。
 
 ```cpp
-#include "string/shortest_unique_substring.hpp"
+#include "string/suffix/shortest_unique_substring.hpp"
 #include <cassert>
 #include <vector>
 
