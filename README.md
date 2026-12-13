@@ -34,6 +34,9 @@
 | 単調な傾き・質問で直線の最小値 | [monotone_cht.hpp](data_structure/monotone_cht.hpp) | `MonotoneCHT` |
 | XOR制約、矛盾判定、巻き戻し | [rollback_parity_unionfind.hpp](data_structure/rollback_parity_unionfind.hpp) | `RollbackParityUnionFind` |
 | 区間の上下限・加算・総和 | [segtree_beats.hpp](data_structure/segtree_beats.hpp) | `SegTreeBeats` |
+| 永続多重集合と版の差のXOR最小・最大 | [persistent_binary_trie.hpp](data_structure/persistent_binary_trie.hpp) | `PersistentBinaryTrie` |
+| 区間の厳密な過半数要素 | [range_majority.hpp](data_structure/range_majority.hpp) | `RangeMajority` |
+| 大きな座標範囲での疎な一点更新・区間積 | [sparse_segtree.hpp](data_structure/sparse_segtree.hpp) | `SparseSegTree` |
 
 ### 一点加算と区間和（Fenwick 木）
 
@@ -311,6 +314,64 @@ int main() {
 }
 ```
 
+### 配列の区間内で XOR の最小値・最大値を求める（永続 Binary Trie）
+
+版 0 を空とし、版 i に配列の先頭 i 個を入れると、版 r から版 l を引いた多重集合が区間 `[l, r)` に対応します。過去の版から分岐する場合、**全ての値について版 l の個数が版 r 以下**のときだけ差を取れます。値とマスクは非負の B ビット整数（1 ≤ B ≤ 63）です。挿入は償却 O(B)、検索は O(B) で、空の検索や範囲外の順位は `-1` を返します。
+
+```cpp
+#include "data_structure/persistent_binary_trie.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    PersistentBinaryTrie<4> t;
+    for (long x : std::vector<long>{7, 2, 5, 2})
+        t.insert(t.versions() - 1, x);
+    // [1, 4) の 2, 5, 2 と 3 の XOR は 1, 6, 1
+    assert(t.min_xor(1, 4, 3) == 1);
+    assert(t.max_xor(1, 4, 3) == 6);
+    assert(t.kth_smallest(1, 4, 1) == 2);  // マスク省略時は元の値。順位は 0 始まり
+    assert(t.count(1, 4, 2) == 2);
+}
+```
+
+### 区間の過半数を占める値
+
+`RangeMajority(a)` を構築すると、`query(l, r)` は `[l, r)` の長さの半分**より多く**現れる値の、区間内で最初の添字を返します。ちょうど半分では足りません。該当なし・空区間は `-1` です。値は `<` で比較し、構築 O(n log(n+2))、問い合わせ O(log(n+2))、空間 O(n) です。更新はできません。
+
+```cpp
+#include "data_structure/range_majority.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a{8, 3, 8, 8, 1};
+    RangeMajority rm(a);
+    int i = rm.query(1, 4);
+    assert(i == 2 && a[i] == 8);
+    assert(rm.query(1, 5) == -1);  // 8 は 4 個中 2 個
+    assert(rm.query(3, 3) == -1);
+}
+```
+
+### 未知の座標に点を追加しながら区間積を求める（動的セグメント木）
+
+入力を先読みして座標圧縮できないときに使えます。初期値は `e()` で、`prod(l, r)` は半開区間を座標の小さい順に畳み込みます。既定は `long` 全域で、右端に `__int128_t(LONG_MAX) + 1` も指定できます。幅 W に対して更新は償却 O(log(W+2))、取得は O(log(W+2))。更新した異なる座標ごとに 1 節点しか使いません。
+
+```cpp
+#include "data_structure/sparse_segtree.hpp"
+#include <cassert>
+
+int main() {
+    SparseSegTree<long, [](long a, long b) { return a + b; }, [] { return 0L; }> t;
+    t.set(1'000'000'000'000L, 7);
+    t.set(-5, 3);
+    t.set(-5, t.get(-5) + 1);
+    assert(t.prod(-5, 1'000'000'000'000L) == 4);
+    assert(t.all_prod() == 11);
+}
+```
+
 ## グラフと木
 
 頂点番号は `int`、辺の重みは `long` です。重みなしの隣接リストには行き先を、重み付きには `{行き先, 重み}` を入れます。無向辺は両方向に記録します。[utility/input.hpp](utility/input.hpp) の `read_graph(n, m)` と `read_weighted_graph(n, m)` は 1 始まりの入力をこの形式に変換します。有向グラフなら第 3 引数を `true` にします。
@@ -350,6 +411,8 @@ int main() {
 | トポロジカル順序の個数 | [count_topological_orders.hpp](graph/count_topological_orders.hpp) | `count_topological_orders` |
 | 有向グラフの直接支配点 | [dominator_tree.hpp](graph/dominator_tree.hpp) | `dominator_tree` |
 | 辺の追加・削除を含む二部グラフ判定 | [offline_dynamic_bipartiteness.hpp](graph/offline_dynamic_bipartiteness.hpp) | `OfflineDynamicBipartiteness` |
+| 最大独立集合の復元 | [maximum_independent_set.hpp](graph/maximum_independent_set.hpp) | `maximum_independent_set` |
+| 有向最小全域木の費用 | [minimum_arborescence.hpp](graph/minimum_arborescence.hpp) | `minimum_arborescence` |
 
 ### 最も近い始点からの距離と経路の復元
 
@@ -897,6 +960,43 @@ int main() {
 }
 ```
 
+### 互いに隣接しない頂点を最多でいくつ選べるか調べる
+
+`maximum_independent_set(g)` は 44 頂点以下の無向グラフから、最大独立集合を 1 つ昇順で返します。辺は片方向だけ記録しても構いません。自己ループがある頂点は選べません。半分全列挙を使い、44 頂点のときの DP 表は 16 MiB です。
+
+```cpp
+#include "graph/maximum_independent_set.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1}, {2}, {3}, {4}, {}};
+    auto vertices = maximum_independent_set(g);
+    assert((vertices == std::vector<int>{0, 2, 4}));
+    assert(vertices.size() == 3);
+}
+```
+
+### 根から全頂点へ届く有向木のコストを最小化する
+
+`minimum_arborescence(g, root)` は各辺を `{行き先, 重み}` として受け取り、成否と最小コスト（`__int128_t`）を返します。根以外の各頂点に入る辺を 1 本ずつ選びます。負辺や負閉路があっても使え、空グラフや根から届かない頂点がある場合は `{false, 0}` です。
+
+```cpp
+#include "graph/minimum_arborescence.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<std::pair<int, long>>> g{
+        {{1, 5}, {2, 8}}, {{2, -2}}, {{1, 1}}
+    };
+    auto [ok, cost] = minimum_arborescence(g, 0);
+    assert(ok && cost == 3);  // 0 -> 1 -> 2。最安の入辺だけだと 1 と 2 が閉路になる
+    assert(!minimum_arborescence(g, 1).first);
+}
+```
+
 ## 整数幾何
 
 座標は `long` です。外積による向きの判定、面積の 2 倍、距離の二乗は整数のまま計算します。途中の差・積・和は符号付き 128 bit に収まる範囲で使います。各ヘッダは必要な共通型を読み込みます。
@@ -915,6 +1015,8 @@ int main() {
 | 軸平行長方形の和集合の周長 | [rectangle_union_perimeter.hpp](geometry/rectangle_union_perimeter.hpp) | `rectangle_union_perimeter` |
 | 凸多角形のミンコフスキー和 | [minkowski_sum.hpp](geometry/minkowski_sum.hpp) | `minkowski_sum` |
 | 長方形に指定回数以上覆われる面積 | [rectangle_coverage_areas.hpp](geometry/rectangle_coverage_areas.hpp) | `rectangle_coverage_areas` |
+| 軸平行線分の直交ペア数 | [count_orthogonal_intersections.hpp](geometry/count_orthogonal_intersections.hpp) | `count_orthogonal_intersections` |
+| 点集合を覆う最小の円 | [minimum_enclosing_circle.hpp](geometry/minimum_enclosing_circle.hpp) | `minimum_enclosing_circle` |
 
 ### 点の向きと線分の交差を判定する
 
@@ -1100,6 +1202,40 @@ int main() {
     auto area = rectangle_coverage_areas(rects, 3);
     assert(area[0] == 10 && area[1] == 2 && area[2] == 0);
     assert(area[0] - area[1] == 8);  // ちょうど 1 枚で覆われる面積
+}
+```
+
+### 交わる水平線分と垂直線分の組数を求める
+
+`count_orthogonal_intersections(horizontal, vertical)` に水平線分を `{xl, xr, y}`、垂直線分を `{x, yl, yr}` の順で渡します。両端を含み、長さ 0 の線分も入力した向きで扱います。交点が同じでも組ごとに数え、同方向の線分同士は数えません。座標は `long` 全域で、合計 n 本に対して時間 O(n log(n+1))、追加空間 O(n) です。
+
+```cpp
+#include "geometry/count_orthogonal_intersections.hpp"
+#include <array>
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::array<long, 3>> h{{0, 2, 1}, {2, 4, 1}};
+    std::vector<std::array<long, 3>> v{{2, 0, 1}, {3, 1, 1}};
+    // (2, 1) で 2 組、(3, 1) で 1 組
+    assert(count_orthogonal_intersections(h, v) == 3);
+}
+```
+
+### すべての点を含む最小の円を求める
+
+`minimum_enclosing_circle(points)` は中心と半径を `long double` で返します。各座標の絶対値は 10⁹ 以下とし、円の内外は整数で厳密に判定します。重複点や一直線上の点も扱えます。空なら中心は原点、半径は 0 です。ランダムな挿入順で期待時間 O(n)、最悪 O(n³)、追加空間 O(n) です。第 2 引数に乱数のシードを渡すと挿入順を再現できます。
+
+```cpp
+#include "geometry/minimum_enclosing_circle.hpp"
+#include <cassert>
+#include <cmath>
+
+int main() {
+    auto [x, y, r] = minimum_enclosing_circle({{0, 0}, {4, 0}, {2, 4}, {1, 1}});
+    assert(std::abs(x - 2) < 1e-12L && std::abs(y - 1.5L) < 1e-12L);
+    assert(std::abs(r - 2.5L) < 1e-12L);
 }
 ```
 
@@ -1468,6 +1604,26 @@ int main() {
 }
 ```
 
+### 点代入を挟む区間の種類数
+
+`RangeDistinctEvent<T>::set(p, x)` で 1 要素を代入し、`query(l, r)` でその時点の `[l, r)` に何種類の値があるかを調べます。更新付き Mo 法で一括処理し、問い合わせの答えだけを入力順に返します。空区間は 0 です。値は `T{}` で初期化でき、`<` で比較できるものを使います。列長と操作数の和を N として時間 O(N^(5/3))、追加空間 O(N) です。代入がなければ `range_distinct` が高速です。
+
+```cpp
+#include "algorithm/range_distinct_with_updates.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    using E = RangeDistinctEvent<int>;
+    std::vector<int> a{2, 5, 2};
+    auto ans = range_distinct_with_updates(a, {
+        E::query(0, 3), E::set(1, 2), E::query(0, 3),
+        E::set(2, 9), E::query(1, 3), E::query(2, 2)
+    });
+    assert((ans == std::vector<int>{2, 1, 2, 0}));
+}
+```
+
 ## 数学
 
 | やりたいこと | ヘッダ | 主な関数・型 |
@@ -1496,6 +1652,8 @@ int main() {
 | GF(2)上の連立一次方程式 | [solve_gf2.hpp](math/solve_gf2.hpp) | `solve_gf2` |
 | 約数・倍数変換、GCD・LCM畳み込み | [divisor_convolution.hpp](math/divisor_convolution.hpp) | `gcd_convolution` |
 | 多項式 f(x+c) の係数 | [taylor_shift.hpp](math/taylor_shift.hpp) | `taylor_shift` |
+| 剰余がしきい値未満になる個数 | [count_mod_less.hpp](math/count_mod_less.hpp) | `count_mod_less` |
+| 合同式の乗法位数 | [multiplicative_order.hpp](math/multiplicative_order.hpp) | `multiplicative_order` |
 
 ### 法と組合せの選び方
 
@@ -1883,6 +2041,37 @@ int main() {
 }
 ```
 
+### 等差数列の剰余が指定範囲に入る個数を数える
+
+`count_mod_less(n, m, a, b, x)` は `0 <= i < n` で `(a*i+b) mod m < x` となる個数を返します。`n >= 0, m > 0` とし、負の値の剰余も `[0, m)` に取ります。時間 O(log(m+1))、追加空間 O(1) です。
+
+```cpp
+#include "math/count_mod_less.hpp"
+#include <cassert>
+
+int main() {
+    // (3*i-1) mod 7 は 6, 2, 5, 1, 4, 0 の順。
+    auto f = [](long x) { return count_mod_less(6, 7, 3, -1, x); };
+    assert(f(3) == 3);
+    assert(f(6) - f(2) == 3);  // [2, 6) に入るのは 2, 5, 4
+}
+```
+
+### 合同式の乗法位数を求める
+
+`multiplicative_order(a, m)` は `a^k ≡ 1 (mod m)` となる最小の正整数を返します。法は正の整数で、合成数でも使えます。法が 1 なら 1、互いに素でない場合は `-1` です。`m` と `φ(m)` の素因数分解に加え、時間 O(log²(m+1))、追加空間 O(log(m+1)) です。
+
+```cpp
+#include "math/multiplicative_order.hpp"
+#include <cassert>
+
+int main() {
+    assert(multiplicative_order(10, 7) == 6);  // 1/7 の循環節の長さ
+    assert(multiplicative_order(-2, 9) == 3);
+    assert(multiplicative_order(2, 6) == -1);
+}
+```
+
 ## 文字列
 
 文字位置と長さはバイト単位です。**部分文字列**は連続した区間、**部分列**は順番を保って文字を選んだものです。
@@ -1908,6 +2097,8 @@ int main() {
 | ワイルドカード付きの完全一致 | [wildcard_search.hpp](string/wildcard_search.hpp) | `wildcard_search` |
 | 編集距離での近似文字列検索 | [approximate_search.hpp](string/approximate_search.hpp) | `approximate_search` |
 | 最短の存在しない部分列 | [shortest_absent_subsequence.hpp](string/shortest_absent_subsequence.hpp) | `shortest_absent_subsequence` |
+| 複数文字列に共通する最長部分文字列 | [longest_common_substring_many.hpp](string/longest_common_substring_many.hpp) | `longest_common_substring_many` |
+| 回文への最小分割と区間復元 | [minimum_palindrome_partition.hpp](string/minimum_palindrome_partition.hpp) | `minimum_palindrome_partition` |
 
 ### 重なりを含む出現位置と周期を求める
 
@@ -2161,5 +2352,42 @@ int main() {
     // aa, ab, ba は読めるが bb は読めない。
     assert(shortest_absent_subsequence("aba", "ab") == "bb");
     assert(shortest_absent_subsequence("abc") == "d");
+}
+```
+
+### 複数の文字列に共通する最長の部分文字列を探す
+
+`longest_common_substring_many(texts)` は、全ての入力に**連続して**現れる最長の文字列の長さと、各入力での開始位置を返します。2 本だけで文字列そのものが欲しい場合は `longest_common_substring(s, t)` が使えます。全入力の長さの和に本数を加えた値を `N` として、時間は `O(N log(N+1))`、空間は `O(N)` です。
+
+```cpp
+#include "string/longest_common_substring_many.hpp"
+#include <cassert>
+#include <string>
+#include <vector>
+
+int main() {
+    std::vector<std::string> texts{"banana", "ananas", "canary"};
+    auto [len, pos] = longest_common_substring_many(texts);
+    assert(len == 3);
+    for (int i = 0; i < 3; ++i) assert(texts[i].substr(pos[i], len) == "ana");
+}
+```
+
+### 最少個の回文に分ける
+
+`minimum_palindrome_partition(s)` は、元の文字列を覆う回文の区間 `[l, r)` を左から順に返します。最小個数は戻り値の `size()` です。既定の文字集合は英小文字で、任意のバイト列には `<256, 0>` を指定します。回文木で長さの差が等しい接尾辞をまとめるため、文字集合が固定なら時間は `O(n log(n+1))`、空間は `O(n)` です。
+
+```cpp
+#include "string/minimum_palindrome_partition.hpp"
+#include <cassert>
+#include <string>
+
+int main() {
+    std::string s = "abacddc";
+    auto parts = minimum_palindrome_partition(s);
+    assert(parts.size() == 2);  // "aba" + "cddc"
+    auto [l, r] = parts[1];
+    assert(s.substr(l, r - l) == "cddc");
+    assert(minimum_palindrome_partition("").empty());
 }
 ```
