@@ -667,6 +667,118 @@ int main() {
 }
 ```
 
+## 格子グラフ
+
+下表の個別ヘッダを 1 つ読み込むと、必要な型も一緒に使えます。まとめて使う場合は従来どおり [grid_graph/grid.hpp](grid_graph/grid.hpp) を読み込みます。
+
+入力が `std::vector<std::string> rows` なら `Grid g(rows);`、[utility/input.hpp](utility/input.hpp) で H 行読むなら `Grid g(read_vec<std::string>(H));` と書けます。
+
+座標 `GridPos` は 0 始まりの `std::pair<int, int>`（行、列）です。`g[p]`、`g(r, c)`、`g[r][c]` で同じマスを参照・更新できます。既定は上下左右の 4 近傍で、`<8>` を付けると斜めにも移動できます。斜め移動の際に両脇の壁は調べません。
+
+| やりたいこと | ヘッダ | 主な操作 |
+|---|---|---|
+| 座標・方向・近傍列挙 | [neighbors.hpp](grid_graph/neighbors.hpp) | `GridPos`, `dir_index`, `in_grid`, `adj4`, `adj8` |
+| 盤面の操作・値の検索・回転 | [grid_base.hpp](grid_graph/grid_base.hpp) | `Grid<T>`, `g.find`, `g.find_all`, `g.adj<8>`, `g.rotate_cw` |
+| 単位コスト・0/1 の最短路 | [bfs.hpp](grid_graph/bfs.hpp) | `grid_bfs`, `grid_01bfs`, `grid_bfs_path`, `grid_01bfs_path` |
+| 非負コストの最短路 | [dijkstra.hpp](grid_graph/dijkstra.hpp) | `grid_dijkstra`, `grid_dijkstra_path` |
+| 経路を移動文字列に変換 | [path.hpp](grid_graph/path.hpp) | `grid_path_string`（BFS と Dijkstra からも読み込み済み） |
+| 島や部屋の個数・大きさ | [connected_components.hpp](grid_graph/connected_components.hpp) | `grid_components`, `GridComponents` |
+| 通常のグラフに変換 | [to_graph.hpp](grid_graph/to_graph.hpp) | `grid_to_graph`, `grid_to_weighted_graph` |
+| 2 次元累積和・いもす法 | [prefix_sum_2d.hpp](grid_graph/prefix_sum_2d.hpp) | `PrefixSum2D`, `add` → `build` → `sum` または `add_rect` → `build` → `get` |
+
+### 迷路の最短経路を移動文字列にする
+
+文字盤面では `#` が壁です。別の文字を壁にするには `grid_bfs(g, s, 'X')` と書きます。`find` は行優先で最初の座標を返し、見つからなければ `{-1, -1}` を返します。探索の始点と終点には盤内の座標を渡してください。
+
+```cpp
+#include "grid_graph/bfs.hpp"
+#include <cassert>
+
+int main() {
+    Grid g{"S#G", "..."};
+    auto s = g.find('S'), t = g.find('G');
+    auto dist = grid_bfs(g, s);
+    assert(dist[t] == 4 && dist(0, 1) == -1);
+    auto path = grid_bfs_path(g, s, t);
+    assert(grid_path_string(path) == "DRRU");
+    assert(grid_bfs<8>(g, s)[t] == 2);
+}
+```
+
+距離だけなら親配列を確保しません。`_path` は始点と終点を含む最短経路を 1 本返します。未到達なら距離は `-1`、経路は空です。始点と終点が同じ通行可能マスなら経路は 1 要素です。`grid_path_string` は 4 近傍専用です。
+
+### 複数の始点からの距離と連結成分
+
+距離を返す関数は `std::vector<GridPos>` も受け取ります。各マスの距離は最も近い始点から測り、始点がなければすべて `-1` になります。文字盤面の BFS で壁にある始点は無視します。判定関数を渡した場合は始点を距離 0 とし、移動先だけを判定します。
+
+```cpp
+#include "grid_graph/bfs.hpp"
+#include "grid_graph/connected_components.hpp"
+#include <cassert>
+
+int main() {
+    Grid g{"S.#S", "..#.", "##.#"};
+    auto dist = grid_bfs(g, g.find_all('S'));
+    assert(dist(1, 3) == 1 && dist(2, 2) == -1);
+
+    auto cc = grid_components(g);
+    assert(cc.count() == 3 && cc.size({0, 0}) == 4);
+    assert(!cc.same({0, 0}, {0, 3}));
+    assert(cc.id(0, 2) == -1);  // 壁
+    assert(cc.groups()[2].size() == 1);
+    assert(grid_components<8>(g).count() == 1);
+
+    // '#' だけを島として数える
+    auto islands = grid_components(g, [&](int r, int c) { return g(r, c) == '#'; });
+    assert(islands.count() == 3);
+}
+```
+
+### 壁を壊す回数や移動費用を最小化する
+
+`cost(r, c, nr, nc)` に移動元と移動先が渡ります。負の値は移動不可です。重み付き探索では壁の扱いもこの関数で決めます。盤面を持たない場合は `grid_dijkstra(h, w, start, cost)` のように寸法だけでも距離を求められます。
+
+```cpp
+#include "grid_graph/bfs.hpp"
+#include "grid_graph/dijkstra.hpp"
+#include <cassert>
+
+int main() {
+    Grid g{"S#G", ".#."};
+    auto s = g.find('S'), t = g.find('G');
+    auto breaks = [&](int, int, int r, int c) { return int(g(r, c) == '#'); };
+    assert(grid_01bfs(g, s, breaks)[t] == 1);
+
+    Grid fee{"S9G", "111"};
+    auto cost = [&](int, int, int r, int c) -> long {
+        char x = fee(r, c);
+        if (x == '#') return -1;
+        return '0' <= x && x <= '9' ? x - '0' : 0;
+    };
+    assert(grid_dijkstra(fee, s, cost)[t] == 3);
+    assert(grid_path_string(grid_dijkstra_path(fee, s, t, cost)) == "DRRU");
+}
+```
+
+### 隣接リストに変換してワープ辺を足す
+
+通常の探索は盤面上で直接動きます。[graph/](graph/) の関数を使うときは `g.id(r, c) = r * g.w() + c` の番号で変換できます。壁の分も頂点番号は残ります。`grid_to_graph(g, can_move)` なら移動元と移動先の 4 引数で有向辺を選べます。`grid_to_weighted_graph(g, cost)` は重み付きの `{行き先, 重み}` を返します。
+
+```cpp
+#include "grid_graph/to_graph.hpp"
+#include "graph/bfs.hpp"
+#include <cassert>
+
+int main() {
+    Grid g{"SA#AG"};
+    auto graph = grid_to_graph(g);
+    auto a = g.find_all('A');
+    graph[g.id(a[0])].push_back(g.id(a[1]));
+    auto path = bfs_path(graph, g.id(g.find('S')), g.id(g.find('G')));
+    assert(path.size() == 4 && g.pos(path[2]) == a[1]);
+}
+```
+
 ## 文字グリッド
 
 ### 小さな盤面にピースを敷き詰める
