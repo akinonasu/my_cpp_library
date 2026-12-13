@@ -37,6 +37,8 @@
 | 永続多重集合と版の差のXOR最小・最大 | [persistent_binary_trie.hpp](data_structure/persistent_binary_trie.hpp) | `PersistentBinaryTrie` |
 | 区間の厳密な過半数要素 | [range_majority.hpp](data_structure/range_majority.hpp) | `RangeMajority` |
 | 大きな座標範囲での疎な一点更新・区間積 | [sparse_segtree.hpp](data_structure/sparse_segtree.hpp) | `SparseSegTree` |
+| 版ごとの直線・線分追加と最小値 | [persistent_li_chao_tree.hpp](data_structure/persistent_li_chao_tree.hpp) | `PersistentLiChaoTree` |
+| 過去の連結状態から分岐して併合 | [persistent_unionfind.hpp](data_structure/persistent_unionfind.hpp) | `PersistentUnionFind` |
 
 ### 一点加算と区間和（Fenwick 木）
 
@@ -372,6 +374,43 @@ int main() {
 }
 ```
 
+### 直線・線分の集合を分岐させて最小値を求める
+
+`PersistentLiChaoTree` は座標を先に登録し、空の版 0 から任意の版に直線や線分を追加できます。未登録の座標や有効な直線がない場合、`query` は `{false, 0}` を返します。座標数を n として、直線追加は償却 O(log(n+2))、半開区間への線分追加は償却 O(log²(n+2))、最小値の取得は O(log(n+2)) です。係数と座標は `long`、最小値は `__int128_t` です。
+
+```cpp
+#include "data_structure/persistent_li_chao_tree.hpp"
+#include <cassert>
+
+int main() {
+    PersistentLiChaoTree tree({0, 1, 2});
+    int a = tree.add_line(0, 2, 3);            // y = 2x + 3
+    int b = tree.add_segment(a, 0, 2, 0, -1);  // [0, 2) だけ y = -1 を追加
+    int c = tree.add_line(a, -1, 3);           // a に戻って y = -x + 3 を追加
+    assert(tree.query(b, 1).second == -1 && tree.query(b, 2).second == 7);
+    auto [ok, y] = tree.query(c, 1);
+    assert(ok && y == 2);
+}
+```
+
+### 過去の連結状態から分岐して併合する
+
+`PersistentUnionFind` は版 0 から始まり、`merge(v, a, b)` で好きな版を元に新しい版を作れます。既に連結でも新しい版番号が返ります。過去の状態の参照だけでなく、そこから別の辺を追加したいときに使います。構築は O(1)、併合は償却 O(log²(n+2))、連結判定・代表元・成分サイズの取得は O(log²(n+2))、成分数の取得は O(1) です。
+
+```cpp
+#include "data_structure/persistent_unionfind.hpp"
+#include <cassert>
+
+int main() {
+    PersistentUnionFind uf(4);
+    int a = uf.merge(0, 0, 1);
+    int b = uf.merge(a, 1, 2);
+    int c = uf.merge(a, 2, 3);  // b ではなく a から分岐
+    assert(uf.same(b, 0, 2) && !uf.same(c, 0, 2));
+    assert(uf.size(b, 1) == 3 && uf.count(c) == 2);
+}
+```
+
 ## グラフと木
 
 頂点番号は `int`、辺の重みは `long` です。重みなしの隣接リストには行き先を、重み付きには `{行き先, 重み}` を入れます。無向辺は両方向に記録します。[utility/input.hpp](utility/input.hpp) の `read_graph(n, m)` と `read_weighted_graph(n, m)` は 1 始まりの入力をこの形式に変換します。有向グラフなら第 3 引数を `true` にします。
@@ -413,6 +452,8 @@ int main() {
 | 辺の追加・削除を含む二部グラフ判定 | [offline_dynamic_bipartiteness.hpp](graph/offline_dynamic_bipartiteness.hpp) | `OfflineDynamicBipartiteness` |
 | 最大独立集合の復元 | [maximum_independent_set.hpp](graph/maximum_independent_set.hpp) | `maximum_independent_set` |
 | 有向最小全域木の費用 | [minimum_arborescence.hpp](graph/minimum_arborescence.hpp) | `minimum_arborescence` |
+| 長方形の割当問題の最小費用と復元 | [hungarian.hpp](graph/hungarian.hpp) | `hungarian` |
+| 希望順から左側に最適な安定マッチング | [stable_matching.hpp](graph/stable_matching.hpp) | `stable_matching` |
 
 ### 最も近い始点からの距離と経路の復元
 
@@ -997,6 +1038,39 @@ int main() {
 }
 ```
 
+### 費用が最小の割り当てを復元する
+
+`hungarian(cost)` は行と列が重ならないように短い側の全員を対応させ、最小費用（`__int128_t`）と各行に割り当てた列の番号を返します。行の方が多い場合、余った行の番号には `-1` が入ります。費用は負でも構いません。短い側を n、長い側を m とすると、空でない表での時間は O(n²m)、追加空間は O(n+m) です。
+
+```cpp
+#include "graph/hungarian.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    auto [cost, col] = hungarian({{4, -2, 1}, {2, 0, 5}});
+    assert(cost == 0);
+    assert((col == std::vector<int>{1, 0}));
+}
+```
+
+### 双方の希望順から安定な組み合わせを求める
+
+`stable_matching(left, right)` は、今の相手より互いを好むペアが残らない組み合わせのうち、左側の各人にとって最も良いものを返します。各行には相手全員の番号を希望順に並べます。同順位はなく、誰と組んでも未成立より良いものとします。左右の人数 n, m が異なっても使え、時間・追加空間は O(nm+n+m) です。
+
+```cpp
+#include "graph/stable_matching.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> left{{0, 1}, {0, 1}, {1, 0}};
+    std::vector<std::vector<int>> right{{1, 0, 2}, {0, 2, 1}};
+    // 左の 2 番は相手がいないので -1。
+    assert((stable_matching(left, right) == std::vector<int>{1, 0, -1}));
+}
+```
+
 ## 整数幾何
 
 座標は `long` です。外積による向きの判定、面積の 2 倍、距離の二乗は整数のまま計算します。途中の差・積・和は符号付き 128 bit に収まる範囲で使います。各ヘッダは必要な共通型を読み込みます。
@@ -1017,6 +1091,8 @@ int main() {
 | 長方形に指定回数以上覆われる面積 | [rectangle_coverage_areas.hpp](geometry/rectangle_coverage_areas.hpp) | `rectangle_coverage_areas` |
 | 軸平行線分の直交ペア数 | [count_orthogonal_intersections.hpp](geometry/count_orthogonal_intersections.hpp) | `count_orthogonal_intersections` |
 | 点集合を覆う最小の円 | [minimum_enclosing_circle.hpp](geometry/minimum_enclosing_circle.hpp) | `minimum_enclosing_circle` |
+| 直線で切った凸多角形の面積 | [convex_cut_area.hpp](geometry/convex_cut_area.hpp) | `convex_cut_area` |
+| 凸多角形で内積最大の頂点 | [convex_support.hpp](geometry/convex_support.hpp) | `convex_support` |
 
 ### 点の向きと線分の交差を判定する
 
@@ -1236,6 +1312,38 @@ int main() {
     auto [x, y, r] = minimum_enclosing_circle({{0, 0}, {4, 0}, {2, 4}, {1, 1}});
     assert(std::abs(x - 2) < 1e-12L && std::abs(y - 1.5L) < 1e-12L);
     assert(std::abs(r - 2.5L) < 1e-12L);
+}
+```
+
+### 直線で切った凸多角形の面積を求める
+
+`convex_cut_area(poly, a, b)` は、有向直線 `a → b` の左側に残る面積を `long double` で返します。端点を入れ替えると反対側が求まります。`a != b` で、外積と途中の積が符号付き 128 bit に収まることが必要です。時間は `O(n)`、追加空間は `O(1)` です。
+
+```cpp
+#include "geometry/convex_cut_area.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<Point> poly{{0, 0}, {4, 0}, {4, 2}, {0, 2}};
+    assert(convex_cut_area(poly, {1, 0}, {1, 2}) == 2);  // x <= 1
+    assert(convex_cut_area(poly, {1, 2}, {1, 0}) == 6);  // x >= 1
+}
+```
+
+### 凸多角形で内積が最大になる頂点を探す
+
+`convex_support(poly, dir)` は、方向 `dir` との内積が最大になる頂点の最小添字を返します。空なら `-1`。辺上の余分な点や重複のない凸包を渡します。時計回り・反時計回りのどちらでも、1 回の問い合わせは時間 `O(log(n+2))`、追加空間 `O(1)` です。
+
+```cpp
+#include "geometry/convex_support.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<Point> poly{{0, 0}, {4, 0}, {4, 2}, {0, 2}};
+    assert(convex_support(poly, {2, 1}) == 2);
+    assert(convex_support(poly, {1, 0}) == 1);  // 右辺の両端のうち添字が小さい方
 }
 ```
 
@@ -1624,6 +1732,44 @@ int main() {
 }
 ```
 
+### 区間内で k 回以上現れる値の種類数を数える
+
+`range_count_at_least(a, queries, k)` は、各半開区間 `[l, r)` で出現回数が `k` 以上の値が何種類あるかを入力順に返します。`k` は全区間共通の正整数です。各値について右から `k` 番目の出現位置を Fenwick 木で管理し、時間 `O((n+q) log(n+2))`、追加空間 `O(n+q)` で一括処理します。
+
+```cpp
+#include "algorithm/range_count_at_least.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<int> a{3, 1, 3, 1, 3, 2};
+    std::vector<std::pair<int, int>> q{{0, 6}, {2, 5}, {1, 1}};
+    auto twice = range_count_at_least(a, q, 2);
+    auto thrice = range_count_at_least(a, q, 3);
+    assert((twice == std::vector<int>{2, 1, 0}));
+    assert(twice[0] - thrice[0] == 1);  // 全体でちょうど 2 回現れるのは 1 だけ
+}
+```
+
+### 区間内の部分集合で XOR の最大値を求める
+
+`range_max_subset_xor(a, queries)` は、各 `{l, r, seed}` に対して `[l, r)` から好きな個数の要素を選び、`seed` と合わせた XOR の最大値を入力順に返します。`seed` は省略すると 0 です。空区間では `seed` をそのまま返します。
+
+値と初期値は同じ整数型の非負値で、`std::uint64_t` なら最上位ビットも使えます。位置付きの XOR 基底を更新しながら右端を走査します。符号を除くビット数を B とすると、時間 `O((n+q+1)B)`、追加空間 `O(n+q+B)` です。
+
+```cpp
+#include "algorithm/range_max_subset_xor.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a{3, 5, 6};
+    auto ans = range_max_subset_xor(a, {{0, 2}, {1, 3, 1}, {2, 2, 9}});
+    assert((ans == std::vector<int>{6, 7, 9}));  // 3 ^ 5, 1 ^ 6, 9
+}
+```
+
 ## 数学
 
 | やりたいこと | ヘッダ | 主な関数・型 |
@@ -1654,6 +1800,8 @@ int main() {
 | 多項式 f(x+c) の係数 | [taylor_shift.hpp](math/taylor_shift.hpp) | `taylor_shift` |
 | 剰余がしきい値未満になる個数 | [count_mod_less.hpp](math/count_mod_less.hpp) | `count_mod_less` |
 | 合同式の乗法位数 | [multiplicative_order.hpp](math/multiplicative_order.hpp) | `multiplicative_order` |
+| 巨大な周期を扱う中国剰余定理（指定した法で出力） | [crt_mod.hpp](math/crt_mod.hpp) | `crt_mod` |
+| オイラーのトーシェント関数の総和 | [summatory_totient.hpp](math/summatory_totient.hpp) | `summatory_totient` |
 
 ### 法と組合せの選び方
 
@@ -2072,6 +2220,37 @@ int main() {
 }
 ```
 
+### 巨大な周期の連立合同式（拡張 Garner 法）
+
+`crt_mod(r, m, mod)` は最小非負解と周期をそれぞれ `mod` で割って返します。すべての法は正で、互いに素でなくても構いません。解がなければ `residue == -1`、解があって元の周期が `long` を超えるときだけ `overflow == true` です。法の最大値を M として時間 O(n² log(M+1))、追加空間 O(n)。周期が `long` に収まるなら `crt` の方が高速です。
+
+```cpp
+#include "math/crt_mod.hpp"
+#include <cassert>
+
+int main() {
+    // 最小非負解 20、周期 24 を 10 で割った余り。
+    auto [x, period, overflow] = crt_mod({2, 4}, {6, 8}, 10);
+    assert(x == 0 && period == 4 && !overflow);
+    assert(crt_mod({0, 1}, {2, 4}, 10).residue == -1);
+}
+```
+
+### オイラー関数の総和
+
+`summatory_totient(n)` は 1 以上 n 以下の φ(i) の総和を `__int128_t` で返します。0 ≤ n ≤ 10¹²。線形篩で小さい範囲を前計算し、残りは n を整数で割った商に絞って求めます。時間・追加空間 O(n^(2/3)+1) で、上限では前計算に約 240 MB 必要です。
+
+```cpp
+#include "math/summatory_totient.hpp"
+#include <cassert>
+
+int main() {
+    assert(summatory_totient(0) == 0);
+    assert(summatory_totient(10) == 32);
+    assert(summatory_totient(1000000) == 303963552392L);
+}
+```
+
 ## 文字列
 
 文字位置と長さはバイト単位です。**部分文字列**は連続した区間、**部分列**は順番を保って文字を選んだものです。
@@ -2099,6 +2278,8 @@ int main() {
 | 最短の存在しない部分列 | [shortest_absent_subsequence.hpp](string/shortest_absent_subsequence.hpp) | `shortest_absent_subsequence` |
 | 複数文字列に共通する最長部分文字列 | [longest_common_substring_many.hpp](string/longest_common_substring_many.hpp) | `longest_common_substring_many` |
 | 回文への最小分割と区間復元 | [minimum_palindrome_partition.hpp](string/minimum_palindrome_partition.hpp) | `minimum_palindrome_partition` |
+| 辞書順と長さ別の相異なる部分文字列検索 | [distinct_substring_index.hpp](string/distinct_substring_index.hpp) | `DistinctSubstringIndex` |
+| 極大な繰り返し区間の列挙 | [enumerate_runs.hpp](string/enumerate_runs.hpp) | `enumerate_runs` |
 
 ### 重なりを含む出現位置と周期を求める
 
@@ -2389,5 +2570,44 @@ int main() {
     auto [l, r] = parts[1];
     assert(s.substr(l, r - l) == "cddc");
     assert(minimum_palindrome_partition("").empty());
+}
+```
+
+### 辞書順で k 番目の異なる部分文字列を探す
+
+`DistinctSubstringIndex(s)` は、空でない部分文字列の重複を除いて辞書順に並べます。`kth(k)` は 0 始まりの順位に対応する元の区間 `[l, r)` を 1 つ返し、範囲外なら `{-1, -1}` を返します。構築は `O(n log(n+1))`、1 回の検索は `O(log(n+2))`、長さごとの種類数の取得は `O(n+1)` です。
+
+```cpp
+#include "string/distinct_substring_index.hpp"
+
+#include <cassert>
+#include <string>
+#include <vector>
+
+int main() {
+    std::string s = "aba";
+    DistinctSubstringIndex index(s);
+    assert(index.size() == 5); // "a", "ab", "aba", "b", "ba"
+    auto [l, r] = index.kth(2);
+    assert(s.substr(l, r - l) == "aba");
+    assert((index.count_by_length() == std::vector<int>{0, 2, 2, 1}));
+}
+```
+
+### 極大な繰り返し区間を列挙する
+
+`enumerate_runs(s)` は、最小周期 `p` のまま左右に延ばせず、長さが `2p` 以上ある区間 `[l, r)` を `{p, l, r}` の辞書順で返します。長さが周期の整数倍でなくても対象です。時間・追加空間は `O((n+1) log(n+2))` です。
+
+```cpp
+#include "string/enumerate_runs.hpp"
+
+#include <array>
+#include <cassert>
+#include <vector>
+
+int main() {
+    // 周期 1 の "xx" と、周期 2 の "ababa"。
+    auto runs = enumerate_runs("ababaxx");
+    assert((runs == std::vector<std::array<int, 3>>{{1, 5, 7}, {2, 0, 5}}));
 }
 ```
