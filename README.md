@@ -33,6 +33,7 @@
 | 世代を残した一点更新・区間積 | [persistent_segtree.hpp](data_structure/persistent_segtree.hpp) | `PersistentSegTree` |
 | 単調な傾き・質問で直線の最小値 | [monotone_cht.hpp](data_structure/monotone_cht.hpp) | `MonotoneCHT` |
 | XOR制約、矛盾判定、巻き戻し | [rollback_parity_unionfind.hpp](data_structure/rollback_parity_unionfind.hpp) | `RollbackParityUnionFind` |
+| 区間の上下限・加算・総和 | [segtree_beats.hpp](data_structure/segtree_beats.hpp) | `SegTreeBeats` |
 
 ### 一点加算と区間和（Fenwick 木）
 
@@ -293,6 +294,23 @@ int main() {
 }
 ```
 
+### 区間の上限・下限を変更しながら和を求める（Segment Tree Beats）
+
+`chmin(l, r, x)` は各要素を `x` 以下に、`chmax(l, r, x)` は `x` 以上にします。加算後の各要素は `long` に収めてください。区間和は `__int128_t` で返します。更新は償却 O(log²(n+2))、区間和の取得は O(log(n+2)) です。
+
+```cpp
+#include "data_structure/segtree_beats.hpp"
+#include <cassert>
+
+int main() {
+    SegTreeBeats t({6, -2, 1, 8});
+    t.chmin(0, 4, 5);  // [5, -2, 1, 5]
+    t.chmax(1, 3, 0);  // [5, 0, 1, 5]
+    t.add(2, 4, 2);    // [5, 0, 3, 7]
+    assert(t.sum(1, 4) == 10 && t.all_prod() == 15);
+}
+```
+
 ## グラフと木
 
 頂点番号は `int`、辺の重みは `long` です。重みなしの隣接リストには行き先を、重み付きには `{行き先, 重み}` を入れます。無向辺は両方向に記録します。[utility/input.hpp](utility/input.hpp) の `read_graph(n, m)` と `read_weighted_graph(n, m)` は 1 始まりの入力をこの形式に変換します。有向グラフなら第 3 引数を `true` にします。
@@ -328,6 +346,10 @@ int main() {
 | 全ての辺を一度ずつ通る道 | [eulerian_trail.hpp](graph/eulerian_trail.hpp) | `eulerian_trail` |
 | 一般グラフの最大マッチング | [general_matching.hpp](graph/general_matching.hpp) | `general_matching` |
 | 2-SATの充足判定・割り当て | [two_sat.hpp](graph/two_sat.hpp) | `TwoSat` |
+| 配列のカルテジアン木 | [cartesian_tree.hpp](graph/cartesian_tree.hpp) | `cartesian_tree` |
+| トポロジカル順序の個数 | [count_topological_orders.hpp](graph/count_topological_orders.hpp) | `count_topological_orders` |
+| 有向グラフの直接支配点 | [dominator_tree.hpp](graph/dominator_tree.hpp) | `dominator_tree` |
+| 辺の追加・削除を含む二部グラフ判定 | [offline_dynamic_bipartiteness.hpp](graph/offline_dynamic_bipartiteness.hpp) | `OfflineDynamicBipartiteness` |
 
 ### 最も近い始点からの距離と経路の復元
 
@@ -800,6 +822,81 @@ int main() {
 }
 ```
 
+### 区間の最小要素で再帰的に分割する（Cartesian 木）
+
+各区間で最小値を取る最も左の添字を根とし、その左右を部分木にします。構築時間と空間は O(n) です。空の木の根、存在しない親や子は `-1` です。
+
+```cpp
+#include "graph/cartesian_tree.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    auto t = cartesian_tree(std::vector<int>{4, 1, 3, 1, 2});
+    assert(t.root == 1);
+    assert(t.left[1] == 0 && t.right[1] == 3);
+    assert((t.parent == std::vector<int>{1, -1, 3, 1, 3}));
+}
+```
+
+### トポロジカル順序の個数を数える
+
+順序を 1 つ得るだけなら `topological_sort`、全通りを数えるなら `count_topological_orders` を使います。頂点数は 20 以下で、個数を `long` で正確に返します。閉路があれば 0、空グラフなら 1 です。
+
+```cpp
+#include "graph/count_topological_orders.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{2}, {2}, {3}, {}};
+    assert(count_topological_orders(g) == 2);  // 0 と 1 の順序のみ自由
+    g[3].push_back(0);
+    assert(count_topological_orders(g) == 0);
+}
+```
+
+### 始点から必ず通る頂点を調べる（支配木）
+
+`dominator_tree(g, s)` は有向グラフの支配木の親配列を返します。始点の親は始点自身、到達不能なら `-1` です。到達できる頂点から始点へ親をたどると、全ての経路に共通する頂点が分かります。
+
+```cpp
+#include "graph/dominator_tree.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1, 2}, {3}, {3}, {4}, {}, {4}};
+    auto parent = dominator_tree(g, 0);
+    assert(parent[3] == 0);  // 1 と 2 のどちらも必須ではない
+    assert(parent[4] == 3);  // 4 へ進むには 3 を必ず通る
+    assert(parent[5] == -1);
+}
+```
+
+### 辺の追加・削除を挟んで二部グラフかを調べる
+
+`query_all()` はグラフ全体、`query_component(v)` は頂点 `v` を含む連結成分を対象にします。戻り値は回答の添字です。最後に `solve()` を呼ぶと、二部なら 1、そうでなければ 0 が登録順に並びます。自己ループがある成分は二部ではありません。多重辺は 1 本ずつ削除します。
+
+```cpp
+#include "graph/offline_dynamic_bipartiteness.hpp"
+#include <cassert>
+
+int main() {
+    OfflineDynamicBipartiteness g(4);
+    g.add_edge(0, 1);
+    g.add_edge(1, 2);
+    int a = g.query_all();
+    g.add_edge(2, 0);  // 奇閉路
+    int b = g.query_all();
+    int c = g.query_component(3);  // 孤立点
+    g.remove_edge(0, 2);
+    int d = g.query_all();
+    auto ans = g.solve();
+    assert(ans[a] == 1 && ans[b] == 0 && ans[c] == 1 && ans[d] == 1);
+}
+```
+
 ## 整数幾何
 
 座標は `long` です。外積による向きの判定、面積の 2 倍、距離の二乗は整数のまま計算します。途中の差・積・和は符号付き 128 bit に収まる範囲で使います。各ヘッダは必要な共通型を読み込みます。
@@ -816,6 +913,8 @@ int main() {
 | マンハッタン距離・チェビシェフ距離と座標変換 | [chebyshev_manhattan_dist.hpp](geometry/chebyshev_manhattan_dist.hpp) | `manhattan_dist`, `chebyshev_dist`, `ManhattanFarthest` |
 | マンハッタン距離での最小全域木 | [manhattan_mst.hpp](geometry/manhattan_mst.hpp) | `manhattan_mst` |
 | 軸平行長方形の和集合の周長 | [rectangle_union_perimeter.hpp](geometry/rectangle_union_perimeter.hpp) | `rectangle_union_perimeter` |
+| 凸多角形のミンコフスキー和 | [minkowski_sum.hpp](geometry/minkowski_sum.hpp) | `minkowski_sum` |
+| 長方形に指定回数以上覆われる面積 | [rectangle_coverage_areas.hpp](geometry/rectangle_coverage_areas.hpp) | `rectangle_coverage_areas` |
 
 ### 点の向きと線分の交差を判定する
 
@@ -966,6 +1065,41 @@ int main() {
     };
     auto length = rectangle_union_perimeter(boxes);  // __int128_t
     assert(length == 12 + 4);
+}
+```
+
+### 凸多角形同士を足す（ミンコフスキー和）
+
+`minkowski_sum(a, b)` は、各多角形から 1 点ずつ取ったベクトル和の領域を返します。入力は周上の順に並べます。時計回り、辺上の点、点や線分も扱えます。出力の各座標は `long` に収まる必要があります。頂点数を n, m として時間・追加空間 O(n+m) です。
+
+```cpp
+#include "geometry/minkowski_sum.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<Point> a{{0, 0}, {2, 0}, {0, 2}};
+    std::vector<Point> b{{0, 0}, {1, 0}};
+    auto c = minkowski_sum(a, b);
+    assert((c == std::vector<Point>{{0, 0}, {3, 0}, {1, 2}, {0, 2}}));
+}
+```
+
+### 長方形が何枚以上重なるかごとに面積を求める
+
+`rectangle_coverage_areas(rects, k)` の `i` 番目（0 始まり）は、`i+1` 枚以上に覆われる面積です。矩形の順は `{xl, xr, yl, yr}` です。座標は `long`、面積は `__uint128_t` で扱います。矩形数 n、d = min(n, k) として時間 O(k + nd log(n+1))、追加空間 O(k + nd) なので、小さい k に向きます。
+
+```cpp
+#include "geometry/rectangle_coverage_areas.hpp"
+#include <array>
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::array<long, 4>> rects{{0, 3, 0, 2}, {1, 4, 1, 3}};
+    auto area = rectangle_coverage_areas(rects, 3);
+    assert(area[0] == 10 && area[1] == 2 && area[2] == 0);
+    assert(area[0] - area[1] == 8);  // ちょうど 1 枚で覆われる面積
 }
 ```
 
@@ -1316,6 +1450,24 @@ int main() {
 }
 ```
 
+### 区間の最頻値とその出現回数を求める
+
+静的な配列への問い合わせを Mo 法でまとめて処理します。同率なら最小の値を選び、その区間内で最初に出る添字を返します。空区間では添字が `-1`、出現回数が `0` です。
+
+```cpp
+#include "algorithm/range_mode.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a{4, 2, 4, 2, 3};
+    auto ans = range_mode(a, {{0, 4}, {2, 5}, {1, 1}});
+    assert(ans[0].index == 1 && a[ans[0].index] == 2 && ans[0].frequency == 2);
+    assert(ans[1].index == 3 && ans[1].frequency == 1);
+    assert(ans[2].index == -1 && ans[2].frequency == 0);
+}
+```
+
 ## 数学
 
 | やりたいこと | ヘッダ | 主な関数・型 |
@@ -1342,6 +1494,8 @@ int main() {
 | 連続整数点からの多項式補間 | [interpolate_consecutive.hpp](math/interpolate_consecutive.hpp) | `interpolate_consecutive` |
 | 素数法での平方根 | [mod_sqrt.hpp](math/mod_sqrt.hpp) | `mod_sqrt` |
 | GF(2)上の連立一次方程式 | [solve_gf2.hpp](math/solve_gf2.hpp) | `solve_gf2` |
+| 約数・倍数変換、GCD・LCM畳み込み | [divisor_convolution.hpp](math/divisor_convolution.hpp) | `gcd_convolution` |
+| 多項式 f(x+c) の係数 | [taylor_shift.hpp](math/taylor_shift.hpp) | `taylor_shift` |
 
 ### 法と組合せの選び方
 
@@ -1691,6 +1845,44 @@ int main() {
 }
 ```
 
+### 最大公約数・最小公倍数ごとに積を集計する
+
+正整数 `i` に対する値は `a[i-1]` に置きます。長さは揃え、最小公倍数が長さを超える組は捨てます。約数和・倍数和のゼータ変換は第 2 引数を `true` にすると逆変換になります。いずれも時間 O(n log log(n+3))、追加空間 O(n) です。
+
+```cpp
+#include "math/divisor_convolution.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<long> a(4, 1);  // 1, 2, 3, 4 を各 1 回
+    assert((gcd_convolution(a, a) == std::vector<long>{11, 3, 1, 1}));
+    assert((lcm_convolution(a, a) == std::vector<long>{1, 3, 3, 5}));
+    divisor_zeta_transform(a);
+    assert((a == std::vector<long>{1, 2, 2, 3}));  // 約数の個数
+    divisor_zeta_transform(a, true);
+    multiple_zeta_transform(a);
+    assert((a == std::vector<long>{4, 2, 1, 1}));
+}
+```
+
+### 多項式の変数を平行移動する
+
+`taylor_shift(a, c)` は `f(x+c)` の係数を定数項から順に返します。法は 998244353、入力長は 2²² 以下です。係数と移動量には `int`、`long` または同じ法の ModInt を使えます。時間 O(n log(n+1))、追加空間 O(n) です。
+
+```cpp
+#include "math/taylor_shift.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a{1, 2, 3};  // f(x) = 1 + 2x + 3x²
+    auto b = taylor_shift(a, 4);
+    assert((b == std::vector<int>{57, 26, 3}));
+    assert(taylor_shift(b, -4) == a);
+}
+```
+
 ## 文字列
 
 文字位置と長さはバイト単位です。**部分文字列**は連続した区間、**部分列**は順番を保って文字を選んだものです。
@@ -1714,6 +1906,8 @@ int main() {
 | 異なる部分文字列・出現回数 | [suffix_automaton.hpp](string/suffix_automaton.hpp) | `SuffixAutomaton` |
 | 接尾辞配列でのパターン検索・LCP | [suffix_array_index.hpp](string/suffix_array_index.hpp) | `SuffixArrayIndex` |
 | ワイルドカード付きの完全一致 | [wildcard_search.hpp](string/wildcard_search.hpp) | `wildcard_search` |
+| 編集距離での近似文字列検索 | [approximate_search.hpp](string/approximate_search.hpp) | `approximate_search` |
+| 最短の存在しない部分列 | [shortest_absent_subsequence.hpp](string/shortest_absent_subsequence.hpp) | `shortest_absent_subsequence` |
 
 ### 重なりを含む出現位置と周期を求める
 
@@ -1936,5 +2130,36 @@ int main() {
     assert((wildcard_search("abacaba", "a?a") == std::vector<int>{0, 2, 4}));
     assert((wildcard_search("a?ax", "a*x", '*') == std::vector<int>{}));
     assert((wildcard_search("a?ax", "a?*", '*') == std::vector<int>{0}));
+}
+```
+
+### 編集距離を指定して短いパターンを近似検索する
+
+`approximate_search(text, pattern, k)` は、パターンから挿入・削除・置換を合計 `k` 回以内で行って作れる部分文字列の**右端**を返します。開始位置が複数あっても、同じ右端は 1 回だけ返します。長さ 64 バイト以下のパターン用で、本文長に対して線形時間です。空区間も対象です。
+
+```cpp
+#include "string/approximate_search.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // 右端 4 なら [2, 4) の "ab"、右端 8 なら [5, 8) の "axc" が該当。
+    auto ends = approximate_search("xxabcaxc", "abc", 1);
+    assert((ends == std::vector<int>{4, 5, 6, 8}));
+}
+```
+
+### 部分列として現れない最短の文字列を求める
+
+`shortest_absent_subsequence(text, alphabet)` は、本文から文字を飛ばしながら読んでも作れない最短の語を返します。同じ長さなら、指定した文字順で辞書順最小のものを選びます。文字集合は空でなく、重複のないバイト列です。省略時は英小文字を使います。時間は本文長に対して線形です。
+
+```cpp
+#include "string/shortest_absent_subsequence.hpp"
+#include <cassert>
+
+int main() {
+    // aa, ab, ba は読めるが bb は読めない。
+    assert(shortest_absent_subsequence("aba", "ab") == "bb");
+    assert(shortest_absent_subsequence("abc") == "d");
 }
 ```
