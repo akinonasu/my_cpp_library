@@ -29,6 +29,8 @@
 | キー順に走査できる連想配列 | [fast_ordered_map.hpp](data_structure/fast_ordered_map.hpp) | `FastOrderedMap` |
 | ハッシュ表 | [fast_unordered_map.hpp](data_structure/fast_unordered_map.hpp) | `FastUnorderedMap` |
 | 集合の併合・連結判定・巻き戻し | [unionfind.hpp](data_structure/unionfind.hpp) | `UnionFind`, `WeightedUnionFind`, `UndoUnionFind`, `PartiallyPersistentUnionFind` |
+| 区間更新・一点取得 | [dual_segtree.hpp](data_structure/dual_segtree.hpp) | `DualSegTree` |
+| 世代を残した一点更新・区間積 | [persistent_segtree.hpp](data_structure/persistent_segtree.hpp) | `PersistentSegTree` |
 
 ### 一点加算と区間和（Fenwick 木）
 
@@ -206,6 +208,48 @@ int main() {
 }
 ```
 
+### 区間に写像を作用させて一点の値を読む（双対セグメント木）
+
+区間の集約が不要なら、`LazySegTree` と違って値同士の演算を定義せずに使えます。`composition(f, g)` の順序は「先に g、後に f」です。`apply`・`set`・`get` は O(log(n+2)) です。
+
+```cpp
+#include "data_structure/dual_segtree.hpp"
+#include <cassert>
+
+struct Affine { long a, b; };
+long mapping(Affine f, long x) { return f.a * x + f.b; }
+Affine composition(Affine f, Affine g) { return {f.a * g.a, f.a * g.b + f.b}; }
+Affine id() { return {1, 0}; }
+
+int main() {
+    DualSegTree<long, Affine, mapping, composition, id> a(4, 1);
+    a.apply(0, 4, {2, 3});  // [5, 5, 5, 5]
+    a.apply(1, 3, {3, 1});  // [5, 16, 16, 5]
+    a.set(2, 0);
+    assert(a.get(1) == 16 && a.get(2) == 0 && a.get(3) == 5);
+}
+```
+
+### 過去の版を残して一点更新・区間積を求める
+
+初期版は 0 です。`set(v, p, x)` は版 `v` の位置 `p` を `x` にした新しい版番号を返します。どの版からでも分岐でき、更新は償却 O(log(n+2))、区間積は O(log(n+2)) です。長さだけ指定した場合は全要素が単位元で、更新するまで節点を展開しません。
+
+```cpp
+#include "data_structure/persistent_segtree.hpp"
+#include <cassert>
+#include <functional>
+#include <vector>
+
+int main() {
+    PersistentSegTree<long, std::plus<long>{}, [] { return 0L; }> a(std::vector<long>{2, 3, 5});
+    int v1 = a.set(0, 1, 7);  // [2, 7, 5]
+    int v2 = a.set(0, 2, 0);  // [2, 3, 0]
+    assert(a.all_prod(0) == 10);
+    assert(a.prod(v1, 1, 3) == 12);
+    assert(a.prod(v2, 1, 3) == 3);
+}
+```
+
 ## グラフと木
 
 頂点番号は `int`、辺の重みは `long` です。重みなしの隣接リストには行き先を、重み付きには `{行き先, 重み}` を入れます。無向辺は両方向に記録します。[utility/input.hpp](utility/input.hpp) の `read_graph(n, m)` と `read_weighted_graph(n, m)` は 1 始まりの入力をこの形式に変換します。有向グラフなら第 3 引数を `true` にします。
@@ -235,6 +279,8 @@ int main() {
 | 木のパスを区間に分解 | [heavy_light_decomposition.hpp](graph/heavy_light_decomposition.hpp) | `HeavyLightDecomposition` |
 | 木の直径 | [tree_diameter.hpp](graph/tree_diameter.hpp) | `tree_diameter` |
 | 木 DP・全方位木 DP | [tree_dp.hpp](graph/tree_dp.hpp) | `tree_dp`, `rerooting` |
+| 木の重心分解 | [centroid_decomposition.hpp](graph/centroid_decomposition.hpp) | `centroid_decomposition` |
+| 指定頂点と必要なLCAを結ぶ補助木 | [virtual_tree.hpp](graph/virtual_tree.hpp) | `virtual_tree` |
 
 ### 最も近い始点からの距離と経路の復元
 
@@ -584,6 +630,53 @@ int main() {
 }
 ```
 
+### 木を重心で分割する
+
+`centroid_decomposition(g)` は無向森の各木を重心分解します。元の頂点番号をそのまま使い、`parent[v]` は重心木での親（根は `-1`）、`depth[v]` はその深さ、`component_size[v]` は分割時の成分の大きさです。各分割で残る成分は半分以下になるため、重心木で祖先をたどる回数は O(log(n+1)) です。構築は非再帰で、時間 O(n log(n+1))、追加空間 O(n) です。
+
+```cpp
+#include "graph/centroid_decomposition.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1}, {0, 2}, {1, 3}, {2, 4}, {3}};
+    auto cd = centroid_decomposition(g);
+    assert(cd.parent[2] == -1 && cd.depth[2] == 0);
+    assert(cd.component_size[2] == 5);
+    for (int v = 0; cd.parent[v] != -1; v = cd.parent[v]) {
+        int p = cd.parent[v];
+        assert(cd.component_size[v] <= cd.component_size[p] / 2);
+    }
+}
+```
+
+### 指定した頂点を結ぶ補助木を作る
+
+`virtual_tree(g, vertices, root)` は無向木の指定頂点とその分岐点だけを残し、経路を圧縮します。`vertex[i]` は元の頂点番号、`parent[i]` は補助木での親の**添字**、`length[i]` は親までの元の辺数です。根では親が `-1`、長さは 0 です。`marked[i]` で指定頂点かどうかが分かります。重複指定は 1 回だけ扱い、空なら空を返します。
+
+```cpp
+#include "graph/virtual_tree.hpp"
+#include "graph/parent_tree.hpp"
+#include <cassert>
+#include <numeric>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1, 2}, {0, 3}, {0}, {1}};
+    auto a = virtual_tree(g, {2, 3, 3});  // 根は既定で 0
+    assert(a.vertex.size() == 3 && a.vertex[0] == 0 && !a.marked[0]);
+    // 指定頂点を全て結ぶために必要な元の辺数
+    assert(std::accumulate(a.length.begin(), a.length.end(), 0) == 3);
+
+    Tree tree({-1, 0, 0, 1});
+    auto b = virtual_tree(tree, {1, 3});
+    assert(b.vertex[0] == 1 && b.parent[1] == 0 && b.length[1] == 1);
+}
+```
+
+隣接リストから 1 回だけ作る場合は n 頂点・k 個の指定に対して時間 O(n+k)、追加空間 O(n) です。何度も作る場合は既存の `Tree` を再利用すると、各回の時間は O(k log(k+1) + k log(n+1))、追加空間は O(k) です。`Tree` に森を渡した場合は木ごとに処理されます。
+
 ## 整数幾何
 
 座標は `long` です。外積による向きの判定、面積の 2 倍、距離の二乗は整数のまま計算します。途中の差・積・和は符号付き 128 bit に収まる範囲で使います。各ヘッダは必要な共通型を読み込みます。
@@ -598,6 +691,8 @@ int main() {
 | 最も近い 2 点 | [closest_pair.hpp](geometry/closest_pair.hpp) | `closest_pair` |
 | 最も遠い 2 点・凸多角形の直径 | [farthest_pair.hpp](geometry/farthest_pair.hpp) | `farthest_pair`, `convex_diameter` |
 | マンハッタン距離・チェビシェフ距離と座標変換 | [chebyshev_manhattan_dist.hpp](geometry/chebyshev_manhattan_dist.hpp) | `manhattan_dist`, `chebyshev_dist`, `ManhattanFarthest` |
+| マンハッタン距離での最小全域木 | [manhattan_mst.hpp](geometry/manhattan_mst.hpp) | `manhattan_mst` |
+| 軸平行長方形の和集合の周長 | [rectangle_union_perimeter.hpp](geometry/rectangle_union_perimeter.hpp) | `rectangle_union_perimeter` |
 
 ### 点の向きと線分の交差を判定する
 
@@ -710,6 +805,44 @@ int main() {
     points.add(3, 4);
     assert(points.diameter() == 7);
     assert(points.max_dist(-1, 0) == 8);
+}
+```
+
+### マンハッタン距離の最小全域木
+
+`manhattan_mst` はすべての点対を列挙せず、時間 O(n log(n+1))、追加空間 O(n) で最小全域木を求めます。辺の両端は入力の添字です。座標が同じ点も別の頂点として結びます。空または 1 点なら辺はなく、総距離は 0 です。
+
+```cpp
+#include "geometry/manhattan_mst.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<Point> p{{0, 0}, {3, 0}, {2, 1}, {2, 1}};
+    auto tree = manhattan_mst(p);
+    assert(tree.cost == 5);  // 総距離は __int128_t
+    assert(tree.edges.size() == 3);
+    for (auto [i, j] : tree.edges) assert(i < j);
+}
+```
+
+### 長方形の和集合の周長を求める
+
+`rectangle_union_perimeter` には各長方形を `{xl, xr, yl, yr}` の順で渡します。重なる部分や共有辺は数えず、穴があればその境界も含めます。幅または高さが 0 の長方形は無視します。時間 O(n log(n+1))、追加空間 O(n) です。
+
+```cpp
+#include "geometry/rectangle_union_perimeter.hpp"
+#include <array>
+#include <cassert>
+#include <vector>
+
+int main() {
+    // 3 × 3 の正方形から中央の 1 × 1 をくり抜いた図形
+    std::vector<std::array<long, 4>> boxes{
+        {0, 3, 0, 1}, {0, 3, 2, 3}, {0, 1, 1, 2}, {2, 3, 1, 2}
+    };
+    auto length = rectangle_union_perimeter(boxes);  // __int128_t
+    assert(length == 12 + 4);
 }
 ```
 
@@ -996,6 +1129,38 @@ int main() {
 
 前後の差の絶対値を 1 以下にするなら `prefix_min()` を `shift(-1, 1)` に置き換えます。`shift(a, b)` は「現在値 − 直前の値」が a 以上 b 以下となる遷移です。`argmin()` は両端を含み、無限に続く側には `long` の下限・上限を返します。折れ点と取得する値は `long` の範囲内にしてください。`min()`・`argmin()` は O(1)、`get(x)` は全折れ点を走査します。
 
+### 各区間に含まれる値の種類数
+
+`range_distinct` は、配列を変更しない場合の問い合わせをまとめて処理します。区間は 0 始まりの半開区間で、答えは問い合わせ順に並びます。長さ n、問い合わせ数 q に対して時間 O((n+q) log(n+2))、追加空間 O(n+q) です。
+
+```cpp
+#include "algorithm/range_distinct.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a{3, 1, 3, 2, 1};
+    auto ans = range_distinct(a, {{1, 4}, {0, 3}, {2, 2}});
+    assert((ans == std::vector<int>{3, 2, 0}));
+}
+```
+
+### 各区間の転倒数
+
+`range_inversions` は Mo 法と Fenwick 木で、各半開区間の転倒数をまとめて求めます。等しい値の組は数えません。長さ n、問い合わせ数 q に対して時間 O((n√(q+1)+q) log(n+2) + q log(q+1))、追加空間 O(n+q) です。配列全体を 1 回だけ調べる場合は `inversion_number` が使えます。
+
+```cpp
+#include "algorithm/range_inversions.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a{3, 1, 3, 2, 1};
+    auto ans = range_inversions(a, {{1, 4}, {0, 5}, {2, 2}});
+    assert((ans == std::vector<long>{1, 6, 0}));
+}
+```
+
 ## 数学
 
 | やりたいこと | ヘッダ | 主な関数・型 |
@@ -1018,6 +1183,8 @@ int main() {
 | OR・AND・XOR 畳み込み、集合のゼータ変換 | [bitwise_convolution.hpp](math/bitwise_convolution.hpp) | `or_convolution`, `and_convolution`, `xor_convolution` |
 | 互いに素な部分集合への分割を数え上げる畳み込み | [subset_convolution.hpp](math/subset_convolution.hpp) | `subset_convolution` |
 | XOR 基底・部分集合 XOR の最大化 | [xor_basis.hpp](math/xor_basis.hpp) | `XorBasis64` |
+| 合同式の離散対数 | [discrete_log.hpp](math/discrete_log.hpp) | `discrete_log` |
+| 連続整数点からの多項式補間 | [interpolate_consecutive.hpp](math/interpolate_consecutive.hpp) | `interpolate_consecutive` |
 
 ### 法と組合せの選び方
 
@@ -1301,6 +1468,38 @@ int main() {
 
 長さが等しい 2 冪の配列を使います。空配列同士なら空配列を返します。長さを n = 2ᵐ とすると時間 O(n(m+1)²)、追加空間 O(n(m+1))。作業表 2 枚の要素数は合計 (m+2)n です。整数では最終結果だけでなく変換中の和・差・積も型に収まることが必要です。除算はないので、合成数を法とする ModInt も使えます。
 
+### 離散対数の最小非負解を求める
+
+`discrete_log(a, b, m)` は `a^x ≡ b (mod m)` を満たす最小の非負整数を返します。解がなければ `-1` です。正の法なら、底と法が互いに素でなくても使えます。期待時間・追加空間は O(√m) で、大きな法ではメモリに注意してください。
+
+```cpp
+#include "math/discrete_log.hpp"
+#include <cassert>
+
+int main() {
+    assert(discrete_log(2, 8, 12) == 3);   // 2^3 ≡ 8。以降も 4 と 8 を繰り返す
+    assert(discrete_log(2, 0, 12) == -1);
+    assert(discrete_log(0, 1, 7) == 0);    // 0^0 = 1
+}
+```
+
+### 連続する整数での値から多項式を補間する
+
+`interpolate_consecutive(y, x)` は `y[i] = f(i)` を満たす次数 `n` 未満の多項式の `f(x)` を求めます。空列なら 0 です。加減乗算は O(n)、除算は高々 1 回、追加空間は O(n) です。`(n-1)!` が可逆な型を使います。素数法 `p` の場合は `n <= p` が条件です。
+
+```cpp
+#include "math/interpolate_consecutive.hpp"
+#include "math/modint.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<mint> y{0, 1, 5, 14};  // f(x) = 1² + 2² + ... + x²
+    assert(interpolate_consecutive(y, 10) == 385);
+    assert(interpolate_consecutive(y, mint(2)) == 5);
+}
+```
+
 ## 文字列
 
 文字位置と長さはバイト単位です。**部分文字列**は連続した区間、**部分列**は順番を保って文字を選んだものです。
@@ -1320,6 +1519,8 @@ int main() {
 | 部分文字列のハッシュ比較・連結 | [rolling_hash.hpp](string/rolling_hash.hpp) | `RollingHash` |
 | 文字の一対一の置換で一致するか | [string_isomorphism.hpp](string/string_isomorphism.hpp) | `is_string_isomorphic`, `string_pattern` |
 | 挿入・削除・置換の最小回数 | [edit_distance.hpp](string/edit_distance.hpp) | `edit_distance` |
+| Lyndon分解 | [lyndon_factorization.hpp](string/lyndon_factorization.hpp) | `lyndon_factorization` |
+| 異なる部分文字列・出現回数 | [suffix_automaton.hpp](string/suffix_automaton.hpp) | `SuffixAutomaton` |
 
 ### 重なりを含む出現位置と周期を求める
 
@@ -1470,3 +1671,41 @@ int main() {
     assert(t.length(t.longest_suffix()) == 5);  // babab
 }
 ```
+
+### 文字列を Lyndon 語に分解する
+
+Lyndon 語は、先頭から 1 文字以上削って残る空でない接尾辞のどれよりも辞書順で小さい語です。`lyndon_factorization` は因子が辞書順で前の因子以下になるように分解し、各因子の半開区間を返します。比較は符号なしバイト順で、時間 O(n)、結果を除く追加空間 O(1) です。
+
+```cpp
+#include "string/lyndon_factorization.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    auto parts = lyndon_factorization("banana");  // b | an | an | a
+    using Factors = std::vector<std::pair<int, int>>;
+    assert((parts == Factors{{0, 1}, {1, 3}, {3, 5}, {5, 6}}));
+}
+```
+
+### 末尾に文字を追加しながら部分文字列を検索する
+
+`SuffixAutomaton` は既定で英小文字を扱います。文字種数が定数なら構築時間・空間は O(n)、1 文字の追加は償却 O(1) です。`distinct_count()` は空を除く部分文字列の種類数を O(1) で返します。
+
+```cpp
+#include "string/suffix_automaton.hpp"
+#include <cassert>
+
+int main() {
+    SuffixAutomaton sam("banana");
+    assert(sam.distinct_count() == 15);
+    assert(sam.find("ana") == 1);   // 最初の出現位置
+    assert(sam.count("ana") == 2);  // 重なる出現も数える
+    assert(!sam.contains("anas"));
+    sam.push_back('s');
+    assert(sam.count("anas") == 1);
+}
+```
+
+長さ m のパターンの検索は O(m+1) です。ただし、`count` は構築や追加の後に一度だけ O(n+1) の集計が必要なので、出現回数はまとめて問い合わせると効率的です。空パターンは全 n+1 箇所に出現します。
