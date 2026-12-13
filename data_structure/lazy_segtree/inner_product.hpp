@@ -4,7 +4,7 @@
 #include <iostream>
 #include <vector>
 
-#include "../lazy_segtree.hpp"
+#include "lazy_segtree.hpp"
 
 // ノード: sum(A*B), sum(A), sum(B), len
 // 同じ長さの 2 列への区間加算と区間内積。区間は [l, r)、空区間の和は 0。

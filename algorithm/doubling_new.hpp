@@ -1,3 +1,3 @@
 #pragma once
-// 旧 include パスとの互換用。実装と使用条件は doubling.hpp に集約。
-#include "doubling.hpp"
+// 旧 include パスとの互換用。新規コードは algorithm/doubling/doubling_new.hpp を参照。
+#include "doubling/doubling_new.hpp"

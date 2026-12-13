@@ -5,7 +5,7 @@
 #include <iostream>
 #include <vector>
 
-#include "../lazy_segtree.hpp"
+#include "lazy_segtree.hpp"
 
 // --- ノード定義 ---
 // 区間アフィン変換と添字で重み付けした区間和。区間は [l, r)、空区間の和は 0。

@@ -6,7 +6,7 @@
 #include <ostream>
 #include <vector>
 
-#include "../segtree.hpp"
+#include "segtree.hpp"
 
 // 区間集計用の SegTree。構築・空間 O(n)、set, prod は O(log(n+1))、get, all_prod は O(1)。
 // ArgMin, ArgMax は同値なら左を優先し、空区間は idx = -1。部分和は T に収まること。

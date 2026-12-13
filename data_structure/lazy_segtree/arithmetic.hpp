@@ -4,7 +4,7 @@
 #include <iostream>
 #include <vector>
 
-#include "../lazy_segtree.hpp"
+#include "lazy_segtree.hpp"
 
 // 区間への等差数列加算と区間和。区間は [l, r)、空区間の和は 0。
 // 途中の積と和は T に収まること。構築・空間 O(n)、更新・取得は O(log(n+2))。
