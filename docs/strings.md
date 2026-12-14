@@ -1,0 +1,414 @@
+# 文字列
+
+[トップ](../README.md) · [ヘッダ・機能一覧](library-index.md#section-strings)
+
+文字位置と長さはバイト単位です。**部分文字列**は連続した区間、**部分列**は順番を保って文字を選んだものです。
+
+<details>
+<summary>このページの使用例</summary>
+
+- [重なりを含む出現位置と周期を求める](#example-kmp)
+- [複数のパターンを一度に検索する](#example-aho-corasick)
+- [区間が回文か判定する](#example-manacher)
+- [部分列の判定・数え上げ・最長共通部分列の復元](#example-lcs)
+- [接尾辞を辞書順に並べて検索する](#example-suffix-array)
+- [回転や文字の置換で一致する文字列を分類する](#example-minimum-rotation)
+- [部分文字列の比較と連結](#example-rolling-hash)
+- [異なる回文部分文字列と出現回数](#example-palindromic-tree)
+- [文字列を Lyndon 語に分解する](#example-lyndon-factorization)
+- [末尾に文字を追加しながら部分文字列を検索する](#example-suffix-automaton)
+- [任意の 2 位置の LCP とパターンの出現区間](#example-suffix-array-index)
+- [ワイルドカードを含むパターンの一致位置](#example-wildcard-search)
+- [編集距離を指定して短いパターンを近似検索する](#example-approximate-search)
+- [部分列として現れない最短の文字列を求める](#example-shortest-absent-subsequence)
+- [複数の文字列に共通する最長の部分文字列を探す](#example-longest-common-substring-many)
+- [最少個の回文に分ける](#example-minimum-palindrome-partition)
+- [辞書順で k 番目の異なる部分文字列を探す](#example-distinct-substring-index)
+- [極大な繰り返し区間を列挙する](#example-enumerate-runs)
+- [連続とは限らない最長回文部分列の復元](#example-longest-palindromic-subsequence)
+- [各位置から始まる一意な部分文字列の最短長](#example-shortest-unique-substring)
+
+</details>
+
+<a name="example-kmp"></a>
+
+## 重なりを含む出現位置と周期を求める
+KMP は本文とパターンの合計長に対して線形時間です。空パターンは末尾も含む全境界に一致します。最小周期は末尾の繰り返しが途中で終わってもよく、空でない文字列を同じブロックに分けられるかは長さが周期で割り切れるかで判定できます。
+
+```cpp
+#include "string/matching/kmp.hpp"
+#include "string/matching/z_algorithm.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    assert((kmp_search("ababa", "aba") == std::vector{0, 2}));
+    assert(minimum_period("ababa") == 2);
+    auto z = z_algorithm("ababa");
+    assert(z[0] == 5 && z[2] == 3 && z[4] == 1);
+}
+```
+
+<a name="example-aho-corasick"></a>
+
+## 複数のパターンを一度に検索する
+既定は英小文字です。パターン配列から構築するとすぐ検索できます。個別に `add` した場合は登録後に `build()` を 1 回呼びます。同じパターンを複数回登録しても ID は別です。
+
+```cpp
+#include "string/matching/aho_corasick.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    AhoCorasick<> ac({"a", "aba", "ba"});
+    assert((ac.count("ababa") == std::vector{3, 2, 2}));
+    std::vector<int> starts;
+    ac.for_each_match("ababa", [&](int id, int l, int r) {
+        if (id == 1 && r - l == 3) starts.push_back(l);
+    });
+    assert((starts == std::vector{0, 2}));
+}
+```
+
+<a name="example-manacher"></a>
+
+## 区間が回文か判定する
+Manacher 法で O(n) の前処理後、各問い合わせは O(1) です。`manacher(s)` は文字上と文字間を交互に並べた各中心の最長回文長を返します。
+
+```cpp
+#include "string/palindrome/manacher.hpp"
+#include <cassert>
+
+int main() {
+    Manacher p("abbax");
+    assert(p.is_palindrome(0, 4) && !p.is_palindrome(1, 4));
+    auto [l, r] = p.longest();
+    assert(l == 0 && r == 4);
+    assert(p.count() == 7);  // 1 文字が 5 個と bb, abba
+}
+```
+
+<a name="example-lcs"></a>
+
+## 部分列の判定・数え上げ・最長共通部分列の復元
+1 回の判定には `is_subsequence(探す列, 本文)`、同じ本文に何度も問い合わせる場合は `SubsequenceIndex` を使えます。長さ n, m の 2 列からの LCS 復元は時間 O(nm) で、DP 表は行単位で保持します。
+
+```cpp
+#include "string/sequence/lcs.hpp"
+#include "string/sequence/subsequence.hpp"
+#include <cassert>
+
+int main() {
+    assert(is_subsequence("ace", "abcde"));
+    SubsequenceIndex index("abcde");
+    assert(index.next(1, 'c') == 2 && !index.contains("ca"));
+    assert(count_distinct_subsequences("aba", 998244353) == 6);
+    assert(count_substrings_containing_subsequence("abc", "ac") == 1);
+    assert(lcs_length("abcde", "ace") == 3);
+    assert(longest_common_subsequence("abcde", "ace") == "ace");
+}
+```
+
+<a name="example-suffix-array"></a>
+
+## 接尾辞を辞書順に並べて検索する
+接尾辞配列は O(n log(n+1))、隣接する接尾辞の一致長は O(n) で構築できます。`suffix_array_range` は空でない接尾辞のうち指定したパターンで始まるものの範囲を返します。
+
+```cpp
+#include "string/suffix/suffix_array.hpp"
+#include <cassert>
+#include <string>
+#include <vector>
+
+int main() {
+    std::string s = "banana";
+    auto sa = suffix_array(s);
+    assert((sa == std::vector{5, 3, 1, 0, 4, 2}));
+    auto lcp = lcp_array(s, sa);
+    assert(lcp[1] == 3);  // "ana" と "anana"
+    auto [l, r] = suffix_array_range(s, sa, "ana");
+    assert(r - l == 2 && sa[l] == 3 && sa[l + 1] == 1);
+    assert(count_distinct_substrings(s) == 15);
+    assert(longest_common_substring(s, "ananas") == "anana");
+}
+```
+
+<a name="example-minimum-rotation"></a>
+
+## 回転や文字の置換で一致する文字列を分類する
+```cpp
+#include "string/periodicity/minimum_rotation.hpp"
+#include "string/string_isomorphism.hpp"
+#include <cassert>
+
+int main() {
+    assert(minimum_rotation_index("baba") == 1);  // 同率なら最小の位置
+    assert(minimum_rotation("bca") == minimum_rotation("cab"));
+    assert(is_string_isomorphic("abac", "xyxz"));
+    assert(string_pattern("abac") != string_pattern("xyzz"));
+}
+```
+
+<a name="example-rolling-hash"></a>
+
+## 部分文字列の比較と連結
+`RollingHash` は O(n) で構築し、区間ハッシュの取得と連結は O(1) です。基数は同じ実行内で共通です。比較する区間の長さを揃えてください。ハッシュ衝突の可能性があるため、厳密な出現位置検索には KMP や接尾辞配列を使えます。
+
+```cpp
+#include "string/rolling_hash.hpp"
+#include <cassert>
+
+int main() {
+    RollingHash a("ababa"), b("baba");
+    assert(a.get(0, 3) == a.get(2, 5));
+    assert(a.lcp(0, 2) == 3 && a.lcp(1, b, 0) == 4);
+    assert(a.concat(a.get(0, 1), b.get(0, 4), 4) == a.get(0, 5));
+}
+```
+
+<a name="example-palindromic-tree"></a>
+
+## 異なる回文部分文字列と出現回数
+空でない回文に初出順の ID が付きます。既定は英小文字で、`PalindromicTree<10, '0'>` なら数字列に使えます。文字種数が定数なら 1 文字の追加は償却 O(1)、構築時間・空間は O(n) です。`occurrences()` は回文の種類数に比例する時間で、重なる出現も数えます。集計後も追加できます。
+
+```cpp
+#include "string/palindrome/palindromic_tree.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    PalindromicTree t("ababa");
+    assert(t.distinct_count() == 5);  // a, b, aba, bab, ababa
+    assert((t.occurrences() == std::vector<int>{3, 2, 2, 1, 1}));
+    int id = t.longest_suffix();     // ababa
+    assert(t.first_occurrence(t.suffix_link(id)) == std::pair(0, 3));  // aba
+    t.push_back('b');
+    assert(t.length(t.longest_suffix()) == 5);  // babab
+}
+```
+
+<a name="example-lyndon-factorization"></a>
+
+## 文字列を Lyndon 語に分解する
+Lyndon 語は、先頭から 1 文字以上削って残る空でない接尾辞のどれよりも辞書順で小さい語です。`lyndon_factorization` は因子が辞書順で前の因子以下になるように分解し、各因子の半開区間を返します。比較は符号なしバイト順で、時間 O(n)、結果を除く追加空間 O(1) です。
+
+```cpp
+#include "string/periodicity/lyndon_factorization.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    auto parts = lyndon_factorization("banana");  // b | an | an | a
+    using Factors = std::vector<std::pair<int, int>>;
+    assert((parts == Factors{{0, 1}, {1, 3}, {3, 5}, {5, 6}}));
+}
+```
+
+<a name="example-suffix-automaton"></a>
+
+## 末尾に文字を追加しながら部分文字列を検索する
+`SuffixAutomaton` は既定で英小文字を扱います。文字種数が定数なら構築時間・空間は O(n)、1 文字の追加は償却 O(1) です。`distinct_count()` は空を除く部分文字列の種類数を O(1) で返します。
+
+```cpp
+#include "string/suffix/suffix_automaton.hpp"
+#include <cassert>
+
+int main() {
+    SuffixAutomaton sam("banana");
+    assert(sam.distinct_count() == 15);
+    assert(sam.find("ana") == 1);   // 最初の出現位置
+    assert(sam.count("ana") == 2);  // 重なる出現も数える
+    assert(!sam.contains("anas"));
+    sam.push_back('s');
+    assert(sam.count("anas") == 1);
+}
+```
+
+長さ m のパターンの検索は O(m+1) です。ただし、`count` は構築や追加の後に一度だけ O(n+1) の集計が必要なので、出現回数はまとめて問い合わせると効率的です。空パターンは全 n+1 箇所に出現します。
+
+<a name="example-suffix-array-index"></a>
+
+## 任意の 2 位置の LCP とパターンの出現区間
+`SuffixArrayIndex` は本文を保持し、接尾辞配列と隣り合う接尾辞の LCP から区間最小値表を作ります。構築時間と空間は O((n+1) log(n+2))。位置を指定する LCP と部分文字列の辞書順比較は O(1)、長さ m のパターン検索は O(m+log(n+2)) です。`sa()` は空の接尾辞を含まず、空パターンの区間は [0, n) です。
+
+```cpp
+#include "string/suffix/suffix_array_index.hpp"
+#include <cassert>
+
+int main() {
+    SuffixArrayIndex index("banana");
+    assert(index.lcp(1, 3) == 3);         // anana と ana
+    assert(index.compare(1, 4, 3, 6) == 0);
+    auto [l, r] = index.equal_range("ana");
+    assert(r - l == 2);
+    assert(index.sa()[l] == 3 && index.sa()[l + 1] == 1);
+}
+```
+
+<a name="example-wildcard-search"></a>
+
+## ワイルドカードを含むパターンの一致位置
+`wildcard_search(text, pattern)` は、パターン側の `?` だけを任意の 1 バイトとみなします。第 3 引数で別の記号を指定できます。空パターンなら末尾を含む全境界を返します。
+
+本文長 n とパターン長 m が 0 < m ≤ n のとき、n+m−1 ≤ 2²³ が必要です。各バイトを上下の 4 ビットに分け、固定文字の平方差の総和が両方の桁で 0 か判定します。桁ごとの総和は 225m ≤ 225×2²² < 998244353 なので、畳み込みの法で判定が変わることはありません。時間 O((n+m+1) log(n+m+2))、追加空間 O(n+m+1) です。
+
+```cpp
+#include "string/matching/wildcard_search.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    assert((wildcard_search("abacaba", "a?a") == std::vector<int>{0, 2, 4}));
+    assert((wildcard_search("a?ax", "a*x", '*') == std::vector<int>{}));
+    assert((wildcard_search("a?ax", "a?*", '*') == std::vector<int>{0}));
+}
+```
+
+<a name="example-approximate-search"></a>
+
+## 編集距離を指定して短いパターンを近似検索する
+`approximate_search(text, pattern, k)` は、パターンから挿入・削除・置換を合計 `k` 回以内で行って作れる部分文字列の**右端**を返します。開始位置が複数あっても、同じ右端は 1 回だけ返します。長さ 64 バイト以下のパターン用で、本文長に対して線形時間です。空区間も対象です。
+
+```cpp
+#include "string/matching/approximate_search.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // 右端 4 なら [2, 4) の "ab"、右端 8 なら [5, 8) の "axc" が該当。
+    auto ends = approximate_search("xxabcaxc", "abc", 1);
+    assert((ends == std::vector<int>{4, 5, 6, 8}));
+}
+```
+
+<a name="example-shortest-absent-subsequence"></a>
+
+## 部分列として現れない最短の文字列を求める
+`shortest_absent_subsequence(text, alphabet)` は、本文から文字を飛ばしながら読んでも作れない最短の語を返します。同じ長さなら、指定した文字順で辞書順最小のものを選びます。文字集合は空でなく、重複のないバイト列です。省略時は英小文字を使います。時間は本文長に対して線形です。
+
+```cpp
+#include "string/sequence/shortest_absent_subsequence.hpp"
+#include <cassert>
+
+int main() {
+    // aa, ab, ba は読めるが bb は読めない。
+    assert(shortest_absent_subsequence("aba", "ab") == "bb");
+    assert(shortest_absent_subsequence("abc") == "d");
+}
+```
+
+<a name="example-longest-common-substring-many"></a>
+
+## 複数の文字列に共通する最長の部分文字列を探す
+`longest_common_substring_many(texts)` は、全ての入力に**連続して**現れる最長の文字列の長さと、各入力での開始位置を返します。2 本だけで文字列そのものが欲しい場合は `longest_common_substring(s, t)` が使えます。全入力の長さの和に本数を加えた値を `N` として、時間は `O(N log(N+1))`、空間は `O(N)` です。
+
+```cpp
+#include "string/suffix/longest_common_substring_many.hpp"
+#include <cassert>
+#include <string>
+#include <vector>
+
+int main() {
+    std::vector<std::string> texts{"banana", "ananas", "canary"};
+    auto [len, pos] = longest_common_substring_many(texts);
+    assert(len == 3);
+    for (int i = 0; i < 3; ++i) assert(texts[i].substr(pos[i], len) == "ana");
+}
+```
+
+<a name="example-minimum-palindrome-partition"></a>
+
+## 最少個の回文に分ける
+`minimum_palindrome_partition(s)` は、元の文字列を覆う回文の区間 `[l, r)` を左から順に返します。最小個数は戻り値の `size()` です。既定の文字集合は英小文字で、任意のバイト列には `<256, 0>` を指定します。回文木で長さの差が等しい接尾辞をまとめるため、文字集合が固定なら時間は `O(n log(n+1))`、空間は `O(n)` です。
+
+```cpp
+#include "string/palindrome/minimum_palindrome_partition.hpp"
+#include <cassert>
+#include <string>
+
+int main() {
+    std::string s = "abacddc";
+    auto parts = minimum_palindrome_partition(s);
+    assert(parts.size() == 2);  // "aba" + "cddc"
+    auto [l, r] = parts[1];
+    assert(s.substr(l, r - l) == "cddc");
+    assert(minimum_palindrome_partition("").empty());
+}
+```
+
+<a name="example-distinct-substring-index"></a>
+
+## 辞書順で k 番目の異なる部分文字列を探す
+`DistinctSubstringIndex(s)` は、空でない部分文字列の重複を除いて辞書順に並べます。`kth(k)` は 0 始まりの順位に対応する元の区間 `[l, r)` を 1 つ返し、範囲外なら `{-1, -1}` を返します。構築は `O(n log(n+1))`、1 回の検索は `O(log(n+2))`、長さごとの種類数の取得は `O(n+1)` です。
+
+```cpp
+#include "string/suffix/distinct_substring_index.hpp"
+
+#include <cassert>
+#include <string>
+#include <vector>
+
+int main() {
+    std::string s = "aba";
+    DistinctSubstringIndex index(s);
+    assert(index.size() == 5); // "a", "ab", "aba", "b", "ba"
+    auto [l, r] = index.kth(2);
+    assert(s.substr(l, r - l) == "aba");
+    assert((index.count_by_length() == std::vector<int>{0, 2, 2, 1}));
+}
+```
+
+<a name="example-enumerate-runs"></a>
+
+## 極大な繰り返し区間を列挙する
+`enumerate_runs(s)` は、最小周期 `p` のまま左右に延ばせず、長さが `2p` 以上ある区間 `[l, r)` を `{p, l, r}` の辞書順で返します。長さが周期の整数倍でなくても対象です。時間・追加空間は `O((n+1) log(n+2))` です。
+
+```cpp
+#include "string/periodicity/enumerate_runs.hpp"
+
+#include <array>
+#include <cassert>
+#include <vector>
+
+int main() {
+    // 周期 1 の "xx" と、周期 2 の "ababa"。
+    auto runs = enumerate_runs("ababaxx");
+    assert((runs == std::vector<std::array<int, 3>>{{1, 5, 7}, {2, 0, 5}}));
+}
+```
+
+<a name="example-longest-palindromic-subsequence"></a>
+
+## 連続とは限らない最長回文部分列の復元
+文字をいくつか飛ばして作れる最長の回文の添字を返します。時間・追加空間は O(n²) で、復元用の表は 1 組の添字につき 1 ビットです。
+
+```cpp
+#include "string/palindrome/longest_palindromic_subsequence.hpp"
+#include <cassert>
+#include <string>
+
+int main() {
+    std::string s = "bbbab", t;
+    for (int i : longest_palindromic_subsequence(s)) t += s[i];
+    assert(t == "bbbb");
+}
+```
+
+<a name="example-shortest-unique-substring"></a>
+
+## 各位置から始まる一意な部分文字列の最短長
+`shortest_unique_substring(s)[i]` は、位置 i から何文字取れば他の位置と区別できるかを返します。末尾まで取っても他で出現するなら -1 です。時間 O(n log(n+1))、追加空間 O(n) です。
+
+```cpp
+#include "string/suffix/shortest_unique_substring.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    auto len = shortest_unique_substring("banana");
+    // 位置 1 の "ana" は位置 3 にも現れ、"anan" は一意。
+    assert((len == std::vector<int>{1, 4, 3, -1, -1, -1}));
+}
+```
