@@ -483,6 +483,7 @@ int main() {
 |---|---|---|
 | 重みなし・重み 0/1 の最短路 | [bfs.hpp](graph/shortest_path/bfs.hpp) | `bfs`, `zero_one_bfs`, `bfs_path`, `zero_one_bfs_path` |
 | 非負重みの最短路 | [dijkstra.hpp](graph/shortest_path/dijkstra.hpp) | `dijkstra`, `Dijkstra` |
+| 非負重みの短いウォークを最大 K 本列挙 | [k_shortest_walk.hpp](graph/shortest_path/k_shortest_walk.hpp) | `k_shortest_walk` |
 | 負辺があるときの最短路・負閉路の影響範囲 | [bellman_ford.hpp](graph/shortest_path/bellman_ford.hpp) | `bellman_ford` |
 | 全点対最短路・辺の追加 | [warshall_floyd.hpp](graph/shortest_path/warshall_floyd.hpp) | `DynamicFloydWarshall` |
 | 無向グラフの連結成分 | [connected_components.hpp](graph/connectivity/connected_components.hpp) | `connected_components`, `connected_component_ids` |
@@ -548,6 +549,24 @@ int main() {
     d.build(0);
     assert(d.get_dist(2) == 1);
     assert((d.restore_path(2) == std::vector{0, 2}));
+}
+```
+
+### 短いウォークの長さを列挙する
+
+`k_shortest_walk(g, s, t, k)` は非負重みの有向グラフで、短い順に最大 `k` 本の長さを返します。頂点や辺の再訪を許し、同じ長さでも別のウォークならそれぞれ数えます。始点と終点が同じなら空のウォークを含み、本数が足りなくても `-1` は補いません。[Eppstein の方法](https://ics.uci.edu/~eppstein/pubs/p-kpath.html)に基づき、最短路を外れる辺を永続ヒープで管理します。
+
+```cpp
+#include "graph/shortest_path/k_shortest_walk.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<std::pair<int, long>>> g{
+        {{1, 2}, {1, 2}}, {{1, 3}}
+    };
+    assert((k_shortest_walk(g, 0, 1, 5) == std::vector<long>{2, 2, 5, 5, 8}));
 }
 ```
 
