@@ -6,10 +6,10 @@
 #include <utility>
 #include <vector>
 
-// High-speed order-statistic ordered set / multiset based on a split-node pooled B-Tree.
-// Time complexity: O(log N) per operation (insert, erase, kth, order_of_key, bounds).
-// Space complexity: O(N).
-// Precondition: Compare defines a strict weak ordering on T; T is default-constructible and movable.
+// B 木を用いた順序付き集合・多重集合。順位や k 番目の要素を取得できる。ノードはプールで管理する。
+// 要素数 N として、挿入・削除・順位・k 番目の取得・境界探索は O(log N)。
+// 空間 O(N)。
+// Compare は T に対する狭義弱順序。T はデフォルト構築・ムーブが可能であること。
 template <class T, class Compare = std::less<T>, bool Multi = false>
 struct OrderedSet {
     explicit OrderedSet(Compare comp = Compare()) : comp_(comp) {}
@@ -30,7 +30,7 @@ struct OrderedSet {
         root_is_leaf_ = true;
     }
 
-    // Reserves capacity for roughly n elements to reduce reallocations.
+    // およそ n 要素分の容量を予約し、再確保を減らす。
     void reserve(int n) {
         if (n > 0) {
             leaves_.reserve(static_cast<std::size_t>(n / T_MIN + 4));
@@ -223,8 +223,8 @@ struct OrderedSet {
         }
     }
 
-    // Returns the k-th smallest element (0-indexed).
-    // Precondition: 0 <= k && k < size().
+    // 小さい方から k 番目の要素を返す。k は 0 始まり。
+    // 事前条件: 0 <= k && k < size()。
     T kth(int k) const {
         assert(0 <= k && k < size());
         int u = root_;
@@ -250,7 +250,7 @@ struct OrderedSet {
 
     T operator[](int k) const { return kth(k); }
 
-    // Returns the number of elements strictly less than x.
+    // x 未満の要素数を返す。
     int order_of_key(const T& x) const {
         if (root_ == -1) return 0;
         int res = 0;
@@ -270,7 +270,7 @@ struct OrderedSet {
         return res;
     }
 
-    // Returns the number of elements less than or equal to x.
+    // x 以下の要素数を返す。
     int count_le(const T& x) const {
         if (root_ == -1) return 0;
         int res = 0;
@@ -290,7 +290,7 @@ struct OrderedSet {
         return res;
     }
 
-    // Returns {found, min element >= x}.
+    // x 以上の最小要素を返す。戻り値は {見つかったか, 要素}。
     std::pair<bool, T> lower_bound(const T& x) const {
         if (root_ == -1) return {false, T{}};
         bool found = false;
@@ -316,7 +316,7 @@ struct OrderedSet {
         return {found, res};
     }
 
-    // Returns {found, min element > x}.
+    // x より大きい最小要素を返す。戻り値は {見つかったか, 要素}。
     std::pair<bool, T> upper_bound(const T& x) const {
         if (root_ == -1) return {false, T{}};
         bool found = false;
@@ -342,7 +342,7 @@ struct OrderedSet {
         return {found, res};
     }
 
-    // Returns {found, max element <= x}.
+    // x 以下の最大要素を返す。戻り値は {見つかったか, 要素}。
     std::pair<bool, T> prev_le(const T& x) const {
         if (root_ == -1) return {false, T{}};
         bool found = false;
@@ -368,7 +368,7 @@ struct OrderedSet {
         return {found, res};
     }
 
-    // Returns {found, max element < x}.
+    // x 未満の最大要素を返す。戻り値は {見つかったか, 要素}。
     std::pair<bool, T> prev_lt(const T& x) const {
         if (root_ == -1) return {false, T{}};
         bool found = false;

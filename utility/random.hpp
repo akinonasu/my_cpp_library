@@ -28,7 +28,7 @@ class FastRandom {
         return z ^ (z >> 31);
     }
 
-    // Lemire's nearly divisionless method: [0, n)
+    // Lemire の手法で除算を抑え、[0, n) の一様乱数を返す。
     unsigned long next_bound(unsigned long n) noexcept {
         __uint128_t m = static_cast<__uint128_t>(next()) * n;
         unsigned long l = static_cast<unsigned long>(m);

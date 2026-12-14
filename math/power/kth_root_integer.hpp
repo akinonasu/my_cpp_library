@@ -3,6 +3,8 @@
 #include <cassert>
 #include <cstdint>
 
+// x^k <= n を満たす最大の非負整数 x を返す。k >= 1。既定値は平方根の切り捨て。
+// 乗算前に除算で上限を確認し、64 bit 全域で桁あふれを避ける。時間 O(log(n+2))、空間 O(1)。
 inline std::uint64_t kth_root_integer(std::uint64_t n, int k = 2) {
     assert(k >= 1);
     if (k == 1 || n <= 1) return n;

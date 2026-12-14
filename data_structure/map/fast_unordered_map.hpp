@@ -10,7 +10,7 @@
 #include <utility>
 #include <vector>
 
-// ------------------- Anti-Hack Custom Hash -------------------
+// 入力による意図的な衝突を起こしにくくするため、整数キーを混ぜるハッシュ。
 struct FastHash {
     static long splitmix64(long x) {
         unsigned long z = static_cast<unsigned long>(x) + 0x9e3779b97f4a7c15ULL;

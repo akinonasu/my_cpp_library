@@ -225,6 +225,9 @@ inline int wavefront(std::string_view s, std::string_view t, int cap, int budget
 }
 }  // namespace edit_distance_detail
 
+// 挿入・削除・置換を各 1 回と数え、2 つの文字列の編集距離を返す。各長さは int に収まること。
+// 文字ではなくバイト単位。長い方の長さを n、短い方を m とし、ワード数 w = ceil(m/64) とする。
+// 最悪時間 O(1+n*(1+w))、追加空間 O(w+1)。共通の接頭辞・接尾辞は先に除く。
 inline int edit_distance(std::string_view s, std::string_view t) {
     assert(s.size() <= std::size_t(std::numeric_limits<int>::max()) && t.size() <= std::size_t(std::numeric_limits<int>::max()));
     std::size_t prefix = 0, limit = std::min(s.size(), t.size());
