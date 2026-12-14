@@ -33,11 +33,13 @@
 - [奇閉路のあるグラフで最大マッチングを求める](#example-general-matching)
 - [2-SAT で条件をすべて満たす割り当てを求める](#example-two-sat)
 - [区間の最小要素で再帰的に分割する（Cartesian 木）](#example-cartesian-tree)
+- [三角形の列挙と辺ごとの 4 閉路数](#example-small-cycles)
 - [トポロジカル順序の個数を数える](#example-count-topological-orders)
 - [始点から必ず通る頂点を調べる（支配木）](#example-dominator-tree)
 - [辺の追加・削除を挟んで二部グラフかを調べる](#example-offline-dynamic-bipartiteness)
 - [互いに隣接しない頂点を最多でいくつ選べるか調べる](#example-maximum-independent-set)
 - [根から全頂点へ届く有向木のコストを最小化する](#example-minimum-arborescence)
+- [有向最小全域木の親と採用辺を復元する](#example-directed-mst)
 - [費用が最小の割り当てを復元する](#example-hungarian)
 - [双方の希望順から安定な組み合わせを求める](#example-stable-matching)
 - [最小全域森に必ず使う辺と選択できる辺を区別する](#example-classify-msf-edges)
@@ -602,6 +604,32 @@ int main() {
 }
 ```
 
+<a name="example-small-cycles"></a>
+
+## 三角形の列挙と辺ごとの 4 閉路数
+`enumerate_triangles(g, f)` は単純無向グラフの各三角形について、3 頂点を（次数、頂点番号）の昇順で `f` に渡します。`count_four_cycles_per_edge(n, edges)` は各辺を含む 4 頂点の閉路数を入力順に返します。多重辺は別々に数え、自己ループは無視します。どちらもコールバックを除き時間 O(n + m√m)、追加空間 O(n + m) です。
+
+```cpp
+#include "graph/small_cycles.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    // 正方形に対角線を 1 本追加。対角線は両方の三角形に入り、4 閉路には入らない。
+    std::vector<std::pair<int, int>> edges{{0, 1}, {1, 2}, {2, 3}, {3, 0}, {0, 2}};
+    std::vector<std::vector<int>> g(4);
+    for (auto [u, v] : edges) {
+        g[u].push_back(v);
+        g[v].push_back(u);
+    }
+    int triangles = 0;
+    enumerate_triangles(g, [&](int, int, int) { ++triangles; });
+    assert(triangles == 2);
+    assert((count_four_cycles_per_edge(4, edges) == std::vector<long>{1, 1, 1, 1, 0}));
+}
+```
+
 <a name="example-count-topological-orders"></a>
 
 ## トポロジカル順序の個数を数える
@@ -699,6 +727,29 @@ int main() {
     auto [ok, cost] = minimum_arborescence(g, 0);
     assert(ok && cost == 3);  // 0 -> 1 -> 2。最安の入辺だけだと 1 と 2 が閉路になる
     assert(!minimum_arborescence(g, 1).first);
+}
+```
+
+<a name="example-directed-mst"></a>
+
+## 有向最小全域木の親と採用辺を復元する
+`directed_mst(g, root)` は、上と同じ入力から最小費用と各頂点の親・辺番号を返します。多重辺も `g[parent[v]][edge_index[v]]` で区別できます。根の親は根自身、根の辺番号は `-1` です。全域木が存在しなければ親配列は空です。時間 O((n+m) log(n+m+2))、追加空間 O(n+m) で、閉路の縮約を繰り返す入力にも向きます。
+
+```cpp
+#include "graph/directed_mst.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<std::pair<int, long>>> g{
+        {{1, 9}, {1, 5}, {2, 8}}, {{2, -2}}, {{1, 1}}
+    };
+    auto [cost, parent, edge_index] = directed_mst(g, 0);
+    assert(cost == 3);
+    assert((parent == std::vector<int>{0, 0, 1}));
+    assert((edge_index == std::vector<int>{-1, 1, 0}));
+    assert(directed_mst(g, 1).parent.empty());
 }
 ```
 

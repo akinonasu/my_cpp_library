@@ -94,11 +94,13 @@
 | 一般グラフの最大マッチング | [general_matching.hpp](../graph/general_matching.hpp) | `general_matching` | [奇閉路のあるグラフで最大マッチングを求める](graphs.md#example-general-matching) |
 | 2-SATの充足判定・割り当て | [two_sat.hpp](../graph/two_sat.hpp) | `TwoSat` | [2-SAT で条件をすべて満たす割り当てを求める](graphs.md#example-two-sat) |
 | 配列のカルテジアン木 | [cartesian_tree.hpp](../graph/cartesian_tree.hpp) | `cartesian_tree` | [区間の最小要素で再帰的に分割する（Cartesian 木）](graphs.md#example-cartesian-tree) |
+| 三角形の列挙・辺ごとの 4 閉路数（C4） | [small_cycles.hpp](../graph/small_cycles.hpp) | `enumerate_triangles`, `count_four_cycles_per_edge` | [三角形の列挙と辺ごとの 4 閉路数](graphs.md#example-small-cycles) |
 | トポロジカル順序の個数 | [count_topological_orders.hpp](../graph/count_topological_orders.hpp) | `count_topological_orders` | [トポロジカル順序の個数を数える](graphs.md#example-count-topological-orders) |
 | 有向グラフの直接支配点 | [dominator_tree.hpp](../graph/dominator_tree.hpp) | `dominator_tree` | [始点から必ず通る頂点を調べる（支配木）](graphs.md#example-dominator-tree) |
 | 辺の追加・削除を含む二部グラフ判定 | [offline_dynamic_bipartiteness.hpp](../graph/offline_dynamic_bipartiteness.hpp) | `OfflineDynamicBipartiteness` | [辺の追加・削除を挟んで二部グラフかを調べる](graphs.md#example-offline-dynamic-bipartiteness) |
 | 最大独立集合の復元 | [maximum_independent_set.hpp](../graph/maximum_independent_set.hpp) | `maximum_independent_set` | [互いに隣接しない頂点を最多でいくつ選べるか調べる](graphs.md#example-maximum-independent-set) |
 | 有向最小全域木の費用 | [minimum_arborescence.hpp](../graph/minimum_arborescence.hpp) | `minimum_arborescence` | [根から全頂点へ届く有向木のコストを最小化する](graphs.md#example-minimum-arborescence) |
+| 有向最小全域木の復元 | [directed_mst.hpp](../graph/directed_mst.hpp) | `DirectedMst`, `directed_mst` | [有向最小全域木の親と採用辺を復元する](graphs.md#example-directed-mst) |
 | 長方形の割当問題の最小費用と復元 | [hungarian.hpp](../graph/hungarian.hpp) | `hungarian` | [費用が最小の割り当てを復元する](graphs.md#example-hungarian) |
 | 希望順から左側に最適な安定マッチング | [stable_matching.hpp](../graph/stable_matching.hpp) | `stable_matching` | [双方の希望順から安定な組み合わせを求める](graphs.md#example-stable-matching) |
 | 最小全域森への各辺の採用可否・必須性 | [classify_msf_edges.hpp](../graph/classify_msf_edges.hpp) | `classify_msf_edges` | [最小全域森に必ず使う辺と選択できる辺を区別する](graphs.md#example-classify-msf-edges) |
@@ -221,7 +223,7 @@
 | 整数の k 乗根・累乗数判定 | [kth_root_integer.hpp](../math/kth_root_integer.hpp), [perfect_power.hpp](../math/perfect_power.hpp) | `kth_root_integer`, `is_perfect_power` | — |
 | 平方根・有理数・実数の分数近似 | [stern_brocot_tree.hpp](../math/stern_brocot_tree.hpp) | `sqrt_approximation`, `sqrt_bounds`, `limit_denominator`, `stern_brocot_search`, `SternBrocotTree` | [分母の上限を指定して平方根を近似する](math.md#example-stern-brocot-tree) |
 | 等差数列・等比数列の列挙 | [enumerate_sequence.hpp](../math/enumerate_sequence.hpp) | `seq::ap_range`, `seq::gp_take` | — |
-| 行列累乗・行列式・階数・連立方程式 | [matrix.hpp](../math/matrix.hpp) | `Matrix<T>` | [行列累乗と連立一次方程式](math.md#example-matrix) |
+| 行列累乗・行列式・階数・逆行列・連立方程式 | [matrix.hpp](../math/matrix.hpp) | `Matrix<T>` | [行列累乗・逆行列と連立一次方程式](math.md#example-matrix) |
 | 線形漸化式の第 n 項・係数復元 | [linear_recurrence.hpp](../math/polynomial/linear_recurrence.hpp) | `linear_recurrence`, `berlekamp_massey` | [線形漸化式の第 n 項を求める](math.md#example-linear-recurrence) |
 | 線形漸化式の高速な第 n 項・先頭列からの外挿 | [bostan_mori.hpp](../math/polynomial/bostan_mori.hpp) | `bostan_mori`, `linear_recurrence_nth`, `infer_linear_recurrence_nth` | [ボスタン–モリ法で遠い項を求める](math.md#example-bostan-mori) |
 | 多項式の積・数論変換 | [convolution.hpp](../math/convolution/convolution.hpp) | `convolution`, `ntt` | [多項式とビット演算の畳み込み](math.md#example-convolution) |
@@ -231,7 +233,7 @@
 | 合同式の離散対数 | [discrete_log.hpp](../math/discrete_log.hpp) | `discrete_log` | [離散対数の最小非負解を求める](math.md#example-discrete-log) |
 | 連続整数点からの多項式補間 | [interpolate_consecutive.hpp](../math/polynomial/interpolate_consecutive.hpp) | `interpolate_consecutive` | [連続する整数での値から多項式を補間する](math.md#example-interpolate-consecutive) |
 | 素数法での平方根 | [mod_sqrt.hpp](../math/mod_sqrt.hpp) | `mod_sqrt` | [素数を法とする平方根を求める](math.md#example-mod-sqrt) |
-| GF(2)上の連立一次方程式 | [solve_gf2.hpp](../math/solve_gf2.hpp) | `solve_gf2` | [XOR の連立方程式を解く](math.md#example-solve-gf2) |
+| GF(2)上の連立一次方程式・解空間の基底・逆行列 | [solve_gf2.hpp](../math/solve_gf2.hpp) | `solve_gf2`, `solve_gf2_space`, `inverse_gf2` | [XOR の連立方程式を解く](math.md#example-solve-gf2) |
 | 約数・倍数変換、GCD・LCM畳み込み | [divisor_convolution.hpp](../math/convolution/divisor_convolution.hpp) | `gcd_convolution` | [最大公約数・最小公倍数ごとに積を集計する](math.md#example-divisor-convolution) |
 | 多項式 f(x+c) の係数 | [taylor_shift.hpp](../math/polynomial/taylor_shift.hpp) | `taylor_shift` | [多項式の変数を平行移動する](math.md#example-taylor-shift) |
 | 剰余がしきい値未満になる個数 | [count_mod_less.hpp](../math/count_mod_less.hpp) | `count_mod_less` | [等差数列の剰余が指定範囲に入る個数を数える](math.md#example-count-mod-less) |
@@ -242,6 +244,7 @@
 | 長方形内の一次不定方程式の整数解数 | [count_diophantine.hpp](../math/count_diophantine.hpp) | `count_diophantine` | [長方形内の一次不定方程式の解の個数](math.md#example-count-diophantine) |
 | 形式的冪級数の逆元・対数・指数・整数べき・平方根 | [formal_power_series.hpp](../math/polynomial/formal_power_series.hpp) | `fps_inv`, `fps_log`, `fps_exp`, `fps_pow`, `fps_sqrt` | [形式的冪級数（FPS）](math.md#example-formal-power-series) |
 | 任意の法での畳み込み | [convolution_mod.hpp](../math/convolution/convolution_mod.hpp) | `convolution_mod` | [任意の法での畳み込み](math.md#example-convolution-mod) |
+| 2⁶⁴ を法とする畳み込み | [convolution_mod_2_64.hpp](../math/convolution/convolution_mod_2_64.hpp) | `convolution_mod_2_64` | [2⁶⁴ を法とする畳み込み](math.md#example-convolution-mod-2-64) |
 | 凸・凹な列の min-plus 畳み込み | [min_plus_convolution.hpp](../math/convolution/min_plus_convolution.hpp) | `min_plus_convolution_convex_arbitrary / convex_convex / concave_arbitrary` | [凸列・凹列の min-plus 畳み込み](math.md#example-min-plus-convolution) |
 | 多点評価・多項式補間（法 998244353） | [multipoint_evaluation.hpp](../math/polynomial/multipoint_evaluation.hpp) | `multipoint_evaluation / polynomial_interpolation` | [任意の点での多点評価と多項式補間](math.md#example-multipoint-evaluation) |
 | 多項式の商と余り（法 998244353） | [polynomial_division.hpp](../math/polynomial/polynomial_division.hpp) | `polynomial_divmod` | [多項式の商と余り](math.md#example-polynomial-division) |

@@ -13,7 +13,7 @@
 - [独自の比較関数で分数を探索する](#example-stern-brocot-tree-3)
 - [Stern–Brocot 木をたどる](#example-stern-brocot-tree-4)
 - [素因数分解・約数・数論関数](#example-prime)
-- [行列累乗と連立一次方程式](#example-matrix)
+- [行列累乗・逆行列と連立一次方程式](#example-matrix)
 - [線形漸化式の第 n 項を求める](#example-linear-recurrence)
 - [ボスタン–モリ法で遠い項を求める](#example-bostan-mori)
 - [多項式とビット演算の畳み込み](#example-convolution)
@@ -32,6 +32,7 @@
 - [長方形内の一次不定方程式の解の個数](#example-count-diophantine)
 - [形式的冪級数（FPS）](#example-formal-power-series)
 - [任意の法での畳み込み](#example-convolution-mod)
+- [2⁶⁴ を法とする畳み込み](#example-convolution-mod-2-64)
 - [凸列・凹列の min-plus 畳み込み](#example-min-plus-convolution)
 - [任意の点での多点評価と多項式補間](#example-multipoint-evaluation)
 - [多項式の商と余り](#example-polynomial-division)
@@ -256,8 +257,10 @@ int main() {
 
 <a name="example-matrix"></a>
 
-## 行列累乗と連立一次方程式
+## 行列累乗・逆行列と連立一次方程式
 `rank`・`det`・`solve` には素数法の ModInt など、正確に除算できる型を使います。`solve` は解が複数あるとき自由変数を 0 にして 1 つ返します。
+
+正方行列の `inverse()` は `{成功, 逆行列}` を返し、特異なら `{false, {}}` です。`solve_all(b)` は `{成功, 特解, 核の基底}` を返します。解がある場合、特解に基底の任意の線形結合を加えたものが解の全体です。基底を求める分だけ、自由変数の個数 × 列数の時間と空間が追加でかかります。どちらも `solve` と同じく素数法などの体で使います。
 
 ```cpp
 #include "math/matrix.hpp"
@@ -270,6 +273,12 @@ int main() {
     assert(a.rank() == 2 && a.det() == -1);
     auto [ok, x] = a.solve({5, 3});
     assert(ok && x[0] == 3 && x[1] == 2);
+    auto [regular, inv] = a.inverse();
+    assert(regular && inv[1][1] == -1);
+    Matrix<mint> b{{1, 2}};
+    auto [found, c, basis] = b.solve_all({3});
+    assert(found && c[0] == 3 && c[1] == 0);
+    assert(basis.size() == 1 && basis[0][0] == -2 && basis[0][1] == 1);
 }
 ```
 
@@ -406,9 +415,12 @@ int main() {
 ## XOR の連立方程式を解く
 `solve_gf2(n, a, b)` は、変数の個数を `n`、係数の各行を 01 文字列、右辺を 0 または 1 の配列で受け取ります。行を 64 ビットずつまとめて消去するため、変数が 64 個を超えても使えます。解があるときの解の個数は 2 の `n - rank` 乗です。
 
+全解が必要なら `solve_gf2_space` を使います。代表解 `x` に、`basis` の各 01 文字列を選んで XOR すると全解が重複なく得られます。解がなければ `x` と `basis` は空です。正方行列の逆行列には `inverse_gf2` を使います。
+
 ```cpp
 #include "math/solve_gf2.hpp"
 #include <cassert>
+#include <string>
 #include <vector>
 
 int main() {
@@ -417,6 +429,13 @@ int main() {
     assert(rank == 2 && ok);
     assert((x == std::vector<int>{1, 0, 0}));  // 自由変数 x[2] を 0 にした解
     assert(!solve_gf2(1, {"1", "1"}, {0, 1}).solvable);
+
+    auto s = solve_gf2_space(3, {"110", "011"}, {1, 0});
+    assert(s.x == x && s.basis == std::vector<std::string>{"111"});  // 解は 100 と 011
+
+    auto [regular, inv] = inverse_gf2({"11", "10"});
+    assert(regular && (inv == std::vector<std::string>{"01", "11"}));
+    assert(!inverse_gf2({"11", "11"}).first);
 }
 ```
 
@@ -597,6 +616,28 @@ int main() {
     std::vector<int> a = {1, -2, 3}, b = {4, 5};
     assert((convolution_mod(a, b, 12) == std::vector<int>{4, 9, 2, 3}));
     assert((convolution_mod({-1}, {2}) == std::vector<int>{1'000'000'005}));
+}
+```
+
+<a name="example-convolution-mod-2-64"></a>
+## 2⁶⁴ を法とする畳み込み
+
+`convolution_mod_2_64(a, b)` は `std::uint64_t` の配列を掛け、各係数の下位 64 bit を返します。係数の積や和が 64 bit に収まらない場合も使えます。片方が空なら空配列を返します。
+
+結果の長さ `n = |a|+|b|-1` は 2²² 以下。時間 O(n log(n+1))、追加空間 O(n) です。
+
+```cpp
+#include "math/convolution/convolution_mod_2_64.hpp"
+
+#include <cassert>
+#include <cstdint>
+#include <limits>
+#include <vector>
+
+int main() {
+    constexpr auto hi = std::numeric_limits<std::uint64_t>::max();
+    auto c = convolution_mod_2_64({hi, 2}, {3, 4});
+    assert((c == std::vector<std::uint64_t>{hi - 2, 2, 8}));
 }
 ```
 
