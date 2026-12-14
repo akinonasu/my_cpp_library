@@ -28,6 +28,7 @@
 - [過去の連結状態から分岐して併合する](#example-persistent-unionfind)
 - [差分制約を追加して巻き戻す](#example-rollback-weighted-unionfind)
 - [更新のない二次元配列の矩形最小値・最大値・GCD](#example-sparse-table-2d)
+- [区間内でしきい値以下の値の和を求める](#example-wavelet-matrix-sum)
 
 </details>
 
@@ -502,5 +503,23 @@ int main() {
     assert(mx.all_prod() == 8);
     assert(gcd.prod(0, 1, 2, 2) == 4);
     assert(gcd.prod(0, 1, 0, 3) == 0);
+}
+```
+
+<a name="example-wavelet-matrix-sum"></a>
+
+## 区間内でしきい値以下の値の和を求める
+`sum_less(l, r, upper)` は `[l, r)` にある `upper` 未満の値の和を、重複も含めて返します。整数で「`x` 以下」なら、`x + 1` が値の型に収まることを確認してから渡します。[ABC339 G の全体コード](../tests/atcoder/abc339_g.cpp)では、直前の答えで次の入力を復号してから問い合わせます。
+
+```cpp
+#include "data_structure/wavelet_matrix.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    WaveletMatrix<long> wm(std::vector<long>{2, 2, 7, 10, 3});
+    assert(wm.sum_less(0, 5, 3) == 4); // 2 以下。2 を二つとも足す。
+    assert(wm.sum_less(1, 4, 8) == 9); // [1, 4) で 7 以下。
+    assert(wm.sum_less(2, 2, 100) == 0);
 }
 ```
