@@ -5,42 +5,12 @@
 #include <utility>
 #include <vector>
 
+// 無向木を重軽分解し、パスを O(log n) 個、部分木を 1 個の半開区間で表す。
+// 全辺を追加してから build を呼ぶ。構築は非再帰で時間・空間 O(n)、LCA・祖先・パス分解は O(log n)。
 class HeavyLightDecomposition {
     int n;
     std::vector<std::vector<int>> g;
     std::vector<int> parent_, depth_, sz_, heavy_, head_, in_, out_, rev_;
-
-    // 1回目のDFS: 部分木サイズ、深さ、親、heavy edgeの決定
-    void dfs_sz(int u, int p, int d) {
-        parent_[u] = p;
-        depth_[u] = d;
-        sz_[u] = 1;
-        int max_c_sz = 0;
-        for (int v : g[u]) {
-            if (v == p) continue;
-            dfs_sz(v, u, d + 1);
-            sz_[u] += sz_[v];
-            if (sz_[v] > max_c_sz) {
-                max_c_sz = sz_[v];
-                heavy_[u] = v;
-            }
-        }
-    }
-
-    // 2回目のDFS: 各パスの先頭(head)とオイラーツアー順(in, out)の決定
-    void dfs_hld(int u, int h, int& timer) {
-        head_[u] = h;
-        in_[u] = timer++;
-        rev_[in_[u]] = u;
-        if (heavy_[u] != -1) {
-            dfs_hld(heavy_[u], h, timer);
-        }
-        for (int v : g[u]) {
-            if (v == parent_[u] || v == heavy_[u]) continue;
-            dfs_hld(v, v, timer);
-        }
-        out_[u] = timer;
-    }
 
    public:
     explicit HeavyLightDecomposition(int n)
@@ -53,12 +23,60 @@ class HeavyLightDecomposition {
         g[v].push_back(u);
     }
 
-    // HLDを構築 (すべての辺を追加し終えた後に必ず1回呼ぶ)
+    // 根を変えて再構築すると、各頂点のインデックスも変わり得る。
     void build(int root = 0) {
         assert(0 <= root && root < n);
-        dfs_sz(root, -1, 0);
-        int timer = 0;
-        dfs_hld(root, root, timer);
+
+        // 逆引き配列を一時的に使い、親が子より先に来る順序を作る。
+        auto& order = rev_;
+        order[0] = root;
+        parent_[root] = -1;
+        depth_[root] = 0;
+        int count = 1;
+        for (int i = 0; i < count; ++i) {
+            int u = order[i];
+            for (int v : g[u]) {
+                if (v == parent_[u]) continue;
+                parent_[v] = u;
+                depth_[v] = depth_[u] + 1;
+                assert(count < n);
+                order[count++] = v;
+            }
+        }
+        assert(count == n);
+
+        // 部分木サイズが最大の子を選ぶ。同率なら隣接リストの先頭を優先する。
+        for (int i = n - 1; i >= 0; --i) {
+            int u = order[i];
+            sz_[u] = 1;
+            heavy_[u] = -1;
+            for (int v : g[u]) {
+                if (v == parent_[u]) continue;
+                sz_[u] += sz_[v];
+                if (heavy_[u] == -1 || sz_[v] > sz_[heavy_[u]]) heavy_[u] = v;
+            }
+        }
+
+        // 部分木の区間を、頂点自身、重い子、残りの子（隣接順）の順に割り当てる。
+        in_[root] = 0;
+        head_[root] = root;
+        for (int u : order) {
+            out_[u] = in_[u] + sz_[u];
+            int pos = in_[u] + 1;
+            int h = heavy_[u];
+            if (h != -1) {
+                head_[h] = head_[u];
+                in_[h] = pos;
+                pos += sz_[h];
+            }
+            for (int v : g[u]) {
+                if (v == parent_[u] || v == h) continue;
+                head_[v] = v;
+                in_[v] = pos;
+                pos += sz_[v];
+            }
+        }
+        for (int u = 0; u < n; ++u) rev_[in_[u]] = u;
     }
 
     // -------------------------------------------------------------

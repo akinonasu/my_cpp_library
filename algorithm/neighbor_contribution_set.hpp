@@ -9,27 +9,43 @@
 #include <type_traits>
 #include <utility>
 
-// 評価関数1: 最近傍までの距離（要素数1のときは 0）
+namespace internal {
+// 符号付き整数は引き算の前に広げる。独自型の差はそのまま使う。
+template <class T>
+decltype(auto) neighbor_difference(const T& hi, const T& lo) {
+    if constexpr (std::is_integral_v<T> && std::is_signed_v<T> && sizeof(T) <= sizeof(long)) {
+        using Wide = std::conditional_t<(sizeof(T) < sizeof(long)), long, __int128_t>;
+        return Wide(hi) - lo;
+    } else {
+        return hi - lo;
+    }
+}
+} // namespace internal
+
+// 評価関数1: 昇順での最近傍までの距離（要素数1のときは 0）。距離が Res に収まること。
 template <class T, class Res = long>
 struct NearestNeighborDist {
     Res operator()(const T* L, const T& cur, const T* R) const {
+        using internal::neighbor_difference;
         if (!L && !R) return Res{0};
-        if (!L) return static_cast<Res>(*R - cur);
-        if (!R) return static_cast<Res>(cur - *L);
-        return static_cast<Res>(std::min(cur - *L, *R - cur));
+        if (!L) return static_cast<Res>(neighbor_difference(*R, cur));
+        if (!R) return static_cast<Res>(neighbor_difference(cur, *L));
+        return static_cast<Res>(std::min(neighbor_difference(cur, *L), neighbor_difference(*R, cur)));
     }
 };
 
-// 評価関数2: 右隣との差の2乗（隣接区間の関数の総和の例）
+// 評価関数2: 昇順での右隣との差の2乗。差とその2乗が Res に収まること。
 template <class T, class Res = long>
 struct AdjacentDiffSq {
     Res operator()(const T* /*L*/, const T& cur, const T* R) const {
         if (!R) return Res{0};
-        Res d = static_cast<Res>(*R - cur);
+        Res d = static_cast<Res>(internal::neighbor_difference(*R, cur));
         return d * d;
     }
 };
 
+// 両隣から決まる寄与の総和を管理する。各寄与と更新途中を含む総和が SumT に収まること。
+// 評価が O(1) なら挿入・削除・最近傍検索は O(log n)、総和の取得は O(1)、空間 O(n)。
 template <class T, class SumT = long, class Eval = NearestNeighborDist<T, SumT>, class Compare = std::less<T>, bool AllowDuplicate = true, bool TrackMinMax = false>
 class NeighborContributionSet {
    private:
@@ -165,7 +181,7 @@ class NeighborContributionSet {
         if (it == st_.begin()) return {true, *it};
         if (it == st_.end()) return {true, *std::prev(it)};
         Iter pit = std::prev(it);
-        if (x - *pit <= *it - x) return {true, *pit};
+        if (internal::neighbor_difference(x, *pit) <= internal::neighbor_difference(*it, x)) return {true, *pit};
         return {true, *it};
     }
 
