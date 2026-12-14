@@ -1,0 +1,383 @@
+# 列の探索と数え上げ
+
+[トップ](../README.md) · [ヘッダ・機能一覧](library-index.md#section-sequences)
+
+<details>
+<summary>このページの使用例</summary>
+
+- [異なる値が 2 種類以下の最長区間（尺取り法）](#example-two-pointers)
+- [非負の列で総和が 7 以上の最短区間を探す](#example-two-pointers-2)
+- [非負の列で総和が 10 以下の区間を数える](#example-two-pointers-3)
+- [負の値を含む列で総和が指定範囲に入る区間の個数と最短長](#example-zero-sum-ranges)
+- [転倒数と最長増加部分列の復元](#example-inversion-num)
+- [長方形の一括加算と領域の総和](#example-cumulative-sum-2d)
+- [絶対誤差の合計を最小にして非減少列に直す（Slope Trick）](#example-slope-trick)
+- [各区間に含まれる値の種類数](#example-range-distinct)
+- [各区間の転倒数](#example-range-inversions)
+- [区間に含まれない最小の非負整数（mex）](#example-range-mex)
+- [同じ値が現れる最短間隔を区間ごとに求める](#example-range-min-equal-distance)
+- [区間の最頻値とその出現回数を求める](#example-range-mode)
+- [点代入を挟む区間の種類数](#example-range-distinct-with-updates)
+- [区間内で k 回以上現れる値の種類数を数える](#example-range-count-at-least)
+- [区間内の部分集合で XOR の最大値を求める](#example-range-max-subset-xor)
+- [長さを指定して増加部分列を数える](#example-count-increasing-subsequences)
+- [共通の更新列に対する並列二分探索](#example-parallel-binary-search)
+- [部分和をビット並列で判定・復元する](#example-subset-sum-bitset)
+- [正整数を出し入れしながら部分和を数える](#example-dynamic-subset-sum)
+
+</details>
+
+<a name="example-two-pointers"></a>
+
+## 異なる値が 2 種類以下の最長区間（尺取り法）
+```cpp
+#include "algorithm/interval/two_pointers.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a{1, 2, 1, 3, 3};
+    std::vector<int> freq(4);
+    int kinds = 0;
+    auto can_add = [&](int r) { return kinds < 2 || freq[a[r]] > 0; };
+    auto add = [&](int r) { if (++freq[a[r]] == 1) ++kinds; };
+    auto remove = [&](int l) { if (--freq[a[l]] == 0) --kinds; };
+    assert(max_subarray_length(int(a.size()), can_add, add, remove) == 3);
+}
+```
+
+<a name="example-two-pointers-2"></a>
+
+## 非負の列で総和が 7 以上の最短区間を探す
+```cpp
+#include "algorithm/interval/two_pointers.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a{2, 3, 1, 2, 4, 3};
+    long sum = 0;
+    auto add = [&](int r) { sum += a[r]; };
+    auto remove = [&](int l) { sum -= a[l]; };
+    int len = min_subarray_length(int(a.size()), [&] { return sum >= 7; }, add, remove);
+    assert(len == 2);  // 末尾の 4, 3
+}
+```
+
+<a name="example-two-pointers-3"></a>
+
+## 非負の列で総和が 10 以下の区間を数える
+```cpp
+#include "algorithm/interval/two_pointers.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a{10, 5, 2, 6};
+    long sum = 0;
+    auto can_add = [&](int r) { return sum + a[r] <= 10; };
+    auto add = [&](int r) { sum += a[r]; };
+    auto remove = [&](int l) { sum -= a[l]; };
+    assert(count_subarrays_max(int(a.size()), can_add, add, remove) == 6);
+}
+```
+
+<a name="example-zero-sum-ranges"></a>
+
+## 負の値を含む列で総和が指定範囲に入る区間の個数と最短長
+```cpp
+#include "algorithm/interval/zero_sum_ranges.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a{2, -2, 1};
+    assert(count_subarray_sum_in_range(a, 0, 1) == 3);
+    assert(min_len_subarray_sum_in_range(a, 0, 0) == 2);
+}
+```
+
+<a name="example-inversion-num"></a>
+
+## 転倒数と最長増加部分列の復元
+```cpp
+#include "algorithm/sequence/inversion_num.hpp"
+#include "algorithm/sequence/lis.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a{3, 1, 2, 4};
+    assert(inversion_number(a) == 2);
+    auto indices = lis_restore(a);
+    assert((indices == std::vector<int>{1, 2, 3}));  // 値は 1, 2, 4
+}
+```
+
+<a name="example-cumulative-sum-2d"></a>
+
+## 長方形の一括加算と領域の総和
+```cpp
+#include "algorithm/rectangle_sum/cumulative_sum_2D.hpp"
+#include <cassert>
+
+int main() {
+    Imos2D<> grid(2, 3);
+    grid.add(0, 1, 2, 3, 5);  // 行 [0, 2)、列 [1, 3) に 5 を加算
+    grid.build();
+    auto sums = grid.to_cumulative_sum();
+    assert(sums.sum(0, 0, 2, 3) == 20);
+}
+```
+
+<a name="example-slope-trick"></a>
+
+## 絶対誤差の合計を最小にして非減少列に直す（Slope Trick）
+[algorithm/dp/slope_trick.hpp](../algorithm/dp/slope_trick.hpp) の `SlopeTrick` は初期値が全点で 0 の凸関数を管理します。次の例では、末尾を `x` にしたときの最小コストを `f(x)` とします。直前の値は `x` 以下なので、`prefix_min()` でその最小値を取り、今回の変更コスト `|x - a|` を足します。全体で時間 O(n log(n+2))、空間 O(n) です。
+
+```cpp
+#include "algorithm/dp/slope_trick.hpp"
+#include <cassert>
+#include <initializer_list>
+
+int main() {
+    SlopeTrick dp;
+    for (long a : {5, 1, 2}) {
+        dp.prefix_min();
+        dp.add_abs(a);
+    }
+    assert(dp.min() == 4);  // 例: [1, 1, 2] に直す
+    auto [l, r] = dp.argmin();
+    assert(l == 2 && r == 2);
+    assert(dp.get(3) == 5);  // 末尾を 3 に固定した場合
+}
+```
+
+前後の差の絶対値を 1 以下にするなら `prefix_min()` を `shift(-1, 1)` に置き換えます。`shift(a, b)` は「現在値 − 直前の値」が a 以上 b 以下となる遷移です。`argmin()` は両端を含み、無限に続く側には `long` の下限・上限を返します。折れ点と取得する値は `long` の範囲内にしてください。`min()`・`argmin()` は O(1)、`get(x)` は全折れ点を走査します。
+
+<a name="example-range-distinct"></a>
+
+## 各区間に含まれる値の種類数
+`range_distinct` は、配列を変更しない場合の問い合わせをまとめて処理します。区間は 0 始まりの半開区間で、答えは問い合わせ順に並びます。長さ n、問い合わせ数 q に対して時間 O((n+q) log(n+2))、追加空間 O(n+q) です。
+
+```cpp
+#include "algorithm/range_query/range_distinct.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a{3, 1, 3, 2, 1};
+    auto ans = range_distinct(a, {{1, 4}, {0, 3}, {2, 2}});
+    assert((ans == std::vector<int>{3, 2, 0}));
+}
+```
+
+<a name="example-range-inversions"></a>
+
+## 各区間の転倒数
+`range_inversions` は Mo 法と Fenwick 木で、各半開区間の転倒数をまとめて求めます。等しい値の組は数えません。長さ n、問い合わせ数 q に対して時間 O((n√(q+1)+q) log(n+2) + q log(q+1))、追加空間 O(n+q) です。配列全体を 1 回だけ調べる場合は `inversion_number` が使えます。
+
+```cpp
+#include "algorithm/range_query/range_inversions.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a{3, 1, 3, 2, 1};
+    auto ans = range_inversions(a, {{1, 4}, {0, 5}, {2, 2}});
+    assert((ans == std::vector<long>{1, 6, 0}));
+}
+```
+
+<a name="example-range-mex"></a>
+
+## 区間に含まれない最小の非負整数（mex）
+`range_mex` は更新のない整数列について、各区間 `[l, r)` の mex を問い合わせ順に返します。負数は無視し、空区間の答えは 0 です。長さ n、問い合わせ数 q に対して時間 O((n+q) log(n+2))、追加空間 O(n+q) です。
+
+```cpp
+#include "algorithm/range_query/range_mex.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a{0, 2, 1, 1};
+    auto ans = range_mex(a, {{0, 3}, {1, 4}, {2, 2}});
+    assert((ans == std::vector<int>{3, 0, 0}));
+}
+```
+
+<a name="example-range-min-equal-distance"></a>
+
+## 同じ値が現れる最短間隔を区間ごとに求める
+`range_min_equal_distance` は、各区間 `[l, r)` にある同じ値の組 `i < j` のうち最小の `j - i` を返します。組がないときは -1 です。配列は更新せず、答えは問い合わせ順です。長さ n、問い合わせ数 q に対して時間 O((n+q) log(n+2))、追加空間 O(n+q) です。
+
+```cpp
+#include "algorithm/range_query/range_min_equal_distance.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a{5, 1, 5, 1, 1};
+    auto ans = range_min_equal_distance(a, {{0, 4}, {1, 5}, {1, 3}, {3, 3}});
+    assert((ans == std::vector<int>{2, 1, -1, -1}));
+}
+```
+
+<a name="example-range-mode"></a>
+
+## 区間の最頻値とその出現回数を求める
+静的な配列への問い合わせを Mo 法でまとめて処理します。同率なら最小の値を選び、その区間内で最初に出る添字を返します。空区間では添字が `-1`、出現回数が `0` です。
+
+```cpp
+#include "algorithm/range_query/range_mode.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a{4, 2, 4, 2, 3};
+    auto ans = range_mode(a, {{0, 4}, {2, 5}, {1, 1}});
+    assert(ans[0].index == 1 && a[ans[0].index] == 2 && ans[0].frequency == 2);
+    assert(ans[1].index == 3 && ans[1].frequency == 1);
+    assert(ans[2].index == -1 && ans[2].frequency == 0);
+}
+```
+
+<a name="example-range-distinct-with-updates"></a>
+
+## 点代入を挟む区間の種類数
+`RangeDistinctEvent<T>::set(p, x)` で 1 要素を代入し、`query(l, r)` でその時点の `[l, r)` に何種類の値があるかを調べます。更新付き Mo 法で一括処理し、問い合わせの答えだけを入力順に返します。空区間は 0 です。値は `T{}` で初期化でき、`<` で比較できるものを使います。列長と操作数の和を N として時間 O(N^(5/3))、追加空間 O(N) です。代入がなければ `range_distinct` が高速です。
+
+```cpp
+#include "algorithm/range_query/range_distinct_with_updates.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    using E = RangeDistinctEvent<int>;
+    std::vector<int> a{2, 5, 2};
+    auto ans = range_distinct_with_updates(a, {
+        E::query(0, 3), E::set(1, 2), E::query(0, 3),
+        E::set(2, 9), E::query(1, 3), E::query(2, 2)
+    });
+    assert((ans == std::vector<int>{2, 1, 2, 0}));
+}
+```
+
+<a name="example-range-count-at-least"></a>
+
+## 区間内で k 回以上現れる値の種類数を数える
+`range_count_at_least(a, queries, k)` は、各半開区間 `[l, r)` で出現回数が `k` 以上の値が何種類あるかを入力順に返します。`k` は全区間共通の正整数です。各値について右から `k` 番目の出現位置を Fenwick 木で管理し、時間 `O((n+q) log(n+2))`、追加空間 `O(n+q)` で一括処理します。
+
+```cpp
+#include "algorithm/range_query/range_count_at_least.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<int> a{3, 1, 3, 1, 3, 2};
+    std::vector<std::pair<int, int>> q{{0, 6}, {2, 5}, {1, 1}};
+    auto twice = range_count_at_least(a, q, 2);
+    auto thrice = range_count_at_least(a, q, 3);
+    assert((twice == std::vector<int>{2, 1, 0}));
+    assert(twice[0] - thrice[0] == 1);  // 全体でちょうど 2 回現れるのは 1 だけ
+}
+```
+
+<a name="example-range-max-subset-xor"></a>
+
+## 区間内の部分集合で XOR の最大値を求める
+`range_max_subset_xor(a, queries)` は、各 `{l, r, seed}` に対して `[l, r)` から好きな個数の要素を選び、`seed` と合わせた XOR の最大値を入力順に返します。`seed` は省略すると 0 です。空区間では `seed` をそのまま返します。
+
+値と初期値は同じ整数型の非負値で、`std::uint64_t` なら最上位ビットも使えます。位置付きの XOR 基底を更新しながら右端を走査します。符号を除くビット数を B とすると、時間 `O((n+q+1)B)`、追加空間 `O(n+q+B)` です。
+
+```cpp
+#include "algorithm/range_query/range_max_subset_xor.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a{3, 5, 6};
+    auto ans = range_max_subset_xor(a, {{0, 2}, {1, 3, 1}, {2, 2, 9}});
+    assert((ans == std::vector<int>{6, 7, 9}));  // 3 ^ 5, 1 ^ 6, 9
+}
+```
+
+<a name="example-count-increasing-subsequences"></a>
+
+## 長さを指定して増加部分列を数える
+最長に限らず、長さがちょうど `k` の部分列を数えます。値が同じでも選んだ位置が異なれば別の部分列です。個数が大きいときはテンプレート引数に剰余型を指定できます。
+
+```cpp
+#include "algorithm/sequence/count_increasing_subsequences.hpp"
+#include "math/modular/modint.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a{1, 2, 2, 3};
+    assert(count_increasing_subsequences(a, 2) == 5);
+    assert(count_increasing_subsequences(a, 2, false) == 6);
+    assert(count_increasing_subsequences<mint998244353>(a, 3).val() == 2);
+}
+```
+
+<a name="example-parallel-binary-search"></a>
+
+## 共通の更新列に対する並列二分探索
+更新の先頭何個で条件を初めて満たすかを、全質問まとめて求めます。各質問の判定は時刻に対して単調である必要があります。初期状態は時刻 0、最後まで満たさなければ -1 です。
+
+```cpp
+#include "algorithm/parallel_binary_search.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> add{2, 3, 1}, target{0, 4, 6, 7};
+    int sum = 0;
+    auto ans = parallel_binary_search(int(add.size()), int(target.size()),
+        [&] { sum = 0; },
+        [&](int i) { sum += add[i]; },
+        [&](int j) { return sum >= target[j]; });
+    assert((ans == std::vector<int>{0, 2, 3, -1}));
+}
+```
+
+<a name="example-subset-sum-bitset"></a>
+
+## 部分和をビット並列で判定・復元する
+非負整数列から各要素を高々 1 回使います。`subset_sum_bitset(a, limit)` は 0 から `limit` までの可否を一括で返し、`subset_sum_restore(a, target)` は和を作る添字を 1 組復元します。
+
+```cpp
+#include "algorithm/dp/subset_sum_bitset.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a{3, 5, 9};
+    auto ok = subset_sum_bitset(a, 12);
+    assert(ok[0] && !ok[6] && ok[8] && ok[12]);
+    auto [found, ids] = subset_sum_restore(a, 12);
+    assert(found && ids == std::vector<int>({0, 2}));
+}
+```
+
+<a name="example-dynamic-subset-sum"></a>
+
+## 正整数を出し入れしながら部分和を数える
+`DynamicSubsetSum<T>(limit)` は多重集合を空から作り、`add(x)`、`erase(x)` で正整数を 1 個ずつ増減します。`count(s)` は和が `s` になる部分集合の個数です。同じ値を持つ要素も区別し、空集合も数えます。和の上限は構築時に指定し、追加・削除は上限に比例、問い合わせは O(1) です。[ABC321 F の使用例](../tests/atcoder/abc321_f.cpp)では `mint` で数えます。
+
+```cpp
+#include "algorithm/dp/dynamic_subset_sum.hpp"
+#include "math/modular/modint.hpp"
+#include <cassert>
+
+int main() {
+    DynamicSubsetSum<mint> dp(4);
+    dp.add(2);
+    dp.add(2);
+    assert(dp.count(2) == 2 && dp.count(4) == 1);
+    dp.erase(2);
+    assert(dp.count(4) == 0);
+}
+```

@@ -1,0 +1,873 @@
+# グラフと木
+
+[トップ](../README.md) · [ヘッダ・機能一覧](library-index.md#section-graphs)
+
+頂点番号は `int`、辺の重みは `long` です。重みなしの隣接リストには行き先を、重み付きには `{行き先, 重み}` を入れます。無向辺は両方向に記録します。[utility/io/input.hpp](../utility/io/input.hpp) の `read_graph(n, m)` と `read_weighted_graph(n, m)` は 1 始まりの入力をこの形式に変換します。有向グラフなら第 3 引数を `true` にします。
+
+<details>
+<summary>このページの使用例</summary>
+
+- [最も近い始点からの距離と経路の復元](#example-bfs)
+- [短いウォークの長さを列挙する](#example-k-shortest-walk)
+- [負閉路の影響と到達不能を区別する](#example-bellman-ford)
+- [全点対最短路を辺の追加後に更新する](#example-warshall-floyd)
+- [橋と関節点を求める](#example-connected-components)
+- [閉路を強連結成分にまとめて処理順を求める](#example-scc)
+- [最小全域木のコストと採用した辺を求める](#example-minimum-spanning-tree)
+- [指定頂点だけを最小コストで結ぶ](#example-minimum-steiner-tree)
+- [最大流を求めて最小カットを復元する](#example-max-flow)
+- [二部グラフから重複のない組を最大限選ぶ](#example-bipartite-matching)
+- [グラフの同型判定と頂点の対応](#example-graph-isomorphism)
+- [根付き木・根なし木・森の同型判定と部分木の分類](#example-tree-isomorphism)
+- [同じ木で二部彩色・直径・部分木サイズを求める](#example-bipartite-coloring)
+- [重み付き木の最短距離と直径](#example-dijkstra)
+- [すべての頂点から最遠点までの距離を求める（全方位木 DP）](#example-tree-dp)
+- [大きな回数だけ遷移する（ダブリング）](#example-doubling)
+- [予算内で何歩進めるか（重み付きダブリング）](#example-doubling-2)
+- [辺の追加・削除を挟む連結性の問い合わせ](#example-offline-dynamic-connectivity)
+- [指定量を最小費用で流す](#example-min-cost-flow)
+- [木を重心で分割する](#example-centroid-decomposition)
+- [指定した頂点を結ぶ補助木を作る](#example-virtual-tree)
+- [関節点で分かれるブロックと森を求める](#example-block-cut-forest)
+- [全辺を 1 回ずつ通るオイラー路を復元する](#example-eulerian-trail)
+- [奇閉路のあるグラフで最大マッチングを求める](#example-general-matching)
+- [2-SAT で条件をすべて満たす割り当てを求める](#example-two-sat)
+- [区間の最小要素で再帰的に分割する（Cartesian 木）](#example-cartesian-tree)
+- [トポロジカル順序の個数を数える](#example-count-topological-orders)
+- [始点から必ず通る頂点を調べる（支配木）](#example-dominator-tree)
+- [辺の追加・削除を挟んで二部グラフかを調べる](#example-offline-dynamic-bipartiteness)
+- [互いに隣接しない頂点を最多でいくつ選べるか調べる](#example-maximum-independent-set)
+- [根から全頂点へ届く有向木のコストを最小化する](#example-minimum-arborescence)
+- [費用が最小の割り当てを復元する](#example-hungarian)
+- [双方の希望順から安定な組み合わせを求める](#example-stable-matching)
+- [最小全域森に必ず使う辺と選択できる辺を区別する](#example-classify-msf-edges)
+- [DAG の最長路と復元](#example-dag-longest-paths)
+- [DAG を最少本数のパスに分ける](#example-dag-path-cover)
+- [辺の追加・削除と頂点加算を含む連結成分の総和](#example-offline-dynamic-component-sum)
+- [辺をつなぎ替えながらパス上の頂点の積を求める（Link-Cut Tree）](#example-link-cut-tree)
+- [木の距離区間の集計と加算](#example-tree-distance-range)
+
+</details>
+
+<a name="example-bfs"></a>
+
+## 最も近い始点からの距離と経路の復元
+`bfs`, `zero_one_bfs`, `dijkstra` には始点を 1 つでも複数でも渡せます。到達不能の距離は `-1`、経路は空です。整数の Dijkstra では型の最大値を既定の `inf` として予約するため、有限の最短距離はそれ未満にします。旧 `DIJKSTRA_INF` を参照していた箇所では `Dijkstra<>::default_inf()` を使います。
+
+```cpp
+#include "graph/shortest_path/bfs.hpp"
+#include "graph/shortest_path/dijkstra.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1}, {2}, {}, {2}};
+    assert((bfs(g, {0, 3}) == std::vector{0, 1, 1, 0}));
+    assert((bfs_path(g, 0, 2) == std::vector{0, 1, 2}));
+
+    std::vector<std::vector<std::pair<int, long>>> w{{{1, 0}, {2, 1}}, {{2, 0}}, {}};
+    assert(zero_one_bfs(w, 0)[2] == 0);
+    w[1][0].second = 5;
+    Dijkstra d(w);
+    d.build(0);
+    assert(d.get_dist(2) == 1);
+    assert((d.restore_path(2) == std::vector{0, 2}));
+}
+```
+
+<a name="example-k-shortest-walk"></a>
+
+## 短いウォークの長さを列挙する
+`k_shortest_walk(g, s, t, k)` は非負重みの有向グラフで、短い順に最大 `k` 本の長さを返します。頂点や辺の再訪を許し、同じ長さでも別のウォークならそれぞれ数えます。始点と終点が同じなら空のウォークを含み、本数が足りなくても `-1` は補いません。[Eppstein の方法](https://ics.uci.edu/~eppstein/pubs/p-kpath.html)に基づき、最短路を外れる辺を永続ヒープで管理します。
+
+```cpp
+#include "graph/shortest_path/k_shortest_walk.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<std::pair<int, long>>> g{
+        {{1, 2}, {1, 2}}, {{1, 3}}
+    };
+    assert((k_shortest_walk(g, 0, 1, 5) == std::vector<long>{2, 2, 5, 5, 8}));
+}
+```
+
+<a name="example-bellman-ford"></a>
+
+## 負閉路の影響と到達不能を区別する
+```cpp
+#include "graph/shortest_path/bellman_ford.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<std::pair<int, long>>> g{
+        {{1, 2}, {3, -1}}, {{1, -1}, {2, 1}}, {}, {}, {}
+    };
+    auto a = bellman_ford(g, 0);
+    assert(a.negative[2]);                      // 1 の負閉路を経由できる
+    assert((a.get_dist(3) == std::pair{true, -1L}));  // 有限の距離が -1
+    assert(!a.reachable[4]);
+}
+```
+
+<a name="example-warshall-floyd"></a>
+
+## 全点対最短路を辺の追加後に更新する
+```cpp
+#include "graph/shortest_path/warshall_floyd.hpp"
+#include <cassert>
+
+int main() {
+    DynamicFloydWarshall fw(3);
+    fw.add_edge(0, 1, 4);        // 既定は無向辺
+    fw.build();
+    fw.update(1, 2, -1, true);   // 有向辺 1 → 2 を追加
+    assert(!fw.has_negative_cycle());
+    assert((fw[0, 2] == 3));
+    assert(!fw.is_reachable(2, 0));
+}
+```
+
+<a name="example-connected-components"></a>
+
+## 橋と関節点を求める
+```cpp
+#include "graph/connectivity/connected_components.hpp"
+#include "graph/connectivity/lowlink.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1, 1}, {0, 0, 2}, {1}, {}};
+    assert(connected_components(g).size() == 2);
+    auto a = lowlink(g);
+    assert(a.bridges.size() == 1);  // 1 と 2 の間だけが橋
+    assert(a.articulation_points == std::vector{1});
+    assert(a.component[0] == a.component[1] && a.component[1] != a.component[2]);
+}
+```
+
+<a name="example-scc"></a>
+
+## 閉路を強連結成分にまとめて処理順を求める
+```cpp
+#include "graph/connectivity/scc.hpp"
+#include "graph/dag/topological_sort.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1}, {0, 2}, {}};
+    assert(!topological_sort(g).first);
+    StronglyConnectedComponents s(g);
+    assert(s[0] == s[1] && s[1] < s[2]);  // 成分 ID 自体がトポロジカル順
+    auto [ok, order] = topological_sort(s.build_dag(), true);  // 辞書順最小
+    assert(ok && (order == std::vector{0, 1}));
+    s.add_edge(2, 0);
+    assert(s.size() == 1);  // 辺の追加後は自動で再計算
+}
+```
+
+<a name="example-minimum-spanning-tree"></a>
+
+## 最小全域木のコストと採用した辺を求める
+```cpp
+#include "graph/spanning_tree/minimum_spanning_tree.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<std::pair<int, long>>> g{
+        {{1, 4}, {2, 2}}, {{0, 4}, {2, -1}}, {{0, 2}, {1, -1}}
+    };
+    auto [ok, cost] = minimum_spanning_tree(g);
+    assert(ok && cost == 1);
+    g.emplace_back();  // 孤立点を追加
+    assert(!minimum_spanning_tree(g).first);
+    auto forest = minimum_spanning_forest(g);
+    assert(forest.components == 2 && forest.cost == 1 && forest.edges.size() == 2);
+}
+```
+
+<a name="example-minimum-steiner-tree"></a>
+
+## 指定頂点だけを最小コストで結ぶ
+`minimum_steiner_tree(n, edges, terminals)` は、非負重みの無向グラフで指定頂点をすべて連結する部分木を求めます。指定されていない頂点も使えます。辺は `{u, v, cost}` を 1 回ずつ渡します。戻り値の `cost` は最小コスト、`edge_ids` は入力順の 0 始まりの辺番号です。指定頂点を結べないときは `{-1, {}}`、異なる指定頂点が 0〜1 個なら `{0, {}}` を返します。端子集合の部分集合 DP なので、指定頂点が少ない場合に向きます。
+
+```cpp
+#include "graph/spanning_tree/minimum_steiner_tree.hpp"
+#include <cassert>
+#include <tuple>
+#include <vector>
+
+int main() {
+    const std::vector<std::tuple<int, int, long>> edges{
+        {0, 3, 1}, {1, 3, 1}, {2, 3, 1}, {0, 1, 2}, {1, 2, 2}, {2, 0, 2}
+    };
+    auto tree = minimum_steiner_tree(4, edges, {0, 1, 2});
+    assert(tree.cost == 3);
+    assert(tree.edge_ids.size() == 3);  // 端子ではない頂点 3 を経由
+}
+```
+
+<a name="example-max-flow"></a>
+
+## 最大流を求めて最小カットを復元する
+`flow(s, t, limit)` はその呼び出しで追加した流量を返します。最大流まで流した後、`min_cut(s)` が真の頂点が最小カットの始点側です。
+
+```cpp
+#include "graph/flow/max_flow.hpp"
+#include <cassert>
+
+int main() {
+    MaxFlow f(3);
+    int id = f.add_edge(0, 1, 5);
+    f.add_edge(1, 2, 4);
+    f.add_edge(0, 2, 7);
+    long first = f.flow(0, 2, 3);
+    long rest = f.flow(0, 2);
+    assert(first + rest == 11 && f.get_edge(id).flow == 4);
+    auto side = f.min_cut(0);
+    assert(side[0] && side[1] && !side[2]);
+}
+```
+
+<a name="example-bipartite-matching"></a>
+
+## 二部グラフから重複のない組を最大限選ぶ
+左側・右側の頂点はそれぞれ 0 から番号を付けます。左側から右側への隣接リストと右側の頂点数を渡すと、`{左, 右}` の組が左の昇順で返ります。
+
+```cpp
+#include "graph/matching/bipartite_matching.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{0, 1}, {0}, {1, 2}};
+    auto pairs = bipartite_matching(g, 3);
+    assert(pairs.size() == 3 && pairs[0].second == 1);
+}
+```
+
+<a name="example-graph-isomorphism"></a>
+
+## グラフの同型判定と頂点の対応
+小規模なグラフ向けで、最悪計算時間は O(n! × n² + m) です。有向辺は始点に 1 回、無向辺は両端に 1 回ずつ記録します。自己ループや多重辺の本数も区別します。
+
+```cpp
+#include "graph/structure/graph_isomorphism.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1, 1}, {2}, {}};  // 0 → 1 が 2 本、1 → 2 が 1 本
+    std::vector<std::vector<int>> h{{}, {2, 2}, {0}};
+    auto [ok, p] = graph_isomorphism(g, h);
+    assert(ok && p[0] == 1 && p[1] == 2 && p[2] == 0);
+
+    h[1].pop_back();
+    assert(!is_isomorphic(g, h));  // 判定だけが必要な場合
+}
+```
+
+<a name="example-tree-isomorphism"></a>
+
+## 根付き木・根なし木・森の同型判定と部分木の分類
+重みなし無向木・森を時間 O(n log(n+1))、追加空間 O(n) で比較します。同型なら `p[v]` が `g` の頂点 `v` に対応する `h` の頂点です。
+
+```cpp
+#include "graph/tree/tree_isomorphism.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1, 2}, {0}, {0}};
+    std::vector<std::vector<int>> h{{1}, {0, 2}, {1}};
+    auto [ok, p] = tree_isomorphism(g, h);
+    assert(ok && p[0] == 1);
+    assert(rooted_tree_isomorphism(g, h, 0, 1).first);
+    assert(!rooted_tree_isomorphism(g, h, 0, 0).first);
+
+    auto id = subtree_ids(g, 0);  // 同じ呼び出しで得た ID 同士を比較する
+    assert(id[1] == id[2] && id[0] != id[1]);
+
+    g.emplace_back();  // 両方に孤立点を追加
+    h.emplace_back();
+    assert(forest_isomorphism(g, h).first);
+}
+```
+
+<a name="example-bipartite-coloring"></a>
+
+## 同じ木で二部彩色・直径・部分木サイズを求める
+```cpp
+#include "graph/constraints/bipartite_coloring.hpp"
+#include "graph/tree/tree_diameter.hpp"
+#include "graph/tree/tree_dp.hpp"
+#include <cassert>
+#include <functional>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1}, {0, 2, 3}, {1}, {1}};
+    auto [ok, color] = bipartite_coloring(g);
+    assert(ok && color[0] != color[1]);
+    assert(tree_diameter(g).length == 2);
+
+    // 頂点 0 を根にして、子の部分木サイズの和に自分の分を足す。
+    auto size = tree_dp(g, 0, [] { return 0; }, std::plus<>{},
+                        [](int sum, int) { return sum + 1; });
+    assert(size[0] == 4 && size[1] == 3);
+}
+```
+
+<a name="example-dijkstra"></a>
+
+## 重み付き木の最短距離と直径
+```cpp
+#include "graph/shortest_path/dijkstra.hpp"
+#include "graph/tree/tree_diameter.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<std::pair<int, long>>> g{
+        {{1, 3'000'000'000L}}, {{0, 3'000'000'000L}, {2, 4}}, {{1, 4}}
+    };
+    auto dist = dijkstra(g, 0);
+    assert(dist[2] == 3'000'000'004L);
+    assert(tree_diameter(g).length == dist[2]);
+}
+```
+
+<a name="example-tree-dp"></a>
+
+## すべての頂点から最遠点までの距離を求める（全方位木 DP）
+```cpp
+#include "graph/tree/tree_dp.hpp"
+#include <algorithm>
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1}, {0, 2}, {1}};
+    auto dist = rerooting(g, [] { return 0; },
+                          [](int a, int b) { return std::max(a, b); },
+                          [](int d, int, int) { return d + 1; },  // 辺を渡る
+                          [](int d, int) { return d; });
+    assert((dist == std::vector<int>{2, 1, 2}));
+}
+```
+
+<a name="example-doubling"></a>
+
+## 大きな回数だけ遷移する（ダブリング）
+```cpp
+#include "algorithm/doubling/doubling.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    long k = 1'000'000'000'000L;
+    Doubling cycle(std::vector<int>{1, 2, 0}, k);
+    assert(cycle.jump(0, k) == 1);
+
+    Doubling path(3, 5);
+    path.set_next(0, 1);
+    path.set_next(1, 2);  // 頂点 2 から先は未設定
+    path.build();
+    assert(path.jump(0, 2) == 2);
+    assert(path.jump(0, 3) == -1);
+}
+```
+
+<a name="example-doubling-2"></a>
+
+## 予算内で何歩進めるか（重み付きダブリング）
+```cpp
+#include "algorithm/doubling/doubling.hpp"
+#include <cassert>
+#include <functional>
+#include <vector>
+
+int main() {
+    std::vector<int> next{1, 2, 0};
+    std::vector<long> cost{2, 3, 4};  // i から next[i] へ進む費用
+    Doubling d(next, cost, 10, std::plus<>{}, 0L);
+    auto [to, sum] = d.jump(0, 3);
+    assert(to == 0 && sum == 9);
+    auto best = d.max_jump(0, [](long x) { return x <= 7; });
+    assert(best.step == 2 && best.to == 2 && best.val == 5);
+}
+```
+
+<a name="example-offline-dynamic-connectivity"></a>
+
+## 辺の追加・削除を挟む連結性の問い合わせ
+`query_same`（連結なら 1、非連結なら 0）・`query_size`（成分の頂点数）・`query_count`（成分数）は答えの添字を返します。最後に `solve()` で登録順にまとめて答えを取得します。多重辺と自己ループも使え、`remove_edge` は 1 本だけ削除します。存在しない場合は何もせず `false` を返します。
+
+```cpp
+#include "graph/connectivity/offline_dynamic_connectivity.hpp"
+#include <cassert>
+
+int main() {
+    OfflineDynamicConnectivity dc(4);
+    dc.add_edge(0, 1);
+    dc.add_edge(1, 2);
+    int a = dc.query_same(0, 2);
+    int b = dc.query_size(0);
+    dc.remove_edge(2, 1);
+    int c = dc.query_same(0, 2);
+    int d = dc.query_count();
+    auto ans = dc.solve();
+    assert(ans[a] == 1 && ans[b] == 3 && ans[c] == 0 && ans[d] == 3);
+}
+```
+
+<a name="example-min-cost-flow"></a>
+
+## 指定量を最小費用で流す
+`add_edge(始点, 終点, 容量, 単価)` で有向辺を登録します。単価が負でも使えますが、容量が正の辺だけでできる負閉路は禁止です。辺の追加は最初の `flow` より前に済ませます。頂点数と辺数の 2 倍は `int`、各容量・単価と返す費用は `long`、費用の積・累積は `__int128_t` に収まることが必要です。
+
+`flow(s, t, limit)` は上限まで**追加で流せた量**とその最小追加費用を返します。指定量が必須なら、流量が `limit` と一致したか確認してください。同じ始点・終点で続けて呼べます。
+
+```cpp
+#include "graph/flow/min_cost_flow.hpp"
+#include <cassert>
+
+int main() {
+    MinCostFlow g(3);
+    int id = g.add_edge(0, 1, 2, -3);
+    g.add_edge(1, 2, 2, 4);
+    g.add_edge(0, 2, 1, 5);
+    auto [f, c] = g.flow(0, 2, 2);
+    assert(f == 2 && c == 2 && g.get_edge(id).flow == 2);
+    auto [more, cost] = g.flow(0, 2, 2);
+    assert(more == 1 && cost == 5);  // 残りは直通の 1 単位だけ
+}
+```
+
+<a name="example-centroid-decomposition"></a>
+
+## 木を重心で分割する
+`centroid_decomposition(g)` は無向森の各木を重心分解します。元の頂点番号をそのまま使い、`parent[v]` は重心木での親（根は `-1`）、`depth[v]` はその深さ、`component_size[v]` は分割時の成分の大きさです。各分割で残る成分は半分以下になるため、重心木で祖先をたどる回数は O(log(n+1)) です。構築は非再帰で、時間 O(n log(n+1))、追加空間 O(n) です。
+
+```cpp
+#include "graph/tree/centroid_decomposition.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1}, {0, 2}, {1, 3}, {2, 4}, {3}};
+    auto cd = centroid_decomposition(g);
+    assert(cd.parent[2] == -1 && cd.depth[2] == 0);
+    assert(cd.component_size[2] == 5);
+    for (int v = 0; cd.parent[v] != -1; v = cd.parent[v]) {
+        int p = cd.parent[v];
+        assert(cd.component_size[v] <= cd.component_size[p] / 2);
+    }
+}
+```
+
+<a name="example-virtual-tree"></a>
+
+## 指定した頂点を結ぶ補助木を作る
+`virtual_tree(g, vertices, root)` は無向木の指定頂点とその分岐点だけを残し、経路を圧縮します。`vertex[i]` は元の頂点番号、`parent[i]` は補助木での親の**添字**、`length[i]` は親までの元の辺数です。根では親が `-1`、長さは 0 です。`marked[i]` で指定頂点かどうかが分かります。重複指定は 1 回だけ扱い、空なら空を返します。
+
+```cpp
+#include "graph/tree/virtual_tree.hpp"
+#include "graph/tree/parent_tree.hpp"
+#include <cassert>
+#include <numeric>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1, 2}, {0, 3}, {0}, {1}};
+    auto a = virtual_tree(g, {2, 3, 3});  // 根は既定で 0
+    assert(a.vertex.size() == 3 && a.vertex[0] == 0 && !a.marked[0]);
+    // 指定頂点を全て結ぶために必要な元の辺数
+    assert(std::accumulate(a.length.begin(), a.length.end(), 0) == 3);
+
+    Tree tree({-1, 0, 0, 1});
+    auto b = virtual_tree(tree, {1, 3});
+    assert(b.vertex[0] == 1 && b.parent[1] == 0 && b.length[1] == 1);
+}
+```
+
+隣接リストから 1 回だけ作る場合は n 頂点・k 個の指定に対して時間 O(n+k)、追加空間 O(n) です。何度も作る場合は既存の `Tree` を再利用すると、各回の時間は O(k log(k+1) + k log(n+1))、追加空間は O(k) です。`Tree` に森を渡した場合は木ごとに処理されます。
+
+<a name="example-block-cut-forest"></a>
+
+## 関節点で分かれるブロックと森を求める
+`lowlink` が返す二重辺連結成分と違い、関節点は複数のブロックに属します。`forest` では元の頂点をすべて残し、各ブロックを表す頂点と、そのブロックに属する頂点を辺で結びます。橋も 1 つのブロックです。時間 O(n+m)、追加空間 O(n) です。
+
+```cpp
+#include "graph/connectivity/block_cut_forest.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1, 2}, {0, 2}, {0, 1, 3}, {2}, {}};
+    auto r = block_cut_forest(g);
+    assert(r.blocks.size() == 3);  // 三角形、橋、孤立点
+    assert(r.articulation_points == std::vector<int>{2});
+    assert(r.forest[2].size() == 2);
+    int id = r.forest[4][0] - int(g.size());
+    assert(r.blocks[id] == std::vector<int>{4});
+}
+```
+
+<a name="example-eulerian-trail"></a>
+
+## 全辺を 1 回ずつ通るオイラー路を復元する
+`eulerian_trail(n, edges, directed, start)` は頂点列と入力順の辺 ID 列を返します。既定は無向で始点は自動選択です。隣接リストも渡せますが、入力時の辺 ID が必要な場合は辺の列を使います。時間・追加空間は O(n+m) です。
+
+```cpp
+#include "graph/traversal/eulerian_trail.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<std::pair<int, int>> edges{{1, 2}, {0, 1}, {1, 1}};
+    auto path = eulerian_trail(3, edges, true, 0);
+    assert(path.ok);
+    assert((path.vertices == std::vector<int>{0, 1, 1, 2}));
+    assert((path.edges == std::vector<int>{1, 2, 0}));
+    assert(!eulerian_trail(3, edges, true, 2).ok);  // 2 からは出発できない
+}
+```
+
+<a name="example-general-matching"></a>
+
+## 奇閉路のあるグラフで最大マッチングを求める
+二部グラフでなくても使えます。無向辺を両端に登録すると、端点を共有しない辺を最大本数だけ返します。単純グラフでの時間は O(n³)、追加空間は O(n) です。左右に分かれている場合は `bipartite_matching` の方が高速です。
+
+```cpp
+#include "graph/matching/general_matching.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // 三角形 0-1-2 に、辺 0-3 を追加。
+    std::vector<std::vector<int>> g{{1, 2, 3}, {0, 2}, {0, 1}, {0}};
+    auto pairs = general_matching(g);
+    assert(pairs.size() == 2);  // (0, 3) と (1, 2)
+}
+```
+
+<a name="example-two-sat"></a>
+
+## 2-SAT で条件をすべて満たす割り当てを求める
+`add_clause(i, f, j, g)` は「`x[i] == f` または `x[j] == g`」を追加します。変数 n 個・節 m 個なら判定と復元は O(n+m) です。`answer()` は `satisfiable()` が真を返した後に使います。節を追加したら再判定してください。
+
+```cpp
+#include "graph/constraints/two_sat.hpp"
+#include <cassert>
+
+int main() {
+    TwoSat sat(2);
+    sat.add_clause(0, true, 0, true);   // x[0] を真に固定
+    sat.add_clause(0, false, 1, true);  // x[0] が真なら x[1] も真
+    bool ok = sat.satisfiable();
+    assert(ok && sat.answer()[0] && sat.answer()[1]);
+    sat.add_clause(1, false, 1, false);
+    assert(!sat.satisfiable());
+}
+```
+
+<a name="example-cartesian-tree"></a>
+
+## 区間の最小要素で再帰的に分割する（Cartesian 木）
+各区間で最小値を取る最も左の添字を根とし、その左右を部分木にします。構築時間と空間は O(n) です。空の木の根、存在しない親や子は `-1` です。
+
+```cpp
+#include "graph/tree/cartesian_tree.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    auto t = cartesian_tree(std::vector<int>{4, 1, 3, 1, 2});
+    assert(t.root == 1);
+    assert(t.left[1] == 0 && t.right[1] == 3);
+    assert((t.parent == std::vector<int>{1, -1, 3, 1, 3}));
+}
+```
+
+<a name="example-count-topological-orders"></a>
+
+## トポロジカル順序の個数を数える
+順序を 1 つ得るだけなら `topological_sort`、全通りを数えるなら `count_topological_orders` を使います。頂点数は 20 以下で、個数を `long` で正確に返します。閉路があれば 0、空グラフなら 1 です。
+
+```cpp
+#include "graph/dag/count_topological_orders.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{2}, {2}, {3}, {}};
+    assert(count_topological_orders(g) == 2);  // 0 と 1 の順序のみ自由
+    g[3].push_back(0);
+    assert(count_topological_orders(g) == 0);
+}
+```
+
+<a name="example-dominator-tree"></a>
+
+## 始点から必ず通る頂点を調べる（支配木）
+`dominator_tree(g, s)` は有向グラフの支配木の親配列を返します。始点の親は始点自身、到達不能なら `-1` です。到達できる頂点から始点へ親をたどると、全ての経路に共通する頂点が分かります。
+
+```cpp
+#include "graph/structure/dominator_tree.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1, 2}, {3}, {3}, {4}, {}, {4}};
+    auto parent = dominator_tree(g, 0);
+    assert(parent[3] == 0);  // 1 と 2 のどちらも必須ではない
+    assert(parent[4] == 3);  // 4 へ進むには 3 を必ず通る
+    assert(parent[5] == -1);
+}
+```
+
+<a name="example-offline-dynamic-bipartiteness"></a>
+
+## 辺の追加・削除を挟んで二部グラフかを調べる
+`query_all()` はグラフ全体、`query_component(v)` は頂点 `v` を含む連結成分を対象にします。戻り値は回答の添字です。最後に `solve()` を呼ぶと、二部なら 1、そうでなければ 0 が登録順に並びます。自己ループがある成分は二部ではありません。多重辺は 1 本ずつ削除します。
+
+```cpp
+#include "graph/connectivity/offline_dynamic_bipartiteness.hpp"
+#include <cassert>
+
+int main() {
+    OfflineDynamicBipartiteness g(4);
+    g.add_edge(0, 1);
+    g.add_edge(1, 2);
+    int a = g.query_all();
+    g.add_edge(2, 0);  // 奇閉路
+    int b = g.query_all();
+    int c = g.query_component(3);  // 孤立点
+    g.remove_edge(0, 2);
+    int d = g.query_all();
+    auto ans = g.solve();
+    assert(ans[a] == 1 && ans[b] == 0 && ans[c] == 1 && ans[d] == 1);
+}
+```
+
+<a name="example-maximum-independent-set"></a>
+
+## 互いに隣接しない頂点を最多でいくつ選べるか調べる
+`maximum_independent_set(g)` は 44 頂点以下の無向グラフから、最大独立集合を 1 つ昇順で返します。辺は片方向だけ記録しても構いません。自己ループがある頂点は選べません。半分全列挙を使い、44 頂点のときの DP 表は 16 MiB です。
+
+```cpp
+#include "graph/constraints/maximum_independent_set.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1}, {2}, {3}, {4}, {}};
+    auto vertices = maximum_independent_set(g);
+    assert((vertices == std::vector<int>{0, 2, 4}));
+    assert(vertices.size() == 3);
+}
+```
+
+<a name="example-minimum-arborescence"></a>
+
+## 根から全頂点へ届く有向木のコストを最小化する
+`minimum_arborescence(g, root)` は各辺を `{行き先, 重み}` として受け取り、成否と最小コスト（`__int128_t`）を返します。根以外の各頂点に入る辺を 1 本ずつ選びます。負辺や負閉路があっても使え、空グラフや根から届かない頂点がある場合は `{false, 0}` です。
+
+```cpp
+#include "graph/spanning_tree/minimum_arborescence.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<std::pair<int, long>>> g{
+        {{1, 5}, {2, 8}}, {{2, -2}}, {{1, 1}}
+    };
+    auto [ok, cost] = minimum_arborescence(g, 0);
+    assert(ok && cost == 3);  // 0 -> 1 -> 2。最安の入辺だけだと 1 と 2 が閉路になる
+    assert(!minimum_arborescence(g, 1).first);
+}
+```
+
+<a name="example-hungarian"></a>
+
+## 費用が最小の割り当てを復元する
+`hungarian(cost)` は行と列が重ならないように短い側の全員を対応させ、最小費用（`__int128_t`）と各行に割り当てた列の番号を返します。行の方が多い場合、余った行の番号には `-1` が入ります。費用は負でも構いません。短い側を n、長い側を m とすると、空でない表での時間は O(n²m)、追加空間は O(n+m) です。
+
+```cpp
+#include "graph/matching/hungarian.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    auto [cost, col] = hungarian({{4, -2, 1}, {2, 0, 5}});
+    assert(cost == 0);
+    assert((col == std::vector<int>{1, 0}));
+}
+```
+
+<a name="example-stable-matching"></a>
+
+## 双方の希望順から安定な組み合わせを求める
+`stable_matching(left, right)` は、今の相手より互いを好むペアが残らない組み合わせのうち、左側の各人にとって最も良いものを返します。各行には相手全員の番号を希望順に並べます。同順位はなく、誰と組んでも未成立より良いものとします。左右の人数 n, m が異なっても使え、時間・追加空間は O(nm+n+m) です。
+
+```cpp
+#include "graph/matching/stable_matching.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> left{{0, 1}, {0, 1}, {1, 0}};
+    std::vector<std::vector<int>> right{{1, 0, 2}, {0, 2, 1}};
+    // 左の 2 番は相手がいないので -1。
+    assert((stable_matching(left, right) == std::vector<int>{1, 0, -1}));
+}
+```
+
+<a name="example-classify-msf-edges"></a>
+
+## 最小全域森に必ず使う辺と選択できる辺を区別する
+`classify_msf_edges(n, edges)` は無向辺 `{u, v, cost}` を入力順に分類します。`MsfEdge::All` はすべての最小全域森、`Some` は一部の最小全域森に含まれ、`None` はどれにも含まれません。非連結・負の重み・多重辺・自己ループも扱えます。時間 O(n+m log(m+2))、追加空間 O(n+m) です。
+
+```cpp
+#include "graph/spanning_tree/classify_msf_edges.hpp"
+#include <cassert>
+#include <tuple>
+#include <vector>
+
+int main() {
+    std::vector<std::tuple<int, int, long>> edges{{0, 1, 1}, {0, 2, 2}, {1, 2, 2}, {0, 2, 3}};
+    auto type = classify_msf_edges(3, edges);
+    assert(type[0] == MsfEdge::All);
+    assert(type[1] == MsfEdge::Some && type[2] == MsfEdge::Some);
+    assert(type[3] == MsfEdge::None);
+}
+```
+
+<a name="example-dag-longest-paths"></a>
+
+## DAG の最長路と復元
+重み付き DAG で始点から全頂点への最長路を求めます。負の重みにも対応し、総距離は符号付き 128 bit です。到達可能な頂点から `parent` をたどれます。始点から届かない閉路も検出します。
+
+```cpp
+#include "graph/dag/dag_longest_paths.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<std::pair<int, long>>> g{
+        {{1, -2}, {2, 1}}, {{2, 7}}, {}, {}};
+    auto res = dag_longest_paths(g, 0);
+    assert(res.acyclic && res.reachable[2] && res.dist[2] == 5);
+    assert(res.parent[2] == 1 && !res.reachable[3]);
+}
+```
+
+<a name="example-dag-path-cover"></a>
+
+## DAG を最少本数のパスに分ける
+`dag_path_cover(g)` は、全頂点がちょうど 1 回ずつ現れる有向パスの組を復元します。孤立点も 1 本のパスです。隣り合う頂点には元のグラフの辺が必要です。閉路があれば失敗し、空グラフなら 0 本で成功します。時間 O((n+m)√n)、追加空間 O(n) です。
+
+```cpp
+#include "graph/dag/dag_path_cover.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{2}, {3}, {4}, {}, {}};
+    auto [ok, paths] = dag_path_cover(g);
+    assert(ok && paths.size() == 2);
+    assert((paths[0] == std::vector<int>{0, 2, 4}));
+    assert((paths[1] == std::vector<int>{1, 3}));
+}
+```
+
+<a name="example-offline-dynamic-component-sum"></a>
+
+## 辺の追加・削除と頂点加算を含む連結成分の総和
+`OfflineDynamicComponentSum` に操作を順に登録し、最後に `solve()` でまとめて答えを得ます。初期値と加算値は `long`、総和は `__int128_t` です。同じ辺を複数本追加したとき、`remove_edge` は 1 本だけ削除します。存在しなければ何もせず `false` を返します。
+
+```cpp
+#include "graph/connectivity/offline_dynamic_component_sum.hpp"
+#include <cassert>
+
+int main() {
+    OfflineDynamicComponentSum g({2, 5, 10});
+    g.add_edge(0, 1);
+    g.add_edge(1, 2);
+    int a = g.query_sum(0);
+    g.add_weight(1, -3);
+    g.remove_edge(1, 2);
+    int b = g.query_sum(0);
+    int c = g.query_sum(2);
+    auto ans = g.solve();
+    assert(ans[a] == 17);
+    assert(ans[b] == 4);
+    assert(ans[c] == 10);
+}
+```
+
+<a name="example-link-cut-tree"></a>
+
+## 辺をつなぎ替えながらパス上の頂点の積を求める（Link-Cut Tree）
+`LinkCutTree<S, op, e>` は、頂点の初期値の配列（またはすべて `e()` で初期化する頂点数）から、辺のない森を作ります。`link(u, v)` は既に連結なら、`cut(u, v)` はその辺がなければ、森を変更せず `false` を返します。`same(u, v)` が真のとき、`prod(u, v)` は **u から v へ** 両端を含む順で `op` を適用するので、一次関数の合成など非可換な演算にも使えます。構築・空間 O(n)、`get` は O(1)、`set` と辺の操作・連結判定・パス積は償却 O(log n) です。
+
+```cpp
+#include "graph/tree/link_cut_tree.hpp"
+#include <cassert>
+#include <vector>
+
+long op(long x, long y) { return x + y; }
+long e() { return 0; }
+
+int main() {
+    LinkCutTree<long, op, e> tree(std::vector<long>{2, 3, 5});
+    tree.link(0, 1);
+    tree.link(1, 2);
+    assert(tree.prod(0, 2) == 10);
+    tree.cut(1, 2);
+    assert(!tree.same(0, 2));
+    tree.link(0, 2);
+    tree.set(2, tree.get(2) + 1);
+    assert(tree.prod(0, 2) == 8);
+}
+```
+
+<a name="example-tree-distance-range"></a>
+
+## 木の距離区間の集計と加算
+辺の重みがすべて 1 の森で、頂点 `v` からの距離が `[l, r)` の頂点を扱います。別の連結成分は対象外です。点加算と距離区間和なら `TreeDistanceRangeSum`、距離区間加算と点取得なら `TreeDistanceRangeAdd` を使います。どちらも重心分解を使い、構築と空間が O(n log n)、更新と問い合わせが O(log² n) です。
+
+```cpp
+#include "graph/tree/tree_distance_range.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1}, {0, 2, 3}, {1}, {1}};
+    std::vector<long> a{1, 2, 3, 4};
+
+    TreeDistanceRangeSum sum(g, a);
+    assert(sum.sum(0, 1, 3) == 9); // 頂点 1, 2, 3
+    sum.add(2, 5);
+    assert(sum.sum(0, 2, 3) == 12); // 頂点 2, 3
+
+    TreeDistanceRangeAdd update(g, a);
+    update.add(0, 1, 3, 10);
+    assert(update.get(2) == 13);
+    assert(update.get(0) == 1);
+}
+```

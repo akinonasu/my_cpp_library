@@ -1,0 +1,662 @@
+# 数学
+
+[トップ](../README.md) · [ヘッダ・機能一覧](library-index.md#section-math)
+
+<details>
+<summary>このページの使用例</summary>
+
+- [法と組合せの選び方](#example-combination)
+- [合同式を解く](#example-ext-gcd)
+- [切り捨ての和と商が一定の区間](#example-floor-sum)
+- [分母の上限を指定して平方根を近似する](#example-stern-brocot-tree)
+- [有理数や実数に近い分数を求める](#example-stern-brocot-tree-2)
+- [独自の比較関数で分数を探索する](#example-stern-brocot-tree-3)
+- [Stern–Brocot 木をたどる](#example-stern-brocot-tree-4)
+- [素因数分解・約数・数論関数](#example-prime)
+- [行列累乗と連立一次方程式](#example-matrix)
+- [線形漸化式の第 n 項を求める](#example-linear-recurrence)
+- [ボスタン–モリ法で遠い項を求める](#example-bostan-mori)
+- [多項式とビット演算の畳み込み](#example-convolution)
+- [部分集合畳み込み](#example-subset-convolution)
+- [離散対数の最小非負解を求める](#example-discrete-log)
+- [連続する整数での値から多項式を補間する](#example-interpolate-consecutive)
+- [素数を法とする平方根を求める](#example-mod-sqrt)
+- [XOR の連立方程式を解く](#example-solve-gf2)
+- [最大公約数・最小公倍数ごとに積を集計する](#example-divisor-convolution)
+- [多項式の変数を平行移動する](#example-taylor-shift)
+- [等差数列の剰余が指定範囲に入る個数を数える](#example-count-mod-less)
+- [合同式の乗法位数を求める](#example-multiplicative-order)
+- [巨大な周期の連立合同式（拡張 Garner 法）](#example-crt-mod)
+- [オイラー関数の総和](#example-summatory-totient)
+- [n が大きく法が合成数のときの組合せ](#example-composite-binomial)
+- [長方形内の一次不定方程式の解の個数](#example-count-diophantine)
+- [形式的冪級数（FPS）](#example-formal-power-series)
+- [任意の法での畳み込み](#example-convolution-mod)
+- [凸列・凹列の min-plus 畳み込み](#example-min-plus-convolution)
+- [任意の点での多点評価と多項式補間](#example-multipoint-evaluation)
+- [多項式の商と余り](#example-polynomial-division)
+
+</details>
+
+<a name="example-combination"></a>
+
+## 法と組合せの選び方
+`mint` の法は 998244353 です。高速版だけを読み込んで `mint` と書いていたコードでは、型名を `fps_mint` に変更してください。両ヘッダを同時に使えます。動的な法は値や階乗表を作る前に設定し、使用中は変更しません。
+
+素数法 p で n < p なら `C`、min(k, n-k) が小さく p 未満なら `C_large`、p 自体が小さいときは `C_lucas` が使えます。`C_lucas` の階乗表は最大 p 要素です。小さい n で法が合成数なら `PascalCombination` を使えます。
+
+```cpp
+#include "math/combinatorics/combination.hpp"
+#include "math/modular/modint_fast.hpp"
+#include <cassert>
+
+int main() {
+    Combination<mint> comb;
+    assert(comb.C(5, 2) == 10);
+    assert(comb.multinomial({2, 1, 2}) == 30);
+    assert(comb.C_large(1'000'000'000'000L, 1) == mint(1'000'000'000'000L));
+    Combination<StaticModInt<7>> small;
+    assert(small.C_lucas(10, 8) == 3);
+    dmint::set_mod(12);
+    PascalCombination<dmint> table(10);
+    assert(table.C(10, 2) == 9);
+    assert(fps_mint(2).inv().val() == mint(2).inv().val());
+}
+```
+
+<a name="example-ext-gcd"></a>
+
+## 合同式を解く
+解は最小非負解と周期の組です。法が互いに素でなくても使えます。解なしは `{-1, 0}`、空の連立合同式は `{0, 1}` です。法の最小公倍数が `long` に収まることが条件です。
+
+```cpp
+#include "math/integer/ext_gcd.hpp"
+#include <cassert>
+
+int main() {
+    assert(mod_inv(3, 11) == 4 && mod_inv(6, 9) == -1);
+    auto [x, period] = linear_congruence(6, 8, 14);  // 6x ≡ 8 (mod 14)
+    assert(x == 6 && period == 7);
+    auto [r, m] = crt({2, 4}, {6, 8});  // x ≡ 2 (mod 6), x ≡ 4 (mod 8)
+    assert(r == 20 && m == 24);
+    assert(crt({0, 1}, {2, 4}).first == -1);
+}
+```
+
+<a name="example-floor-sum"></a>
+
+## 切り捨ての和と商が一定の区間
+```cpp
+#include "math/integer/floor_sum.hpp"
+#include "math/integer/quotient_ranges.hpp"
+#include <cassert>
+
+int main() {
+    // i = 0, 1, 2, 3 について floor((6i+3)/10) を足す
+    assert(floor_sum(4, 10, 6, 3) == 3);
+    assert(floor_sum(3, 2, -1, 0) == -2);
+    long sum = 0;
+    for_each_quotient(10, [&](long l, long r, long q) {
+        sum += (r - l) * q;  // [l, r) の全 i で 10/i == q
+    });
+    assert(sum == 27);
+}
+```
+
+<a name="example-stern-brocot-tree"></a>
+
+## 分母の上限を指定して平方根を近似する
+`sqrt_approximation(n, m)` は、`1 <= q <= m` の範囲で `|√n - p/q|` が最小になる既約分数を `{p, q}` で返します。平方根を浮動小数点数に変換せず、Stern–Brocot 木の同じ向きへの移動を連分数でまとめます。時間 O(log(n+2) + log(m+1))、追加空間 O(1) です。
+
+```cpp
+#include "math/integer/stern_brocot_tree.hpp"
+#include <cassert>
+#include <utility>
+
+int main() {
+    auto [p, q] = sqrt_approximation(2, 100);
+    assert(p == 140 && q == 99);
+
+    auto [lo, hi] = sqrt_bounds(2, 10);
+    assert((lo == std::pair{7L, 5L}));   // √2 以下で最大
+    assert((hi == std::pair{10L, 7L}));  // √2 以上で最小
+    assert(sqrt_approximation(2, 10) == lo);
+    assert((sqrt_approximation(49, 10) == std::pair{7L, 1L}));
+}
+```
+
+`n >= 0`、`m >= 1` が必要です。既定の分母上限は 1,000,000 です。分子が `long` を超え得るときは `sqrt_approximation<__int128_t>(n, m)` や `sqrt_bounds<__int128_t>(n, m)` を使います。分母はどちらも `long` です。
+
+<a name="example-stern-brocot-tree-2"></a>
+
+## 有理数や実数に近い分数を求める
+Python の `Fraction.limit_denominator` と同様に、同じ誤差なら分母が小さい方、それも同じなら値が小さい方を選びます。整数の比は `limit_denominator(分子, 分母, 上限)` または `limit_denominator({分子, 分母}, 上限)` と書けます。実数版は渡された `long double` の二進値を近似します。
+
+```cpp
+#include "math/integer/stern_brocot_tree.hpp"
+#include <cassert>
+#include <numbers>
+#include <utility>
+
+int main() {
+    auto a = limit_denominator(314159265, 100000000, 1000);
+    assert((a == std::pair{355L, 113L}));
+    assert((limit_denominator({-1, 2}, 1) == std::pair{-1L, 1L}));
+    assert((limit_denominator(std::numbers::pi_v<long double>, 10) == std::pair{22L, 7L}));
+}
+```
+
+<a name="example-stern-brocot-tree-3"></a>
+
+## 独自の比較関数で分数を探索する
+`stern_brocot_search(m, compare)` は、分母が `1` 以上 `m` 以下の非負の既約分数から、目標値以下で最大の `lo` と目標値以上で最小の `hi` を返します。どちらも `{分子, 分母}` です。目標値と完全に一致する分数があれば `lo == hi` になります。
+
+目標値を直接計算できなくても、候補 `p/q` との大小を判定できれば使えます。`compare(p, q)` は次の表に従って符号を返します。差の値をそのまま返せるので、`-1` や `1` にそろえる必要はありません。
+
+| 候補と目標値の関係 | 戻り値 | 目標が √2 のとき |
+|---|---|---|
+| 候補が小さい | 負 | p² − 2q² < 0 |
+| 一致する | 0 | p² − 2q² = 0 |
+| 候補が大きい | 正 | p² − 2q² > 0 |
+
+#### √2 を挟む分数を求める
+
+非負の分数では `p/q < √2` と `p² < 2q²` が同値です。整数のまま比較できるので、平方根の丸め誤差が入りません。
+
+```cpp
+#include "math/integer/stern_brocot_tree.hpp"
+#include <cassert>
+#include <cstdint>
+#include <utility>
+
+int main() {
+    auto compare = [](long p, long q) {
+        return __int128_t(p) * p - __int128_t(2) * q * q;
+    };
+    auto [lo, hi] = stern_brocot_search(10, compare);
+    assert((lo == std::pair{7L, 5L} && hi == std::pair{10L, 7L}));
+
+    // 第 3 引数を指定すると、分子にも上限を付けられる。
+    auto [a, b] = stern_brocot_search(100, compare, 100);
+    assert((a == std::pair{41L, 29L} && b == std::pair{99L, 70L}));
+}
+```
+
+`stern_brocot_search(m, compare, max_num)` の分子上限 `max_num` は省略すると `long` の最大値です。上側に候補がない場合、`hi` は正の無限大を表す `{1, 0}` になります。
+
+分母だけに上限がある平方根の問題では、最も近い **1 つ** を求める場合は `sqrt_approximation(n, m)`、上下の **両方** を求める場合は `sqrt_bounds(n, m)` も使えます。
+
+#### 立方根や黄金比に応用する
+
+∛5 には `p³ − 5q³`、黄金比には方程式 `x² − x − 1 = 0` に `x = p/q` を代入して得られる `p² − pq − q²` を使います。候補を小さい順に見たとき、戻り値の符号が負から正へ一度だけ切り替わるようにします。途中の積や差が `__int128_t` に収まる範囲で使ってください。
+
+```cpp
+#include "math/integer/stern_brocot_tree.hpp"
+#include <cassert>
+#include <cstdint>
+#include <utility>
+
+int main() {
+    long n = 5;
+    auto [lo, hi] = stern_brocot_search(100, [n](long p, long q) {
+        return __int128_t(p) * p * p - __int128_t(n) * q * q * q;
+    });
+    assert((lo == std::pair{53L, 31L} && hi == std::pair{171L, 100L}));
+
+    auto [a, b] = stern_brocot_search(100, [](long p, long q) {
+        return __int128_t(p) * p - __int128_t(p) * q - __int128_t(q) * q;
+    });
+    assert((a == std::pair{144L, 89L} && b == std::pair{89L, 55L}));
+}
+```
+
+<a name="example-stern-brocot-tree-4"></a>
+
+## Stern–Brocot 木をたどる
+木の移動を自分で指定する場合は `SternBrocotTree` を使います。
+
+```cpp
+#include "math/integer/stern_brocot_tree.hpp"
+#include <cassert>
+#include <cstdint>
+#include <utility>
+
+int main() {
+    // 分母 10 以下で 3/7 に最も近い上下の分数を、分子 2 以下に制限して求める。
+    auto [lo, hi] = stern_brocot_search(10, [](long p, long q) {
+        return __int128_t(7) * p - __int128_t(3) * q;
+    }, 2);
+    assert((lo == std::pair{2L, 5L} && hi == std::pair{1L, 2L}));
+
+    SternBrocotTree tree;  // 根は 1/1
+    tree.go_right(2);      // 3/1
+    tree.go_left(3);       // 9/4
+    assert((tree.value() == std::pair{9L, 4L}));
+}
+```
+
+<a name="example-prime"></a>
+
+## 素因数分解・約数・数論関数
+上限が小さく問い合わせが多いときは `PrimeSieve`、大きな整数を単発で扱うときは `prime::` の関数を使えます。
+
+```cpp
+#include "math/prime/prime.hpp"
+#include <cassert>
+
+int main() {
+    PrimeSieve sieve(100);
+    auto phi = sieve.totient_table();
+    auto mu = sieve.mobius_table();
+    assert(phi[12] == 4 && mu[12] == 0 && mu[30] == -1);
+    assert(prime::divisor_count(12) == 6 && prime::divisor_sum(12) == 28);
+    assert(prime::factorize(1'000'000'007L * 13).size() == 2);
+}
+```
+
+<a name="example-matrix"></a>
+
+## 行列累乗と連立一次方程式
+`rank`・`det`・`solve` には素数法の ModInt など、正確に除算できる型を使います。`solve` は解が複数あるとき自由変数を 0 にして 1 つ返します。
+
+```cpp
+#include "math/linear_algebra/matrix.hpp"
+#include "math/modular/modint.hpp"
+#include <cassert>
+
+int main() {
+    Matrix<mint> a{{1, 1}, {1, 0}};
+    assert(a.pow(10)[0][1] == 55);
+    assert(a.rank() == 2 && a.det() == -1);
+    auto [ok, x] = a.solve({5, 3});
+    assert(ok && x[0] == 3 && x[1] == 2);
+}
+```
+
+<a name="example-linear-recurrence"></a>
+
+## 線形漸化式の第 n 項を求める
+係数は直前の項から順に並べます。次数 k のとき第 n 項を O(k² log(n+2)) で求められます。係数が未知で次数が高々 k と分かる場合は、先頭 2k 項から `berlekamp_massey` で復元できます。
+
+```cpp
+#include "math/polynomial/linear_recurrence.hpp"
+#include "math/modular/modint.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<mint> a{0, 1, 1, 2, 3, 5, 8, 13};
+    auto c = berlekamp_massey(a);
+    assert((c == std::vector<mint>{1, 1}));
+    assert(linear_recurrence({0, 1}, c, 10) == 55);
+}
+```
+
+<a name="example-bostan-mori"></a>
+
+## ボスタン–モリ法で遠い項を求める
+法が `998244353` なら、次数 d の漸化式の第 n 項を、畳み込みを使って O(d log(d+2) log(n+2)) で求められます。添字は 0 始まりです。係数が未知なら `infer_linear_recurrence_nth` がベルレカンプ–マッセイ法で推定します。真の次数が高々 d なら先頭 2d 項で復元できますが、十分な項がないと外挿は保証されません。別の法や除算を使えない型で係数が既知なら、上の `linear_recurrence` を使えます。
+
+```cpp
+#include "math/polynomial/bostan_mori.hpp"
+#include <cassert>
+
+int main() {
+    // a[i] = a[i-1] + a[i-2]、a[0] = 0、a[1] = 1。
+    assert(linear_recurrence_nth({0, 1}, {1, 1}, 10) == 55);
+    assert(infer_linear_recurrence_nth({0, 1, 1, 2}, 10) == 55);
+    // 生成関数 x / (1 - x - x^2) の x^10 の係数を直接求める。
+    assert(bostan_mori({0, 1}, {1, -1, -1}, 10) == 55);
+}
+```
+
+<a name="example-convolution"></a>
+
+## 多項式とビット演算の畳み込み
+`convolution` は添字の和で集計し、法は 998244353、結果は最大 2²³ 項です。ビット演算の畳み込みは長さが同じ 2 冪の配列を使い、添字の OR・AND・XOR で集計します。整数では変換途中の値も型に収まるようにしてください。
+
+```cpp
+#include "math/convolution/convolution.hpp"
+#include "math/convolution/bitwise_convolution.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    assert((convolution({1, 2, 3}, {4, 5}) == std::vector{4, 13, 22, 15}));
+    std::vector<long> a{1, 2}, b{3, 4};
+    assert((or_convolution(a, b) == std::vector<long>{3, 18}));
+    assert((and_convolution(a, b) == std::vector<long>{13, 8}));
+    assert((xor_convolution(a, b) == std::vector<long>{11, 10}));
+}
+```
+
+<a name="example-subset-convolution"></a>
+
+## 部分集合畳み込み
+`subset_convolution(a, b)[s]` は、集合 `s` を重ならない 2 組に分け、片方を `a`、残りを `b` に割り当てた積の総和です。OR 畳み込みと違い、両方に同じビットが立つ組は数えません。空集合は添字 0 です。
+
+```cpp
+#include "math/convolution/subset_convolution.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<long> a{1, 2, 3, 4}, b{5, 6, 7, 8};
+    auto c = subset_convolution(a, b);
+    assert((c == std::vector<long>{5, 16, 22, 60}));
+    // c[3] = 1×8 + 2×7 + 3×6 + 4×5
+}
+```
+
+長さが等しい 2 冪の配列を使います。空配列同士なら空配列を返します。長さを n = 2ᵐ とすると時間 O(n(m+1)²)、追加空間 O(n(m+1))。作業表 2 枚の要素数は合計 (m+2)n です。整数では最終結果だけでなく変換中の和・差・積も型に収まることが必要です。除算はないので、合成数を法とする ModInt も使えます。
+
+<a name="example-discrete-log"></a>
+
+## 離散対数の最小非負解を求める
+`discrete_log(a, b, m)` は `a^x ≡ b (mod m)` を満たす最小の非負整数を返します。解がなければ `-1` です。正の法なら、底と法が互いに素でなくても使えます。期待時間・追加空間は O(√m) で、大きな法ではメモリに注意してください。
+
+```cpp
+#include "math/modular/discrete_log.hpp"
+#include <cassert>
+
+int main() {
+    assert(discrete_log(2, 8, 12) == 3);   // 2^3 ≡ 8。以降も 4 と 8 を繰り返す
+    assert(discrete_log(2, 0, 12) == -1);
+    assert(discrete_log(0, 1, 7) == 0);    // 0^0 = 1
+}
+```
+
+<a name="example-interpolate-consecutive"></a>
+
+## 連続する整数での値から多項式を補間する
+`interpolate_consecutive(y, x)` は `y[i] = f(i)` を満たす次数 `n` 未満の多項式の `f(x)` を求めます。空列なら 0 です。加減乗算は O(n)、除算は高々 1 回、追加空間は O(n) です。`(n-1)!` が可逆な型を使います。素数法 `p` の場合は `n <= p` が条件です。
+
+```cpp
+#include "math/polynomial/interpolate_consecutive.hpp"
+#include "math/modular/modint.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<mint> y{0, 1, 5, 14};  // f(x) = 1² + 2² + ... + x²
+    assert(interpolate_consecutive(y, 10) == 385);
+    assert(interpolate_consecutive(y, mint(2)) == 5);
+}
+```
+
+<a name="example-mod-sqrt"></a>
+
+## 素数を法とする平方根を求める
+`mod_sqrt(a, p)` は `x² ≡ a (mod p)` を満たす最小の非負整数を返します。解がない場合は `-1` です。法は素数に限ります。素数判定は行いません。
+
+```cpp
+#include "math/modular/mod_sqrt.hpp"
+#include <cassert>
+
+int main() {
+    assert(mod_sqrt(10, 13) == 6);  // 6 と 7 のうち小さい方
+    assert(mod_sqrt(-3, 13) == 6);
+    assert(mod_sqrt(2, 13) == -1);
+    assert(mod_sqrt(0, 2) == 0);
+}
+```
+
+<a name="example-solve-gf2"></a>
+
+## XOR の連立方程式を解く
+`solve_gf2(n, a, b)` は、変数の個数を `n`、係数の各行を 01 文字列、右辺を 0 または 1 の配列で受け取ります。行を 64 ビットずつまとめて消去するため、変数が 64 個を超えても使えます。解があるときの解の個数は 2 の `n - rank` 乗です。
+
+```cpp
+#include "math/linear_algebra/solve_gf2.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // x[0] XOR x[1] = 1, x[1] XOR x[2] = 0
+    auto [rank, ok, x] = solve_gf2(3, {"110", "011"}, {1, 0});
+    assert(rank == 2 && ok);
+    assert((x == std::vector<int>{1, 0, 0}));  // 自由変数 x[2] を 0 にした解
+    assert(!solve_gf2(1, {"1", "1"}, {0, 1}).solvable);
+}
+```
+
+<a name="example-divisor-convolution"></a>
+
+## 最大公約数・最小公倍数ごとに積を集計する
+正整数 `i` に対する値は `a[i-1]` に置きます。長さは揃え、最小公倍数が長さを超える組は捨てます。約数和・倍数和のゼータ変換は第 2 引数を `true` にすると逆変換になります。いずれも時間 O(n log log(n+3))、追加空間 O(n) です。
+
+```cpp
+#include "math/convolution/divisor_convolution.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<long> a(4, 1);  // 1, 2, 3, 4 を各 1 回
+    assert((gcd_convolution(a, a) == std::vector<long>{11, 3, 1, 1}));
+    assert((lcm_convolution(a, a) == std::vector<long>{1, 3, 3, 5}));
+    divisor_zeta_transform(a);
+    assert((a == std::vector<long>{1, 2, 2, 3}));  // 約数の個数
+    divisor_zeta_transform(a, true);
+    multiple_zeta_transform(a);
+    assert((a == std::vector<long>{4, 2, 1, 1}));
+}
+```
+
+<a name="example-taylor-shift"></a>
+
+## 多項式の変数を平行移動する
+`taylor_shift(a, c)` は `f(x+c)` の係数を定数項から順に返します。法は 998244353、入力長は 2²² 以下です。係数と移動量には `int`、`long` または同じ法の ModInt を使えます。時間 O(n log(n+1))、追加空間 O(n) です。
+
+```cpp
+#include "math/polynomial/taylor_shift.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a{1, 2, 3};  // f(x) = 1 + 2x + 3x²
+    auto b = taylor_shift(a, 4);
+    assert((b == std::vector<int>{57, 26, 3}));
+    assert(taylor_shift(b, -4) == a);
+}
+```
+
+<a name="example-count-mod-less"></a>
+
+## 等差数列の剰余が指定範囲に入る個数を数える
+`count_mod_less(n, m, a, b, x)` は `0 <= i < n` で `(a*i+b) mod m < x` となる個数を返します。`n >= 0, m > 0` とし、負の値の剰余も `[0, m)` に取ります。時間 O(log(m+1))、追加空間 O(1) です。
+
+```cpp
+#include "math/integer/count_mod_less.hpp"
+#include <cassert>
+
+int main() {
+    // (3*i-1) mod 7 は 6, 2, 5, 1, 4, 0 の順。
+    auto f = [](long x) { return count_mod_less(6, 7, 3, -1, x); };
+    assert(f(3) == 3);
+    assert(f(6) - f(2) == 3);  // [2, 6) に入るのは 2, 5, 4
+}
+```
+
+<a name="example-multiplicative-order"></a>
+
+## 合同式の乗法位数を求める
+`multiplicative_order(a, m)` は `a^k ≡ 1 (mod m)` となる最小の正整数を返します。法は正の整数で、合成数でも使えます。法が 1 なら 1、互いに素でない場合は `-1` です。`m` と `φ(m)` の素因数分解に加え、時間 O(log²(m+1))、追加空間 O(log(m+1)) です。
+
+```cpp
+#include "math/modular/multiplicative_order.hpp"
+#include <cassert>
+
+int main() {
+    assert(multiplicative_order(10, 7) == 6);  // 1/7 の循環節の長さ
+    assert(multiplicative_order(-2, 9) == 3);
+    assert(multiplicative_order(2, 6) == -1);
+}
+```
+
+<a name="example-crt-mod"></a>
+
+## 巨大な周期の連立合同式（拡張 Garner 法）
+`crt_mod(r, m, mod)` は最小非負解と周期をそれぞれ `mod` で割って返します。すべての法は正で、互いに素でなくても構いません。解がなければ `residue == -1`、解があって元の周期が `long` を超えるときだけ `overflow == true` です。法の最大値を M として時間 O(n² log(M+1))、追加空間 O(n)。周期が `long` に収まるなら `crt` の方が高速です。
+
+```cpp
+#include "math/modular/crt_mod.hpp"
+#include <cassert>
+
+int main() {
+    // 最小非負解 20、周期 24 を 10 で割った余り。
+    auto [x, period, overflow] = crt_mod({2, 4}, {6, 8}, 10);
+    assert(x == 0 && period == 4 && !overflow);
+    assert(crt_mod({0, 1}, {2, 4}, 10).residue == -1);
+}
+```
+
+<a name="example-summatory-totient"></a>
+
+## オイラー関数の総和
+`summatory_totient(n)` は 1 以上 n 以下の φ(i) の総和を `__int128_t` で返します。0 ≤ n ≤ 10¹²。線形篩で小さい範囲を前計算し、残りは n を整数で割った商に絞って求めます。時間・追加空間 O(n^(2/3)+1) で、上限では前計算に約 240 MB 必要です。
+
+```cpp
+#include "math/prime/summatory_totient.hpp"
+#include <cassert>
+
+int main() {
+    assert(summatory_totient(0) == 0);
+    assert(summatory_totient(10) == 32);
+    assert(summatory_totient(1000000) == 303963552392L);
+}
+```
+
+<a name="example-composite-binomial"></a>
+
+## n が大きく法が合成数のときの組合せ
+`CompositeBinomial(m)` は正の `int` の法 m で `C(n, k)` を計算します。n が小さい場合の `PascalCombination` と異なり、n は `long` の最大値まで使えます。
+
+m を互いに素な素数冪 q = p^e に分け、S = Σq とすると構築 O(√m+S)、表は約 8S バイト、問い合わせは O(1+Σ(1+log_p(n+1))) です。**大きい素数冪を含む法はメモリに注意**してください。例えば 1,000,000,008 は 8 × 9 × 7 × 109² × 167 で、S は 12,072 です。
+
+```cpp
+#include "math/combinatorics/composite_binomial.hpp"
+#include <cassert>
+
+int main() {
+    CompositeBinomial comb(1'000'000'008);
+    assert(comb.C(100, 40) == 603856008);
+    assert(comb.C(1'000'000'000'000'000'000L, 37) == 813332016);
+    assert(comb.C(3, 4) == 0);
+}
+```
+
+<a name="example-count-diophantine"></a>
+
+## 長方形内の一次不定方程式の解の個数
+`count_diophantine(a, b, c, xl, xr, yl, yr)` は `ax + by = c` の整数解を `[xl, xr) × [yl, yr)` 内で数えます。係数が両方 0 でも使えます。戻り値は `__uint128_t`、時間 O(log(max(|a|, |b|)+2))、追加空間 O(1) です。
+
+```cpp
+#include "math/integer/count_diophantine.hpp"
+#include <cassert>
+
+int main() {
+    // 2x + 3y = 12 の解は (0, 4), (3, 2), (6, 0)。
+    assert(count_diophantine(2, 3, 12, 0, 7, 0, 5) == 3);
+    assert(count_diophantine(2, 3, 12, 0, 6, 0, 5) == 2);
+    assert(count_diophantine(0, 0, 0, -1, 2, 0, 4) == 12);
+}
+```
+
+<a name="example-formal-power-series"></a>
+
+## 形式的冪級数（FPS）
+法は `998244353`、係数は定数項から順に並べます。出力は指定した長さの係数列です。逆元は定数項が非零、対数は定数項が 1、指数は定数項が 0 のとき使えます。平方根がなければ `{false, {}}` を返します。
+
+```cpp
+#include "math/polynomial/formal_power_series.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    assert((fps_inv({1, -1}, 4) == std::vector<int>{1, 1, 1, 1}));
+    assert((fps_exp(fps_log({1, 2}, 4), 4) == std::vector<int>{1, 2, 0, 0}));
+    assert((fps_pow({0, 1, 1}, 2, 5) == std::vector<int>{0, 0, 1, 2, 1}));
+    auto [ok, root] = fps_sqrt({0, 0, 1, 2, 1}, 5);
+    assert(ok && (root == std::vector<int>{0, 1, 1, 0, 0}));
+}
+```
+
+<a name="example-convolution-mod"></a>
+
+## 任意の法での畳み込み
+`convolution_mod(a, b, mod)` は多項式の積の各係数を `[0, mod)` に直して `std::vector<int>` で返します。係数は `int` または `long` で、負の値も使えます。法は正の `int` なら合成数でもよく、省略時は 1,000,000,007 です。片方が空なら空配列を返します。
+
+結果の長さ `n = |a| + |b| - 1` は 2²⁴ 以下。時間 O(n log(n+1))、追加空間 O(n) です。法が 998244353 で 2²³ 項以内なら専用の `convolution` の方が高速です。
+
+```cpp
+#include "math/convolution/convolution_mod.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a = {1, -2, 3}, b = {4, 5};
+    assert((convolution_mod(a, b, 12) == std::vector<int>{4, 9, 2, 3}));
+    assert((convolution_mod({-1}, {2}) == std::vector<int>{1'000'000'005}));
+}
+```
+
+<a name="example-min-plus-convolution"></a>
+
+## 凸列・凹列の min-plus 畳み込み
+`c[k] = min_{i+j=k} (a[i] + b[j])` を求めます。隣接差が広義単調増加なら凸、広義単調減少なら凹です。片方だけが凸・凹なら、その列を第 1 引数にします。
+
+長さを `n, m` として、凸 × 任意は O(n + m log(n+m))、凸 × 凸は O(n+m)、凹 × 任意は O(n + m log(n+1))。どちらかが空なら空配列を返します。出力の長さは `int`、各最小値は `long` に収まる必要があります。
+
+```cpp
+#include "math/convolution/min_plus_convolution.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<long> a{3, 0, 1}, b{1, 4, 0, 2};
+    assert((min_plus_convolution_convex_arbitrary(a, b) == std::vector<long>{4, 1, 2, 0, 1, 3}));
+    assert((min_plus_convolution_convex_convex(a, {2, 0, 1}) == std::vector<long>{5, 2, 0, 1, 2}));
+    assert((min_plus_convolution_concave_arbitrary({0, 3, 2}, b) == std::vector<long>{1, 4, 0, 2, 2, 4}));
+}
+```
+
+<a name="example-multipoint-evaluation"></a>
+
+## 任意の点での多点評価と多項式補間
+`multipoint_evaluation(f, x)` は法 998244353 で各 `f(x[i])` を入力順に返します。評価点は重複しても構いません。逆に、法の下で相異なる n 点での値から `polynomial_interpolation(x, y)` で次数 n 未満の多項式を復元できます。係数は定数項から並び、補間結果は末尾の 0 も含めて n 項です。
+
+係数の個数 m、点数 n はそれぞれ 2²² 以下。評価は時間 O(m log(m+2) + n log²(n+2))、追加空間 O(m + n log(n+2))、補間は m = n の場合と同じ計算量です。
+
+```cpp
+#include "math/polynomial/multipoint_evaluation.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> f{1, 2, 3}, x{0, -1, 4};
+    auto y = multipoint_evaluation(f, x); // 1 + 2t + 3t²
+    assert((y == std::vector<int>{1, 2, 57}));
+    assert(polynomial_interpolation(x, y) == f);
+}
+```
+
+<a name="example-polynomial-division"></a>
+
+## 多項式の商と余り
+`polynomial_divmod(f, g)` は法 998244353 で `f = qg + r`、`deg(r) < deg(g)` となる `{q, r}` を返します。係数は定数項から並べ、除数には零でない多項式を指定します。出力の末尾の 0 は取り除くので、割り切れたかは `r.empty()` で判定できます。
+
+入力はそれぞれ 2²² 項以下。長い方の項数を n として時間 O(n log(n+2))、追加空間 O(n) です。
+
+```cpp
+#include "math/polynomial/polynomial_division.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // 3 + 2x + x² = (1 + x)(1 + x) + 2
+    auto [q, r] = polynomial_divmod({3, 2, 1}, {1, 1});
+    assert((q == std::vector<int>{1, 1}));
+    assert(r == std::vector<int>{2});
+    assert(polynomial_divmod({-1, 0, 1}, {1, 1}).second.empty());
+}
+```

@@ -1,0 +1,332 @@
+# 整数幾何
+
+[トップ](../README.md) · [ヘッダ・機能一覧](library-index.md#section-geometry)
+
+座標は `long` です。外積による向きの判定、面積の 2 倍、距離の二乗は整数のまま計算します。途中の差・積・和は符号付き 128 bit に収まる範囲で使います。各ヘッダは必要な共通型を読み込みます。
+
+<details>
+<summary>このページの使用例</summary>
+
+- [点の向きと線分の交差を判定する](#example-geometry)
+- [凸包を作り、面積と格子点数を求める](#example-convex-hull)
+- [点が多角形のどこにあるか調べる](#example-polygon)
+- [原点の周りで偏角順に並べる](#example-arg-sort)
+- [最近点対と最遠点対を求める](#example-closest-pair)
+- [点を追加しながらマンハッタン距離の最大値を求める](#example-chebyshev-manhattan-dist)
+- [マンハッタン距離の最小全域木](#example-manhattan-mst)
+- [長方形の和集合の周長を求める](#example-rectangle-union-perimeter)
+- [凸多角形同士を足す（ミンコフスキー和）](#example-minkowski-sum)
+- [長方形が何枚以上重なるかごとに面積を求める](#example-rectangle-coverage-areas)
+- [交わる水平線分と垂直線分の組数を求める](#example-count-orthogonal-intersections)
+- [すべての点を含む最小の円を求める](#example-minimum-enclosing-circle)
+- [直線で切った凸多角形の面積を求める](#example-convex-cut-area)
+- [凸多角形で内積が最大になる頂点を探す](#example-convex-support)
+- [円と円・円と直線の交点](#example-circle-intersections)
+- [マンハッタン距離が指定値以下の点対数](#example-count-manhattan-pairs)
+
+</details>
+
+<a name="example-geometry"></a>
+
+## 点の向きと線分の交差を判定する
+`orientation(a, b, c)` は左折・右折・一直線に対してそれぞれ `1`, `-1`, `0` を返します。`ccw` は一直線上の前後関係も区別します。`dot`, `cross`, `Line::eval` の結果が `long` を超える場合は `dot_wide`, `cross_wide`, `eval_wide` を使います。
+
+```cpp
+#include "geometry/geometry.hpp"
+#include <cassert>
+
+int main() {
+    Point a{0, 0}, b{4, 4}, c{0, 4}, d{4, 0};
+    assert(orientation(a, b, c) == 1);
+    assert(intersect(a, b, c, d));
+    assert(on_segment(a, b, {2, 2}));
+    assert(!intersect(a, a, b, b));  // 異なる 2 点
+    assert(Line(a, b) == Line(1, -1, 0));
+    assert(Line(a, b).is_orthogonal(Line(c, d)));
+}
+```
+
+<a name="example-convex-hull"></a>
+
+## 凸包を作り、面積と格子点数を求める
+凸包は辞書順最小の点から反時計回りに並び、末尾に始点を重ねません。辺の途中の点も欲しい場合は第 2 引数に `true` を渡します。同じ座標の点は最初の 1 点だけが残ります。
+
+```cpp
+#include "geometry/convex/convex_hull.hpp"
+#include "geometry/polygon/lattice_points.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<Point> p{{0, 0}, {2, 0}, {4, 0}, {4, 3}, {0, 3}, {1, 2}, {0, 0}};
+    auto hull = convex_hull(p);
+    assert(hull.size() == 4 && convex_hull(p, true).size() == 5);
+    assert((convex_hull_indices(p) == std::vector{0, 2, 3, 4}));
+    assert(polygon_area2(hull) == 24);
+    assert(boundary_lattice_points(hull) == 14);
+    assert(interior_lattice_points(hull) == 6);
+    assert(segment_lattice_points({0, 0}, {6, 9}) == 4);  // 両端を含む
+}
+```
+
+<a name="example-polygon"></a>
+
+## 点が多角形のどこにあるか調べる
+外部は 0、境界は 1、内部は 2 です。単純多角形には O(n) の `point_in_polygon` を使います。辺の途中の点を除いた凸多角形なら、O(log n) の `point_in_convex_polygon` が使えます。
+
+```cpp
+#include "geometry/polygon/polygon.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<Point> p{{0, 0}, {4, 0}, {4, 3}, {0, 3}};
+    assert(is_convex(p, true));
+    assert(point_in_polygon(p, {5, 1}) == 0);
+    assert(point_in_convex_polygon(p, {0, 1}) == 1);
+    assert(point_in_convex_polygon(p, {1, 1}) == 2);
+}
+```
+
+<a name="example-arg-sort"></a>
+
+## 原点の周りで偏角順に並べる
+原点を先頭に置き、正の x 軸から反時計回りに並べます。同じ向きの点は原点に近い順です。
+
+```cpp
+#include "geometry/arg_sort.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<Point> p{{0, -1}, {0, 0}, {2, 0}, {-1, 0}, {0, 1}, {1, 0}};
+    auto order = arg_sort_indices(p);
+    assert((order == std::vector{1, 5, 2, 4, 3, 0}));
+    auto sorted = arg_sort(p);
+    assert(sorted[1] == Point(1, 0));
+}
+```
+
+<a name="example-closest-pair"></a>
+
+## 最近点対と最遠点対を求める
+どちらも O(n log n) で元の添字 `{i, j}`（`i < j`）を返します。2 点未満なら `{-1, -1}`、同距離なら辞書順最小の組です。凸包が計算済みなら `convex_diameter(hull)` で凸包上の添字を O(h) で取得できます。
+
+```cpp
+#include "geometry/distance/closest_pair.hpp"
+#include "geometry/distance/farthest_pair.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<Point> p{{0, 0}, {3, 4}, {1, 0}, {1, 0}};
+    auto [a, b] = closest_pair(p);
+    auto [c, d] = farthest_pair(p);
+    assert(a == 2 && b == 3);
+    assert(c == 0 && d == 1);
+    assert(squared_distance(p[c], p[d]) == 25);
+}
+```
+
+`squared_distance`, `signed_area2`, `polygon_area2` は `__int128_t` を返します。出力時に `long` に収まる場合は `std::cout << long(ans)`、それを超える場合は GCC 15.2.0 で `<print>` の `std::println("{}", ans)` が使えます。
+
+<a name="example-chebyshev-manhattan-dist"></a>
+
+## 点を追加しながらマンハッタン距離の最大値を求める
+```cpp
+#include "geometry/distance/chebyshev_manhattan_dist.hpp"
+#include <cassert>
+
+int main() {
+    ManhattanFarthest points;
+    points.add(0, 0);
+    points.add(3, 4);
+    assert(points.diameter() == 7);
+    assert(points.max_dist(-1, 0) == 8);
+}
+```
+
+<a name="example-manhattan-mst"></a>
+
+## マンハッタン距離の最小全域木
+`manhattan_mst` はすべての点対を列挙せず、時間 O(n log(n+1))、追加空間 O(n) で最小全域木を求めます。辺の両端は入力の添字です。座標が同じ点も別の頂点として結びます。空または 1 点なら辺はなく、総距離は 0 です。
+
+```cpp
+#include "geometry/distance/manhattan_mst.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<Point> p{{0, 0}, {3, 0}, {2, 1}, {2, 1}};
+    auto tree = manhattan_mst(p);
+    assert(tree.cost == 5);  // 総距離は __int128_t
+    assert(tree.edges.size() == 3);
+    for (auto [i, j] : tree.edges) assert(i < j);
+}
+```
+
+<a name="example-rectangle-union-perimeter"></a>
+
+## 長方形の和集合の周長を求める
+`rectangle_union_perimeter` には各長方形を `{xl, xr, yl, yr}` の順で渡します。重なる部分や共有辺は数えず、穴があればその境界も含めます。幅または高さが 0 の長方形は無視します。時間 O(n log(n+1))、追加空間 O(n) です。
+
+```cpp
+#include "geometry/sweep/rectangle_union_perimeter.hpp"
+#include <array>
+#include <cassert>
+#include <vector>
+
+int main() {
+    // 3 × 3 の正方形から中央の 1 × 1 をくり抜いた図形
+    std::vector<std::array<long, 4>> boxes{
+        {0, 3, 0, 1}, {0, 3, 2, 3}, {0, 1, 1, 2}, {2, 3, 1, 2}
+    };
+    auto length = rectangle_union_perimeter(boxes);  // __int128_t
+    assert(length == 12 + 4);
+}
+```
+
+<a name="example-minkowski-sum"></a>
+
+## 凸多角形同士を足す（ミンコフスキー和）
+`minkowski_sum(a, b)` は、各多角形から 1 点ずつ取ったベクトル和の領域を返します。入力は周上の順に並べます。時計回り、辺上の点、点や線分も扱えます。出力の各座標は `long` に収まる必要があります。頂点数を n, m として時間・追加空間 O(n+m) です。
+
+```cpp
+#include "geometry/convex/minkowski_sum.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<Point> a{{0, 0}, {2, 0}, {0, 2}};
+    std::vector<Point> b{{0, 0}, {1, 0}};
+    auto c = minkowski_sum(a, b);
+    assert((c == std::vector<Point>{{0, 0}, {3, 0}, {1, 2}, {0, 2}}));
+}
+```
+
+<a name="example-rectangle-coverage-areas"></a>
+
+## 長方形が何枚以上重なるかごとに面積を求める
+`rectangle_coverage_areas(rects, k)` の `i` 番目（0 始まり）は、`i+1` 枚以上に覆われる面積です。矩形の順は `{xl, xr, yl, yr}` です。座標は `long`、面積は `__uint128_t` で扱います。矩形数 n、d = min(n, k) として時間 O(k + nd log(n+1))、追加空間 O(k + nd) なので、小さい k に向きます。
+
+```cpp
+#include "geometry/sweep/rectangle_coverage_areas.hpp"
+#include <array>
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::array<long, 4>> rects{{0, 3, 0, 2}, {1, 4, 1, 3}};
+    auto area = rectangle_coverage_areas(rects, 3);
+    assert(area[0] == 10 && area[1] == 2 && area[2] == 0);
+    assert(area[0] - area[1] == 8);  // ちょうど 1 枚で覆われる面積
+}
+```
+
+<a name="example-count-orthogonal-intersections"></a>
+
+## 交わる水平線分と垂直線分の組数を求める
+`count_orthogonal_intersections(horizontal, vertical)` に水平線分を `{xl, xr, y}`、垂直線分を `{x, yl, yr}` の順で渡します。両端を含み、長さ 0 の線分も入力した向きで扱います。交点が同じでも組ごとに数え、同方向の線分同士は数えません。座標は `long` 全域で、合計 n 本に対して時間 O(n log(n+1))、追加空間 O(n) です。
+
+```cpp
+#include "geometry/sweep/count_orthogonal_intersections.hpp"
+#include <array>
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::array<long, 3>> h{{0, 2, 1}, {2, 4, 1}};
+    std::vector<std::array<long, 3>> v{{2, 0, 1}, {3, 1, 1}};
+    // (2, 1) で 2 組、(3, 1) で 1 組
+    assert(count_orthogonal_intersections(h, v) == 3);
+}
+```
+
+<a name="example-minimum-enclosing-circle"></a>
+
+## すべての点を含む最小の円を求める
+`minimum_enclosing_circle(points)` は中心と半径を `long double` で返します。各座標の絶対値は 10⁹ 以下とし、円の内外は整数で厳密に判定します。重複点や一直線上の点も扱えます。空なら中心は原点、半径は 0 です。ランダムな挿入順で期待時間 O(n)、最悪 O(n³)、追加空間 O(n) です。第 2 引数に乱数のシードを渡すと挿入順を再現できます。
+
+```cpp
+#include "geometry/circle/minimum_enclosing_circle.hpp"
+#include <cassert>
+#include <cmath>
+
+int main() {
+    auto [x, y, r] = minimum_enclosing_circle({{0, 0}, {4, 0}, {2, 4}, {1, 1}});
+    assert(std::abs(x - 2) < 1e-12L && std::abs(y - 1.5L) < 1e-12L);
+    assert(std::abs(r - 2.5L) < 1e-12L);
+}
+```
+
+<a name="example-convex-cut-area"></a>
+
+## 直線で切った凸多角形の面積を求める
+`convex_cut_area(poly, a, b)` は、有向直線 `a → b` の左側に残る面積を `long double` で返します。端点を入れ替えると反対側が求まります。`a != b` で、外積と途中の積が符号付き 128 bit に収まることが必要です。時間は `O(n)`、追加空間は `O(1)` です。
+
+```cpp
+#include "geometry/convex/convex_cut_area.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<Point> poly{{0, 0}, {4, 0}, {4, 2}, {0, 2}};
+    assert(convex_cut_area(poly, {1, 0}, {1, 2}) == 2);  // x <= 1
+    assert(convex_cut_area(poly, {1, 2}, {1, 0}) == 6);  // x >= 1
+}
+```
+
+<a name="example-convex-support"></a>
+
+## 凸多角形で内積が最大になる頂点を探す
+`convex_support(poly, dir)` は、方向 `dir` との内積が最大になる頂点の最小添字を返します。空なら `-1`。辺上の余分な点や重複のない凸包を渡します。時計回り・反時計回りのどちらでも、1 回の問い合わせは時間 `O(log(n+2))`、追加空間 `O(1)` です。
+
+```cpp
+#include "geometry/convex/convex_support.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<Point> poly{{0, 0}, {4, 0}, {4, 2}, {0, 2}};
+    assert(convex_support(poly, {2, 1}) == 2);
+    assert(convex_support(poly, {1, 0}) == 1);  // 右辺の両端のうち添字が小さい方
+}
+```
+
+<a name="example-circle-intersections"></a>
+
+## 円と円・円と直線の交点
+座標は絶対値が 10^9 以下の整数、半径は 0 以上 10^9 以下の整数です。交点数は誤差なしで判定し、座標は近似値で返します。正の半径の円が一致するときは `count == -1` です。
+
+```cpp
+#include "geometry/circle/circle_intersections.hpp"
+#include <cassert>
+#include <cmath>
+
+int main() {
+    auto a = circle_intersections({0, 0}, 5, {6, 0}, 5);
+    assert(a.count == 2);
+    auto [x, y] = a.points[0];  // 2 点なら中心を結ぶ有向直線の左側が先
+    assert(std::abs(x - 3) < 1e-12L && std::abs(y - 4) < 1e-12L);
+    auto b = circle_line_intersections({0, 0}, 5, {0, 5}, {1, 5});
+    assert(b.count == 1);  // 直線 y = 5 に接する
+}
+```
+
+<a name="example-count-manhattan-pairs"></a>
+
+## マンハッタン距離が指定値以下の点対数
+`count_manhattan_pairs(points, d)` は順序を区別せず、異なる添字の組を数えます。座標は `long` 全域に対応し、距離の上限には 128 bit 整数も渡せます。
+
+```cpp
+#include "geometry/distance/count_manhattan_pairs.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<Point> p{{0, 0}, {2, 0}, {0, 0}, {1, 2}};
+    assert(count_manhattan_pairs(p, 0) == 1);
+    assert(count_manhattan_pairs(p, 2) == 3);
+    assert(count_manhattan_pairs(p, 3) == 6);
+}
+```
