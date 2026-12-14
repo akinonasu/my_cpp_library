@@ -46,6 +46,7 @@
 - [辺の追加・削除と頂点加算を含む連結成分の総和](#example-offline-dynamic-component-sum)
 - [辺をつなぎ替えながらパス上の頂点の積を求める（Link-Cut Tree）](#example-link-cut-tree)
 - [木の距離区間の集計と加算](#example-tree-distance-range)
+- [辺の重みを更新して木の経路和を求める](#example-hld-edge-path-sum)
 
 </details>
 
@@ -869,5 +870,42 @@ int main() {
     update.add(0, 1, 3, 10);
     assert(update.get(2) == 13);
     assert(update.get(0) == 1);
+}
+```
+
+<a name="example-hld-edge-path-sum"></a>
+
+## 辺の重みを更新して木の経路和を求める
+辺の重みは子側の頂点の位置 `hld.index(hld.edge_to_child(u, v))` に置きます。その位置を一点更新し、`path_query(u, v, true, ...)` が渡す半開区間の和を足します。`true` は共通祖先に入る辺を除く指定です。同じ頂点間の経路和は 0 です。[ABC294 G の全体コード](../tests/atcoder/abc294_g.cpp)も参照してください。
+
+HLD の構築は再帰 DFS なので、深い木ではスタック容量に注意してください。20 万頂点の一本道は、GCC 14.2 のローカル検証で 8 MiB ではスタックが不足し、64 MiB では動作しました。
+
+```cpp
+#include "data_structure/segtree/segtree.hpp"
+#include "graph/heavy_light_decomposition.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    HeavyLightDecomposition hld(3);
+    hld.add_edge(0, 1);
+    hld.add_edge(0, 2);
+    hld.build();
+
+    const int a = hld.index(hld.edge_to_child(0, 1));
+    const int b = hld.index(hld.edge_to_child(0, 2));
+    auto weights = std::vector<long>(3);
+    weights[a] = 4;
+    weights[b] = 7;
+    RangeSum<long> seg(weights);
+    auto path_sum = [&](int u, int v) {
+        long sum = 0;
+        hld.path_query(u, v, true, [&](int l, int r) { sum += seg.prod(l, r); });
+        return sum;
+    };
+    assert(path_sum(1, 2) == 11);
+    assert(path_sum(1, 1) == 0);
+    seg.set(b, 2);
+    assert(path_sum(1, 2) == 6);
 }
 ```

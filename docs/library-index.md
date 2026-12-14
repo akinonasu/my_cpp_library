@@ -27,7 +27,7 @@
 | 2 列の区間内積 | [inner_product.hpp](../data_structure/segtree/inner_product.hpp) | `RangeInnerProduct` | — |
 | 挿入・削除・区間反転・区間積 | [lazy_reversible_treap.hpp](../data_structure/lazy_reversible_treap.hpp) | `LazyReversibleTreap` | — |
 | 両端から追加・削除しながら総積 | [swag.hpp](../data_structure/swag.hpp) | `AggregateDeque` | [Deque の合成例](../tests/library_checker/deque_operate_all_composite.cpp) |
-| 区間内の順位・頻度・重み和 | [wavelet_matrix.hpp](../data_structure/wavelet_matrix.hpp) | `WaveletMatrix` | — |
+| 区間内の順位・頻度・重み和 | [wavelet_matrix.hpp](../data_structure/wavelet_matrix.hpp) | `WaveletMatrix` | [しきい値以下の和](data-structures.md#example-wavelet-matrix-sum) |
 | 順位を取得できる集合・多重集合 | [ordered_set.hpp](../data_structure/ordered_set.hpp) | `OrderedSet`, `OrderedMultiset` | — |
 | 座標の追加・削除と近接成分 | [gap_components.hpp](../data_structure/gap_components.hpp) | `GapComponents` | [一直線上の点を近さでグループ分けする](data-structures.md#example-gap-components) |
 | 小さい方・大きい方から k 個の和 | [k_smallest_sum.hpp](../data_structure/k_smallest_sum.hpp) | `KSmallestSum`, `KLargestSum` | [多重集合の小さい方・大きい方から k 個の和を求める](data-structures.md#example-k-smallest-sum) |
@@ -84,7 +84,7 @@
 | 一般グラフの同型判定 | [graph_isomorphism.hpp](../graph/graph_isomorphism.hpp) | `graph_isomorphism` | [グラフの同型判定と頂点の対応](graphs.md#example-graph-isomorphism) |
 | 木・森の同型判定 | [tree_isomorphism.hpp](../graph/tree_isomorphism.hpp) | `tree_isomorphism`, `forest_isomorphism` | [根付き木・根なし木・森の同型判定と部分木の分類](graphs.md#example-tree-isomorphism) |
 | 親配列から祖先・LCA・経路を取得 | [parent_tree.hpp](../graph/parent_tree.hpp) | `Tree` | [指定した頂点を結ぶ補助木を作る](graphs.md#example-virtual-tree) |
-| 木のパスを区間に分解 | [heavy_light_decomposition.hpp](../graph/heavy_light_decomposition.hpp) | `HeavyLightDecomposition` | — |
+| 木のパスを区間に分解 | [heavy_light_decomposition.hpp](../graph/heavy_light_decomposition.hpp) | `HeavyLightDecomposition` | [辺更新と経路和](graphs.md#example-hld-edge-path-sum) |
 | 木の直径 | [tree_diameter.hpp](../graph/tree_diameter.hpp) | `tree_diameter` | [同じ木で二部彩色・直径・部分木サイズを求める](graphs.md#example-bipartite-coloring) |
 | 木 DP・全方位木 DP | [tree_dp.hpp](../graph/tree_dp.hpp) | `tree_dp`, `rerooting` | [同じ木で二部彩色・直径・部分木サイズを求める](graphs.md#example-bipartite-coloring) |
 | 木の重心分解 | [centroid_decomposition.hpp](../graph/centroid_decomposition.hpp) | `centroid_decomposition` | [木を重心で分割する](graphs.md#example-centroid-decomposition) |
