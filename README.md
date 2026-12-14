@@ -2,7 +2,7 @@
 
 各例を `main.cpp` にコピーし、リポジトリのルートで `g++ -std=c++23 -O2 -I. main.cpp -o main` でビルドできます。入力は不要です。添字は 0 始まり、区間は半開区間 `[l, r)` です。
 
-[Library Checker の検証結果と提出用ソース](tests/library_checker/README.md)も公開しています。
+[Library Checker の検証結果と提出用ソース](tests/library_checker/README.md)と、[ABC の問題での使用例](tests/atcoder/README.md)も公開しています。
 
 ## フォルダ構成
 
@@ -20,7 +20,7 @@
 | [string](string/) | [matching](string/matching/), [palindrome](string/palindrome/), [periodicity](string/periodicity/), [sequence](string/sequence/), [suffix](string/suffix/) |
 | [utility](utility/) | [diagnostics](utility/diagnostics/), [io](utility/io/) |
 
-テストは `tests/<大分類>/` にあり、`bash tests/run_added_library_tests.sh` でまとめて実行できます。 [GitHub Actions](https://github.com/akinonasu/my_cpp_library/actions/workflows/cpp-regression.yml) では main への PR と main の更新時に、GCC 15.2／C++23 で同じ回帰テストと Library Checker 用ソースのコンパイルを行います。Library Checker への自動提出は行いません。個別に実行する例: `g++ -std=c++23 -O2 -I. tests/math/formal_power_series_test.cpp -o check && ./check`
+テストは `tests/<大分類>/` にあり、`bash tests/run_added_library_tests.sh` でまとめて実行できます。 [GitHub Actions](https://github.com/akinonasu/my_cpp_library/actions/workflows/cpp-regression.yml) では main への PR と main の更新時に、GCC 15.2／C++23 で同じ回帰テスト、Library Checker 用ソースのコンパイル、ABC 使用例の入出力確認を行います。外部ジャッジへの自動提出は行いません。個別に実行する例: `g++ -std=c++23 -O2 -I. tests/math/formal_power_series_test.cpp -o check && ./check`
 
 ## 配列と集合
 
@@ -41,6 +41,7 @@
 | 両端から追加・削除しながら総積 | [swag.hpp](data_structure/sequence/swag.hpp) | `AggregateDeque` |
 | 区間内の順位・頻度・重み和 | [wavelet_matrix.hpp](data_structure/range_query/wavelet_matrix.hpp) | `WaveletMatrix` |
 | 順位を取得できる集合・多重集合 | [ordered_set.hpp](data_structure/ordered_set/ordered_set.hpp) | `OrderedSet`, `OrderedMultiset` |
+| 座標の追加・削除と近接成分 | [gap_components.hpp](data_structure/ordered_set/gap_components.hpp) | `GapComponents` |
 | 小さい方・大きい方から k 個の和 | [k_smallest_sum.hpp](data_structure/ordered_set/k_smallest_sum.hpp) | `KSmallestSum`, `KLargestSum` |
 | 整数の多重集合・一括 XOR・最小 XOR | [binary_trie.hpp](data_structure/binary_trie/binary_trie.hpp) | `BinaryTrie` |
 | 直線・線分の追加と最小値 | [li_chao_tree.hpp](data_structure/convex_hull_trick/li_chao_tree.hpp) | `LiChaoTree` |
@@ -50,6 +51,7 @@
 | ハッシュ表 | [fast_unordered_map.hpp](data_structure/map/fast_unordered_map.hpp) | `FastUnorderedMap` |
 | 集合の併合・連結判定・巻き戻し | [unionfind.hpp](data_structure/unionfind/unionfind.hpp) | `UnionFind`, `WeightedUnionFind`, `UndoUnionFind`, `PartiallyPersistentUnionFind` |
 | 区間更新・一点取得 | [dual_segtree.hpp](data_structure/segtree/dual_segtree.hpp) | `DualSegTree` |
+| 区間 chmax/chmin・個別取り消し・一点取得 | [retroactive_range_extreme.hpp](data_structure/segtree/retroactive_range_extreme.hpp) | `RetroactiveRangeExtreme` |
 | 世代を残した一点更新・区間積 | [persistent_segtree.hpp](data_structure/segtree/persistent_segtree.hpp) | `PersistentSegTree` |
 | 単調な傾き・質問で直線の最小値 | [monotone_cht.hpp](data_structure/convex_hull_trick/monotone_cht.hpp) | `MonotoneCHT` |
 | XOR制約、矛盾判定、巻き戻し | [rollback_parity_unionfind.hpp](data_structure/unionfind/rollback_parity_unionfind.hpp) | `RollbackParityUnionFind` |
@@ -184,6 +186,26 @@ int main() {
 }
 ```
 
+### 一直線上の点を近さでグループ分けする
+
+`GapComponents` は最初に座標候補をすべて登録し、空集合から始めます。`insert(x)` と `erase(x)` で点を増減させ、`component(x, k)` は隣り合う点の距離が `k` 以下でつながる成分の最小座標、最大座標、点数を返します。`x` は集合に含まれる点です。`k` は問い合わせごとに変えられます。[ABC356 F の使用例](tests/atcoder/abc356_f.cpp)もあります。
+
+```cpp
+#include "data_structure/ordered_set/gap_components.hpp"
+#include <cassert>
+
+int main() {
+    GapComponents points({3, 7, 10});
+    points.insert(3);
+    points.insert(10);
+    assert(points.component(3, 5).size == 1);
+    points.insert(7);
+    auto [left, right, size] = points.component(3, 5);
+    assert(left == 3 && right == 10 && size == 3);
+    assert(points.component(3, 3).size == 1);
+}
+```
+
 ### 整数の多重集合で XOR を最小化する
 
 `BinaryTrie<B>` は B ビットの非負整数を扱います。既定は 63 ビットです。`min_xor(x)` と `max_xor(x)` は XOR を取った結果を返し、空なら `-1` です。
@@ -257,6 +279,24 @@ int main() {
     a.apply(1, 3, {3, 1});  // [5, 16, 16, 5]
     a.set(2, 0);
     assert(a.get(1) == 16 && a.get(2) == 0 && a.get(3) == 5);
+}
+```
+
+### 区間の最大・最小値更新を任意の順で取り消す
+
+`RetroactiveRangeExtreme` は、初期値と各点を覆う有効な更新値から最大値を返します。`add(l, r, x)` が返す ID を `erase(id)` に渡すと、その更新だけ取り消せます。`std::greater<T>` を指定すれば最小値です。[ABC342 G の使用例](tests/atcoder/abc342_g.cpp)では、質問番号から更新 ID を引いて取り消します。
+
+```cpp
+#include "data_structure/segtree/retroactive_range_extreme.hpp"
+#include <cassert>
+
+int main() {
+    RetroactiveRangeExtreme tree(4, 0L);
+    int first = tree.add(0, 3, 5L);
+    tree.add(1, 4, 8L);
+    assert(tree.get(0) == 5 && tree.get(1) == 8);
+    tree.erase(first);  // 後から加えた 8 は残る
+    assert(tree.get(0) == 0 && tree.get(1) == 8);
 }
 ```
 
@@ -2102,6 +2142,25 @@ int main() {
     assert(ok[0] && !ok[6] && ok[8] && ok[12]);
     auto [found, ids] = subset_sum_restore(a, 12);
     assert(found && ids == std::vector<int>({0, 2}));
+}
+```
+
+### 正整数を出し入れしながら部分和を数える
+
+`DynamicSubsetSum<T>(limit)` は多重集合を空から作り、`add(x)`、`erase(x)` で正整数を 1 個ずつ増減します。`count(s)` は和が `s` になる部分集合の個数です。同じ値を持つ要素も区別し、空集合も数えます。和の上限は構築時に指定し、追加・削除は上限に比例、問い合わせは O(1) です。[ABC321 F の使用例](tests/atcoder/abc321_f.cpp)では `mint` で数えます。
+
+```cpp
+#include "algorithm/dp/dynamic_subset_sum.hpp"
+#include "math/modular/modint.hpp"
+#include <cassert>
+
+int main() {
+    DynamicSubsetSum<mint> dp(4);
+    dp.add(2);
+    dp.add(2);
+    assert(dp.count(2) == 2 && dp.count(4) == 1);
+    dp.erase(2);
+    assert(dp.count(4) == 0);
 }
 ```
 
