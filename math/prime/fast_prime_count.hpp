@@ -627,7 +627,7 @@ inline long prime_pi_impl(long x) {
         }
     }
 
-    std::vector<int> primes(1, 0);  // 1-indexed
+    std::vector<int> primes(1, 0);  // 添字は 1 始まり。
     std::vector<int> pi(y + 1, 0);
     std::vector<std::int8_t> mu(y + 1, 0);
     std::vector<ValidM> valid_m;
@@ -654,14 +654,14 @@ inline long prime_pi_impl(long x) {
     const long a = pi[y];
     const long b_max = std::min(a, static_cast<long>(pi[isqrt(x / y)]));
 
-    // 2. Ordinary Leaves (S0)
+    // 2. 通常葉の寄与 (S0)
     long s0 = phi6(x);
     for (const auto& vm : valid_m) {
         long term = phi6(x / vm.m);
         s0 += (vm.signed_lpf > 0) ? term : -term;
     }
 
-    // 3. Easy Special Leaves (S_easy, Clustered)
+    // 3. 簡単な特殊葉の寄与 (S_easy)。商が同じものをまとめる。
     long s_easy = 0;
     for (long b = b_max + 1; b <= a; ++b) {
         long p = primes[b];
@@ -692,7 +692,7 @@ inline long prime_pi_impl(long x) {
         }
     }
 
-    // 4. Hard Special Leaves (S_hard)
+    // 4. 難しい特殊葉の寄与 (S_hard)
     long s_hard = calc_hard_leaves(x, y, a, b_max, primes, valid_m);
 
     // 5. P2(x, a)

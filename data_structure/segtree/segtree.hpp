@@ -9,7 +9,7 @@
 #include <numeric>
 #include <vector>
 
-// Segment Tree (0-indexed, [l, r))
+// セグメント木。添字は 0 始まり、区間は半開区間 [l, r)。
 // 事前条件:
 //   - 0 <= n < 2^30（葉の右端を含めて添字を int で表す）
 //   - (S, op, e) がモノイドであること（結合律と単位元 e() を満たすこと）

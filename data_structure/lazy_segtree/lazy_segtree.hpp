@@ -10,7 +10,7 @@
 #include <limits>
 #include <vector>
 
-// Lazy Segment Tree (0-indexed, [l, r))
+// 遅延セグメント木。添字は 0 始まり、区間は半開区間 [l, r)。
 // 事前条件:
 //   - 0 <= n < 2^30（葉の右端を含めて添字を int で表す）
 //   - (S, op, e) がモノイド、F が S 上の準同型写像の集合で id() が恒等写像であること

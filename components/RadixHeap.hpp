@@ -9,6 +9,10 @@
 #include <utility>
 #include <vector>
 
+// 整数キーの単調優先度付きキュー。最小キーと値の組を取り出す。
+// 追加するキーは初期の下限および最後に参照・取り出した最小キー以上とする。
+// キーのビット数を B として、追加は償却 O(1)、最小要素の参照・取り出しは償却 O(B)。
+// 保持要素とバケットは O(n+B)。取り出し後も確保済み容量は再利用する。
 template <class Key = std::uint64_t, class T = int>
 class RadixHeap {
     static_assert(std::is_integral_v<Key> && !std::is_same_v<Key, bool> && sizeof(Key) <= 8);
