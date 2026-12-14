@@ -1,4 +1,4 @@
-#include "algorithm/dp/slope_trick.hpp"
+#include "algorithm/slope_trick.hpp"
 #include <algorithm>
 #include <array>
 #include <cassert>

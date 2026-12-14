@@ -1,4 +1,4 @@
-#include "string/palindrome/longest_palindromic_subsequence.hpp"
+#include "string/longest_palindromic_subsequence.hpp"
 
 #include <algorithm>
 #include <bit>

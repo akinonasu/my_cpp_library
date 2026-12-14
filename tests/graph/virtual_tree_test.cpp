@@ -1,5 +1,5 @@
-#include "graph/tree/virtual_tree.hpp"
-#include "graph/tree/parent_tree.hpp"
+#include "graph/virtual_tree.hpp"
+#include "graph/parent_tree.hpp"
 #include <algorithm>
 #include <cassert>
 #include <random>

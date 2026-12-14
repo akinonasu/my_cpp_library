@@ -1,4 +1,4 @@
-#include "math/modular/multiplicative_order.hpp"
+#include "math/multiplicative_order.hpp"
 #include <cassert>
 #include <climits>
 #include <cstdint>

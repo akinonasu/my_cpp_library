@@ -5,9 +5,9 @@
 #include <random>
 #include <utility>
 #include <vector>
-#include "geometry/convex/convex_cut_area.hpp"
-#include "geometry/convex/convex_hull.hpp"
-#include "geometry/polygon/polygon.hpp"
+#include "geometry/convex_cut_area.hpp"
+#include "geometry/convex_hull.hpp"
+#include "geometry/polygon.hpp"
 
 // 辺ごとに交点を挿入し、切断後の頂点列から面積を計算する。
 long double brute(const std::vector<Point>& p, Point a, Point b) {

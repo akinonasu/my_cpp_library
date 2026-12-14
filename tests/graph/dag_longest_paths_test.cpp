@@ -1,4 +1,4 @@
-#include "graph/dag/dag_longest_paths.hpp"
+#include "graph/dag_longest_paths.hpp"
 
 #include <algorithm>
 #include <cassert>

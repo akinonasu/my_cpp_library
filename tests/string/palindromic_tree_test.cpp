@@ -1,4 +1,4 @@
-#include "string/palindrome/palindromic_tree.hpp"
+#include "string/palindromic_tree.hpp"
 #include <algorithm>
 #include <cassert>
 #include <map>

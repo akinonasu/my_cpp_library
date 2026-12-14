@@ -5,7 +5,7 @@
 #include <sstream>
 #include <string>
 #include <vector>
-#include "graph/tree/link_cut_tree.hpp"
+#include "graph/link_cut_tree.hpp"
 
 long add(long x, long y) { return x + y; }
 long zero() { return 0; }

@@ -1,5 +1,5 @@
-#include "string/matching/approximate_search.hpp"
-#include "string/sequence/edit_distance.hpp"
+#include "string/approximate_search.hpp"
+#include "string/edit_distance.hpp"
 #include <algorithm>
 #include <cassert>
 #include <limits>

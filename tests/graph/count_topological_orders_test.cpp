@@ -1,4 +1,4 @@
-#include "graph/dag/count_topological_orders.hpp"
+#include "graph/count_topological_orders.hpp"
 #include <algorithm>
 #include <cassert>
 #include <numeric>

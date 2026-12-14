@@ -1,4 +1,4 @@
-#include "data_structure/interval/interval_set.hpp"
+#include "data_structure/interval_set.hpp"
 
 #include <iostream>
 #include <vector>

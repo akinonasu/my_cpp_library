@@ -1,4 +1,4 @@
-#include "graph/connectivity/block_cut_forest.hpp"
+#include "graph/block_cut_forest.hpp"
 #include <algorithm>
 #include <bit>
 #include <cassert>

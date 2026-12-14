@@ -1,4 +1,4 @@
-#include "algorithm/range_query/range_min_equal_distance.hpp"
+#include "algorithm/range_min_equal_distance.hpp"
 #include <algorithm>
 #include <cassert>
 #include <climits>

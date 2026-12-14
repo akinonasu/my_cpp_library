@@ -1,4 +1,4 @@
-#include "string/suffix/longest_common_substring_many.hpp"
+#include "string/longest_common_substring_many.hpp"
 #include <cassert>
 #include <random>
 #include <string>

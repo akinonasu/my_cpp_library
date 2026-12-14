@@ -1,6 +1,6 @@
 #include <iostream>
 #include <vector>
-#include "graph/connectivity/offline_dynamic_component_sum.hpp"
+#include "graph/offline_dynamic_component_sum.hpp"
 
 int main() {
     std::ios::sync_with_stdio(false);

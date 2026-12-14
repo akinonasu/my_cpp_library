@@ -1,4 +1,4 @@
-#include "algorithm/range_query/range_mode.hpp"
+#include "algorithm/range_mode.hpp"
 
 #include <iostream>
 #include <utility>

@@ -1,6 +1,6 @@
 #include "math/polynomial/taylor_shift.hpp"
-#include "math/modular/modint.hpp"
-#include "math/modular/modint_fast.hpp"
+#include "math/modint.hpp"
+#include "math/modint_fast.hpp"
 #include <cassert>
 #include <climits>
 #include <random>

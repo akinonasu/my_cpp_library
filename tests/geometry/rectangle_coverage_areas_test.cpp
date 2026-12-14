@@ -1,4 +1,4 @@
-#include "geometry/sweep/rectangle_coverage_areas.hpp"
+#include "geometry/rectangle_coverage_areas.hpp"
 #include <algorithm>
 #include <array>
 #include <cassert>

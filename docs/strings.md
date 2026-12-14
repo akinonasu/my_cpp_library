@@ -36,8 +36,8 @@
 KMP は本文とパターンの合計長に対して線形時間です。空パターンは末尾も含む全境界に一致します。最小周期は末尾の繰り返しが途中で終わってもよく、空でない文字列を同じブロックに分けられるかは長さが周期で割り切れるかで判定できます。
 
 ```cpp
-#include "string/matching/kmp.hpp"
-#include "string/matching/z_algorithm.hpp"
+#include "string/kmp.hpp"
+#include "string/z_algorithm.hpp"
 #include <cassert>
 #include <vector>
 
@@ -55,7 +55,7 @@ int main() {
 既定は英小文字です。パターン配列から構築するとすぐ検索できます。個別に `add` した場合は登録後に `build()` を 1 回呼びます。同じパターンを複数回登録しても ID は別です。
 
 ```cpp
-#include "string/matching/aho_corasick.hpp"
+#include "string/aho_corasick.hpp"
 #include <cassert>
 #include <vector>
 
@@ -76,7 +76,7 @@ int main() {
 Manacher 法で O(n) の前処理後、各問い合わせは O(1) です。`manacher(s)` は文字上と文字間を交互に並べた各中心の最長回文長を返します。
 
 ```cpp
-#include "string/palindrome/manacher.hpp"
+#include "string/manacher.hpp"
 #include <cassert>
 
 int main() {
@@ -94,8 +94,8 @@ int main() {
 1 回の判定には `is_subsequence(探す列, 本文)`、同じ本文に何度も問い合わせる場合は `SubsequenceIndex` を使えます。長さ n, m の 2 列からの LCS 復元は時間 O(nm) で、DP 表は行単位で保持します。
 
 ```cpp
-#include "string/sequence/lcs.hpp"
-#include "string/sequence/subsequence.hpp"
+#include "string/lcs.hpp"
+#include "string/subsequence.hpp"
 #include <cassert>
 
 int main() {
@@ -115,7 +115,7 @@ int main() {
 接尾辞配列は O(n log(n+1))、隣接する接尾辞の一致長は O(n) で構築できます。`suffix_array_range` は空でない接尾辞のうち指定したパターンで始まるものの範囲を返します。
 
 ```cpp
-#include "string/suffix/suffix_array.hpp"
+#include "string/suffix_array.hpp"
 #include <cassert>
 #include <string>
 #include <vector>
@@ -137,7 +137,7 @@ int main() {
 
 ## 回転や文字の置換で一致する文字列を分類する
 ```cpp
-#include "string/periodicity/minimum_rotation.hpp"
+#include "string/minimum_rotation.hpp"
 #include "string/string_isomorphism.hpp"
 #include <cassert>
 
@@ -172,7 +172,7 @@ int main() {
 空でない回文に初出順の ID が付きます。既定は英小文字で、`PalindromicTree<10, '0'>` なら数字列に使えます。文字種数が定数なら 1 文字の追加は償却 O(1)、構築時間・空間は O(n) です。`occurrences()` は回文の種類数に比例する時間で、重なる出現も数えます。集計後も追加できます。
 
 ```cpp
-#include "string/palindrome/palindromic_tree.hpp"
+#include "string/palindromic_tree.hpp"
 #include <cassert>
 #include <utility>
 #include <vector>
@@ -194,7 +194,7 @@ int main() {
 Lyndon 語は、先頭から 1 文字以上削って残る空でない接尾辞のどれよりも辞書順で小さい語です。`lyndon_factorization` は因子が辞書順で前の因子以下になるように分解し、各因子の半開区間を返します。比較は符号なしバイト順で、時間 O(n)、結果を除く追加空間 O(1) です。
 
 ```cpp
-#include "string/periodicity/lyndon_factorization.hpp"
+#include "string/lyndon_factorization.hpp"
 #include <cassert>
 #include <utility>
 #include <vector>
@@ -212,7 +212,7 @@ int main() {
 `SuffixAutomaton` は既定で英小文字を扱います。文字種数が定数なら構築時間・空間は O(n)、1 文字の追加は償却 O(1) です。`distinct_count()` は空を除く部分文字列の種類数を O(1) で返します。
 
 ```cpp
-#include "string/suffix/suffix_automaton.hpp"
+#include "string/suffix_automaton.hpp"
 #include <cassert>
 
 int main() {
@@ -234,7 +234,7 @@ int main() {
 `SuffixArrayIndex` は本文を保持し、接尾辞配列と隣り合う接尾辞の LCP から区間最小値表を作ります。構築時間と空間は O((n+1) log(n+2))。位置を指定する LCP と部分文字列の辞書順比較は O(1)、長さ m のパターン検索は O(m+log(n+2)) です。`sa()` は空の接尾辞を含まず、空パターンの区間は [0, n) です。
 
 ```cpp
-#include "string/suffix/suffix_array_index.hpp"
+#include "string/suffix_array_index.hpp"
 #include <cassert>
 
 int main() {
@@ -255,7 +255,7 @@ int main() {
 本文長 n とパターン長 m が 0 < m ≤ n のとき、n+m−1 ≤ 2²³ が必要です。各バイトを上下の 4 ビットに分け、固定文字の平方差の総和が両方の桁で 0 か判定します。桁ごとの総和は 225m ≤ 225×2²² < 998244353 なので、畳み込みの法で判定が変わることはありません。時間 O((n+m+1) log(n+m+2))、追加空間 O(n+m+1) です。
 
 ```cpp
-#include "string/matching/wildcard_search.hpp"
+#include "string/wildcard_search.hpp"
 #include <cassert>
 #include <vector>
 
@@ -272,7 +272,7 @@ int main() {
 `approximate_search(text, pattern, k)` は、パターンから挿入・削除・置換を合計 `k` 回以内で行って作れる部分文字列の**右端**を返します。開始位置が複数あっても、同じ右端は 1 回だけ返します。長さ 64 バイト以下のパターン用で、本文長に対して線形時間です。空区間も対象です。
 
 ```cpp
-#include "string/matching/approximate_search.hpp"
+#include "string/approximate_search.hpp"
 #include <cassert>
 #include <vector>
 
@@ -289,7 +289,7 @@ int main() {
 `shortest_absent_subsequence(text, alphabet)` は、本文から文字を飛ばしながら読んでも作れない最短の語を返します。同じ長さなら、指定した文字順で辞書順最小のものを選びます。文字集合は空でなく、重複のないバイト列です。省略時は英小文字を使います。時間は本文長に対して線形です。
 
 ```cpp
-#include "string/sequence/shortest_absent_subsequence.hpp"
+#include "string/shortest_absent_subsequence.hpp"
 #include <cassert>
 
 int main() {
@@ -305,7 +305,7 @@ int main() {
 `longest_common_substring_many(texts)` は、全ての入力に**連続して**現れる最長の文字列の長さと、各入力での開始位置を返します。2 本だけで文字列そのものが欲しい場合は `longest_common_substring(s, t)` が使えます。全入力の長さの和に本数を加えた値を `N` として、時間は `O(N log(N+1))`、空間は `O(N)` です。
 
 ```cpp
-#include "string/suffix/longest_common_substring_many.hpp"
+#include "string/longest_common_substring_many.hpp"
 #include <cassert>
 #include <string>
 #include <vector>
@@ -324,7 +324,7 @@ int main() {
 `minimum_palindrome_partition(s)` は、元の文字列を覆う回文の区間 `[l, r)` を左から順に返します。最小個数は戻り値の `size()` です。既定の文字集合は英小文字で、任意のバイト列には `<256, 0>` を指定します。回文木で長さの差が等しい接尾辞をまとめるため、文字集合が固定なら時間は `O(n log(n+1))`、空間は `O(n)` です。
 
 ```cpp
-#include "string/palindrome/minimum_palindrome_partition.hpp"
+#include "string/minimum_palindrome_partition.hpp"
 #include <cassert>
 #include <string>
 
@@ -344,7 +344,7 @@ int main() {
 `DistinctSubstringIndex(s)` は、空でない部分文字列の重複を除いて辞書順に並べます。`kth(k)` は 0 始まりの順位に対応する元の区間 `[l, r)` を 1 つ返し、範囲外なら `{-1, -1}` を返します。構築は `O(n log(n+1))`、1 回の検索は `O(log(n+2))`、長さごとの種類数の取得は `O(n+1)` です。
 
 ```cpp
-#include "string/suffix/distinct_substring_index.hpp"
+#include "string/distinct_substring_index.hpp"
 
 #include <cassert>
 #include <string>
@@ -366,7 +366,7 @@ int main() {
 `enumerate_runs(s)` は、最小周期 `p` のまま左右に延ばせず、長さが `2p` 以上ある区間 `[l, r)` を `{p, l, r}` の辞書順で返します。長さが周期の整数倍でなくても対象です。時間・追加空間は `O((n+1) log(n+2))` です。
 
 ```cpp
-#include "string/periodicity/enumerate_runs.hpp"
+#include "string/enumerate_runs.hpp"
 
 #include <array>
 #include <cassert>
@@ -385,7 +385,7 @@ int main() {
 文字をいくつか飛ばして作れる最長の回文の添字を返します。時間・追加空間は O(n²) で、復元用の表は 1 組の添字につき 1 ビットです。
 
 ```cpp
-#include "string/palindrome/longest_palindromic_subsequence.hpp"
+#include "string/longest_palindromic_subsequence.hpp"
 #include <cassert>
 #include <string>
 
@@ -402,7 +402,7 @@ int main() {
 `shortest_unique_substring(s)[i]` は、位置 i から何文字取れば他の位置と区別できるかを返します。末尾まで取っても他で出現するなら -1 です。時間 O(n log(n+1))、追加空間 O(n) です。
 
 ```cpp
-#include "string/suffix/shortest_unique_substring.hpp"
+#include "string/shortest_unique_substring.hpp"
 #include <cassert>
 #include <vector>
 

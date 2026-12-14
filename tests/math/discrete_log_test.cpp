@@ -1,4 +1,4 @@
-#include "math/modular/discrete_log.hpp"
+#include "math/discrete_log.hpp"
 #include <cassert>
 #include <climits>
 #include <numeric>

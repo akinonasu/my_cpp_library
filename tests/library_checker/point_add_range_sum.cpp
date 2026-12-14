@@ -1,4 +1,4 @@
-#include "data_structure/fenwick_tree/fenwick_tree.hpp"
+#include "data_structure/fenwick_tree.hpp"
 
 #include <iostream>
 #include <vector>

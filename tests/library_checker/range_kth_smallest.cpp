@@ -1,4 +1,4 @@
-#include "data_structure/range_query/wavelet_matrix.hpp"
+#include "data_structure/wavelet_matrix.hpp"
 
 #include <iostream>
 #include <vector>

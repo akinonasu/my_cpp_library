@@ -1,4 +1,4 @@
-#include "graph/spanning_tree/minimum_arborescence.hpp"
+#include "graph/minimum_arborescence.hpp"
 #include <cassert>
 #include <climits>
 #include <cstdint>

@@ -1,4 +1,4 @@
-#include "geometry/circle/minimum_enclosing_circle.hpp"
+#include "geometry/minimum_enclosing_circle.hpp"
 #include <algorithm>
 #include <cassert>
 #include <cmath>

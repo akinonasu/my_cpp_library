@@ -1,4 +1,4 @@
-#include "graph/dag/dag_path_cover.hpp"
+#include "graph/dag_path_cover.hpp"
 
 #include <algorithm>
 #include <cassert>

@@ -1,4 +1,4 @@
-#include "data_structure/ordered_set/gap_components.hpp"
+#include "data_structure/gap_components.hpp"
 
 #include <iostream>
 #include <vector>

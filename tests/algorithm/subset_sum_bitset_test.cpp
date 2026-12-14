@@ -1,4 +1,4 @@
-#include "algorithm/dp/subset_sum_bitset.hpp"
+#include "algorithm/subset_sum_bitset.hpp"
 
 #include <cassert>
 #include <cstdint>

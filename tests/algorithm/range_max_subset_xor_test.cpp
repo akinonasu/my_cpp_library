@@ -5,7 +5,7 @@
 #include <limits>
 #include <random>
 #include <vector>
-#include "algorithm/range_query/range_max_subset_xor.hpp"
+#include "algorithm/range_max_subset_xor.hpp"
 
 template <class T>
 void check(const std::vector<T>& a, std::mt19937_64& rng) {

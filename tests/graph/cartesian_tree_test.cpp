@@ -1,4 +1,4 @@
-#include "graph/tree/cartesian_tree.hpp"
+#include "graph/cartesian_tree.hpp"
 #include <algorithm>
 #include <cassert>
 #include <climits>

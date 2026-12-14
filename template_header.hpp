@@ -3,7 +3,7 @@
 
 #include <cassert>
 
-#include "utility/io/input.hpp"
-#include "utility/io/output.hpp"
+#include "utility/input.hpp"
+#include "utility/output.hpp"
 #include "utility/range_util.hpp"
 #include "utility/util.hpp"

@@ -1,4 +1,4 @@
-#include "math/prime/prime.hpp"
+#include "math/prime.hpp"
 
 #include <iostream>
 

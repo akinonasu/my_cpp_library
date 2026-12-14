@@ -31,7 +31,7 @@
 
 ## 異なる値が 2 種類以下の最長区間（尺取り法）
 ```cpp
-#include "algorithm/interval/two_pointers.hpp"
+#include "algorithm/two_pointers.hpp"
 #include <cassert>
 #include <vector>
 
@@ -50,7 +50,7 @@ int main() {
 
 ## 非負の列で総和が 7 以上の最短区間を探す
 ```cpp
-#include "algorithm/interval/two_pointers.hpp"
+#include "algorithm/two_pointers.hpp"
 #include <cassert>
 #include <vector>
 
@@ -68,7 +68,7 @@ int main() {
 
 ## 非負の列で総和が 10 以下の区間を数える
 ```cpp
-#include "algorithm/interval/two_pointers.hpp"
+#include "algorithm/two_pointers.hpp"
 #include <cassert>
 #include <vector>
 
@@ -86,7 +86,7 @@ int main() {
 
 ## 負の値を含む列で総和が指定範囲に入る区間の個数と最短長
 ```cpp
-#include "algorithm/interval/zero_sum_ranges.hpp"
+#include "algorithm/zero_sum_ranges.hpp"
 #include <cassert>
 #include <vector>
 
@@ -101,8 +101,8 @@ int main() {
 
 ## 転倒数と最長増加部分列の復元
 ```cpp
-#include "algorithm/sequence/inversion_num.hpp"
-#include "algorithm/sequence/lis.hpp"
+#include "algorithm/inversion_num.hpp"
+#include "algorithm/lis.hpp"
 #include <cassert>
 #include <vector>
 
@@ -118,7 +118,7 @@ int main() {
 
 ## 長方形の一括加算と領域の総和
 ```cpp
-#include "algorithm/rectangle_sum/cumulative_sum_2D.hpp"
+#include "algorithm/cumulative_sum_2D.hpp"
 #include <cassert>
 
 int main() {
@@ -133,10 +133,10 @@ int main() {
 <a name="example-slope-trick"></a>
 
 ## 絶対誤差の合計を最小にして非減少列に直す（Slope Trick）
-[algorithm/dp/slope_trick.hpp](../algorithm/dp/slope_trick.hpp) の `SlopeTrick` は初期値が全点で 0 の凸関数を管理します。次の例では、末尾を `x` にしたときの最小コストを `f(x)` とします。直前の値は `x` 以下なので、`prefix_min()` でその最小値を取り、今回の変更コスト `|x - a|` を足します。全体で時間 O(n log(n+2))、空間 O(n) です。
+[algorithm/slope_trick.hpp](../algorithm/slope_trick.hpp) の `SlopeTrick` は初期値が全点で 0 の凸関数を管理します。次の例では、末尾を `x` にしたときの最小コストを `f(x)` とします。直前の値は `x` 以下なので、`prefix_min()` でその最小値を取り、今回の変更コスト `|x - a|` を足します。全体で時間 O(n log(n+2))、空間 O(n) です。
 
 ```cpp
-#include "algorithm/dp/slope_trick.hpp"
+#include "algorithm/slope_trick.hpp"
 #include <cassert>
 #include <initializer_list>
 
@@ -161,7 +161,7 @@ int main() {
 `range_distinct` は、配列を変更しない場合の問い合わせをまとめて処理します。区間は 0 始まりの半開区間で、答えは問い合わせ順に並びます。長さ n、問い合わせ数 q に対して時間 O((n+q) log(n+2))、追加空間 O(n+q) です。
 
 ```cpp
-#include "algorithm/range_query/range_distinct.hpp"
+#include "algorithm/range_distinct.hpp"
 #include <cassert>
 #include <vector>
 
@@ -178,7 +178,7 @@ int main() {
 `range_inversions` は Mo 法と Fenwick 木で、各半開区間の転倒数をまとめて求めます。等しい値の組は数えません。長さ n、問い合わせ数 q に対して時間 O((n√(q+1)+q) log(n+2) + q log(q+1))、追加空間 O(n+q) です。配列全体を 1 回だけ調べる場合は `inversion_number` が使えます。
 
 ```cpp
-#include "algorithm/range_query/range_inversions.hpp"
+#include "algorithm/range_inversions.hpp"
 #include <cassert>
 #include <vector>
 
@@ -195,7 +195,7 @@ int main() {
 `range_mex` は更新のない整数列について、各区間 `[l, r)` の mex を問い合わせ順に返します。負数は無視し、空区間の答えは 0 です。長さ n、問い合わせ数 q に対して時間 O((n+q) log(n+2))、追加空間 O(n+q) です。
 
 ```cpp
-#include "algorithm/range_query/range_mex.hpp"
+#include "algorithm/range_mex.hpp"
 #include <cassert>
 #include <vector>
 
@@ -212,7 +212,7 @@ int main() {
 `range_min_equal_distance` は、各区間 `[l, r)` にある同じ値の組 `i < j` のうち最小の `j - i` を返します。組がないときは -1 です。配列は更新せず、答えは問い合わせ順です。長さ n、問い合わせ数 q に対して時間 O((n+q) log(n+2))、追加空間 O(n+q) です。
 
 ```cpp
-#include "algorithm/range_query/range_min_equal_distance.hpp"
+#include "algorithm/range_min_equal_distance.hpp"
 #include <cassert>
 #include <vector>
 
@@ -229,7 +229,7 @@ int main() {
 静的な配列への問い合わせを Mo 法でまとめて処理します。同率なら最小の値を選び、その区間内で最初に出る添字を返します。空区間では添字が `-1`、出現回数が `0` です。
 
 ```cpp
-#include "algorithm/range_query/range_mode.hpp"
+#include "algorithm/range_mode.hpp"
 #include <cassert>
 #include <vector>
 
@@ -248,7 +248,7 @@ int main() {
 `RangeDistinctEvent<T>::set(p, x)` で 1 要素を代入し、`query(l, r)` でその時点の `[l, r)` に何種類の値があるかを調べます。更新付き Mo 法で一括処理し、問い合わせの答えだけを入力順に返します。空区間は 0 です。値は `T{}` で初期化でき、`<` で比較できるものを使います。列長と操作数の和を N として時間 O(N^(5/3))、追加空間 O(N) です。代入がなければ `range_distinct` が高速です。
 
 ```cpp
-#include "algorithm/range_query/range_distinct_with_updates.hpp"
+#include "algorithm/range_distinct_with_updates.hpp"
 #include <cassert>
 #include <vector>
 
@@ -269,7 +269,7 @@ int main() {
 `range_count_at_least(a, queries, k)` は、各半開区間 `[l, r)` で出現回数が `k` 以上の値が何種類あるかを入力順に返します。`k` は全区間共通の正整数です。各値について右から `k` 番目の出現位置を Fenwick 木で管理し、時間 `O((n+q) log(n+2))`、追加空間 `O(n+q)` で一括処理します。
 
 ```cpp
-#include "algorithm/range_query/range_count_at_least.hpp"
+#include "algorithm/range_count_at_least.hpp"
 #include <cassert>
 #include <utility>
 #include <vector>
@@ -292,7 +292,7 @@ int main() {
 値と初期値は同じ整数型の非負値で、`std::uint64_t` なら最上位ビットも使えます。位置付きの XOR 基底を更新しながら右端を走査します。符号を除くビット数を B とすると、時間 `O((n+q+1)B)`、追加空間 `O(n+q+B)` です。
 
 ```cpp
-#include "algorithm/range_query/range_max_subset_xor.hpp"
+#include "algorithm/range_max_subset_xor.hpp"
 #include <cassert>
 #include <vector>
 
@@ -309,8 +309,8 @@ int main() {
 最長に限らず、長さがちょうど `k` の部分列を数えます。値が同じでも選んだ位置が異なれば別の部分列です。個数が大きいときはテンプレート引数に剰余型を指定できます。
 
 ```cpp
-#include "algorithm/sequence/count_increasing_subsequences.hpp"
-#include "math/modular/modint.hpp"
+#include "algorithm/count_increasing_subsequences.hpp"
+#include "math/modint.hpp"
 #include <cassert>
 #include <vector>
 
@@ -349,7 +349,7 @@ int main() {
 非負整数列から各要素を高々 1 回使います。`subset_sum_bitset(a, limit)` は 0 から `limit` までの可否を一括で返し、`subset_sum_restore(a, target)` は和を作る添字を 1 組復元します。
 
 ```cpp
-#include "algorithm/dp/subset_sum_bitset.hpp"
+#include "algorithm/subset_sum_bitset.hpp"
 #include <cassert>
 #include <vector>
 
@@ -368,8 +368,8 @@ int main() {
 `DynamicSubsetSum<T>(limit)` は多重集合を空から作り、`add(x)`、`erase(x)` で正整数を 1 個ずつ増減します。`count(s)` は和が `s` になる部分集合の個数です。同じ値を持つ要素も区別し、空集合も数えます。和の上限は構築時に指定し、追加・削除は上限に比例、問い合わせは O(1) です。[ABC321 F の使用例](../tests/atcoder/abc321_f.cpp)では `mint` で数えます。
 
 ```cpp
-#include "algorithm/dp/dynamic_subset_sum.hpp"
-#include "math/modular/modint.hpp"
+#include "algorithm/dynamic_subset_sum.hpp"
+#include "math/modint.hpp"
 #include <cassert>
 
 int main() {

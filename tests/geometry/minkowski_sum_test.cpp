@@ -1,5 +1,5 @@
-#include "geometry/convex/minkowski_sum.hpp"
-#include "geometry/convex/convex_hull.hpp"
+#include "geometry/minkowski_sum.hpp"
+#include "geometry/convex_hull.hpp"
 #include <algorithm>
 #include <cassert>
 #include <climits>

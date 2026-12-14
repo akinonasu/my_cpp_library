@@ -1,4 +1,4 @@
-#include "geometry/distance/count_manhattan_pairs.hpp"
+#include "geometry/count_manhattan_pairs.hpp"
 
 #include <cassert>
 #include <limits>

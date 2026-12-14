@@ -1,4 +1,4 @@
-#include "data_structure/sparse_table/sparse_table_2d.hpp"
+#include "data_structure/sparse_table_2d.hpp"
 
 #include <algorithm>
 #include <cassert>

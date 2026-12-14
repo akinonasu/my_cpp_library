@@ -1,7 +1,7 @@
 #include <iostream>
 #include <utility>
 #include <vector>
-#include "graph/tree/link_cut_tree.hpp"
+#include "graph/link_cut_tree.hpp"
 
 using Affine = std::pair<long, long>;
 constexpr long mod = 998244353;

@@ -1,4 +1,4 @@
-#include "string/suffix/shortest_unique_substring.hpp"
+#include "string/shortest_unique_substring.hpp"
 
 #include <cassert>
 #include <random>

@@ -1,4 +1,4 @@
-#include "graph/structure/dominator_tree.hpp"
+#include "graph/dominator_tree.hpp"
 #include <cassert>
 #include <random>
 #include <vector>

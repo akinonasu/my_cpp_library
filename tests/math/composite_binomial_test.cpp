@@ -1,4 +1,4 @@
-#include "math/combinatorics/composite_binomial.hpp"
+#include "math/composite_binomial.hpp"
 
 #include <cassert>
 #include <climits>

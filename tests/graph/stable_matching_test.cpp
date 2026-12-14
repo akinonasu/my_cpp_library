@@ -1,4 +1,4 @@
-#include "graph/matching/stable_matching.hpp"
+#include "graph/stable_matching.hpp"
 
 #include <algorithm>
 #include <cassert>

@@ -35,7 +35,7 @@
 
 ## 一点加算と区間和（Fenwick 木）
 ```cpp
-#include "data_structure/fenwick_tree/fenwick_tree.hpp"
+#include "data_structure/fenwick_tree.hpp"
 #include <cassert>
 #include <vector>
 
@@ -74,7 +74,7 @@ int main() {
 `RangeAddSum<>`, `RangeUpdateSum<>`, `RangeAffineSum<>` を長さだけで構築すると各要素は 0 です。区間代入は `apply(l, r, x)` と書きます。更新を行わない作用を明示する場合は `{}` を使います。
 
 ```cpp
-#include "data_structure/lazy_segtree/lazy_segtree.hpp"
+#include "data_structure/segtree/lazy_segtree.hpp"
 #include <cassert>
 #include <vector>
 
@@ -94,8 +94,8 @@ int main() {
 最小値・最大値・GCD には Sparse Table を使えます。和や関数合成のように同じ要素を二度使えない演算には Disjoint Sparse Table が使えます。どちらも構築は O(n log n)、問い合わせは O(1) です。
 
 ```cpp
-#include "data_structure/sparse_table/sparse_table.hpp"
-#include "data_structure/sparse_table/disjoint_sparse_table.hpp"
+#include "data_structure/sparse_table.hpp"
+#include "data_structure/disjoint_sparse_table.hpp"
 #include <cassert>
 #include <functional>
 #include <vector>
@@ -117,8 +117,8 @@ int main() {
 どちらも `sum(x1, y1, x2, y2)` は `[x1, x2) × [y1, y2)` の和です。格子では x が行、y が列です。座標圧縮版では更新する点だけを事前登録し、矩形の境界は自由に指定できます。
 
 ```cpp
-#include "data_structure/fenwick_tree/fenwick_tree_2d.hpp"
-#include "data_structure/fenwick_tree/compressed_fenwick_tree_2d.hpp"
+#include "data_structure/fenwick_tree_2d.hpp"
+#include "data_structure/compressed_fenwick_tree_2d.hpp"
 #include <cassert>
 
 int main() {
@@ -140,7 +140,7 @@ int main() {
 `erase(x)` は 1 個だけ削除します。要素数が k 未満なら `sum()` は全要素の和です。
 
 ```cpp
-#include "data_structure/ordered_set/k_smallest_sum.hpp"
+#include "data_structure/k_smallest_sum.hpp"
 #include <cassert>
 #include <initializer_list>
 
@@ -165,7 +165,7 @@ int main() {
 `GapComponents` は最初に座標候補をすべて登録し、空集合から始めます。`insert(x)` と `erase(x)` で点を増減させ、`component(x, k)` は隣り合う点の距離が `k` 以下でつながる成分の最小座標、最大座標、点数を返します。`x` は集合に含まれる点です。`k` は問い合わせごとに変えられます。[ABC356 F の使用例](../tests/atcoder/abc356_f.cpp)もあります。
 
 ```cpp
-#include "data_structure/ordered_set/gap_components.hpp"
+#include "data_structure/gap_components.hpp"
 #include <cassert>
 
 int main() {
@@ -186,7 +186,7 @@ int main() {
 `BinaryTrie<B>` は B ビットの非負整数を扱います。既定は 63 ビットです。`min_xor(x)` と `max_xor(x)` は XOR を取った結果を返し、空なら `-1` です。
 
 ```cpp
-#include "data_structure/binary_trie/binary_trie.hpp"
+#include "data_structure/binary_trie.hpp"
 #include <cassert>
 
 int main() {
@@ -207,7 +207,7 @@ int main() {
 問い合わせる x を最初に登録します。未登録の座標や、直線・線分が 1 本も通らない座標への `query` は `{false, 0}` を返します。
 
 ```cpp
-#include "data_structure/convex_hull_trick/li_chao_tree.hpp"
+#include "data_structure/li_chao_tree.hpp"
 #include <cassert>
 
 int main() {
@@ -306,7 +306,7 @@ int main() {
 傾きが大きい順に直線を追加し、`x` が小さい順に問い合わせるなら、`MonotoneCHT` はどちらも償却 O(1) です。等しい傾き・同じ位置への問い合わせも可能です。`LiChaoTree` と違い、座標の事前登録は不要です。空のときは `{false, 0}`、直線があるときの最小値は `__int128_t` で返します。
 
 ```cpp
-#include "data_structure/convex_hull_trick/monotone_cht.hpp"
+#include "data_structure/monotone_cht.hpp"
 #include <cassert>
 
 int main() {
@@ -367,7 +367,7 @@ int main() {
 版 0 を空とし、版 i に配列の先頭 i 個を入れると、版 r から版 l を引いた多重集合が区間 `[l, r)` に対応します。過去の版から分岐する場合、**全ての値について版 l の個数が版 r 以下**のときだけ差を取れます。値とマスクは非負の B ビット整数（1 ≤ B ≤ 63）です。挿入は償却 O(B)、検索は O(B) で、空の検索や範囲外の順位は `-1` を返します。
 
 ```cpp
-#include "data_structure/binary_trie/persistent_binary_trie.hpp"
+#include "data_structure/persistent_binary_trie.hpp"
 #include <cassert>
 #include <vector>
 
@@ -389,7 +389,7 @@ int main() {
 `RangeMajority(a)` を構築すると、`query(l, r)` は `[l, r)` の長さの半分**より多く**現れる値の、区間内で最初の添字を返します。ちょうど半分では足りません。該当なし・空区間は `-1` です。値は `<` で比較し、構築 O(n log(n+2))、問い合わせ O(log(n+2))、空間 O(n) です。更新はできません。
 
 ```cpp
-#include "data_structure/range_query/range_majority.hpp"
+#include "data_structure/range_majority.hpp"
 #include <cassert>
 #include <vector>
 
@@ -428,7 +428,7 @@ int main() {
 `PersistentLiChaoTree` は座標を先に登録し、空の版 0 から任意の版に直線や線分を追加できます。未登録の座標や有効な直線がない場合、`query` は `{false, 0}` を返します。座標数を n として、直線追加は償却 O(log(n+2))、半開区間への線分追加は償却 O(log²(n+2))、最小値の取得は O(log(n+2)) です。係数と座標は `long`、最小値は `__int128_t` です。
 
 ```cpp
-#include "data_structure/convex_hull_trick/persistent_li_chao_tree.hpp"
+#include "data_structure/persistent_li_chao_tree.hpp"
 #include <cassert>
 
 int main() {
@@ -489,7 +489,7 @@ int main() {
 `prod(r1, c1, r2, c2)` は `[r1, r2) × [c1, c2)` の値を O(1) で返します。空矩形は単位元です。GCD には非負整数を渡します。表の領域は 1000 行 1000 列・`int` 型で 1 個あたり約 308 MiB になるので、メモリ制限に注意してください。
 
 ```cpp
-#include "data_structure/sparse_table/sparse_table_2d.hpp"
+#include "data_structure/sparse_table_2d.hpp"
 #include <cassert>
 #include <vector>
 

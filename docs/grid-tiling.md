@@ -18,7 +18,7 @@
 盤面の `.` を全ピースで過不足なく埋めます。ピース側の `.` は透明です。既定では回転・反転を両方許します。探索時間は最悪でピース数に対して階乗的に増えます。
 
 ```cpp
-#include "grid_graph/rectangle/grid_tiling.hpp"
+#include "grid_graph/grid_tiling.hpp"
 #include <cassert>
 #include <vector>
 
@@ -45,7 +45,7 @@ int main() {
 
 ## 回転・切り出し・衝突を確認して配置
 ```cpp
-#include "grid_graph/rectangle/grid_tiling.hpp"
+#include "grid_graph/grid_tiling.hpp"
 #include <cassert>
 
 int main() {

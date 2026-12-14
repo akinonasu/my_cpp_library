@@ -1,4 +1,4 @@
-#include "graph/tree/tree_distance_range.hpp"
+#include "graph/tree_distance_range.hpp"
 
 #include <algorithm>
 #include <cassert>

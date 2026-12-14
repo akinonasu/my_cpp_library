@@ -1,4 +1,4 @@
-#include "string/sequence/shortest_absent_subsequence.hpp"
+#include "string/shortest_absent_subsequence.hpp"
 #include <cassert>
 #include <string>
 #include <string_view>

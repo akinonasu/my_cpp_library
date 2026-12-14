@@ -1,5 +1,5 @@
-#include "data_structure/lazy_segtree/lazy_segtree.hpp"
-#include "math/modular/modint.hpp"
+#include "data_structure/segtree/lazy_segtree.hpp"
+#include "math/modint.hpp"
 
 #include <iostream>
 #include <vector>
