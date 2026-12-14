@@ -13,7 +13,7 @@
 
 小分類が必要なだけなら、フォルダではなく索引で整理します。既存の解答で古いパスを使っている場合は、[移動したヘッダの対応表](include-paths.md)で新しい `#include` 先を確認できます。
 
-テストは `tests/<大分類>/` にあり、`bash tests/run_added_library_tests.sh` でまとめて実行できます。 [GitHub Actions](https://github.com/akinonasu/my_cpp_library/actions/workflows/cpp-regression.yml) では main への PR と main の更新時に、GCC 15.2／C++23 で同じ回帰テスト、Library Checker 用ソースのコンパイル、ABC 使用例の入出力確認を行います。外部ジャッジへの自動提出は行いません。個別に実行する例: `g++ -std=c++23 -O2 -I. tests/math/formal_power_series_test.cpp -o check && ./check`
+テストは `tests/<大分類>/` にあり、`bash tests/run_added_library_tests.sh` でまとめて実行できます。 [GitHub Actions](https://github.com/akinonasu/my_cpp_library/actions/workflows/cpp-regression.yml) は、main 向けの PR で Markdown 以外のファイルに変更があるときに自動実行します。マージ後の再実行はなく、必要なときは Actions タブの「Run workflow」から手動実行できます。検証内容は GCC 15.2／C++23 での回帰テスト、Library Checker 用ソースのコンパイル、ABC 使用例の入出力確認です。外部ジャッジへの自動提出は行いません。個別に実行する例: `g++ -std=c++23 -O2 -I. tests/math/formal_power_series_test.cpp -o check && ./check`
 
 ## 使用例をビルドする
 
