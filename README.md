@@ -493,6 +493,7 @@ int main() {
 | DAG の処理順・辞書順最小の処理順 | [topological_sort.hpp](graph/dag/topological_sort.hpp) | `topological_sort` |
 | 閉路の復元 | [cycle_detection.hpp](graph/traversal/cycle_detection.hpp) | `CycleDetector` |
 | 最小全域木・最小全域森 | [minimum_spanning_tree.hpp](graph/spanning_tree/minimum_spanning_tree.hpp) | `minimum_spanning_tree`, `minimum_spanning_forest` |
+| 少数の指定頂点を最小コストで結ぶ | [minimum_steiner_tree.hpp](graph/spanning_tree/minimum_steiner_tree.hpp) | `minimum_steiner_tree`, `MinimumSteinerTree` |
 | 最大流・最小カット | [max_flow.hpp](graph/flow/max_flow.hpp) | `MaxFlow` |
 | 最小費用流（負費用辺にも対応） | [min_cost_flow.hpp](graph/flow/min_cost_flow.hpp) | `MinCostFlow` |
 | 二部グラフの判定・彩色 | [bipartite_coloring.hpp](graph/constraints/bipartite_coloring.hpp) | `bipartite_coloring` |
@@ -662,6 +663,26 @@ int main() {
     assert(!minimum_spanning_tree(g).first);
     auto forest = minimum_spanning_forest(g);
     assert(forest.components == 2 && forest.cost == 1 && forest.edges.size() == 2);
+}
+```
+
+### 指定頂点だけを最小コストで結ぶ
+
+`minimum_steiner_tree(n, edges, terminals)` は、非負重みの無向グラフで指定頂点をすべて連結する部分木を求めます。指定されていない頂点も使えます。辺は `{u, v, cost}` を 1 回ずつ渡します。戻り値の `cost` は最小コスト、`edge_ids` は入力順の 0 始まりの辺番号です。指定頂点を結べないときは `{-1, {}}`、異なる指定頂点が 0〜1 個なら `{0, {}}` を返します。端子集合の部分集合 DP なので、指定頂点が少ない場合に向きます。
+
+```cpp
+#include "graph/spanning_tree/minimum_steiner_tree.hpp"
+#include <cassert>
+#include <tuple>
+#include <vector>
+
+int main() {
+    const std::vector<std::tuple<int, int, long>> edges{
+        {0, 3, 1}, {1, 3, 1}, {2, 3, 1}, {0, 1, 2}, {1, 2, 2}, {2, 0, 2}
+    };
+    auto tree = minimum_steiner_tree(4, edges, {0, 1, 2});
+    assert(tree.cost == 3);
+    assert(tree.edge_ids.size() == 3);  // 端子ではない頂点 3 を経由
 }
 ```
 

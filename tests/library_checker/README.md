@@ -12,6 +12,7 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 |---|---|---|
 | [bipartitematching](https://judge.yosupo.jp/problem/bipartitematching) | [bipartitematching.cpp](bipartitematching.cpp) | [AC #423932](https://judge.yosupo.jp/submission/423932) |
 | [convolution_mod_1000000007](https://judge.yosupo.jp/problem/convolution_mod_1000000007) | [convolution_mod_1000000007.cpp](convolution_mod_1000000007.cpp) | [AC #423908](https://judge.yosupo.jp/submission/423908) |
+| [deque_operate_all_composite](https://judge.yosupo.jp/problem/deque_operate_all_composite) | [deque_operate_all_composite.cpp](deque_operate_all_composite.cpp) | [AC #424004](https://judge.yosupo.jp/submission/424004) |
 | [division_of_polynomials](https://judge.yosupo.jp/problem/division_of_polynomials) | [division_of_polynomials.cpp](division_of_polynomials.cpp) | [AC #423915](https://judge.yosupo.jp/submission/423915) |
 | [dynamic_graph_vertex_add_component_sum](https://judge.yosupo.jp/problem/dynamic_graph_vertex_add_component_sum) | [dynamic_graph_vertex_add_component_sum.cpp](dynamic_graph_vertex_add_component_sum.cpp) | [AC #423910](https://judge.yosupo.jp/submission/423910) |
 | [dynamic_tree_vertex_add_path_sum](https://judge.yosupo.jp/problem/dynamic_tree_vertex_add_path_sum) | [dynamic_tree_vertex_add_path_sum.cpp](dynamic_tree_vertex_add_path_sum.cpp) | [AC #423909](https://judge.yosupo.jp/submission/423909) |
@@ -22,6 +23,7 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 | [min_plus_convolution_concave_arbitrary](https://judge.yosupo.jp/problem/min_plus_convolution_concave_arbitrary) | [min_plus_convolution_concave_arbitrary.cpp](min_plus_convolution_concave_arbitrary.cpp) | [AC #423914](https://judge.yosupo.jp/submission/423914) |
 | [min_plus_convolution_convex_arbitrary](https://judge.yosupo.jp/problem/min_plus_convolution_convex_arbitrary) | [min_plus_convolution_convex_arbitrary.cpp](min_plus_convolution_convex_arbitrary.cpp) | [AC #423912](https://judge.yosupo.jp/submission/423912) |
 | [min_plus_convolution_convex_convex](https://judge.yosupo.jp/problem/min_plus_convolution_convex_convex) | [min_plus_convolution_convex_convex.cpp](min_plus_convolution_convex_convex.cpp) | [AC #423913](https://judge.yosupo.jp/submission/423913) |
+| [minimum_steiner_tree](https://judge.yosupo.jp/problem/minimum_steiner_tree) | [minimum_steiner_tree.cpp](minimum_steiner_tree.cpp) | [AC #424006](https://judge.yosupo.jp/submission/424006) |
 | [multipoint_evaluation](https://judge.yosupo.jp/problem/multipoint_evaluation) | [multipoint_evaluation.cpp](multipoint_evaluation.cpp) | [AC #423916](https://judge.yosupo.jp/submission/423916) |
 | [persistent_unionfind](https://judge.yosupo.jp/problem/persistent_unionfind) | [persistent_unionfind.cpp](persistent_unionfind.cpp) | [AC #423905](https://judge.yosupo.jp/submission/423905) |
 | [point_add_range_sum](https://judge.yosupo.jp/problem/point_add_range_sum) | [point_add_range_sum.cpp](point_add_range_sum.cpp) | [AC #423926](https://judge.yosupo.jp/submission/423926) |
@@ -32,6 +34,8 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 | [runenumerate](https://judge.yosupo.jp/problem/runenumerate) | [runenumerate.cpp](runenumerate.cpp) | [AC #423906](https://judge.yosupo.jp/submission/423906) |
 | [scc](https://judge.yosupo.jp/problem/scc) | [scc.cpp](scc.cpp) | [AC #423922](https://judge.yosupo.jp/submission/423922) |
 | [shortest_path](https://judge.yosupo.jp/problem/shortest_path) | [shortest_path.cpp](shortest_path.cpp) | [AC #423921](https://judge.yosupo.jp/submission/423921) |
+| [sqrt_mod](https://judge.yosupo.jp/problem/sqrt_mod) | [sqrt_mod.cpp](sqrt_mod.cpp) | [AC #424005](https://judge.yosupo.jp/submission/424005) |
+| [static_range_count_distinct](https://judge.yosupo.jp/problem/static_range_count_distinct) | [static_range_count_distinct.cpp](static_range_count_distinct.cpp) | [AC #424003](https://judge.yosupo.jp/submission/424003) |
 | [static_range_mode_query](https://judge.yosupo.jp/problem/static_range_mode_query) | [static_range_mode_query.cpp](static_range_mode_query.cpp) | [AC #423904](https://judge.yosupo.jp/submission/423904) |
 | [staticrmq](https://judge.yosupo.jp/problem/staticrmq) | [staticrmq.cpp](staticrmq.cpp) | [AC #423929](https://judge.yosupo.jp/submission/423929) |
 | [suffixarray](https://judge.yosupo.jp/problem/suffixarray) | [suffixarray.cpp](suffixarray.cpp) | [AC #423931](https://judge.yosupo.jp/submission/423931) |
@@ -41,3 +45,17 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 | [zalgorithm](https://judge.yosupo.jp/problem/zalgorithm) | [zalgorithm.cpp](zalgorithm.cpp) | [AC #423930](https://judge.yosupo.jp/submission/423930) |
 
 注: Bipartite Matching は、ライブラリの MaxFlow を使う帰着で検証しています。一般グラフの最大流を直接検証した結果ではありません。
+
+## 過去の AC（検証用ソース未収録）
+
+以下は過去の提出結果です。リポジトリには回帰テストがありますが、Library Checker 用の検証ソースは収録していません。
+
+| 問題 | Library Checker (C++23) |
+|---|---|
+| [FPS Inverse](https://judge.yosupo.jp/problem/inv_of_formal_power_series) | [AC #423873](https://judge.yosupo.jp/submission/423873) |
+| [FPS Log](https://judge.yosupo.jp/problem/log_of_formal_power_series) | [AC #423874](https://judge.yosupo.jp/submission/423874) |
+| [FPS Exp](https://judge.yosupo.jp/problem/exp_of_formal_power_series) | [AC #423875](https://judge.yosupo.jp/submission/423875) |
+| [FPS Power](https://judge.yosupo.jp/problem/pow_of_formal_power_series) | [AC #423876](https://judge.yosupo.jp/submission/423876) |
+| [FPS Square Root](https://judge.yosupo.jp/problem/sqrt_of_formal_power_series) | [AC #423877](https://judge.yosupo.jp/submission/423877) |
+| [Find Linear Recurrence](https://judge.yosupo.jp/problem/find_linear_recurrence) | [AC #423898](https://judge.yosupo.jp/submission/423898) |
+| [K-th Term of Linearly Recurrent Sequence](https://judge.yosupo.jp/problem/kth_term_of_linearly_recurrent_sequence) | [AC #423899](https://judge.yosupo.jp/submission/423899) |
