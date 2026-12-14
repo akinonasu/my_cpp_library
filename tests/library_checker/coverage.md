@@ -1,6 +1,6 @@
 # Library Checker 全問一覧
 
-**全256問：AC 158問（ソース収録 151、過去AC 7）、既存ヘッダの候補 0問、未整理 98問。** [検証記録とビルド方法](README.md)
+**全256問：AC 161問（ソース収録 154、過去AC 7）、既存ヘッダの候補 0問、未整理 95問。** [検証記録とビルド方法](README.md)
 
 - 2026-12-15（日本時間）の[公式問題一覧](https://v3.api.judge.yosupo.jp/problems)を、[公式リポジトリ `6a94d97`](https://github.com/yosupo06/library-checker-problems/tree/6a94d97d96c5857de0c4b2a96ff85b49062ce9d3) の `*/*/info.toml`（`test/` を除く）と照合。問題 ID は完全一致。
 - [カテゴリ一覧](https://v3.api.judge.yosupo.jp/categories)の236問（Sample 3問を含む）に、カテゴリ未掲載の20問を加えた。区分はこの時点のもの。
@@ -175,7 +175,7 @@
 | [two_square_sum](https://judge.yosupo.jp/problem/two_square_sum) | 未整理 |  |
 | [nim_product_64](https://judge.yosupo.jp/problem/nim_product_64) | 未整理 |  |
 
-## Polynomial（AC 16/26）
+## Polynomial（AC 17/26）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
@@ -195,7 +195,7 @@
 | [multipoint_evaluation](https://judge.yosupo.jp/problem/multipoint_evaluation) | [AC #423916](https://judge.yosupo.jp/submission/423916) |  |
 | [multipoint_evaluation_on_geometric_sequence](https://judge.yosupo.jp/problem/multipoint_evaluation_on_geometric_sequence) | [AC #424275](https://judge.yosupo.jp/submission/424275) |  |
 | [polynomial_interpolation](https://judge.yosupo.jp/problem/polynomial_interpolation) | [AC #423917](https://judge.yosupo.jp/submission/423917) |  |
-| [polynomial_interpolation_on_geometric_sequence](https://judge.yosupo.jp/problem/polynomial_interpolation_on_geometric_sequence) | 未整理 |  |
+| [polynomial_interpolation_on_geometric_sequence](https://judge.yosupo.jp/problem/polynomial_interpolation_on_geometric_sequence) | [AC #424280](https://judge.yosupo.jp/submission/424280) |  |
 | [polynomial_taylor_shift](https://judge.yosupo.jp/problem/polynomial_taylor_shift) | [AC #424166](https://judge.yosupo.jp/submission/424166) |  |
 | [shift_of_sampling_points_of_polynomial](https://judge.yosupo.jp/problem/shift_of_sampling_points_of_polynomial) | 未整理 |  |
 | [division_of_polynomials](https://judge.yosupo.jp/problem/division_of_polynomials) | [AC #423915](https://judge.yosupo.jp/submission/423915) |  |
@@ -238,12 +238,12 @@
 | [number_of_subsequences](https://judge.yosupo.jp/problem/number_of_subsequences) | 未整理 |  |
 | [number_of_increasing_sequences_between_two_sequences](https://judge.yosupo.jp/problem/number_of_increasing_sequences_between_two_sequences) | 未整理 |  |
 
-## Linear Algebra（AC 7/17）
+## Linear Algebra（AC 8/17）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
 | [matrix_product](https://judge.yosupo.jp/problem/matrix_product) | [AC #424198](https://judge.yosupo.jp/submission/424198) |  |
-| [matrix_product_mod_2](https://judge.yosupo.jp/problem/matrix_product_mod_2) | 未整理 |  |
+| [matrix_product_mod_2](https://judge.yosupo.jp/problem/matrix_product_mod_2) | [AC #424282](https://judge.yosupo.jp/submission/424282) |  |
 | [pow_of_matrix](https://judge.yosupo.jp/problem/pow_of_matrix) | [AC #424199](https://judge.yosupo.jp/submission/424199) |  |
 | [matrix_det](https://judge.yosupo.jp/problem/matrix_det) | [AC #424218](https://judge.yosupo.jp/submission/424218) |  |
 | [matrix_det_arbitrary_mod](https://judge.yosupo.jp/problem/matrix_det_arbitrary_mod) | 未整理 |  |
@@ -260,7 +260,7 @@
 | [hafnian_of_matrix](https://judge.yosupo.jp/problem/hafnian_of_matrix) | 未整理 |  |
 | [intersection_of_f2_vector_spaces](https://judge.yosupo.jp/problem/intersection_of_f2_vector_spaces) | [AC #424268](https://judge.yosupo.jp/submission/424268) |  |
 
-## String（AC 8/11）
+## String（AC 9/11）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
@@ -274,7 +274,7 @@
 | [longest_common_substring](https://judge.yosupo.jp/problem/longest_common_substring) | [AC #424178](https://judge.yosupo.jp/submission/424178) |  |
 | [eertree](https://judge.yosupo.jp/problem/eertree) | [AC #424201](https://judge.yosupo.jp/submission/424201) |  |
 | [palindromes_in_deque](https://judge.yosupo.jp/problem/palindromes_in_deque) | 未整理 |  |
-| [wildcard_pattern_matching](https://judge.yosupo.jp/problem/wildcard_pattern_matching) | 未整理 |  |
+| [wildcard_pattern_matching](https://judge.yosupo.jp/problem/wildcard_pattern_matching) | [AC #424283](https://judge.yosupo.jp/submission/424283) |  |
 
 ## Geometry（AC 5/8）
 

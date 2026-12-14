@@ -81,6 +81,7 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 | [matrix_det](https://judge.yosupo.jp/problem/matrix_det) | [matrix_det.cpp](matrix_det.cpp) | [AC #424218](https://judge.yosupo.jp/submission/424218) |
 | [matrix_det_mod_2](https://judge.yosupo.jp/problem/matrix_det_mod_2) | [matrix_det_mod_2.cpp](matrix_det_mod_2.cpp) | [AC #424200](https://judge.yosupo.jp/submission/424200) |
 | [matrix_product](https://judge.yosupo.jp/problem/matrix_product) | [matrix_product.cpp](matrix_product.cpp) | [AC #424198](https://judge.yosupo.jp/submission/424198) |
+| [matrix_product_mod_2](https://judge.yosupo.jp/problem/matrix_product_mod_2) | [matrix_product_mod_2.cpp](matrix_product_mod_2.cpp) | [AC #424282](https://judge.yosupo.jp/submission/424282) |
 | [matrix_rank](https://judge.yosupo.jp/problem/matrix_rank) | [matrix_rank.cpp](matrix_rank.cpp) | [AC #424219](https://judge.yosupo.jp/submission/424219) |
 | [matrix_rank_mod_2](https://judge.yosupo.jp/problem/matrix_rank_mod_2) | [matrix_rank_mod_2.cpp](matrix_rank_mod_2.cpp) | [AC #424220](https://judge.yosupo.jp/submission/424220) |
 | [maximum_independent_set](https://judge.yosupo.jp/problem/maximum_independent_set) | [maximum_independent_set.cpp](maximum_independent_set.cpp) | [AC #424208](https://judge.yosupo.jp/submission/424208) |
@@ -105,6 +106,7 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 | [point_set_range_composite_large_array](https://judge.yosupo.jp/problem/point_set_range_composite_large_array) | [point_set_range_composite_large_array.cpp](point_set_range_composite_large_array.cpp) | [AC #424225](https://judge.yosupo.jp/submission/424225) |
 | [point_set_range_frequency](https://judge.yosupo.jp/problem/point_set_range_frequency) | [point_set_range_frequency.cpp](point_set_range_frequency.cpp) | [AC #424231](https://judge.yosupo.jp/submission/424231) |
 | [polynomial_interpolation](https://judge.yosupo.jp/problem/polynomial_interpolation) | [polynomial_interpolation.cpp](polynomial_interpolation.cpp) | [AC #423917](https://judge.yosupo.jp/submission/423917) |
+| [polynomial_interpolation_on_geometric_sequence](https://judge.yosupo.jp/problem/polynomial_interpolation_on_geometric_sequence) | [polynomial_interpolation_on_geometric_sequence.cpp](polynomial_interpolation_on_geometric_sequence.cpp) | [AC #424280](https://judge.yosupo.jp/submission/424280) |
 | [polynomial_taylor_shift](https://judge.yosupo.jp/problem/polynomial_taylor_shift) | [polynomial_taylor_shift.cpp](polynomial_taylor_shift.cpp) | [AC #424166](https://judge.yosupo.jp/submission/424166) |
 | [pow_of_formal_power_series_sparse](https://judge.yosupo.jp/problem/pow_of_formal_power_series_sparse) | [pow_of_formal_power_series_sparse.cpp](pow_of_formal_power_series_sparse.cpp) | [AC #424254](https://judge.yosupo.jp/submission/424254) |
 | [pow_of_matrix](https://judge.yosupo.jp/problem/pow_of_matrix) | [pow_of_matrix.cpp](pow_of_matrix.cpp) | [AC #424199](https://judge.yosupo.jp/submission/424199) |
@@ -164,6 +166,7 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 | [vertex_add_subtree_sum](https://judge.yosupo.jp/problem/vertex_add_subtree_sum) | [vertex_add_subtree_sum.cpp](vertex_add_subtree_sum.cpp) | [AC #424213](https://judge.yosupo.jp/submission/424213) |
 | [vertex_get_range_contour_add_on_tree](https://judge.yosupo.jp/problem/vertex_get_range_contour_add_on_tree) | [vertex_get_range_contour_add_on_tree.cpp](vertex_get_range_contour_add_on_tree.cpp) | [AC #423940](https://judge.yosupo.jp/submission/423940) |
 | [vertex_set_path_composite](https://judge.yosupo.jp/problem/vertex_set_path_composite) | [vertex_set_path_composite.cpp](vertex_set_path_composite.cpp) | [AC #424211](https://judge.yosupo.jp/submission/424211) |
+| [wildcard_pattern_matching](https://judge.yosupo.jp/problem/wildcard_pattern_matching) | [wildcard_pattern_matching.cpp](wildcard_pattern_matching.cpp) | [AC #424283](https://judge.yosupo.jp/submission/424283) |
 | [zalgorithm](https://judge.yosupo.jp/problem/zalgorithm) | [zalgorithm.cpp](zalgorithm.cpp) | [AC #423930](https://judge.yosupo.jp/submission/423930) |
 
 注: Bipartite Matching は、ライブラリの MaxFlow を使う帰着で検証しています。一般グラフの最大流を直接検証した結果ではありません。
