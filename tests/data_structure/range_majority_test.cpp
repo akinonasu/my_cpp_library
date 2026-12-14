@@ -1,4 +1,4 @@
-#include "data_structure/range_query/range_majority.hpp"
+#include "data_structure/range_majority.hpp"
 #include <cassert>
 #include <climits>
 #include <sstream>

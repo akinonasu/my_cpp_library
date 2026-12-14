@@ -6,7 +6,7 @@
 #include <string>
 #include <utility>
 #include <vector>
-#include "algorithm/range_query/range_count_at_least.hpp"
+#include "algorithm/range_count_at_least.hpp"
 
 template <class T>
 void check(const std::vector<T>& a, std::mt19937& rng) {

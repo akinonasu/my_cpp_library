@@ -1,4 +1,4 @@
-#include "string/periodicity/lyndon_factorization.hpp"
+#include "string/lyndon_factorization.hpp"
 #include <cassert>
 #include <string>
 #include <string_view>

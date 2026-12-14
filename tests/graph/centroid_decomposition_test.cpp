@@ -1,4 +1,4 @@
-#include "graph/tree/centroid_decomposition.hpp"
+#include "graph/centroid_decomposition.hpp"
 #include <algorithm>
 #include <cassert>
 #include <random>

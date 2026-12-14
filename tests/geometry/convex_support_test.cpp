@@ -3,8 +3,8 @@
 #include <limits>
 #include <random>
 #include <vector>
-#include "geometry/convex/convex_hull.hpp"
-#include "geometry/convex/convex_support.hpp"
+#include "geometry/convex_hull.hpp"
+#include "geometry/convex_support.hpp"
 
 void check(const std::vector<Point>& poly, Point dir) {
     int best = -1;

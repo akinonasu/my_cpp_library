@@ -52,8 +52,8 @@ int main() {
 凸包は辞書順最小の点から反時計回りに並び、末尾に始点を重ねません。辺の途中の点も欲しい場合は第 2 引数に `true` を渡します。同じ座標の点は最初の 1 点だけが残ります。
 
 ```cpp
-#include "geometry/convex/convex_hull.hpp"
-#include "geometry/polygon/lattice_points.hpp"
+#include "geometry/convex_hull.hpp"
+#include "geometry/lattice_points.hpp"
 #include <cassert>
 #include <vector>
 
@@ -75,7 +75,7 @@ int main() {
 外部は 0、境界は 1、内部は 2 です。単純多角形には O(n) の `point_in_polygon` を使います。辺の途中の点を除いた凸多角形なら、O(log n) の `point_in_convex_polygon` が使えます。
 
 ```cpp
-#include "geometry/polygon/polygon.hpp"
+#include "geometry/polygon.hpp"
 #include <cassert>
 #include <vector>
 
@@ -113,8 +113,8 @@ int main() {
 どちらも O(n log n) で元の添字 `{i, j}`（`i < j`）を返します。2 点未満なら `{-1, -1}`、同距離なら辞書順最小の組です。凸包が計算済みなら `convex_diameter(hull)` で凸包上の添字を O(h) で取得できます。
 
 ```cpp
-#include "geometry/distance/closest_pair.hpp"
-#include "geometry/distance/farthest_pair.hpp"
+#include "geometry/closest_pair.hpp"
+#include "geometry/farthest_pair.hpp"
 #include <cassert>
 #include <vector>
 
@@ -134,7 +134,7 @@ int main() {
 
 ## 点を追加しながらマンハッタン距離の最大値を求める
 ```cpp
-#include "geometry/distance/chebyshev_manhattan_dist.hpp"
+#include "geometry/chebyshev_manhattan_dist.hpp"
 #include <cassert>
 
 int main() {
@@ -152,7 +152,7 @@ int main() {
 `manhattan_mst` はすべての点対を列挙せず、時間 O(n log(n+1))、追加空間 O(n) で最小全域木を求めます。辺の両端は入力の添字です。座標が同じ点も別の頂点として結びます。空または 1 点なら辺はなく、総距離は 0 です。
 
 ```cpp
-#include "geometry/distance/manhattan_mst.hpp"
+#include "geometry/manhattan_mst.hpp"
 #include <cassert>
 #include <vector>
 
@@ -171,7 +171,7 @@ int main() {
 `rectangle_union_perimeter` には各長方形を `{xl, xr, yl, yr}` の順で渡します。重なる部分や共有辺は数えず、穴があればその境界も含めます。幅または高さが 0 の長方形は無視します。時間 O(n log(n+1))、追加空間 O(n) です。
 
 ```cpp
-#include "geometry/sweep/rectangle_union_perimeter.hpp"
+#include "geometry/rectangle_union_perimeter.hpp"
 #include <array>
 #include <cassert>
 #include <vector>
@@ -192,7 +192,7 @@ int main() {
 `minkowski_sum(a, b)` は、各多角形から 1 点ずつ取ったベクトル和の領域を返します。入力は周上の順に並べます。時計回り、辺上の点、点や線分も扱えます。出力の各座標は `long` に収まる必要があります。頂点数を n, m として時間・追加空間 O(n+m) です。
 
 ```cpp
-#include "geometry/convex/minkowski_sum.hpp"
+#include "geometry/minkowski_sum.hpp"
 #include <cassert>
 #include <vector>
 
@@ -210,7 +210,7 @@ int main() {
 `rectangle_coverage_areas(rects, k)` の `i` 番目（0 始まり）は、`i+1` 枚以上に覆われる面積です。矩形の順は `{xl, xr, yl, yr}` です。座標は `long`、面積は `__uint128_t` で扱います。矩形数 n、d = min(n, k) として時間 O(k + nd log(n+1))、追加空間 O(k + nd) なので、小さい k に向きます。
 
 ```cpp
-#include "geometry/sweep/rectangle_coverage_areas.hpp"
+#include "geometry/rectangle_coverage_areas.hpp"
 #include <array>
 #include <cassert>
 #include <vector>
@@ -229,7 +229,7 @@ int main() {
 `count_orthogonal_intersections(horizontal, vertical)` に水平線分を `{xl, xr, y}`、垂直線分を `{x, yl, yr}` の順で渡します。両端を含み、長さ 0 の線分も入力した向きで扱います。交点が同じでも組ごとに数え、同方向の線分同士は数えません。座標は `long` 全域で、合計 n 本に対して時間 O(n log(n+1))、追加空間 O(n) です。
 
 ```cpp
-#include "geometry/sweep/count_orthogonal_intersections.hpp"
+#include "geometry/count_orthogonal_intersections.hpp"
 #include <array>
 #include <cassert>
 #include <vector>
@@ -248,7 +248,7 @@ int main() {
 `minimum_enclosing_circle(points)` は中心と半径を `long double` で返します。各座標の絶対値は 10⁹ 以下とし、円の内外は整数で厳密に判定します。重複点や一直線上の点も扱えます。空なら中心は原点、半径は 0 です。ランダムな挿入順で期待時間 O(n)、最悪 O(n³)、追加空間 O(n) です。第 2 引数に乱数のシードを渡すと挿入順を再現できます。
 
 ```cpp
-#include "geometry/circle/minimum_enclosing_circle.hpp"
+#include "geometry/minimum_enclosing_circle.hpp"
 #include <cassert>
 #include <cmath>
 
@@ -265,7 +265,7 @@ int main() {
 `convex_cut_area(poly, a, b)` は、有向直線 `a → b` の左側に残る面積を `long double` で返します。端点を入れ替えると反対側が求まります。`a != b` で、外積と途中の積が符号付き 128 bit に収まることが必要です。時間は `O(n)`、追加空間は `O(1)` です。
 
 ```cpp
-#include "geometry/convex/convex_cut_area.hpp"
+#include "geometry/convex_cut_area.hpp"
 #include <cassert>
 #include <vector>
 
@@ -282,7 +282,7 @@ int main() {
 `convex_support(poly, dir)` は、方向 `dir` との内積が最大になる頂点の最小添字を返します。空なら `-1`。辺上の余分な点や重複のない凸包を渡します。時計回り・反時計回りのどちらでも、1 回の問い合わせは時間 `O(log(n+2))`、追加空間 `O(1)` です。
 
 ```cpp
-#include "geometry/convex/convex_support.hpp"
+#include "geometry/convex_support.hpp"
 #include <cassert>
 #include <vector>
 
@@ -299,7 +299,7 @@ int main() {
 座標は絶対値が 10^9 以下の整数、半径は 0 以上 10^9 以下の整数です。交点数は誤差なしで判定し、座標は近似値で返します。正の半径の円が一致するときは `count == -1` です。
 
 ```cpp
-#include "geometry/circle/circle_intersections.hpp"
+#include "geometry/circle_intersections.hpp"
 #include <cassert>
 #include <cmath>
 
@@ -319,7 +319,7 @@ int main() {
 `count_manhattan_pairs(points, d)` は順序を区別せず、異なる添字の組を数えます。座標は `long` 全域に対応し、距離の上限には 128 bit 整数も渡せます。
 
 ```cpp
-#include "geometry/distance/count_manhattan_pairs.hpp"
+#include "geometry/count_manhattan_pairs.hpp"
 #include <cassert>
 #include <vector>
 

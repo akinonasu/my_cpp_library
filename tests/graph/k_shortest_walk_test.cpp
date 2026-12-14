@@ -1,4 +1,4 @@
-#include "graph/shortest_path/k_shortest_walk.hpp"
+#include "graph/k_shortest_walk.hpp"
 
 #include <cassert>
 #include <functional>

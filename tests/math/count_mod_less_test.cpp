@@ -1,4 +1,4 @@
-#include "math/integer/count_mod_less.hpp"
+#include "math/count_mod_less.hpp"
 #include <cassert>
 #include <climits>
 #include <cstdint>

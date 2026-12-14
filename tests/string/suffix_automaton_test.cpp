@@ -1,4 +1,4 @@
-#include "string/suffix/suffix_automaton.hpp"
+#include "string/suffix_automaton.hpp"
 #include <cassert>
 #include <map>
 #include <random>

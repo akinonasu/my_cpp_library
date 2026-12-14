@@ -2,7 +2,7 @@
 
 [トップ](../README.md) · [ヘッダ・機能一覧](library-index.md#section-graphs)
 
-頂点番号は `int`、辺の重みは `long` です。重みなしの隣接リストには行き先を、重み付きには `{行き先, 重み}` を入れます。無向辺は両方向に記録します。[utility/io/input.hpp](../utility/io/input.hpp) の `read_graph(n, m)` と `read_weighted_graph(n, m)` は 1 始まりの入力をこの形式に変換します。有向グラフなら第 3 引数を `true` にします。
+頂点番号は `int`、辺の重みは `long` です。重みなしの隣接リストには行き先を、重み付きには `{行き先, 重み}` を入れます。無向辺は両方向に記録します。[utility/input.hpp](../utility/input.hpp) の `read_graph(n, m)` と `read_weighted_graph(n, m)` は 1 始まりの入力をこの形式に変換します。有向グラフなら第 3 引数を `true` にします。
 
 <details>
 <summary>このページの使用例</summary>
@@ -55,8 +55,8 @@
 `bfs`, `zero_one_bfs`, `dijkstra` には始点を 1 つでも複数でも渡せます。到達不能の距離は `-1`、経路は空です。整数の Dijkstra では型の最大値を既定の `inf` として予約するため、有限の最短距離はそれ未満にします。旧 `DIJKSTRA_INF` を参照していた箇所では `Dijkstra<>::default_inf()` を使います。
 
 ```cpp
-#include "graph/shortest_path/bfs.hpp"
-#include "graph/shortest_path/dijkstra.hpp"
+#include "graph/bfs.hpp"
+#include "graph/dijkstra.hpp"
 #include <cassert>
 #include <utility>
 #include <vector>
@@ -82,7 +82,7 @@ int main() {
 `k_shortest_walk(g, s, t, k)` は非負重みの有向グラフで、短い順に最大 `k` 本の長さを返します。頂点や辺の再訪を許し、同じ長さでも別のウォークならそれぞれ数えます。始点と終点が同じなら空のウォークを含み、本数が足りなくても `-1` は補いません。[Eppstein の方法](https://ics.uci.edu/~eppstein/pubs/p-kpath.html)に基づき、最短路を外れる辺を永続ヒープで管理します。
 
 ```cpp
-#include "graph/shortest_path/k_shortest_walk.hpp"
+#include "graph/k_shortest_walk.hpp"
 #include <cassert>
 #include <utility>
 #include <vector>
@@ -99,7 +99,7 @@ int main() {
 
 ## 負閉路の影響と到達不能を区別する
 ```cpp
-#include "graph/shortest_path/bellman_ford.hpp"
+#include "graph/bellman_ford.hpp"
 #include <cassert>
 #include <utility>
 #include <vector>
@@ -119,7 +119,7 @@ int main() {
 
 ## 全点対最短路を辺の追加後に更新する
 ```cpp
-#include "graph/shortest_path/warshall_floyd.hpp"
+#include "graph/warshall_floyd.hpp"
 #include <cassert>
 
 int main() {
@@ -137,8 +137,8 @@ int main() {
 
 ## 橋と関節点を求める
 ```cpp
-#include "graph/connectivity/connected_components.hpp"
-#include "graph/connectivity/lowlink.hpp"
+#include "graph/connected_components.hpp"
+#include "graph/lowlink.hpp"
 #include <cassert>
 #include <vector>
 
@@ -156,8 +156,8 @@ int main() {
 
 ## 閉路を強連結成分にまとめて処理順を求める
 ```cpp
-#include "graph/connectivity/scc.hpp"
-#include "graph/dag/topological_sort.hpp"
+#include "graph/scc.hpp"
+#include "graph/topological_sort.hpp"
 #include <cassert>
 #include <vector>
 
@@ -177,7 +177,7 @@ int main() {
 
 ## 最小全域木のコストと採用した辺を求める
 ```cpp
-#include "graph/spanning_tree/minimum_spanning_tree.hpp"
+#include "graph/minimum_spanning_tree.hpp"
 #include <cassert>
 #include <utility>
 #include <vector>
@@ -201,7 +201,7 @@ int main() {
 `minimum_steiner_tree(n, edges, terminals)` は、非負重みの無向グラフで指定頂点をすべて連結する部分木を求めます。指定されていない頂点も使えます。辺は `{u, v, cost}` を 1 回ずつ渡します。戻り値の `cost` は最小コスト、`edge_ids` は入力順の 0 始まりの辺番号です。指定頂点を結べないときは `{-1, {}}`、異なる指定頂点が 0〜1 個なら `{0, {}}` を返します。端子集合の部分集合 DP なので、指定頂点が少ない場合に向きます。
 
 ```cpp
-#include "graph/spanning_tree/minimum_steiner_tree.hpp"
+#include "graph/minimum_steiner_tree.hpp"
 #include <cassert>
 #include <tuple>
 #include <vector>
@@ -222,7 +222,7 @@ int main() {
 `flow(s, t, limit)` はその呼び出しで追加した流量を返します。最大流まで流した後、`min_cut(s)` が真の頂点が最小カットの始点側です。
 
 ```cpp
-#include "graph/flow/max_flow.hpp"
+#include "graph/max_flow.hpp"
 #include <cassert>
 
 int main() {
@@ -244,7 +244,7 @@ int main() {
 左側・右側の頂点はそれぞれ 0 から番号を付けます。左側から右側への隣接リストと右側の頂点数を渡すと、`{左, 右}` の組が左の昇順で返ります。
 
 ```cpp
-#include "graph/matching/bipartite_matching.hpp"
+#include "graph/bipartite_matching.hpp"
 #include <cassert>
 #include <vector>
 
@@ -261,7 +261,7 @@ int main() {
 小規模なグラフ向けで、最悪計算時間は O(n! × n² + m) です。有向辺は始点に 1 回、無向辺は両端に 1 回ずつ記録します。自己ループや多重辺の本数も区別します。
 
 ```cpp
-#include "graph/structure/graph_isomorphism.hpp"
+#include "graph/graph_isomorphism.hpp"
 #include <cassert>
 #include <vector>
 
@@ -282,7 +282,7 @@ int main() {
 重みなし無向木・森を時間 O(n log(n+1))、追加空間 O(n) で比較します。同型なら `p[v]` が `g` の頂点 `v` に対応する `h` の頂点です。
 
 ```cpp
-#include "graph/tree/tree_isomorphism.hpp"
+#include "graph/tree_isomorphism.hpp"
 #include <cassert>
 #include <vector>
 
@@ -307,9 +307,9 @@ int main() {
 
 ## 同じ木で二部彩色・直径・部分木サイズを求める
 ```cpp
-#include "graph/constraints/bipartite_coloring.hpp"
-#include "graph/tree/tree_diameter.hpp"
-#include "graph/tree/tree_dp.hpp"
+#include "graph/bipartite_coloring.hpp"
+#include "graph/tree_diameter.hpp"
+#include "graph/tree_dp.hpp"
 #include <cassert>
 #include <functional>
 #include <vector>
@@ -331,8 +331,8 @@ int main() {
 
 ## 重み付き木の最短距離と直径
 ```cpp
-#include "graph/shortest_path/dijkstra.hpp"
-#include "graph/tree/tree_diameter.hpp"
+#include "graph/dijkstra.hpp"
+#include "graph/tree_diameter.hpp"
 #include <cassert>
 #include <utility>
 #include <vector>
@@ -351,7 +351,7 @@ int main() {
 
 ## すべての頂点から最遠点までの距離を求める（全方位木 DP）
 ```cpp
-#include "graph/tree/tree_dp.hpp"
+#include "graph/tree_dp.hpp"
 #include <algorithm>
 #include <cassert>
 #include <vector>
@@ -370,7 +370,7 @@ int main() {
 
 ## 大きな回数だけ遷移する（ダブリング）
 ```cpp
-#include "algorithm/doubling/doubling.hpp"
+#include "algorithm/doubling.hpp"
 #include <cassert>
 #include <vector>
 
@@ -392,7 +392,7 @@ int main() {
 
 ## 予算内で何歩進めるか（重み付きダブリング）
 ```cpp
-#include "algorithm/doubling/doubling.hpp"
+#include "algorithm/doubling.hpp"
 #include <cassert>
 #include <functional>
 #include <vector>
@@ -414,7 +414,7 @@ int main() {
 `query_same`（連結なら 1、非連結なら 0）・`query_size`（成分の頂点数）・`query_count`（成分数）は答えの添字を返します。最後に `solve()` で登録順にまとめて答えを取得します。多重辺と自己ループも使え、`remove_edge` は 1 本だけ削除します。存在しない場合は何もせず `false` を返します。
 
 ```cpp
-#include "graph/connectivity/offline_dynamic_connectivity.hpp"
+#include "graph/offline_dynamic_connectivity.hpp"
 #include <cassert>
 
 int main() {
@@ -439,7 +439,7 @@ int main() {
 `flow(s, t, limit)` は上限まで**追加で流せた量**とその最小追加費用を返します。指定量が必須なら、流量が `limit` と一致したか確認してください。同じ始点・終点で続けて呼べます。
 
 ```cpp
-#include "graph/flow/min_cost_flow.hpp"
+#include "graph/min_cost_flow.hpp"
 #include <cassert>
 
 int main() {
@@ -460,7 +460,7 @@ int main() {
 `centroid_decomposition(g)` は無向森の各木を重心分解します。元の頂点番号をそのまま使い、`parent[v]` は重心木での親（根は `-1`）、`depth[v]` はその深さ、`component_size[v]` は分割時の成分の大きさです。各分割で残る成分は半分以下になるため、重心木で祖先をたどる回数は O(log(n+1)) です。構築は非再帰で、時間 O(n log(n+1))、追加空間 O(n) です。
 
 ```cpp
-#include "graph/tree/centroid_decomposition.hpp"
+#include "graph/centroid_decomposition.hpp"
 #include <cassert>
 #include <vector>
 
@@ -482,8 +482,8 @@ int main() {
 `virtual_tree(g, vertices, root)` は無向木の指定頂点とその分岐点だけを残し、経路を圧縮します。`vertex[i]` は元の頂点番号、`parent[i]` は補助木での親の**添字**、`length[i]` は親までの元の辺数です。根では親が `-1`、長さは 0 です。`marked[i]` で指定頂点かどうかが分かります。重複指定は 1 回だけ扱い、空なら空を返します。
 
 ```cpp
-#include "graph/tree/virtual_tree.hpp"
-#include "graph/tree/parent_tree.hpp"
+#include "graph/virtual_tree.hpp"
+#include "graph/parent_tree.hpp"
 #include <cassert>
 #include <numeric>
 #include <vector>
@@ -509,7 +509,7 @@ int main() {
 `lowlink` が返す二重辺連結成分と違い、関節点は複数のブロックに属します。`forest` では元の頂点をすべて残し、各ブロックを表す頂点と、そのブロックに属する頂点を辺で結びます。橋も 1 つのブロックです。時間 O(n+m)、追加空間 O(n) です。
 
 ```cpp
-#include "graph/connectivity/block_cut_forest.hpp"
+#include "graph/block_cut_forest.hpp"
 #include <cassert>
 #include <vector>
 
@@ -530,7 +530,7 @@ int main() {
 `eulerian_trail(n, edges, directed, start)` は頂点列と入力順の辺 ID 列を返します。既定は無向で始点は自動選択です。隣接リストも渡せますが、入力時の辺 ID が必要な場合は辺の列を使います。時間・追加空間は O(n+m) です。
 
 ```cpp
-#include "graph/traversal/eulerian_trail.hpp"
+#include "graph/eulerian_trail.hpp"
 #include <cassert>
 #include <utility>
 #include <vector>
@@ -551,7 +551,7 @@ int main() {
 二部グラフでなくても使えます。無向辺を両端に登録すると、端点を共有しない辺を最大本数だけ返します。単純グラフでの時間は O(n³)、追加空間は O(n) です。左右に分かれている場合は `bipartite_matching` の方が高速です。
 
 ```cpp
-#include "graph/matching/general_matching.hpp"
+#include "graph/general_matching.hpp"
 #include <cassert>
 #include <vector>
 
@@ -569,7 +569,7 @@ int main() {
 `add_clause(i, f, j, g)` は「`x[i] == f` または `x[j] == g`」を追加します。変数 n 個・節 m 個なら判定と復元は O(n+m) です。`answer()` は `satisfiable()` が真を返した後に使います。節を追加したら再判定してください。
 
 ```cpp
-#include "graph/constraints/two_sat.hpp"
+#include "graph/two_sat.hpp"
 #include <cassert>
 
 int main() {
@@ -589,7 +589,7 @@ int main() {
 各区間で最小値を取る最も左の添字を根とし、その左右を部分木にします。構築時間と空間は O(n) です。空の木の根、存在しない親や子は `-1` です。
 
 ```cpp
-#include "graph/tree/cartesian_tree.hpp"
+#include "graph/cartesian_tree.hpp"
 #include <cassert>
 #include <vector>
 
@@ -607,7 +607,7 @@ int main() {
 順序を 1 つ得るだけなら `topological_sort`、全通りを数えるなら `count_topological_orders` を使います。頂点数は 20 以下で、個数を `long` で正確に返します。閉路があれば 0、空グラフなら 1 です。
 
 ```cpp
-#include "graph/dag/count_topological_orders.hpp"
+#include "graph/count_topological_orders.hpp"
 #include <cassert>
 #include <vector>
 
@@ -625,7 +625,7 @@ int main() {
 `dominator_tree(g, s)` は有向グラフの支配木の親配列を返します。始点の親は始点自身、到達不能なら `-1` です。到達できる頂点から始点へ親をたどると、全ての経路に共通する頂点が分かります。
 
 ```cpp
-#include "graph/structure/dominator_tree.hpp"
+#include "graph/dominator_tree.hpp"
 #include <cassert>
 #include <vector>
 
@@ -644,7 +644,7 @@ int main() {
 `query_all()` はグラフ全体、`query_component(v)` は頂点 `v` を含む連結成分を対象にします。戻り値は回答の添字です。最後に `solve()` を呼ぶと、二部なら 1、そうでなければ 0 が登録順に並びます。自己ループがある成分は二部ではありません。多重辺は 1 本ずつ削除します。
 
 ```cpp
-#include "graph/connectivity/offline_dynamic_bipartiteness.hpp"
+#include "graph/offline_dynamic_bipartiteness.hpp"
 #include <cassert>
 
 int main() {
@@ -668,7 +668,7 @@ int main() {
 `maximum_independent_set(g)` は 44 頂点以下の無向グラフから、最大独立集合を 1 つ昇順で返します。辺は片方向だけ記録しても構いません。自己ループがある頂点は選べません。半分全列挙を使い、44 頂点のときの DP 表は 16 MiB です。
 
 ```cpp
-#include "graph/constraints/maximum_independent_set.hpp"
+#include "graph/maximum_independent_set.hpp"
 #include <cassert>
 #include <vector>
 
@@ -686,7 +686,7 @@ int main() {
 `minimum_arborescence(g, root)` は各辺を `{行き先, 重み}` として受け取り、成否と最小コスト（`__int128_t`）を返します。根以外の各頂点に入る辺を 1 本ずつ選びます。負辺や負閉路があっても使え、空グラフや根から届かない頂点がある場合は `{false, 0}` です。
 
 ```cpp
-#include "graph/spanning_tree/minimum_arborescence.hpp"
+#include "graph/minimum_arborescence.hpp"
 #include <cassert>
 #include <utility>
 #include <vector>
@@ -707,7 +707,7 @@ int main() {
 `hungarian(cost)` は行と列が重ならないように短い側の全員を対応させ、最小費用（`__int128_t`）と各行に割り当てた列の番号を返します。行の方が多い場合、余った行の番号には `-1` が入ります。費用は負でも構いません。短い側を n、長い側を m とすると、空でない表での時間は O(n²m)、追加空間は O(n+m) です。
 
 ```cpp
-#include "graph/matching/hungarian.hpp"
+#include "graph/hungarian.hpp"
 #include <cassert>
 #include <vector>
 
@@ -724,7 +724,7 @@ int main() {
 `stable_matching(left, right)` は、今の相手より互いを好むペアが残らない組み合わせのうち、左側の各人にとって最も良いものを返します。各行には相手全員の番号を希望順に並べます。同順位はなく、誰と組んでも未成立より良いものとします。左右の人数 n, m が異なっても使え、時間・追加空間は O(nm+n+m) です。
 
 ```cpp
-#include "graph/matching/stable_matching.hpp"
+#include "graph/stable_matching.hpp"
 #include <cassert>
 #include <vector>
 
@@ -742,7 +742,7 @@ int main() {
 `classify_msf_edges(n, edges)` は無向辺 `{u, v, cost}` を入力順に分類します。`MsfEdge::All` はすべての最小全域森、`Some` は一部の最小全域森に含まれ、`None` はどれにも含まれません。非連結・負の重み・多重辺・自己ループも扱えます。時間 O(n+m log(m+2))、追加空間 O(n+m) です。
 
 ```cpp
-#include "graph/spanning_tree/classify_msf_edges.hpp"
+#include "graph/classify_msf_edges.hpp"
 #include <cassert>
 #include <tuple>
 #include <vector>
@@ -762,7 +762,7 @@ int main() {
 重み付き DAG で始点から全頂点への最長路を求めます。負の重みにも対応し、総距離は符号付き 128 bit です。到達可能な頂点から `parent` をたどれます。始点から届かない閉路も検出します。
 
 ```cpp
-#include "graph/dag/dag_longest_paths.hpp"
+#include "graph/dag_longest_paths.hpp"
 #include <cassert>
 #include <utility>
 #include <vector>
@@ -782,7 +782,7 @@ int main() {
 `dag_path_cover(g)` は、全頂点がちょうど 1 回ずつ現れる有向パスの組を復元します。孤立点も 1 本のパスです。隣り合う頂点には元のグラフの辺が必要です。閉路があれば失敗し、空グラフなら 0 本で成功します。時間 O((n+m)√n)、追加空間 O(n) です。
 
 ```cpp
-#include "graph/dag/dag_path_cover.hpp"
+#include "graph/dag_path_cover.hpp"
 #include <cassert>
 #include <vector>
 
@@ -801,7 +801,7 @@ int main() {
 `OfflineDynamicComponentSum` に操作を順に登録し、最後に `solve()` でまとめて答えを得ます。初期値と加算値は `long`、総和は `__int128_t` です。同じ辺を複数本追加したとき、`remove_edge` は 1 本だけ削除します。存在しなければ何もせず `false` を返します。
 
 ```cpp
-#include "graph/connectivity/offline_dynamic_component_sum.hpp"
+#include "graph/offline_dynamic_component_sum.hpp"
 #include <cassert>
 
 int main() {
@@ -826,7 +826,7 @@ int main() {
 `LinkCutTree<S, op, e>` は、頂点の初期値の配列（またはすべて `e()` で初期化する頂点数）から、辺のない森を作ります。`link(u, v)` は既に連結なら、`cut(u, v)` はその辺がなければ、森を変更せず `false` を返します。`same(u, v)` が真のとき、`prod(u, v)` は **u から v へ** 両端を含む順で `op` を適用するので、一次関数の合成など非可換な演算にも使えます。構築・空間 O(n)、`get` は O(1)、`set` と辺の操作・連結判定・パス積は償却 O(log n) です。
 
 ```cpp
-#include "graph/tree/link_cut_tree.hpp"
+#include "graph/link_cut_tree.hpp"
 #include <cassert>
 #include <vector>
 
@@ -852,7 +852,7 @@ int main() {
 辺の重みがすべて 1 の森で、頂点 `v` からの距離が `[l, r)` の頂点を扱います。別の連結成分は対象外です。点加算と距離区間和なら `TreeDistanceRangeSum`、距離区間加算と点取得なら `TreeDistanceRangeAdd` を使います。どちらも重心分解を使い、構築と空間が O(n log n)、更新と問い合わせが O(log² n) です。
 
 ```cpp
-#include "graph/tree/tree_distance_range.hpp"
+#include "graph/tree_distance_range.hpp"
 #include <cassert>
 #include <vector>
 

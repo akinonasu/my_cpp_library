@@ -1,4 +1,4 @@
-#include "geometry/sweep/rectangle_union_perimeter.hpp"
+#include "geometry/rectangle_union_perimeter.hpp"
 #include <algorithm>
 #include <array>
 #include <cassert>

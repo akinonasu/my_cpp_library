@@ -1,4 +1,4 @@
-#include "math/modular/mod_sqrt.hpp"
+#include "math/mod_sqrt.hpp"
 #include <algorithm>
 #include <cassert>
 #include <climits>

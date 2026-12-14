@@ -1,6 +1,6 @@
 #include <iostream>
 #include <vector>
-#include "graph/tree/tree_distance_range.hpp"
+#include "graph/tree_distance_range.hpp"
 
 int main() {
     std::ios::sync_with_stdio(false);

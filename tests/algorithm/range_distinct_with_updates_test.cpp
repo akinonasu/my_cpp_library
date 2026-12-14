@@ -1,4 +1,4 @@
-#include "algorithm/range_query/range_distinct_with_updates.hpp"
+#include "algorithm/range_distinct_with_updates.hpp"
 #include <cassert>
 #include <climits>
 #include <random>

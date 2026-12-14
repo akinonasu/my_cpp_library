@@ -1,4 +1,4 @@
-#include "string/suffix/distinct_substring_index.hpp"
+#include "string/distinct_substring_index.hpp"
 
 #include <cassert>
 #include <limits>

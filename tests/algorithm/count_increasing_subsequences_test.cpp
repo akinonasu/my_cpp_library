@@ -1,4 +1,4 @@
-#include "algorithm/sequence/count_increasing_subsequences.hpp"
+#include "algorithm/count_increasing_subsequences.hpp"
 
 #include <algorithm>
 #include <cassert>
@@ -7,7 +7,7 @@
 #include <numeric>
 #include <random>
 #include <vector>
-#include "math/modular/modint.hpp"
+#include "math/modint.hpp"
 
 template <class Comp>
 void check(const std::vector<long>& a, bool strict, Comp comp) {

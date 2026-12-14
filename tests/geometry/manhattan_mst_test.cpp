@@ -1,4 +1,4 @@
-#include "geometry/distance/manhattan_mst.hpp"
+#include "geometry/manhattan_mst.hpp"
 #include <algorithm>
 #include <cassert>
 #include <climits>

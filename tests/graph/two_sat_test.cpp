@@ -1,4 +1,4 @@
-#include "graph/constraints/two_sat.hpp"
+#include "graph/two_sat.hpp"
 #include <cassert>
 #include <random>
 #include <utility>

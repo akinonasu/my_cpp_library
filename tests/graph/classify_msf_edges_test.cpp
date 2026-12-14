@@ -1,4 +1,4 @@
-#include "graph/spanning_tree/classify_msf_edges.hpp"
+#include "graph/classify_msf_edges.hpp"
 
 #include <algorithm>
 #include <cassert>

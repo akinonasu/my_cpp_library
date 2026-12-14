@@ -4,7 +4,7 @@
 
 [機能一覧](library-index.md#section-grid-graph)にある個別ヘッダを 1 つ読み込むと、必要な型も一緒に使えます。まとめて使う場合は従来どおり [grid_graph/grid.hpp](../grid_graph/grid.hpp) を読み込みます。
 
-入力が `std::vector<std::string> rows` なら `Grid g(rows);`、[utility/io/input.hpp](../utility/io/input.hpp) で H 行読むなら `Grid g(read_vec<std::string>(H));` と書けます。
+入力が `std::vector<std::string> rows` なら `Grid g(rows);`、[utility/input.hpp](../utility/input.hpp) で H 行読むなら `Grid g(read_vec<std::string>(H));` と書けます。
 
 座標 `GridPos` は 0 始まりの `std::pair<int, int>`（行、列）です。`g[p]`、`g(r, c)`、`g[r][c]` で同じマスを参照・更新できます。既定は上下左右の 4 近傍で、`<8>` を付けると斜めにも移動できます。斜め移動の際に両脇の壁は調べません。
 
@@ -24,7 +24,7 @@
 文字盤面では `#` が壁です。別の文字を壁にするには `grid_bfs(g, s, 'X')` と書きます。`find` は行優先で最初の座標を返し、見つからなければ `{-1, -1}` を返します。探索の始点と終点には盤内の座標を渡してください。
 
 ```cpp
-#include "grid_graph/search/bfs.hpp"
+#include "grid_graph/bfs.hpp"
 #include <cassert>
 
 int main() {
@@ -46,8 +46,8 @@ int main() {
 距離を返す関数は `std::vector<GridPos>` も受け取ります。各マスの距離は最も近い始点から測り、始点がなければすべて `-1` になります。文字盤面の BFS で壁にある始点は無視します。判定関数を渡した場合は始点を距離 0 とし、移動先だけを判定します。
 
 ```cpp
-#include "grid_graph/search/bfs.hpp"
-#include "grid_graph/search/connected_components.hpp"
+#include "grid_graph/bfs.hpp"
+#include "grid_graph/connected_components.hpp"
 #include <cassert>
 
 int main() {
@@ -74,8 +74,8 @@ int main() {
 `cost(r, c, nr, nc)` に移動元と移動先が渡ります。負の値は移動不可です。重み付き探索では壁の扱いもこの関数で決めます。盤面を持たない場合は `grid_dijkstra(h, w, start, cost)` のように寸法だけでも距離を求められます。
 
 ```cpp
-#include "grid_graph/search/bfs.hpp"
-#include "grid_graph/search/dijkstra.hpp"
+#include "grid_graph/bfs.hpp"
+#include "grid_graph/dijkstra.hpp"
 #include <cassert>
 
 int main() {
@@ -101,8 +101,8 @@ int main() {
 通常の探索は盤面上で直接動きます。[graph/](../graph/) の関数を使うときは `g.id(r, c) = r * g.w() + c` の番号で変換できます。壁の分も頂点番号は残ります。`grid_to_graph(g, can_move)` なら移動元と移動先の 4 引数で有向辺を選べます。`grid_to_weighted_graph(g, cost)` は重み付きの `{行き先, 重み}` を返します。
 
 ```cpp
-#include "grid_graph/core/to_graph.hpp"
-#include "graph/shortest_path/bfs.hpp"
+#include "grid_graph/to_graph.hpp"
+#include "graph/bfs.hpp"
 #include <cassert>
 
 int main() {

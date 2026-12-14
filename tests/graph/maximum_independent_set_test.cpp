@@ -1,4 +1,4 @@
-#include "graph/constraints/maximum_independent_set.hpp"
+#include "graph/maximum_independent_set.hpp"
 #include <algorithm>
 #include <bit>
 #include <cassert>

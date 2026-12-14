@@ -1,4 +1,4 @@
-#include "data_structure/convex_hull_trick/monotone_cht.hpp"
+#include "data_structure/monotone_cht.hpp"
 #include <algorithm>
 #include <bit>
 #include <cassert>

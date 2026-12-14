@@ -1,4 +1,4 @@
-#include "graph/spanning_tree/minimum_steiner_tree.hpp"
+#include "graph/minimum_steiner_tree.hpp"
 
 #include <algorithm>
 #include <cassert>

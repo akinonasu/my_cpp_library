@@ -1,5 +1,5 @@
 #include "math/convolution/subset_convolution.hpp"
-#include "math/modular/modint.hpp"
+#include "math/modint.hpp"
 #include <bit>
 #include <cassert>
 #include <random>

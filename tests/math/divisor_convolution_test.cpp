@@ -1,5 +1,5 @@
 #include "math/convolution/divisor_convolution.hpp"
-#include "math/modular/modint.hpp"
+#include "math/modint.hpp"
 #include <cassert>
 #include <numeric>
 #include <random>

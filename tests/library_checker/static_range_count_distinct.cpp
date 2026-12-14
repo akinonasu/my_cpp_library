@@ -1,4 +1,4 @@
-#include "algorithm/range_query/range_distinct.hpp"
+#include "algorithm/range_distinct.hpp"
 
 #include <iostream>
 #include <utility>

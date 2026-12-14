@@ -46,8 +46,8 @@
 素数法 p で n < p なら `C`、min(k, n-k) が小さく p 未満なら `C_large`、p 自体が小さいときは `C_lucas` が使えます。`C_lucas` の階乗表は最大 p 要素です。小さい n で法が合成数なら `PascalCombination` を使えます。
 
 ```cpp
-#include "math/combinatorics/combination.hpp"
-#include "math/modular/modint_fast.hpp"
+#include "math/combination.hpp"
+#include "math/modint_fast.hpp"
 #include <cassert>
 
 int main() {
@@ -70,7 +70,7 @@ int main() {
 解は最小非負解と周期の組です。法が互いに素でなくても使えます。解なしは `{-1, 0}`、空の連立合同式は `{0, 1}` です。法の最小公倍数が `long` に収まることが条件です。
 
 ```cpp
-#include "math/integer/ext_gcd.hpp"
+#include "math/ext_gcd.hpp"
 #include <cassert>
 
 int main() {
@@ -87,8 +87,8 @@ int main() {
 
 ## 切り捨ての和と商が一定の区間
 ```cpp
-#include "math/integer/floor_sum.hpp"
-#include "math/integer/quotient_ranges.hpp"
+#include "math/floor_sum.hpp"
+#include "math/quotient_ranges.hpp"
 #include <cassert>
 
 int main() {
@@ -109,7 +109,7 @@ int main() {
 `sqrt_approximation(n, m)` は、`1 <= q <= m` の範囲で `|√n - p/q|` が最小になる既約分数を `{p, q}` で返します。平方根を浮動小数点数に変換せず、Stern–Brocot 木の同じ向きへの移動を連分数でまとめます。時間 O(log(n+2) + log(m+1))、追加空間 O(1) です。
 
 ```cpp
-#include "math/integer/stern_brocot_tree.hpp"
+#include "math/stern_brocot_tree.hpp"
 #include <cassert>
 #include <utility>
 
@@ -133,7 +133,7 @@ int main() {
 Python の `Fraction.limit_denominator` と同様に、同じ誤差なら分母が小さい方、それも同じなら値が小さい方を選びます。整数の比は `limit_denominator(分子, 分母, 上限)` または `limit_denominator({分子, 分母}, 上限)` と書けます。実数版は渡された `long double` の二進値を近似します。
 
 ```cpp
-#include "math/integer/stern_brocot_tree.hpp"
+#include "math/stern_brocot_tree.hpp"
 #include <cassert>
 #include <numbers>
 #include <utility>
@@ -164,7 +164,7 @@ int main() {
 非負の分数では `p/q < √2` と `p² < 2q²` が同値です。整数のまま比較できるので、平方根の丸め誤差が入りません。
 
 ```cpp
-#include "math/integer/stern_brocot_tree.hpp"
+#include "math/stern_brocot_tree.hpp"
 #include <cassert>
 #include <cstdint>
 #include <utility>
@@ -191,7 +191,7 @@ int main() {
 ∛5 には `p³ − 5q³`、黄金比には方程式 `x² − x − 1 = 0` に `x = p/q` を代入して得られる `p² − pq − q²` を使います。候補を小さい順に見たとき、戻り値の符号が負から正へ一度だけ切り替わるようにします。途中の積や差が `__int128_t` に収まる範囲で使ってください。
 
 ```cpp
-#include "math/integer/stern_brocot_tree.hpp"
+#include "math/stern_brocot_tree.hpp"
 #include <cassert>
 #include <cstdint>
 #include <utility>
@@ -216,7 +216,7 @@ int main() {
 木の移動を自分で指定する場合は `SternBrocotTree` を使います。
 
 ```cpp
-#include "math/integer/stern_brocot_tree.hpp"
+#include "math/stern_brocot_tree.hpp"
 #include <cassert>
 #include <cstdint>
 #include <utility>
@@ -241,7 +241,7 @@ int main() {
 上限が小さく問い合わせが多いときは `PrimeSieve`、大きな整数を単発で扱うときは `prime::` の関数を使えます。
 
 ```cpp
-#include "math/prime/prime.hpp"
+#include "math/prime.hpp"
 #include <cassert>
 
 int main() {
@@ -260,8 +260,8 @@ int main() {
 `rank`・`det`・`solve` には素数法の ModInt など、正確に除算できる型を使います。`solve` は解が複数あるとき自由変数を 0 にして 1 つ返します。
 
 ```cpp
-#include "math/linear_algebra/matrix.hpp"
-#include "math/modular/modint.hpp"
+#include "math/matrix.hpp"
+#include "math/modint.hpp"
 #include <cassert>
 
 int main() {
@@ -280,7 +280,7 @@ int main() {
 
 ```cpp
 #include "math/polynomial/linear_recurrence.hpp"
-#include "math/modular/modint.hpp"
+#include "math/modint.hpp"
 #include <cassert>
 #include <vector>
 
@@ -356,7 +356,7 @@ int main() {
 `discrete_log(a, b, m)` は `a^x ≡ b (mod m)` を満たす最小の非負整数を返します。解がなければ `-1` です。正の法なら、底と法が互いに素でなくても使えます。期待時間・追加空間は O(√m) で、大きな法ではメモリに注意してください。
 
 ```cpp
-#include "math/modular/discrete_log.hpp"
+#include "math/discrete_log.hpp"
 #include <cassert>
 
 int main() {
@@ -373,7 +373,7 @@ int main() {
 
 ```cpp
 #include "math/polynomial/interpolate_consecutive.hpp"
-#include "math/modular/modint.hpp"
+#include "math/modint.hpp"
 #include <cassert>
 #include <vector>
 
@@ -390,7 +390,7 @@ int main() {
 `mod_sqrt(a, p)` は `x² ≡ a (mod p)` を満たす最小の非負整数を返します。解がない場合は `-1` です。法は素数に限ります。素数判定は行いません。
 
 ```cpp
-#include "math/modular/mod_sqrt.hpp"
+#include "math/mod_sqrt.hpp"
 #include <cassert>
 
 int main() {
@@ -407,7 +407,7 @@ int main() {
 `solve_gf2(n, a, b)` は、変数の個数を `n`、係数の各行を 01 文字列、右辺を 0 または 1 の配列で受け取ります。行を 64 ビットずつまとめて消去するため、変数が 64 個を超えても使えます。解があるときの解の個数は 2 の `n - rank` 乗です。
 
 ```cpp
-#include "math/linear_algebra/solve_gf2.hpp"
+#include "math/solve_gf2.hpp"
 #include <cassert>
 #include <vector>
 
@@ -466,7 +466,7 @@ int main() {
 `count_mod_less(n, m, a, b, x)` は `0 <= i < n` で `(a*i+b) mod m < x` となる個数を返します。`n >= 0, m > 0` とし、負の値の剰余も `[0, m)` に取ります。時間 O(log(m+1))、追加空間 O(1) です。
 
 ```cpp
-#include "math/integer/count_mod_less.hpp"
+#include "math/count_mod_less.hpp"
 #include <cassert>
 
 int main() {
@@ -483,7 +483,7 @@ int main() {
 `multiplicative_order(a, m)` は `a^k ≡ 1 (mod m)` となる最小の正整数を返します。法は正の整数で、合成数でも使えます。法が 1 なら 1、互いに素でない場合は `-1` です。`m` と `φ(m)` の素因数分解に加え、時間 O(log²(m+1))、追加空間 O(log(m+1)) です。
 
 ```cpp
-#include "math/modular/multiplicative_order.hpp"
+#include "math/multiplicative_order.hpp"
 #include <cassert>
 
 int main() {
@@ -499,7 +499,7 @@ int main() {
 `crt_mod(r, m, mod)` は最小非負解と周期をそれぞれ `mod` で割って返します。すべての法は正で、互いに素でなくても構いません。解がなければ `residue == -1`、解があって元の周期が `long` を超えるときだけ `overflow == true` です。法の最大値を M として時間 O(n² log(M+1))、追加空間 O(n)。周期が `long` に収まるなら `crt` の方が高速です。
 
 ```cpp
-#include "math/modular/crt_mod.hpp"
+#include "math/crt_mod.hpp"
 #include <cassert>
 
 int main() {
@@ -516,7 +516,7 @@ int main() {
 `summatory_totient(n)` は 1 以上 n 以下の φ(i) の総和を `__int128_t` で返します。0 ≤ n ≤ 10¹²。線形篩で小さい範囲を前計算し、残りは n を整数で割った商に絞って求めます。時間・追加空間 O(n^(2/3)+1) で、上限では前計算に約 240 MB 必要です。
 
 ```cpp
-#include "math/prime/summatory_totient.hpp"
+#include "math/summatory_totient.hpp"
 #include <cassert>
 
 int main() {
@@ -534,7 +534,7 @@ int main() {
 m を互いに素な素数冪 q = p^e に分け、S = Σq とすると構築 O(√m+S)、表は約 8S バイト、問い合わせは O(1+Σ(1+log_p(n+1))) です。**大きい素数冪を含む法はメモリに注意**してください。例えば 1,000,000,008 は 8 × 9 × 7 × 109² × 167 で、S は 12,072 です。
 
 ```cpp
-#include "math/combinatorics/composite_binomial.hpp"
+#include "math/composite_binomial.hpp"
 #include <cassert>
 
 int main() {
@@ -551,7 +551,7 @@ int main() {
 `count_diophantine(a, b, c, xl, xr, yl, yr)` は `ax + by = c` の整数解を `[xl, xr) × [yl, yr)` 内で数えます。係数が両方 0 でも使えます。戻り値は `__uint128_t`、時間 O(log(max(|a|, |b|)+2))、追加空間 O(1) です。
 
 ```cpp
-#include "math/integer/count_diophantine.hpp"
+#include "math/count_diophantine.hpp"
 #include <cassert>
 
 int main() {

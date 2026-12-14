@@ -4,7 +4,7 @@
 #include <numeric>
 #include <random>
 #include <vector>
-#include "math/modular/crt_mod.hpp"
+#include "math/crt_mod.hpp"
 
 int main() {
     auto check = [](const std::vector<long>& r, const std::vector<long>& m, long mod, long x, long p, bool large = false) {

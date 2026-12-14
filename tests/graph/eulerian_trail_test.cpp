@@ -1,4 +1,4 @@
-#include "graph/traversal/eulerian_trail.hpp"
+#include "graph/eulerian_trail.hpp"
 #include <cassert>
 #include <random>
 #include <utility>

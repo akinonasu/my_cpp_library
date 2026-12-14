@@ -1,4 +1,4 @@
-#include "graph/connectivity/offline_dynamic_connectivity.hpp"
+#include "graph/offline_dynamic_connectivity.hpp"
 #include <cassert>
 #include <random>
 #include <vector>

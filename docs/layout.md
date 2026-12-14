@@ -2,19 +2,16 @@
 
 [トップ](../README.md) · [ヘッダ・機能一覧](library-index.md)
 
-用途別のサブフォルダは大分類の直下にだけ作ります。ヘッダは[分野別ガイド](../README.md#分野別ガイド)の使用例にあるパスで読み込んでください。以前のパスを使っている場合は、対応するサブフォルダのパスに変更してください。
+ライブラリのヘッダは、原則として大分類の直下に置きます。たとえば最短路なら [graph/](../graph/) を開くと、`dijkstra.hpp` と `k_shortest_walk.hpp` が同じ階層で見つかります。用途から探す場合は[ヘッダ・機能一覧](library-index.md)を使ってください。
 
-| 大分類 | サブフォルダ |
+| 例外のサブフォルダ | まとめているヘッダ |
 |---|---|
-| [algorithm](../algorithm/) | [doubling](../algorithm/doubling/), [dp](../algorithm/dp/), [interval](../algorithm/interval/), [range_query](../algorithm/range_query/), [rectangle_sum](../algorithm/rectangle_sum/), [sequence](../algorithm/sequence/), [set](../algorithm/set/) |
-| [data_structure](../data_structure/) | [binary_trie](../data_structure/binary_trie/), [convex_hull_trick](../data_structure/convex_hull_trick/), [fenwick_tree](../data_structure/fenwick_tree/), [interval](../data_structure/interval/), [lazy_segtree](../data_structure/lazy_segtree/), [map](../data_structure/map/), [ordered_set](../data_structure/ordered_set/), [range_query](../data_structure/range_query/), [segtree](../data_structure/segtree/), [sequence](../data_structure/sequence/), [sparse_table](../data_structure/sparse_table/), [unionfind](../data_structure/unionfind/) |
-| [geometry](../geometry/) | [circle](../geometry/circle/), [convex](../geometry/convex/), [distance](../geometry/distance/), [polygon](../geometry/polygon/), [sweep](../geometry/sweep/) |
-| [graph](../graph/) | [connectivity](../graph/connectivity/), [constraints](../graph/constraints/), [dag](../graph/dag/), [flow](../graph/flow/), [matching](../graph/matching/), [shortest_path](../graph/shortest_path/), [spanning_tree](../graph/spanning_tree/), [structure](../graph/structure/), [traversal](../graph/traversal/), [tree](../graph/tree/) |
-| [grid_graph](../grid_graph/) | [core](../grid_graph/core/), [rectangle](../grid_graph/rectangle/), [search](../grid_graph/search/) |
-| [heuristic](../heuristic/) | [examples](../heuristic/examples/) |
-| [math](../math/) | [combinatorics](../math/combinatorics/), [convolution](../math/convolution/), [integer](../math/integer/), [linear_algebra](../math/linear_algebra/), [modular](../math/modular/), [polynomial](../math/polynomial/), [power](../math/power/), [prime](../math/prime/) |
-| [string](../string/) | [matching](../string/matching/), [palindrome](../string/palindrome/), [periodicity](../string/periodicity/), [sequence](../string/sequence/), [suffix](../string/suffix/) |
-| [utility](../utility/) | [diagnostics](../utility/diagnostics/), [io](../utility/io/) |
+| [data_structure/segtree/](../data_structure/segtree/) | 通常・遅延・双対・永続・疎セグ木、Beats とその応用 |
+| [data_structure/unionfind/](../data_structure/unionfind/) | Union-Find と永続・巻き戻しなどの派生 |
+| [math/polynomial/](../math/polynomial/) | 形式的冪級数と多項式の演算 |
+| [math/convolution/](../math/convolution/) | 各種の畳み込み |
+
+小分類が必要なだけなら、フォルダではなく索引で整理します。既存の解答で古いパスを使っている場合は、[移動したヘッダの対応表](include-paths.md)で新しい `#include` 先を確認できます。
 
 テストは `tests/<大分類>/` にあり、`bash tests/run_added_library_tests.sh` でまとめて実行できます。 [GitHub Actions](https://github.com/akinonasu/my_cpp_library/actions/workflows/cpp-regression.yml) では main への PR と main の更新時に、GCC 15.2／C++23 で同じ回帰テスト、Library Checker 用ソースのコンパイル、ABC 使用例の入出力確認を行います。外部ジャッジへの自動提出は行いません。個別に実行する例: `g++ -std=c++23 -O2 -I. tests/math/formal_power_series_test.cpp -o check && ./check`
 

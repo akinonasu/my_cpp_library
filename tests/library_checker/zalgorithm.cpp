@@ -1,4 +1,4 @@
-#include "string/matching/z_algorithm.hpp"
+#include "string/z_algorithm.hpp"
 
 #include <iostream>
 #include <string>

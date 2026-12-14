@@ -1,6 +1,6 @@
-#include "algorithm/dp/dynamic_subset_sum.hpp"
+#include "algorithm/dynamic_subset_sum.hpp"
 
-#include "math/modular/modint.hpp"
+#include "math/modint.hpp"
 
 #include <cassert>
 #include <limits>

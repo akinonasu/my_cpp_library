@@ -1,4 +1,4 @@
-#include "geometry/circle/circle_intersections.hpp"
+#include "geometry/circle_intersections.hpp"
 
 #include <cassert>
 #include <cmath>

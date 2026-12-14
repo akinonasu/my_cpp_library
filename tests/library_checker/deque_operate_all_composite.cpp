@@ -1,5 +1,5 @@
 #include "data_structure/segtree/applied_segtree.hpp"
-#include "data_structure/sequence/swag.hpp"
+#include "data_structure/swag.hpp"
 
 #include <iostream>
 

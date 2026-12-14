@@ -1,4 +1,4 @@
-#include "string/palindrome/minimum_palindrome_partition.hpp"
+#include "string/minimum_palindrome_partition.hpp"
 #include <algorithm>
 #include <cassert>
 #include <random>

@@ -1,4 +1,4 @@
-#include "string/periodicity/enumerate_runs.hpp"
+#include "string/enumerate_runs.hpp"
 
 #include <algorithm>
 #include <array>

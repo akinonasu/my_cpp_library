@@ -1,4 +1,4 @@
-#include "algorithm/range_query/range_inversions.hpp"
+#include "algorithm/range_inversions.hpp"
 #include <algorithm>
 #include <cassert>
 #include <climits>

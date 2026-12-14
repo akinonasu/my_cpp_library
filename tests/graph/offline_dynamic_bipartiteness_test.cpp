@@ -1,4 +1,4 @@
-#include "graph/connectivity/offline_dynamic_bipartiteness.hpp"
+#include "graph/offline_dynamic_bipartiteness.hpp"
 #include <cassert>
 #include <random>
 #include <vector>

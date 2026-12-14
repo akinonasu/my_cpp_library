@@ -1,4 +1,4 @@
-#include "math/linear_algebra/solve_gf2.hpp"
+#include "math/solve_gf2.hpp"
 #include <bit>
 #include <cassert>
 #include <initializer_list>

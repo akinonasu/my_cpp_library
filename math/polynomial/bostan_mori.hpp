@@ -5,7 +5,7 @@
 #include <utility>
 #include <vector>
 #include "../convolution/convolution.hpp"
-#include "../modular/modint_fast.hpp"
+#include "../modint_fast.hpp"
 #include "linear_recurrence.hpp"
 
 namespace internal::bostan_mori {

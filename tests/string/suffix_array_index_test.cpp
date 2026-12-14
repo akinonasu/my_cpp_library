@@ -1,4 +1,4 @@
-#include "string/suffix/suffix_array_index.hpp"
+#include "string/suffix_array_index.hpp"
 #include <algorithm>
 #include <cassert>
 #include <numeric>

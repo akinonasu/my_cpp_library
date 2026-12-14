@@ -1,4 +1,4 @@
-#include "geometry/sweep/count_orthogonal_intersections.hpp"
+#include "geometry/count_orthogonal_intersections.hpp"
 #include <algorithm>
 #include <array>
 #include <cassert>

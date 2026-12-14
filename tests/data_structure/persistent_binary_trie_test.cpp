@@ -1,4 +1,4 @@
-#include "data_structure/binary_trie/persistent_binary_trie.hpp"
+#include "data_structure/persistent_binary_trie.hpp"
 #include <algorithm>
 #include <cassert>
 #include <climits>

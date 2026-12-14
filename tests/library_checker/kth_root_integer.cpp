@@ -1,4 +1,4 @@
-#include "math/power/kth_root_integer.hpp"
+#include "math/kth_root_integer.hpp"
 
 #include <cstdint>
 #include <iostream>

@@ -5,7 +5,7 @@
 #include <sstream>
 #include <utility>
 #include <vector>
-#include "data_structure/convex_hull_trick/persistent_li_chao_tree.hpp"
+#include "data_structure/persistent_li_chao_tree.hpp"
 
 int main() {
     PersistentLiChaoTree empty({});

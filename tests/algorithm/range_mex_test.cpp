@@ -1,4 +1,4 @@
-#include "algorithm/range_query/range_mex.hpp"
+#include "algorithm/range_mex.hpp"
 #include <algorithm>
 #include <cassert>
 #include <climits>

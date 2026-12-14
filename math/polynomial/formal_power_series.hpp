@@ -5,7 +5,7 @@
 #include <utility>
 #include <vector>
 #include "../convolution/convolution.hpp"
-#include "../modular/mod_sqrt.hpp"
+#include "../mod_sqrt.hpp"
 
 // 法 998244353 の形式的冪級数。係数は昇べき順で入力し、足りない係数は 0。
 // 入力は任意の int、出力は [0, 998244353) の n 項。共通の事前条件は 0 <= n <= 2^22。

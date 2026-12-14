@@ -2,7 +2,7 @@
 #include <cstdint>
 #include <numeric>
 #include <vector>
-#include "math/prime/summatory_totient.hpp"
+#include "math/summatory_totient.hpp"
 
 int main() {
     assert(summatory_totient(0) == 0);

@@ -1,6 +1,6 @@
 #include <iostream>
 #include <vector>
-#include "graph/tree/link_cut_tree.hpp"
+#include "graph/link_cut_tree.hpp"
 
 long op(long a, long b) { return a + b; }
 long e() { return 0; }

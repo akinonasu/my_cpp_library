@@ -1,4 +1,4 @@
-#include "math/integer/count_diophantine.hpp"
+#include "math/count_diophantine.hpp"
 
 #include <array>
 #include <cassert>

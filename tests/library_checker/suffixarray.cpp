@@ -1,4 +1,4 @@
-#include "string/suffix/suffix_array.hpp"
+#include "string/suffix_array.hpp"
 
 #include <iostream>
 #include <string>

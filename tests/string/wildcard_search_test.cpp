@@ -1,4 +1,4 @@
-#include "string/matching/wildcard_search.hpp"
+#include "string/wildcard_search.hpp"
 #include <cassert>
 #include <initializer_list>
 #include <random>
