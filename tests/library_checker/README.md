@@ -93,6 +93,7 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 | [mul_modp_convolution](https://judge.yosupo.jp/problem/mul_modp_convolution) | [mul_modp_convolution.cpp](mul_modp_convolution.cpp) | [AC #424266](https://judge.yosupo.jp/submission/424266) |
 | [multiplication_of_big_integers](https://judge.yosupo.jp/problem/multiplication_of_big_integers) | [multiplication_of_big_integers.cpp](multiplication_of_big_integers.cpp) | [AC #424269](https://judge.yosupo.jp/submission/424269) |
 | [multipoint_evaluation](https://judge.yosupo.jp/problem/multipoint_evaluation) | [multipoint_evaluation.cpp](multipoint_evaluation.cpp) | [AC #423916](https://judge.yosupo.jp/submission/423916) |
+| [multipoint_evaluation_on_geometric_sequence](https://judge.yosupo.jp/problem/multipoint_evaluation_on_geometric_sequence) | [multipoint_evaluation_on_geometric_sequence.cpp](multipoint_evaluation_on_geometric_sequence.cpp) | [AC #424275](https://judge.yosupo.jp/submission/424275) |
 | [number_of_substrings](https://judge.yosupo.jp/problem/number_of_substrings) | [number_of_substrings.cpp](number_of_substrings.cpp) | [AC #424177](https://judge.yosupo.jp/submission/424177) |
 | [ordered_set](https://judge.yosupo.jp/problem/ordered_set) | [ordered_set.cpp](ordered_set.cpp) | [AC #424157](https://judge.yosupo.jp/submission/424157) |
 | [partition_function](https://judge.yosupo.jp/problem/partition_function) | [partition_function.cpp](partition_function.cpp) | [AC #424260](https://judge.yosupo.jp/submission/424260) |
@@ -129,6 +130,7 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 | [scc](https://judge.yosupo.jp/problem/scc) | [scc.cpp](scc.cpp) | [AC #423922](https://judge.yosupo.jp/submission/423922) |
 | [segment_add_get_min](https://judge.yosupo.jp/problem/segment_add_get_min) | [segment_add_get_min.cpp](segment_add_get_min.cpp) | [AC #424206](https://judge.yosupo.jp/submission/424206) |
 | [set_xor_min](https://judge.yosupo.jp/problem/set_xor_min) | [set_xor_min.cpp](set_xor_min.cpp) | [AC #424159](https://judge.yosupo.jp/submission/424159) |
+| [sharp_p_subset_sum](https://judge.yosupo.jp/problem/sharp_p_subset_sum) | [sharp_p_subset_sum.cpp](sharp_p_subset_sum.cpp) | [AC #424274](https://judge.yosupo.jp/submission/424274) |
 | [shortest_path](https://judge.yosupo.jp/problem/shortest_path) | [shortest_path.cpp](shortest_path.cpp) | [AC #423921](https://judge.yosupo.jp/submission/423921) |
 | [sort_points_by_argument](https://judge.yosupo.jp/problem/sort_points_by_argument) | [sort_points_by_argument.cpp](sort_points_by_argument.cpp) | [AC #424179](https://judge.yosupo.jp/submission/424179) |
 | [sqrt_mod](https://judge.yosupo.jp/problem/sqrt_mod) | [sqrt_mod.cpp](sqrt_mod.cpp) | [AC #424005](https://judge.yosupo.jp/submission/424005) |
@@ -143,7 +145,10 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 | [static_rectangle_add_rectangle_sum](https://judge.yosupo.jp/problem/static_rectangle_add_rectangle_sum) | [static_rectangle_add_rectangle_sum.cpp](static_rectangle_add_rectangle_sum.cpp) | [AC #424244](https://judge.yosupo.jp/submission/424244) |
 | [staticrmq](https://judge.yosupo.jp/problem/staticrmq) | [staticrmq.cpp](staticrmq.cpp) | [AC #423929](https://judge.yosupo.jp/submission/423929) |
 | [stern_brocot_tree](https://judge.yosupo.jp/problem/stern_brocot_tree) | [stern_brocot_tree.cpp](stern_brocot_tree.cpp) | [AC #424250](https://judge.yosupo.jp/submission/424250) |
+| [stirling_number_of_the_first_kind](https://judge.yosupo.jp/problem/stirling_number_of_the_first_kind) | [stirling_number_of_the_first_kind.cpp](stirling_number_of_the_first_kind.cpp) | [AC #424271](https://judge.yosupo.jp/submission/424271) |
+| [stirling_number_of_the_first_kind_fixed_k](https://judge.yosupo.jp/problem/stirling_number_of_the_first_kind_fixed_k) | [stirling_number_of_the_first_kind_fixed_k.cpp](stirling_number_of_the_first_kind_fixed_k.cpp) | [AC #424272](https://judge.yosupo.jp/submission/424272) |
 | [stirling_number_of_the_second_kind](https://judge.yosupo.jp/problem/stirling_number_of_the_second_kind) | [stirling_number_of_the_second_kind.cpp](stirling_number_of_the_second_kind.cpp) | [AC #424251](https://judge.yosupo.jp/submission/424251) |
+| [stirling_number_of_the_second_kind_fixed_k](https://judge.yosupo.jp/problem/stirling_number_of_the_second_kind_fixed_k) | [stirling_number_of_the_second_kind_fixed_k.cpp](stirling_number_of_the_second_kind_fixed_k.cpp) | [AC #424273](https://judge.yosupo.jp/submission/424273) |
 | [subset_convolution](https://judge.yosupo.jp/problem/subset_convolution) | [subset_convolution.cpp](subset_convolution.cpp) | [AC #424169](https://judge.yosupo.jp/submission/424169) |
 | [suffixarray](https://judge.yosupo.jp/problem/suffixarray) | [suffixarray.cpp](suffixarray.cpp) | [AC #423931](https://judge.yosupo.jp/submission/423931) |
 | [sum_of_floor_of_linear](https://judge.yosupo.jp/problem/sum_of_floor_of_linear) | [sum_of_floor_of_linear.cpp](sum_of_floor_of_linear.cpp) | [AC #424173](https://judge.yosupo.jp/submission/424173) |
