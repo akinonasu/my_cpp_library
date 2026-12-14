@@ -10,7 +10,7 @@
 #include <utility>
 #include <vector>
 
-#if __has_include("../../components/RadixHeap.hpp")
+#if __has_include("../components/RadixHeap.hpp")
 #include "../components/RadixHeap.hpp"
 #endif
 
@@ -82,7 +82,7 @@ struct Dijkstra {
 
         using State = std::pair<T, int>;
         using Heap = std::priority_queue<State, std::vector<State>, std::greater<State>>;
-#if __has_include("../../components/RadixHeap.hpp")
+#if __has_include("../components/RadixHeap.hpp")
         constexpr bool radix = std::is_integral_v<T> && sizeof(T) <= 8;
         std::conditional_t<radix, RadixHeap<T>, Heap> pq;
 #else
