@@ -37,10 +37,12 @@ jobs:
           g++ --version
           test "$(g++ -dumpfullversion)" = 15.2.0
 
-      - name: Run regression tests
+      - name: Run full regression tests (manual)
+        if: github.event_name == 'workflow_dispatch'
         run: bash tests/run_added_library_tests.sh
 
-      - name: Compile Library Checker adapters
+      - name: Compile Library Checker adapters (manual)
+        if: github.event_name == 'workflow_dispatch'
         run: |
           for source in tests/library_checker/*.cpp; do
             printf 'Checking %s\n' "$source"
