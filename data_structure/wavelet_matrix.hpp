@@ -5,6 +5,7 @@
 #include <concepts>
 #include <cstdint>
 #include <iostream>
+#include <numeric>
 #include <queue>
 #include <type_traits>
 #include <utility>
@@ -520,17 +521,20 @@ class WaveletMatrix {
             bit_len_ = 0;
             return;
         }
-        vals_ = a;
-        std::ranges::sort(vals_);
-        auto ret = std::ranges::unique(vals_);
-        vals_.erase(ret.begin(), ret.end());
+        // 値順に添字を走査し、各要素を二分探索せずに圧縮後の順位を振る。
+        std::vector<int> order(n_);
+        std::iota(order.begin(), order.end(), 0);
+        if (!std::is_sorted(a.begin(), a.end())) {
+            std::sort(order.begin(), order.end(), [&](int i, int j) { return a[i] < a[j]; });
+        }
+        ids.resize(n_);
+        vals_.reserve(n_);
+        for (int i : order) {
+            if (vals_.empty() || vals_.back() != a[i]) vals_.push_back(a[i]);
+            ids[i] = int(vals_.size()) - 1;
+        }
         sigma_ = static_cast<int>(vals_.size());
         bit_len_ = std::max(1, static_cast<int>(std::bit_width(static_cast<unsigned int>(sigma_ - 1))));
-
-        ids.resize(n_);
-        for (int i = 0; i < n_; ++i) {
-            ids[i] = static_cast<int>(std::ranges::lower_bound(vals_, a[i]) - vals_.begin());
-        }
         bv_.assign(bit_len_, internal::wavelet_matrix::BitVector(n_));
         mid_.assign(bit_len_, 0);
     }
