@@ -46,3 +46,6 @@ jobs:
             printf 'Checking %s\n' "$source"
             g++ -std=c++23 -Wall -Wextra -I. -fsyntax-only "$source"
           done
+
+      - name: Run AtCoder example drivers
+        run: bash tests/atcoder/run_examples.sh
