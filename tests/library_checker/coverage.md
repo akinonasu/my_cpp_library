@@ -1,6 +1,6 @@
 # Library Checker 全問一覧
 
-**全256問：AC 153問（ソース収録 146、過去AC 7）、既存ヘッダの候補 0問、未整理 103問。** [検証記録とビルド方法](README.md)
+**全256問：AC 158問（ソース収録 151、過去AC 7）、既存ヘッダの候補 0問、未整理 98問。** [検証記録とビルド方法](README.md)
 
 - 2026-12-15（日本時間）の[公式問題一覧](https://v3.api.judge.yosupo.jp/problems)を、[公式リポジトリ `6a94d97`](https://github.com/yosupo06/library-checker-problems/tree/6a94d97d96c5857de0c4b2a96ff85b49062ce9d3) の `*/*/info.toml`（`test/` を除く）と照合。問題 ID は完全一致。
 - [カテゴリ一覧](https://v3.api.judge.yosupo.jp/categories)の236問（Sample 3問を含む）に、カテゴリ未掲載の20問を加えた。区分はこの時点のもの。
@@ -175,7 +175,7 @@
 | [two_square_sum](https://judge.yosupo.jp/problem/two_square_sum) | 未整理 |  |
 | [nim_product_64](https://judge.yosupo.jp/problem/nim_product_64) | 未整理 |  |
 
-## Polynomial（AC 15/26）
+## Polynomial（AC 16/26）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
@@ -193,7 +193,7 @@
 | [sqrt_of_formal_power_series_sparse](https://judge.yosupo.jp/problem/sqrt_of_formal_power_series_sparse) | [AC #424255](https://judge.yosupo.jp/submission/424255) |  |
 | [product_of_polynomial_sequence](https://judge.yosupo.jp/problem/product_of_polynomial_sequence) | [AC #424241](https://judge.yosupo.jp/submission/424241) |  |
 | [multipoint_evaluation](https://judge.yosupo.jp/problem/multipoint_evaluation) | [AC #423916](https://judge.yosupo.jp/submission/423916) |  |
-| [multipoint_evaluation_on_geometric_sequence](https://judge.yosupo.jp/problem/multipoint_evaluation_on_geometric_sequence) | 未整理 |  |
+| [multipoint_evaluation_on_geometric_sequence](https://judge.yosupo.jp/problem/multipoint_evaluation_on_geometric_sequence) | [AC #424275](https://judge.yosupo.jp/submission/424275) |  |
 | [polynomial_interpolation](https://judge.yosupo.jp/problem/polynomial_interpolation) | [AC #423917](https://judge.yosupo.jp/submission/423917) |  |
 | [polynomial_interpolation_on_geometric_sequence](https://judge.yosupo.jp/problem/polynomial_interpolation_on_geometric_sequence) | 未整理 |  |
 | [polynomial_taylor_shift](https://judge.yosupo.jp/problem/polynomial_taylor_shift) | [AC #424166](https://judge.yosupo.jp/submission/424166) |  |
@@ -215,7 +215,7 @@
 | [exp_of_set_power_series](https://judge.yosupo.jp/problem/exp_of_set_power_series) | [AC #424267](https://judge.yosupo.jp/submission/424267) |  |
 | [polynomial_composite_set_power_series](https://judge.yosupo.jp/problem/polynomial_composite_set_power_series) | 未整理 |  |
 
-## Enumerative Combinatorics（AC 5/18）
+## Enumerative Combinatorics（AC 9/18）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
@@ -228,13 +228,13 @@
 | [binomial_coefficient_prime_mod](https://judge.yosupo.jp/problem/binomial_coefficient_prime_mod) | [AC #424238](https://judge.yosupo.jp/submission/424238) |  |
 | [q_binomial_coefficient_prime_mod](https://judge.yosupo.jp/problem/q_binomial_coefficient_prime_mod) | 未整理 |  |
 | [partition_function](https://judge.yosupo.jp/problem/partition_function) | [AC #424260](https://judge.yosupo.jp/submission/424260) |  |
-| [stirling_number_of_the_first_kind](https://judge.yosupo.jp/problem/stirling_number_of_the_first_kind) | 未整理 |  |
-| [stirling_number_of_the_first_kind_fixed_k](https://judge.yosupo.jp/problem/stirling_number_of_the_first_kind_fixed_k) | 未整理 |  |
+| [stirling_number_of_the_first_kind](https://judge.yosupo.jp/problem/stirling_number_of_the_first_kind) | [AC #424271](https://judge.yosupo.jp/submission/424271) |  |
+| [stirling_number_of_the_first_kind_fixed_k](https://judge.yosupo.jp/problem/stirling_number_of_the_first_kind_fixed_k) | [AC #424272](https://judge.yosupo.jp/submission/424272) |  |
 | [stirling_number_of_the_second_kind](https://judge.yosupo.jp/problem/stirling_number_of_the_second_kind) | [AC #424251](https://judge.yosupo.jp/submission/424251) |  |
-| [stirling_number_of_the_second_kind_fixed_k](https://judge.yosupo.jp/problem/stirling_number_of_the_second_kind_fixed_k) | 未整理 |  |
+| [stirling_number_of_the_second_kind_fixed_k](https://judge.yosupo.jp/problem/stirling_number_of_the_second_kind_fixed_k) | [AC #424273](https://judge.yosupo.jp/submission/424273) |  |
 | [stirling_number_of_the_first_kind_small_p_large_n](https://judge.yosupo.jp/problem/stirling_number_of_the_first_kind_small_p_large_n) | 未整理 |  |
 | [stirling_number_of_the_second_kind_small_p_large_n](https://judge.yosupo.jp/problem/stirling_number_of_the_second_kind_small_p_large_n) | 未整理 |  |
-| [sharp_p_subset_sum](https://judge.yosupo.jp/problem/sharp_p_subset_sum) | 未整理 |  |
+| [sharp_p_subset_sum](https://judge.yosupo.jp/problem/sharp_p_subset_sum) | [AC #424274](https://judge.yosupo.jp/submission/424274) |  |
 | [number_of_subsequences](https://judge.yosupo.jp/problem/number_of_subsequences) | 未整理 |  |
 | [number_of_increasing_sequences_between_two_sequences](https://judge.yosupo.jp/problem/number_of_increasing_sequences_between_two_sequences) | 未整理 |  |
 
