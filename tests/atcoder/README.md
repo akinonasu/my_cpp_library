@@ -9,12 +9,22 @@ bash tests/atcoder/run_examples.sh
 | 問題 | 使用例 | ポイント |
 |---|---|---|
 | [ABC032 D](https://atcoder.jp/contests/abc032/tasks/abc032_d) | [abc032_d.cpp](abc032_d.cpp) | 品物数・重さ・価値の上限に応じて、半分全列挙と2種類のナップサックDPを使い分ける |
+| [ABC075 C](https://atcoder.jp/contests/abc075/tasks/abc075_c) | [abc075_c.cpp](abc075_c.cpp) | 無向グラフの橋を列挙し、1 本取り除くと連結でなくなる辺を数える |
+| [ABC135 F](https://atcoder.jp/contests/abc135/tasks/abc135_f) | [abc135_f.cpp](abc135_f.cpp) | 周期列上の一致位置を KMP で探し、Union-Find で連鎖と閉路を区別する |
+| [ABC150 F](https://atcoder.jp/contests/abc150/tasks/abc150_f) | [abc150_f.cpp](abc150_f.cpp) | 隣接 XOR で全体への XOR を消し、Z アルゴリズムで巡回シフトを照合する |
+| [ABC151 F](https://atcoder.jp/contests/abc151/tasks/abc151_f) | [abc151_f.cpp](abc151_f.cpp) | 点集合を覆う最小の円の半径を求める |
 | [ABC172 D](https://atcoder.jp/contests/abc172/tasks/abc172_d) | [abc172_d.cpp](abc172_d.cpp) | 約数の寄与を、整数除算の商が同じ区間ごとにまとめて足す |
+| [ABC174 F](https://atcoder.jp/contests/abc174/tasks/abc174_f) | [abc174_f.cpp](abc174_f.cpp) | 1 始まりの閉区間を半開区間に直し、静的な区間内の色の種類数をまとめて数える |
 | [ABC186 E](https://atcoder.jp/contests/abc186/tasks/abc186_e) | [abc186_e.cpp](abc186_e.cpp) | 円環上の移動を一次合同式にし、最小の移動回数と解なしを求める |
+| [ABC193 E](https://atcoder.jp/contests/abc193/tasks/abc193_e) | [abc193_e.cpp](abc193_e.cpp) | 2 つの周期の区間が初めて重なる時刻を、中国剰余定理（CRT）で求める |
 | [ABC223 F](https://atcoder.jp/contests/abc223/tasks/abc223_f) | [abc223_f.cpp](abc223_f.cpp) | 2点の括弧を交換し、任意の区間が正しい括弧列か判定する |
+| [ABC241 D](https://atcoder.jp/contests/abc241/tasks/abc241_d) | [abc241_d.cpp](abc241_d.cpp) | 重複を含む多重集合で、境界値以下・以上の k 番目の要素を探す |
 | [ABC259 D](https://atcoder.jp/contests/abc259/tasks/abc259_d) | [abc259_d.cpp](abc259_d.cpp) | 接する円周同士を Union-Find で結び、2 点間を円周だけで移動できるか判定する |
 | [ABC267 F](https://atcoder.jp/contests/abc267/tasks/abc267_f) | [abc267_f.cpp](abc267_f.cpp) | 木の直径の両端を候補にして、頂点から距離 k にある点を復元する |
+| [ABC270 G](https://atcoder.jp/contests/abc270/tasks/abc270_g) | [abc270_g.cpp](abc270_g.cpp) | 一次漸化式を等比数列に帰着し、離散対数で初めて目標に到達する回数を求める |
+| [ABC271 D](https://atcoder.jp/contests/abc271/tasks/abc271_d) | [abc271_d.cpp](abc271_d.cpp) | 各カードの小さい面を基準にし、差分の部分和から表裏の選び方を復元する |
 | [ABC280 D](https://atcoder.jp/contests/abc280/tasks/abc280_d) | [abc280_d.cpp](abc280_d.cpp) | 素因数分解し、階乗に必要な各素数の指数がそろう最小の n を求める |
+| [ABC285 D](https://atcoder.jp/contests/abc285/tasks/abc285_d) | [abc285_d.cpp](abc285_d.cpp) | 名前変更を依存グラフにし、トポロジカルソートで循環がないか調べる |
 | [ABC294 G](https://atcoder.jp/contests/abc294/tasks/abc294_g) | [abc294_g.cpp](abc294_g.cpp) | HLD とセグメント木で辺の重みを更新し、経路和を求める |
 | [ABC296 G](https://atcoder.jp/contests/abc296/tasks/abc296_g) | [abc296_g.cpp](abc296_g.cpp) | 凸多角形の内側・辺上・外側を、点ごとに二分探索で判定する |
 | [ABC305 G](https://atcoder.jp/contests/abc305/tasks/abc305_g) | [abc305_g.cpp](abc305_g.cpp) | Aho–Corasick の禁止状態を除いた遷移を行列累乗し、長さが巨大な文字列を数える |
@@ -34,7 +44,9 @@ bash tests/atcoder/run_examples.sh
 | [ABC362 D](https://atcoder.jp/contests/abc362/tasks/abc362_d) | [abc362_d.cpp](abc362_d.cpp) | 移動先の頂点コストを辺に足し、Dijkstra で最小コストを求める |
 | [ABC362 G](https://atcoder.jp/contests/abc362/tasks/abc362_g) | [abc362_g.cpp](abc362_g.cpp) | 接尾辞配列からパターンの出現区間を求め、重なる出現も数える |
 | [ABC370 D](https://atcoder.jp/contests/abc370/tasks/abc370_d) | [abc370_d.cpp](abc370_d.cpp) | 行・列ごとに消えた壁を `IntervalSet` で管理 |
+| [ABC383 C](https://atcoder.jp/contests/abc383/tasks/abc383_c) | [abc383_c.cpp](abc383_c.cpp) | 格子のすべての加湿器を始点に BFS し、距離 D 以下のマスを数える |
 | [ABC389 F](https://atcoder.jp/contests/abc389/tasks/abc389_f) | [abc389_f.cpp](abc389_f.cpp) | 単調な配列を遅延セグ木で持ち、値域の両端を `max_right` で探して区間加算する |
+| [ABC392 F](https://atcoder.jp/contests/abc392/tasks/abc392_f) | [abc392_f.cpp](abc392_f.cpp) | 挿入を逆からたどり、Fenwick 木の境界探索で左から k 番目の空き位置を埋める |
 | [ABC398 F](https://atcoder.jp/contests/abc398/tasks/abc398_f) | [abc398_f.cpp](abc398_f.cpp) | 最長の回文接尾辞を見つけ、末尾に最小限の文字を足して回文を作る |
 
 ABC294 G の辺更新と経路和の組み立て方は、[グラフの使用例](../../docs/graphs.md#example-hld-edge-path-sum)も参照してください。
