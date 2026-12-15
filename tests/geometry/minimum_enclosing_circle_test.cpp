@@ -1,4 +1,5 @@
 #include "geometry/minimum_enclosing_circle.hpp"
+
 #include <algorithm>
 #include <cassert>
 #include <cmath>
@@ -39,6 +40,9 @@ EnclosingCircle brute(const std::vector<Point>& p) {
 
 void verify(const std::vector<Point>& p, EnclosingCircle want, std::uint64_t seed) {
     auto [x, y, r] = minimum_enclosing_circle(p, seed);
+    auto [circle, boundary] = minimum_enclosing_circle_with_boundary(p, seed);
+    assert(circle.x == x && circle.y == y && circle.radius == r);
+    assert(boundary.size() == p.size());
     auto near = [](long double a, long double b) {
         return std::abs(a - b) <= 32 * std::numeric_limits<long double>::epsilon() * (1 + std::abs(b));
     };
@@ -51,9 +55,19 @@ void verify(const std::vector<Point>& p, EnclosingCircle want, std::uint64_t see
 
 int main() {
     assert(minimum_enclosing_circle({}).radius == 0);
+    assert(minimum_enclosing_circle_with_boundary({}).second.empty());
     verify({{4, -7}, {4, -7}, {4, -7}}, {4, -7, 0}, 1);
     constexpr long b = 1'000'000'000;
     for (int seed = 0; seed < 64; ++seed) {
+        auto check = [&](const std::vector<Point>& p, const std::vector<bool>& want) {
+            assert(minimum_enclosing_circle_with_boundary(p, seed).second == want);
+        };
+        check({{2, -1}}, {1});
+        check({{1, 1}, {1, 1}}, {1, 1});
+        check({{2, 0}, {3, 0}, {-1, 0}, {3, 0}}, {0, 1, 1, 1});
+        check({{-b, -b}, {b, -b}, {0, 0}, {b, b}, {-b, b}}, {1, 1, 0, 1, 1});
+        // (0, b) は円のわずか内側、(±1, b) は円周上。
+        check({{-b, 0}, {0, b}, {b, 0}, {1, b}, {-1, b}}, {1, 0, 1, 1, 1});
         verify({{-b, -b}, {b, -b}, {0, b}}, {0, -b / 4, 5 * b / 4}, seed);
         // 直径の円からの距離の二乗の差は 1。中心の微小なずれも確認する。
         verify({{-b, 0}, {b, 0}, {1, b}}, {0, 1 / (2.L * b), b}, seed);
@@ -64,7 +78,8 @@ int main() {
     std::mt19937_64 rng(9053);
     for (int mask = 0; mask < 512; ++mask) {
         std::vector<Point> p;
-        for (int i = 0; i < 9; ++i) if (mask >> i & 1) p.emplace_back(i / 3, i % 3);
+        for (int i = 0; i < 9; ++i)
+            if (mask >> i & 1) p.emplace_back(i / 3, i % 3);
         verify(p, brute(p), rng());
     }
     for (int trial = 0; trial < 5000; ++trial) {

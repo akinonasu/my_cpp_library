@@ -48,6 +48,7 @@
 | 区間の上下限・加算・総和 | [segtree_beats.hpp](../data_structure/segtree/segtree_beats.hpp) | `SegTreeBeats` | [区間の上限・下限を変更しながら和を求める（Segment Tree Beats）](data-structures.md#example-segtree-beats) |
 | 永続多重集合と版の差のXOR最小・最大 | [persistent_binary_trie.hpp](../data_structure/persistent_binary_trie.hpp) | `PersistentBinaryTrie` | [配列の区間内で XOR の最小値・最大値を求める（永続 Binary Trie）](data-structures.md#example-persistent-binary-trie) |
 | 区間の厳密な過半数要素 | [range_majority.hpp](../data_structure/range_majority.hpp) | `RangeMajority` | [区間の過半数を占める値](data-structures.md#example-range-majority) |
+| 一点更新・区間の厳密な過半数要素（Majority Voting） | [dynamic_range_majority.hpp](../data_structure/dynamic_range_majority.hpp) | `DynamicRangeMajority` | [一点更新しながら区間の過半数を占める値を求める](data-structures.md#example-dynamic-range-majority) |
 | 大きな座標範囲での疎な一点更新・区間積 | [sparse_segtree.hpp](../data_structure/segtree/sparse_segtree.hpp) | `SparseSegTree` | [未知の座標に点を追加しながら区間積を求める（動的セグメント木）](data-structures.md#example-sparse-segtree) |
 | 版ごとの直線・線分追加と最小値 | [persistent_li_chao_tree.hpp](../data_structure/persistent_li_chao_tree.hpp) | `PersistentLiChaoTree` | [直線・線分の集合を分岐させて最小値を求める](data-structures.md#example-persistent-li-chao-tree) |
 | 過去の連結状態から分岐して併合 | [persistent_unionfind.hpp](../data_structure/unionfind/persistent_unionfind.hpp) | `PersistentUnionFind` | [過去の連結状態から分岐して併合する](data-structures.md#example-persistent-unionfind) |
@@ -72,6 +73,7 @@
 | 無向グラフの連結成分 | [connected_components.hpp](../graph/connected_components.hpp) | `connected_components`, `connected_component_ids` | [橋と関節点を求める](graphs.md#example-connected-components) |
 | 辺の追加・削除を含む連結性の一括処理 | [offline_dynamic_connectivity.hpp](../graph/offline_dynamic_connectivity.hpp) | `OfflineDynamicConnectivity` | [辺の追加・削除を挟む連結性の問い合わせ](graphs.md#example-offline-dynamic-connectivity) |
 | 橋・関節点・二重辺連結成分 | [lowlink.hpp](../graph/lowlink.hpp) | `lowlink` | [橋と関節点を求める](graphs.md#example-connected-components) |
+| st 番号付け（st-Numbering）・双極向き付け | [st_numbering.hpp](../graph/st_numbering.hpp) | `st_numbering` | [始点と終点を指定して無向グラフを DAG にする](graphs.md#example-st-numbering) |
 | 強連結成分と縮約グラフ | [scc.hpp](../graph/scc.hpp) | `StronglyConnectedComponents` | [閉路を強連結成分にまとめて処理順を求める](graphs.md#example-scc) |
 | DAG の処理順・辞書順最小の処理順 | [topological_sort.hpp](../graph/topological_sort.hpp) | `topological_sort` | [閉路を強連結成分にまとめて処理順を求める](graphs.md#example-scc) |
 | 閉路の復元 | [cycle_detection.hpp](../graph/cycle_detection.hpp) | `CycleDetector` | — |
@@ -137,7 +139,7 @@
 | 凸多角形のミンコフスキー和 | [minkowski_sum.hpp](../geometry/minkowski_sum.hpp) | `minkowski_sum` | [凸多角形同士を足す（ミンコフスキー和）](geometry.md#example-minkowski-sum) |
 | 長方形に指定回数以上覆われる面積 | [rectangle_coverage_areas.hpp](../geometry/rectangle_coverage_areas.hpp) | `rectangle_coverage_areas` | [長方形が何枚以上重なるかごとに面積を求める](geometry.md#example-rectangle-coverage-areas) |
 | 軸平行線分の直交ペア数 | [count_orthogonal_intersections.hpp](../geometry/count_orthogonal_intersections.hpp) | `count_orthogonal_intersections` | [交わる水平線分と垂直線分の組数を求める](geometry.md#example-count-orthogonal-intersections) |
-| 点集合を覆う最小の円 | [minimum_enclosing_circle.hpp](../geometry/minimum_enclosing_circle.hpp) | `minimum_enclosing_circle` | [すべての点を含む最小の円を求める](geometry.md#example-minimum-enclosing-circle) |
+| 最小包含円・円周上の点の判定 | [minimum_enclosing_circle.hpp](../geometry/minimum_enclosing_circle.hpp) | `minimum_enclosing_circle, minimum_enclosing_circle_with_boundary` | [すべての点を含む最小の円を求める](geometry.md#example-minimum-enclosing-circle) |
 | 直線で切った凸多角形の面積 | [convex_cut_area.hpp](../geometry/convex_cut_area.hpp) | `convex_cut_area` | [直線で切った凸多角形の面積を求める](geometry.md#example-convex-cut-area) |
 | 凸多角形で内積最大の頂点 | [convex_support.hpp](../geometry/convex_support.hpp) | `convex_support` | [凸多角形で内積が最大になる頂点を探す](geometry.md#example-convex-support) |
 | 円と円・円と直線の交点 | [circle_intersections.hpp](../geometry/circle_intersections.hpp) | `circle_intersections, circle_line_intersections` | [円と円・円と直線の交点](geometry.md#example-circle-intersections) |
@@ -217,6 +219,7 @@
 | 固定法・実行時に決める法での計算 | [modint.hpp](../math/modint.hpp) | `mint`, `mint1000000007`, `dmint` | [行列累乗と連立一次方程式](math.md#example-matrix) |
 | 998244353 での Montgomery 乗算 | [modint_fast.hpp](../math/modint_fast.hpp) | `fps_mint` | [法と組合せの選び方](math.md#example-combination) |
 | 組合せ・多項係数・カタラン数 | [combination.hpp](../math/combination.hpp) | `Combination`, `PascalCombination` | [法と組合せの選び方](math.md#example-combination) |
+| 撹乱順列・完全順列の個数（モンモール数） | [montmort.hpp](../math/montmort.hpp) | `montmort_numbers_mod` | [撹乱順列（モンモール数）を数える](math.md#example-montmort) |
 | 拡張 GCD・逆元・合同式 | [ext_gcd.hpp](../math/ext_gcd.hpp) | `ext_gcd`, `mod_inv`, `linear_congruence`, `crt` | [合同式を解く](math.md#example-ext-gcd) |
 | 一次式を割って切り捨てた値の和 | [floor_sum.hpp](../math/floor_sum.hpp) | `floor_sum` | [切り捨ての和と商が一定の区間](math.md#example-floor-sum) |
 | 整数除算の商が一定の区間 | [quotient_ranges.hpp](../math/quotient_ranges.hpp) | `for_each_quotient` | [切り捨ての和と商が一定の区間](math.md#example-floor-sum) |
@@ -229,9 +232,11 @@
 | 平方根・有理数・実数の分数近似 | [stern_brocot_tree.hpp](../math/stern_brocot_tree.hpp) | `sqrt_approximation`, `sqrt_bounds`, `limit_denominator`, `stern_brocot_search`, `SternBrocotTree` | [分母の上限を指定して平方根を近似する](math.md#example-stern-brocot-tree) |
 | 等差数列・等比数列の列挙 | [enumerate_sequence.hpp](../math/enumerate_sequence.hpp) | `seq::ap_range`, `seq::gp_take` | — |
 | 行列累乗・行列式・階数・逆行列・連立方程式 | [matrix.hpp](../math/matrix.hpp) | `Matrix<T>` | [行列累乗・逆行列と連立一次方程式](math.md#example-matrix) |
+| 合成数を含む任意の法での行列式 | [matrix_det_arbitrary_mod.hpp](../math/matrix_det_arbitrary_mod.hpp) | `matrix_det_arbitrary_mod` | [合成数を含む任意の法での行列式](math.md#example-matrix-det-arbitrary-mod) |
 | 疎行列の行列式（Wiedemann 法） | [sparse_matrix_det.hpp](../math/sparse_matrix_det.hpp) | `try_sparse_matrix_det` | [疎行列の行列式](math.md#example-sparse-matrix-det) |
 | 線形漸化式の第 n 項・係数復元 | [linear_recurrence.hpp](../math/polynomial/linear_recurrence.hpp) | `linear_recurrence`, `berlekamp_massey` | [線形漸化式の第 n 項を求める](math.md#example-linear-recurrence) |
 | 線形漸化式の高速な第 n 項・先頭列からの外挿 | [bostan_mori.hpp](../math/polynomial/bostan_mori.hpp) | `bostan_mori`, `linear_recurrence_nth`, `infer_linear_recurrence_nth` | [ボスタン–モリ法で遠い項を求める](math.md#example-bostan-mori) |
+| 線形漸化式の連続項・区間取得 | [linear_recurrence_range.hpp](../math/polynomial/linear_recurrence_range.hpp) | `linear_recurrence_range` | [線形漸化式の遠くの連続項を求める](math.md#example-linear-recurrence-range) |
 | 多項式の積・数論変換 | [convolution.hpp](../math/convolution/convolution.hpp) | `convolution`, `ntt` | [多項式とビット演算の畳み込み](math.md#example-convolution) |
 | OR・AND・XOR 畳み込み、集合のゼータ変換 | [bitwise_convolution.hpp](../math/convolution/bitwise_convolution.hpp) | `or_convolution`, `and_convolution`, `xor_convolution` | [多項式とビット演算の畳み込み](math.md#example-convolution) |
 | 互いに素な部分集合への分割を数え上げる畳み込み | [subset_convolution.hpp](../math/convolution/subset_convolution.hpp) | `subset_convolution` | [部分集合畳み込み](math.md#example-subset-convolution) |

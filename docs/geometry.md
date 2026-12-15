@@ -247,13 +247,18 @@ int main() {
 ## すべての点を含む最小の円を求める
 `minimum_enclosing_circle(points)` は中心と半径を `long double` で返します。各座標の絶対値は 10⁹ 以下とし、円の内外は整数で厳密に判定します。重複点や一直線上の点も扱えます。空なら中心は原点、半径は 0 です。ランダムな挿入順で期待時間 O(n)、最悪 O(n³)、追加空間 O(n) です。第 2 引数に乱数のシードを渡すと挿入順を再現できます。
 
+円周上の点も必要なら `minimum_enclosing_circle_with_boundary(points)` を使います。円は一度だけ求め、入力順に各点が円周上かどうかを整数で厳密に判定します。重複点も個別に判定し、空なら判定列も空です。
+
 ```cpp
 #include "geometry/minimum_enclosing_circle.hpp"
 #include <cassert>
 #include <cmath>
+#include <vector>
 
 int main() {
-    auto [x, y, r] = minimum_enclosing_circle({{0, 0}, {4, 0}, {2, 4}, {1, 1}});
+    auto [circle, boundary] = minimum_enclosing_circle_with_boundary({{0, 0}, {4, 0}, {2, 4}, {1, 1}});
+    assert((boundary == std::vector<bool>{true, true, true, false}));
+    auto [x, y, r] = circle;
     assert(std::abs(x - 2) < 1e-12L && std::abs(y - 1.5L) < 1e-12L);
     assert(std::abs(r - 2.5L) < 1e-12L);
 }

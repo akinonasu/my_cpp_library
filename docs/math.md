@@ -40,6 +40,9 @@
 - [テトレーションの余りを求める](#example-tetration-mod)
 - [ガウス整数の最大公約数を求める](#example-gaussian-gcd)
 - [疎行列の行列式](#example-sparse-matrix-det)
+- [合成数を含む任意の法での行列式](#example-matrix-det-arbitrary-mod)
+- [撹乱順列（モンモール数）を数える](#example-montmort)
+- [線形漸化式の遠くの連続項を求める](#example-linear-recurrence-range)
 
 </details>
 
@@ -780,5 +783,56 @@ int main() {
         assert(det == -12);
         break;
     }
+}
+```
+
+<a name="example-matrix-det-arbitrary-mod"></a>
+
+## 合成数を含む任意の法での行列式
+法が素数とは限らないときは、除算に逆元を使う `Matrix<T>::det()` の代わりに、整数の互除法で消去します。
+`int` または `long` 成分の正方行列と正の `int` の法を渡すと、答えを `[0, mod)` で返します。負の成分も使えます。空行列は `1 % mod` です。
+
+```cpp
+#include "math/matrix_det_arbitrary_mod.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // 法 6 で各成分に逆元はないが、行列式 4 - 9 = -5 は 1 と合同。
+    std::vector<std::vector<int>> a{{2, 3}, {3, 2}};
+    assert(matrix_det_arbitrary_mod(a, 6) == 1);
+}
+```
+
+<a name="example-montmort"></a>
+
+## 撹乱順列（モンモール数）を数える
+`montmort_numbers_mod(n, mod)` は、どの要素も元の位置にない順列の個数を、長さ 0 から n まで順に返します。空順列は 1 通りです。各項は正の整数 `mod` で割った余りで、合成数や 1 も指定できます。時間・空間ともに O(n + 1) です。
+
+```cpp
+#include "math/montmort.hpp"
+#include <cassert>
+
+int main() {
+    auto d = montmort_numbers_mod(5, 12);
+    assert(d[0] == 1 && d[1] == 0);
+    assert(d[4] == 9 && d[5] == 8);  // 44 % 12 = 8
+}
+```
+
+<a name="example-linear-recurrence-range"></a>
+
+## 線形漸化式の遠くの連続項を求める
+第 k 項から m 項をまとめて求めるなら、`linear_recurrence_nth` を繰り返すよりも、分母の計算を共有できます。法は 998244353、次数 d に対して 2d+m ≤ 2²³。係数は直前の項から順に渡します。
+
+```cpp
+#include "math/polynomial/linear_recurrence_range.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // フィボナッチ数列の [10, 14) をまとめて取る。
+    auto a = linear_recurrence_range({0, 1}, {1, 1}, 10, 4);
+    assert(a == std::vector<int>({55, 89, 144, 233}));
 }
 ```

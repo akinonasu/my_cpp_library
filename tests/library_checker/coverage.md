@@ -1,6 +1,6 @@
 # Library Checker 全問一覧
 
-**全256問：AC 179問（ソース収録 172、過去AC 7）、既存ヘッダの候補 0問、未整理 77問。** [検証記録とビルド方法](README.md)
+**全256問：AC 185問（ソース収録 178、過去AC 7）、既存ヘッダの候補 0問、未整理 71問。** [検証記録とビルド方法](README.md)
 
 - 2026-12-15（日本時間）の[公式問題一覧](https://v3.api.judge.yosupo.jp/problems)を、[公式リポジトリ `6a94d97`](https://github.com/yosupo06/library-checker-problems/tree/6a94d97d96c5857de0c4b2a96ff85b49062ce9d3) の `*/*/info.toml`（`test/` を除く）と照合。問題 ID は完全一致。
 - [カテゴリ一覧](https://v3.api.judge.yosupo.jp/categories)の236問（Sample 3問を含む）に、カテゴリ未掲載の20問を加えた。区分はこの時点のもの。
@@ -62,7 +62,7 @@
 | [persistent_queue](https://judge.yosupo.jp/problem/persistent_queue) | [AC #424247](https://judge.yosupo.jp/submission/424247) |  |
 | [persistent_unionfind](https://judge.yosupo.jp/problem/persistent_unionfind) | [AC #423905](https://judge.yosupo.jp/submission/423905) |  |
 
-## Graph（AC 23/36）
+## Graph（AC 24/36）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
@@ -78,7 +78,7 @@
 | [connected_components_of_complement_graph](https://judge.yosupo.jp/problem/connected_components_of_complement_graph) | [AC #424264](https://judge.yosupo.jp/submission/424264) |  |
 | [eulerian_trail_directed](https://judge.yosupo.jp/problem/eulerian_trail_directed) | [AC #424152](https://judge.yosupo.jp/submission/424152) |  |
 | [eulerian_trail_undirected](https://judge.yosupo.jp/problem/eulerian_trail_undirected) | [AC #424153](https://judge.yosupo.jp/submission/424153) |  |
-| [st_numbering](https://judge.yosupo.jp/problem/st_numbering) | 未整理 |  |
+| [st_numbering](https://judge.yosupo.jp/problem/st_numbering) | [AC #424365](https://judge.yosupo.jp/submission/424365) |  |
 | [min_cost_b_flow](https://judge.yosupo.jp/problem/min_cost_b_flow) | 未整理 |  |
 | [bipartitematching](https://judge.yosupo.jp/problem/bipartitematching) | [AC #423932](https://judge.yosupo.jp/submission/423932) |  |
 | [general_matching](https://judge.yosupo.jp/problem/general_matching) | [AC #424189](https://judge.yosupo.jp/submission/424189) |  |
@@ -215,13 +215,13 @@
 | [exp_of_set_power_series](https://judge.yosupo.jp/problem/exp_of_set_power_series) | [AC #424267](https://judge.yosupo.jp/submission/424267) |  |
 | [polynomial_composite_set_power_series](https://judge.yosupo.jp/problem/polynomial_composite_set_power_series) | 未整理 |  |
 
-## Enumerative Combinatorics（AC 10/18）
+## Enumerative Combinatorics（AC 11/18）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
 | [factorial](https://judge.yosupo.jp/problem/factorial) | 未整理 |  |
 | [many_factorials](https://judge.yosupo.jp/problem/many_factorials) | 未整理 |  |
-| [montmort_number_mod](https://judge.yosupo.jp/problem/montmort_number_mod) | 未整理 |  |
+| [montmort_number_mod](https://judge.yosupo.jp/problem/montmort_number_mod) | [AC #424366](https://judge.yosupo.jp/submission/424366) |  |
 | [bell_number](https://judge.yosupo.jp/problem/bell_number) | [AC #424236](https://judge.yosupo.jp/submission/424236) |  |
 | [binomial_coefficient](https://judge.yosupo.jp/problem/binomial_coefficient) | [AC #424237](https://judge.yosupo.jp/submission/424237) |  |
 | [prefix_sum_of_binomial_coefficient](https://judge.yosupo.jp/problem/prefix_sum_of_binomial_coefficient) | 未整理 |  |
@@ -238,7 +238,7 @@
 | [number_of_subsequences](https://judge.yosupo.jp/problem/number_of_subsequences) | [AC #424359](https://judge.yosupo.jp/submission/424359) |  |
 | [number_of_increasing_sequences_between_two_sequences](https://judge.yosupo.jp/problem/number_of_increasing_sequences_between_two_sequences) | 未整理 |  |
 
-## Linear Algebra（AC 13/17）
+## Linear Algebra（AC 14/17）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
@@ -246,7 +246,7 @@
 | [matrix_product_mod_2](https://judge.yosupo.jp/problem/matrix_product_mod_2) | [AC #424282](https://judge.yosupo.jp/submission/424282) |  |
 | [pow_of_matrix](https://judge.yosupo.jp/problem/pow_of_matrix) | [AC #424199](https://judge.yosupo.jp/submission/424199) |  |
 | [matrix_det](https://judge.yosupo.jp/problem/matrix_det) | [AC #424218](https://judge.yosupo.jp/submission/424218) |  |
-| [matrix_det_arbitrary_mod](https://judge.yosupo.jp/problem/matrix_det_arbitrary_mod) | 未整理 |  |
+| [matrix_det_arbitrary_mod](https://judge.yosupo.jp/problem/matrix_det_arbitrary_mod) | [AC #424363](https://judge.yosupo.jp/submission/424363) |  |
 | [matrix_det_mod_2](https://judge.yosupo.jp/problem/matrix_det_mod_2) | [AC #424200](https://judge.yosupo.jp/submission/424200) |  |
 | [sparse_matrix_det](https://judge.yosupo.jp/problem/sparse_matrix_det) | [AC #424358](https://judge.yosupo.jp/submission/424358) |  |
 | [matrix_rank](https://judge.yosupo.jp/problem/matrix_rank) | [AC #424219](https://judge.yosupo.jp/submission/424219) |  |
@@ -300,7 +300,7 @@
 | [multiplication_of_hex_big_integers](https://judge.yosupo.jp/problem/multiplication_of_hex_big_integers) | [AC #424297](https://judge.yosupo.jp/submission/424297) |  |
 | [division_of_hex_big_integers](https://judge.yosupo.jp/problem/division_of_hex_big_integers) | 未整理 |  |
 
-## Other（AC 4/7）
+## Other（AC 5/7）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
@@ -310,9 +310,9 @@
 | [sum_of_exponential_times_polynomial_limit](https://judge.yosupo.jp/problem/sum_of_exponential_times_polynomial_limit) | 未整理 |  |
 | [find_linear_recurrence](https://judge.yosupo.jp/problem/find_linear_recurrence) | [過去AC #423898](https://judge.yosupo.jp/submission/423898) |  |
 | [kth_term_of_linearly_recurrent_sequence](https://judge.yosupo.jp/problem/kth_term_of_linearly_recurrent_sequence) | [過去AC #423899](https://judge.yosupo.jp/submission/423899) |  |
-| [consecutive_terms_of_linear_recurrent_sequence](https://judge.yosupo.jp/problem/consecutive_terms_of_linear_recurrent_sequence) | 未整理 |  |
+| [consecutive_terms_of_linear_recurrent_sequence](https://judge.yosupo.jp/problem/consecutive_terms_of_linear_recurrent_sequence) | [AC #424364](https://judge.yosupo.jp/submission/424364) |  |
 
-## カテゴリ未掲載（AC 7/20）
+## カテゴリ未掲載（AC 9/20）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
@@ -327,8 +327,8 @@
 | [incremental_minimum_spanning_forest](https://judge.yosupo.jp/problem/incremental_minimum_spanning_forest) | [AC #424270](https://judge.yosupo.jp/submission/424270) |  |
 | [inv_of_formal_power_series_2d](https://judge.yosupo.jp/problem/inv_of_formal_power_series_2d) | 未整理 |  |
 | [log_of_set_power_series](https://judge.yosupo.jp/problem/log_of_set_power_series) | 未整理 |  |
-| [majority_voting](https://judge.yosupo.jp/problem/majority_voting) | 未整理 |  |
-| [minimum_enclosing_circle](https://judge.yosupo.jp/problem/minimum_enclosing_circle) | 未整理 |  |
+| [majority_voting](https://judge.yosupo.jp/problem/majority_voting) | [AC #424362](https://judge.yosupo.jp/submission/424362) |  |
+| [minimum_enclosing_circle](https://judge.yosupo.jp/problem/minimum_enclosing_circle) | [AC #424361](https://judge.yosupo.jp/submission/424361) |  |
 | [minimum_steiner_tree](https://judge.yosupo.jp/problem/minimum_steiner_tree) | [AC #424006](https://judge.yosupo.jp/submission/424006) |  |
 | [permutation_group_order](https://judge.yosupo.jp/problem/permutation_group_order) | 未整理 |  |
 | [pfaffian_of_matrix](https://judge.yosupo.jp/problem/pfaffian_of_matrix) | 未整理 |  |

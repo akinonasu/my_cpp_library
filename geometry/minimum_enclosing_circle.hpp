@@ -2,8 +2,10 @@
 #include <algorithm>
 #include <cassert>
 #include <cmath>
+#include <compare>
 #include <cstdint>
 #include <random>
+#include <utility>
 #include <vector>
 #include "geometry.hpp"
 
@@ -14,35 +16,37 @@ struct EnclosingCircle {
     long double x, y, radius;
 };
 
-inline EnclosingCircle minimum_enclosing_circle(const std::vector<Point>& points,
-                                               std::uint64_t seed = std::random_device{}()) {
+namespace internal {
+
+inline EnclosingCircle minimum_enclosing_circle_impl(const std::vector<Point>& points, std::uint64_t seed, std::vector<bool>* boundary) {
     if (points.empty()) return {};
     auto p = points;
     std::shuffle(p.begin(), p.end(), std::mt19937_64(seed));
     int n = int(p.size());
 
     // 円周上の a を基準に、中心を a + (x, y) / (2d), d > 0 と表す。
-    // 座標差は 2×10^9 以下。|x|, |y| は 3.2×10^28 以下で、内積も符号付き 128 bit に収まる。
+    // 座標差は 2×10^9 以下、d ≦ 8×10^18、|x|, |y| ≦ 3.2×10^28。
+    // 判定式は左辺 ≦ 6.4×10^37、右辺の絶対値 ≦ 1.28×10^38。差を取らずに比較する。
     Point a = p[0];
     __int128_t x = 0, y = 0, d = 1;
-    auto contains = [&](Point q) {
+    auto compare = [&](Point q) {
         Point w = q - a;
-        return d * dot_wide(w, w) <= x * w.x + y * w.y;
+        return d * dot_wide(w, w) <=> x * w.x + y * w.y;
     };
     for (int i = 1; i < n; ++i) {
-        if (contains(p[i])) continue;
+        if (compare(p[i]) <= 0) continue;
         // 円外の点を新しい円周上に固定し、それまでの点を順に入れ直す。
         a = p[i];
         x = y = 0;
         d = 1;
         for (int j = 0; j < i; ++j) {
-            if (contains(p[j])) continue;
+            if (compare(p[j]) <= 0) continue;
             Point u = p[j] - a;
             x = u.x;
             y = u.y;
             d = 1;
             for (int k = 0; k < j; ++k) {
-                if (contains(p[k])) continue;
+                if (compare(p[k]) <= 0) continue;
                 // 3 点の外接円。一直線なら中間の点が円外だったことに矛盾する。
                 Point v = p[k] - a;
                 d = cross_wide(u, v);
@@ -58,7 +62,25 @@ inline EnclosingCircle minimum_enclosing_circle(const std::vector<Point>& points
             }
         }
     }
+    if (boundary) {
+        boundary->resize(n);
+        for (int i = 0; i < n; ++i) (*boundary)[i] = compare(points[i]) == 0;
+    }
     long double scale = 2 * d;
     return {(2 * d * a.x + x) / scale, (2 * d * a.y + y) / scale,
             std::hypot(static_cast<long double>(x), static_cast<long double>(y)) / scale};
+}
+
+} // namespace internal
+
+inline EnclosingCircle minimum_enclosing_circle(const std::vector<Point>& points, std::uint64_t seed = std::random_device{}()) {
+    return internal::minimum_enclosing_circle_impl(points, seed, nullptr);
+}
+
+// 円と、入力順に各点が円周上にあるかを返す。条件・計算量は上と同じ。
+// 円を決めた点に限らず、円周上の重複点もすべて true。空集合なら判定列も空。
+inline std::pair<EnclosingCircle, std::vector<bool>> minimum_enclosing_circle_with_boundary(const std::vector<Point>& points, std::uint64_t seed = std::random_device{}()) {
+    std::pair<EnclosingCircle, std::vector<bool>> result;
+    result.first = internal::minimum_enclosing_circle_impl(points, seed, &result.second);
+    return result;
 }

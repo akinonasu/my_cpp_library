@@ -50,6 +50,7 @@
 - [辺をつなぎ替えながらパス上の頂点の積を求める（Link-Cut Tree）](#example-link-cut-tree)
 - [木の距離区間の集計と加算](#example-tree-distance-range)
 - [辺の重みを更新して木の経路和を求める](#example-hld-edge-path-sum)
+- [始点と終点を指定して無向グラフを DAG にする](#example-st-numbering)
 
 </details>
 
@@ -976,5 +977,25 @@ int main() {
     assert(path_sum(1, 1) == 0);
     seg.set(b, 2);
     assert(path_sum(1, 2) == 6);
+}
+```
+
+<a name="example-st-numbering"></a>
+
+## 始点と終点を指定して無向グラフを DAG にする
+`st_numbering(g, s, t)` は頂点列ではなく、頂点 `v` ごとの順位 `p[v]` を返します。各辺を順位の小さい側から大きい側に向けると、どの頂点も何らかの `s` から `t` へのパス上にあります。直接の辺 `s–t` は不要です。時間 O(n+m)、追加空間 O(n)。
+
+```cpp
+#include "graph/st_numbering.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1, 2}, {0, 3}, {0, 3}, {1, 2}};
+    auto [ok, p] = st_numbering(g, 0, 3);
+    assert(ok && p[0] == 0 && p[3] == 3);
+    // 0→1→3 と 0→2→3 の 2 経路に分かれる。1 と 2 の前後は問わない。
+    std::vector<std::vector<int>> path{{1}, {0, 2}, {1}};
+    assert(!st_numbering(path, 0, 1).first);  // 末端 2 を通って 1 に着くことはできない
 }
 ```

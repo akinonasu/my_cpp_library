@@ -24,6 +24,7 @@
 - [区間の上限・下限を変更しながら和を求める（Segment Tree Beats）](#example-segtree-beats)
 - [配列の区間内で XOR の最小値・最大値を求める（永続 Binary Trie）](#example-persistent-binary-trie)
 - [区間の過半数を占める値](#example-range-majority)
+- [一点更新しながら区間の過半数を占める値を求める](#example-dynamic-range-majority)
 - [未知の座標に点を追加しながら区間積を求める（動的セグメント木）](#example-sparse-segtree)
 - [直線・線分の集合を分岐させて最小値を求める](#example-persistent-li-chao-tree)
 - [過去の連結状態から分岐して併合する](#example-persistent-unionfind)
@@ -432,6 +433,30 @@ int main() {
     assert(i == 2 && a[i] == 8);
     assert(rm.query(1, 5) == -1);  // 8 は 4 個中 2 個
     assert(rm.query(3, 3) == -1);
+}
+```
+
+<a name="example-dynamic-range-majority"></a>
+
+## 一点更新しながら区間の過半数を占める値を求める
+`set(p, x)` で位置 `p` を上書きします。更新後の値を事前に登録する必要はありません。[静的版](#example-range-majority)と同じく、`query(l, r)` は `[l, r)` の半分より多く現れる値の**区間内で最初の添字**を返します。空区間・該当なしは `-1` です。値は `get(i)` で取得できます。
+
+値はデフォルト構築・コピーが可能で、`<` で比較できるものとします。構築 O(n log(n+2))、更新は償却 O(log(n+2))、問い合わせ O(log(n+2))、空間 O(n) です。
+
+```cpp
+#include "data_structure/dynamic_range_majority.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a{8, 3, 8, 8, 1};
+    DynamicRangeMajority rm(a);
+    assert(rm.query(1, 5) == -1);  // 8 は 4 個中 2 個
+    rm.set(4, 8);
+    int i = rm.query(1, 5);
+    assert(i == 2 && rm.get(i) == 8);
+    rm.set(2, 3);
+    assert(rm.query(1, 5) == -1);
 }
 ```
 
