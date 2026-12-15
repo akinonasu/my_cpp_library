@@ -34,6 +34,7 @@
 - [過去の版を残して区間更新・区間コピーを行う](#example-persistent-lazy-segtree)
 - [添字の一次式を区間に加えて最小値を求める](#example-range-linear-add-range-min)
 - [区間ソート後の順序で一次関数を合成する](#example-sortable-segtree)
+- [矩形内の点をまとめてアフィン変換し、和を求める](#example-rectangle-affine-sum)
 
 </details>
 
@@ -645,3 +646,23 @@ int main() {
     assert(seg.all_prod().eval(2) == 10);  // 2 → 5 → 10
 }
 ```
+
+<a name="example-rectangle-affine-sum"></a>
+
+## 矩形内の点をまとめてアフィン変換し、和を求める
+`RectangleAffineSum<T, Coord>` は遅延伝播付き k-d 木です。座標を先に登録し、初期値がある先頭の点だけを有効にします。同じ座標の点も入力順の添字で別々に扱います。`set(i, w)` は未追加ならその時点で追加し、追加済みなら重みを上書きします。
+
+```cpp
+#include "data_structure/rectangle_affine_sum.hpp"
+#include <cassert>
+
+int main() {
+    RectangleAffineSum<> tree({{1, 2}, {4, 2}, {1, 2}}, {3, 7});
+    tree.apply(1, 2, 4, 5, 2, 1);  // [1,4) × [2,5) 内の重みを 2 倍して 1 を足す
+    assert(tree.get(0) == 7 && tree.get(1) == 7);
+    tree.set(2, 5);  // 過去の変換は受けない
+    assert(tree.sum(1, 2, 4, 5) == 12);
+}
+```
+
+登録点数を n とすると、構築は平均 O(n log(n+1))、一点の代入・取得は O(log(n+1))、矩形の更新・和は O(√n + 1)、空間は O(n) です。矩形の境界は未登録でも構いません。重みと座標の既定型はともに `long` です。

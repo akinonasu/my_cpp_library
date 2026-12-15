@@ -66,6 +66,8 @@
 - [順列から強区間の包含木を作る](#example-common-interval-decomposition-tree)
 - [辺をつなぎ替えながら部分木に加算し、総和を求める（Euler Tour Tree）](#example-euler-tour-tree)
 - [根を毎回選んでパス上の関数合成の総和を求める](#example-tree-path-affine-sum)
+- [辺数ではなく重みの総和を最大にする](#example-general-weighted-matching)
+- [中心から伸びる辺の重みを変更して全域最小カットを求める](#example-dynamic-star-min-cut)
 
 </details>
 
@@ -1348,3 +1350,50 @@ int main() {
 
 構築 O(n log(n+1))、頂点・辺の更新と総和の取得は各 O(log(n+1))、空間 O(n) です。
 根が固定で全ての傾きに逆元があるなら、[固定根版](#example-root-path-affine-sum) は総和を O(1) で取得できます。
+
+<a name="example-general-weighted-matching"></a>
+
+## 辺数ではなく重みの総和を最大にする
+`general_weighted_matching(g)` は二部グラフでなくても使えます。戻り値は最大の重み和（`__int128_t`）と、採用した辺の端点 `(u, v)`（`u < v`、`u` の昇順）です。片方向の登録でもよく、多重辺は最も重いものを使います。自己ループと重み 0 以下の辺は選びません。時間 O(n³+m)、追加空間 O(n²) です。
+
+```cpp
+#include "graph/general_weighted_matching.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<std::pair<int, long>>> g(4);
+    g[0] = {{1, 12}, {2, 5}};
+    g[1] = {{2, 4}, {3, 6}};
+    auto [weight, pairs] = general_weighted_matching(g);
+    // (0, 2) と (1, 3) の計 11 より、(0, 1) だけで 12 の方が大きい。
+    assert(weight == 12 && pairs.size() == 1);
+    assert((pairs[0] == std::pair{0, 1}));
+}
+```
+
+<a name="example-dynamic-star-min-cut"></a>
+
+## 中心から伸びる辺の重みを変更して全域最小カットを求める
+`DynamicStarMinCut(g, a)` は無向グラフ `g` に新しい中心を 1 頂点加え、元の各頂点 `v` と中心の間に重み `a[v]` の辺を張ります。`set(v, w)` でこの辺の重みを `w` に変更できます。固定辺は両方向に登録します。すべての重みは非負、総和は `long` の最大値の 1/4 未満にしてください。
+
+```cpp
+#include "graph/dynamic_star_min_cut.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<std::pair<int, long>>> g{
+        {{1, 5}}, {{0, 5}, {2, 1}}, {{1, 1}}
+    };
+    DynamicStarMinCut cut(g, {0, 0, 100});
+    assert(cut.min_cut() == 1);  // 頂点 0, 1 をまとめて切り離す
+    cut.set(0, 8);
+    assert(cut.get(0) == 8);
+    assert(cut.min_cut() == 6);  // 今度は頂点 1 だけを切り離す
+}
+```
+
+中心を含まない側を X とすると、カットの重みは固定辺のカットと X に属する頂点の中心辺の和です。[最小次数順の最後の 2 頂点](https://www.amp.i.kyoto-u.ac.jp/tecrep/ps_file/2007/2007-006.pdf) を分ける X は、X 内のいずれかの単点カット以上の重みになるので、この 2 頂点を縮約できます。両端の次数の半分以上を占める辺や、次数の大きい順で 2 番目の値以上の重みを持つ辺は、優先して縮約します。縮約木の各頂点を候補にすれば十分なので、更新は葉から根へのパス加算に帰着します。構築 O(n(n+m) log(n+1))、更新 O(log²(n+1))、最小値の取得 O(1)、追加空間 O(n) です。
