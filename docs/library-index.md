@@ -234,6 +234,7 @@
 | 固定法・実行時に決める法での計算 | [modint.hpp](../math/modint.hpp) | `mint`, `mint1000000007`, `dmint` | [行列累乗と連立一次方程式](math.md#example-matrix) |
 | 998244353 での Montgomery 乗算 | [modint_fast.hpp](../math/modint_fast.hpp) | `fps_mint` | [法と組合せの選び方](math.md#example-combination) |
 | 組合せ・多項係数・カタラン数 | [combination.hpp](../math/combination.hpp) | `Combination`, `PascalCombination` | [法と組合せの選び方](math.md#example-combination) |
+| q 二項係数・ガウス二項係数（q-Lucas） | [q_binomial_coefficient.hpp](../math/q_binomial_coefficient.hpp) | `QBinomialCoefficient` | [素数を法として q 二項係数を求める](math.md#example-q-binomial-coefficient) |
 | 大きな n の階乗・n! mod 998244353 | [large_factorial.hpp](../math/large_factorial.hpp) | `large_factorial` | [大きな n の階乗を 998244353 で割った余り](math.md#example-large-factorial) |
 | 二項係数の累積和・部分和 | [binomial_prefix_sum.hpp](../math/binomial_prefix_sum.hpp) | `binomial_prefix_sum` | [二項係数の累積和をまとめて求める](math.md#example-binomial-prefix-sum) |
 | 撹乱順列・完全順列の個数（モンモール数） | [montmort.hpp](../math/montmort.hpp) | `montmort_numbers_mod` | [撹乱順列（モンモール数）を数える](math.md#example-montmort) |
@@ -263,6 +264,7 @@
 | 線形漸化式の連続項・区間取得 | [linear_recurrence_range.hpp](../math/polynomial/linear_recurrence_range.hpp) | `linear_recurrence_range` | [線形漸化式の遠くの連続項を求める](math.md#example-linear-recurrence-range) |
 | 多項式の積・数論変換 | [convolution.hpp](../math/convolution/convolution.hpp) | `convolution`, `ntt` | [多項式とビット演算の畳み込み](math.md#example-convolution) |
 | 多変数多項式の積・打ち切り多次元畳み込み | [multivariate_convolution.hpp](../math/convolution/multivariate_convolution.hpp) | `multivariate_convolution` | [各変数の次数を制限して多項式を掛ける](math.md#example-multivariate-convolution) |
+| 2 冪を法とする乗法モノイド上の畳み込み | [mul_mod2n_convolution.hpp](../math/convolution/mul_mod2n_convolution.hpp) | `mul_mod2n_convolution` | [添字の積を 2 冪で割った余りごとに集計する](math.md#example-mul-mod2n-convolution) |
 | OR・AND・XOR 畳み込み、集合のゼータ変換 | [bitwise_convolution.hpp](../math/convolution/bitwise_convolution.hpp) | `or_convolution`, `and_convolution`, `xor_convolution` | [多項式とビット演算の畳み込み](math.md#example-convolution) |
 | 互いに素な部分集合への分割を数え上げる畳み込み | [subset_convolution.hpp](../math/convolution/subset_convolution.hpp) | `subset_convolution` | [部分集合畳み込み](math.md#example-subset-convolution) |
 | 集合冪級数の対数・集合分割の重みの復元 | [set_power_series_log.hpp](../math/polynomial/set_power_series_log.hpp) | `set_power_series_log` | [集合冪級数の対数](math.md#example-set-power-series-log) |
@@ -284,6 +286,7 @@
 | 合同式の乗法位数 | [multiplicative_order.hpp](../math/multiplicative_order.hpp) | `multiplicative_order` | [合同式の乗法位数を求める](math.md#example-multiplicative-order) |
 | 巨大な周期を扱う中国剰余定理（指定した法で出力） | [crt_mod.hpp](../math/crt_mod.hpp) | `crt_mod` | [巨大な周期の連立合同式（拡張 Garner 法）](math.md#example-crt-mod) |
 | オイラーのトーシェント関数の総和 | [summatory_totient.hpp](../math/summatory_totient.hpp) | `summatory_totient` | [オイラー関数の総和](math.md#example-summatory-totient) |
+| 無平方数の個数・平方因子を持たない整数（square-free） | [count_squarefrees.hpp](../math/count_squarefrees.hpp) | `count_squarefrees` | [無平方数の個数](math.md#example-count-squarefrees) |
 | 乗法的関数の総和・Min_25 篩 | [sum_of_multiplicative_function.hpp](../math/sum_of_multiplicative_function.hpp) | `sum_of_multiplicative_function` | [乗法的関数の総和](math.md#example-sum-of-multiplicative-function) |
 | 大きな n の組合せを合成数の法で計算 | [composite_binomial.hpp](../math/composite_binomial.hpp) | `CompositeBinomial` | [n が大きく法が合成数のときの組合せ](math.md#example-composite-binomial) |
 | 長方形内の一次不定方程式の整数解数 | [count_diophantine.hpp](../math/count_diophantine.hpp) | `count_diophantine` | [長方形内の一次不定方程式の解の個数](math.md#example-count-diophantine) |
@@ -299,6 +302,7 @@
 | 多項式の商と余り（法 998244353） | [polynomial_division.hpp](../math/polynomial/polynomial_division.hpp) | `polynomial_divmod` | [多項式の商と余り](math.md#example-polynomial-division) |
 | 多項式を法とする逆元（拡張 Euclid・Half-GCD） | [polynomial_inverse.hpp](../math/polynomial/polynomial_inverse.hpp) | `polynomial_inverse` | [多項式を法とする逆元](math.md#example-polynomial-inverse) |
 | 多項式の根・有限体上の方程式（法 998244353） | [polynomial_root_finding.hpp](../math/polynomial/polynomial_root_finding.hpp) | `polynomial_roots` | [有限体上で多項式の根を列挙する](math.md#example-polynomial-root-finding) |
+| 多項式の因数分解・既約因子と重複度（素数法） | [polynomial_factorization.hpp](../math/polynomial/polynomial_factorization.hpp) | `factorize_polynomial`, `PolynomialFactorization` | [素数を法として多項式を既約因子に分解する](math.md#example-polynomial-factorization) |
 | 完全累乗数・重複を除いた個数 | [count_perfect_powers.hpp](../math/count_perfect_powers.hpp) | `count_perfect_powers` | — |
 
 <a name="section-strings"></a>
@@ -317,6 +321,7 @@
 | 異なる回文部分文字列・出現回数 | [palindromic_tree.hpp](../string/palindromic_tree.hpp) | `PalindromicTree` | [異なる回文部分文字列と出現回数](strings.md#example-palindromic-tree) |
 | 部分列判定・種類数（文字列・数列） | [subsequence.hpp](../string/subsequence.hpp) | `is_subsequence`, `SubsequenceIndex`, `count_distinct_subsequences` | [部分列の判定・数え上げ・最長共通部分列の復元](strings.md#example-lcs) |
 | 最長共通部分列の長さ・復元 | [lcs.hpp](../string/lcs.hpp) | `lcs_length`, `longest_common_subsequence` | [部分列の判定・数え上げ・最長共通部分列の復元](strings.md#example-lcs) |
+| 接頭辞と部分文字列の LCS（半局所 LCS） | [prefix_substring_lcs.hpp](../string/prefix_substring_lcs.hpp) | `prefix_substring_lcs` | [接頭辞と部分文字列の最長共通部分列をまとめて求める](strings.md#example-prefix-substring-lcs) |
 | 接尾辞の辞書順・最長共通部分文字列 | [suffix_array.hpp](../string/suffix_array.hpp) | `suffix_array`, `lcp_array`, `longest_common_substring` | [接尾辞を辞書順に並べて検索する](strings.md#example-suffix-array) |
 | 辞書順最小の巡回シフト | [minimum_rotation.hpp](../string/minimum_rotation.hpp) | `minimum_rotation_index`, `minimum_rotation` | [回転や文字の置換で一致する文字列を分類する](strings.md#example-minimum-rotation) |
 | 部分文字列のハッシュ比較・連結 | [rolling_hash.hpp](../string/rolling_hash.hpp) | `RollingHash` | [部分文字列の比較と連結](strings.md#example-rolling-hash) |
