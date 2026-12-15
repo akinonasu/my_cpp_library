@@ -28,6 +28,7 @@
 - [連続とは限らない最長回文部分列の復元](#example-longest-palindromic-subsequence)
 - [各位置から始まる一意な部分文字列の最短長](#example-shortest-unique-substring)
 - [接頭辞と部分文字列の最長共通部分列をまとめて求める](#example-prefix-substring-lcs)
+- [両端を更新しながら回文の種類数と最長回文長を求める](#example-palindromic-deque)
 
 </details>
 
@@ -434,5 +435,29 @@ int main() {
     // "abc" と "adbc"、"ab" と "dbc"、"abc" と空文字列の順。
     auto ans = prefix_substring_lcs("abc", "xadbc", {{3, 1, 5}, {2, 2, 5}, {3, 2, 2}});
     assert((ans == std::vector{3, 1, 0}));
+}
+```
+
+<a name="example-palindromic-deque"></a>
+
+## 両端を更新しながら回文の種類数と最長回文長を求める
+`PalindromicDeque` は空でない回文部分文字列の種類数と、最長の回文接頭辞・接尾辞の**長さ**を返します。空文字列ではいずれも 0 です。削除は空でないときだけ行います。既定は英小文字で、文字種数を固定すると各操作は償却 O(1) です。削除した回文の遷移も再利用するため、空間はこれまでの追加回数に対し線形です。
+
+```cpp
+#include "string/palindromic_deque.hpp"
+#include <cassert>
+
+int main() {
+    PalindromicDeque q;
+    q.push_back('b');
+    q.push_front('a');
+    q.push_back('a');
+    q.push_back('a');  // abaa
+    assert(q.distinct_count() == 4);  // a, b, aa, aba
+    assert(q.longest_prefix_length() == 3 && q.longest_suffix_length() == 2);
+    q.pop_front();  // baa
+    assert(q.distinct_count() == 3 && q.longest_prefix_length() == 1);
+    q.pop_back();   // ba
+    assert(q.longest_suffix_length() == 1);
 }
 ```

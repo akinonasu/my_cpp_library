@@ -54,4 +54,14 @@ int main() {
     f[0] = 0;
     auto g = fps_compositional_inverse(f, n);
     for (int i = 1; i < n; ++i) assert(g[i] == (i % 2 ? 1 : mod - 1));
+
+    // x + x^m の逆元は x - x^m + m x^(2m-1) (mod x^(2m))。偶数長の末尾の補正を確認する。
+    for (int m : {2, 3, 127, 128, 129}) {
+        std::vector<int> a(m + 1), expected(2 * m);
+        a[1] = a[m] = 1;
+        expected[1] = 1;
+        expected[m] = mod - 1;
+        expected[2 * m - 1] = m;
+        assert(fps_compositional_inverse(a, 2 * m) == expected);
+    }
 }

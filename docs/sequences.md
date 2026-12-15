@@ -24,6 +24,7 @@
 - [共通の更新列に対する並列二分探索](#example-parallel-binary-search)
 - [部分和をビット並列で判定・復元する](#example-subset-sum-bitset)
 - [正整数を出し入れしながら部分和を数える](#example-dynamic-subset-sum)
+- [各区間の最長増加部分列の長さ](#example-range-lis)
 
 </details>
 
@@ -379,5 +380,26 @@ int main() {
     assert(dp.count(2) == 2 && dp.count(4) == 1);
     dp.erase(2);
     assert(dp.count(4) == 0);
+}
+```
+
+<a name="example-range-lis"></a>
+
+## 各区間の最長増加部分列の長さ
+
+値に重複があっても使えます。既定では等しい値を続けて選べず、第三引数を `false` にすると最長非減少部分列の長さを求めます。
+更新のない列で多数の区間を一括処理するときは `range_lis`、列全体の長さだけなら [`lis_length`](../algorithm/lis.hpp) を使います。
+
+```cpp
+#include "algorithm/range_lis.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<int> a{3, 1, 2, 2, 4};
+    std::vector<std::pair<int, int>> queries{{0, 5}, {1, 4}, {2, 2}};
+    assert((range_lis(a, queries) == std::vector<int>{3, 2, 0}));
+    assert((range_lis(a, queries, false) == std::vector<int>{4, 3, 0}));
 }
 ```
