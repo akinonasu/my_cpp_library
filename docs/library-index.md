@@ -99,6 +99,7 @@
 | 親配列から祖先・LCA・経路を取得 | [parent_tree.hpp](../graph/parent_tree.hpp) | `Tree` | [指定した頂点を結ぶ補助木を作る](graphs.md#example-virtual-tree) |
 | 木のパスを区間に分解 | [heavy_light_decomposition.hpp](../graph/heavy_light_decomposition.hpp) | `HeavyLightDecomposition` | [辺更新と経路和](graphs.md#example-hld-edge-path-sum) |
 | 根へのパスのアフィン合成和・頂点と辺の更新 | [root_path_affine_sum.hpp](../graph/root_path_affine_sum.hpp) | `RootPathAffineSum` | [固定根への関数合成の総和を更新する](graphs.md#example-root-path-affine-sum) |
+| 任意の根へのアフィン合成和・頂点と辺の更新 | [tree_path_affine_sum.hpp](../graph/tree_path_affine_sum.hpp) | `TreePathAffineSum` | [根を毎回選んでパス上の関数合成の総和を求める](graphs.md#example-tree-path-affine-sum) |
 | 木の直径 | [tree_diameter.hpp](../graph/tree_diameter.hpp) | `tree_diameter` | [同じ木で二部彩色・直径・部分木サイズを求める](graphs.md#example-bipartite-coloring) |
 | 木 DP・全方位木 DP | [tree_dp.hpp](../graph/tree_dp.hpp) | `tree_dp`, `rerooting` | [同じ木で二部彩色・直径・部分木サイズを求める](graphs.md#example-bipartite-coloring) |
 | 木の重心分解 | [centroid_decomposition.hpp](../graph/centroid_decomposition.hpp) | `centroid_decomposition` | [木を重心で分割する](graphs.md#example-centroid-decomposition) |
@@ -249,6 +250,7 @@
 | 拡張 GCD・逆元・合同式 | [ext_gcd.hpp](../math/ext_gcd.hpp) | `ext_gcd`, `mod_inv`, `linear_congruence`, `crt` | [合同式を解く](math.md#example-ext-gcd) |
 | 一次式を割って切り捨てた値の和 | [floor_sum.hpp](../math/floor_sum.hpp) | `floor_sum` | [切り捨ての和と商が一定の区間](math.md#example-floor-sum) |
 | 整数除算の商が一定の区間 | [quotient_ranges.hpp](../math/quotient_ranges.hpp) | `for_each_quotient` | [切り捨ての和と商が一定の区間](math.md#example-floor-sum) |
+| 多倍長整数の除算・商と余り（10 進・16 進） | [big_integer_division.hpp](../math/big_integer_division.hpp) | `big_integer_divmod` | [多倍長整数を割る](math.md#example-big-integer-division) |
 | 素数判定・素因数分解・約数・数論関数 | [prime.hpp](../math/prime.hpp) | `PrimeSieve`, `prime::factorize`, `prime::divisor_sum` | [素因数分解・約数・数論関数](math.md#example-prime) |
 | テトレーション・累乗塔の剰余 | [tetration_mod.hpp](../math/tetration_mod.hpp) | `tetration_mod` | [テトレーションの余りを求める](math.md#example-tetration-mod) |
 | ガウス整数の GCD | [gaussian_gcd.hpp](../math/gaussian_gcd.hpp) | `gaussian_gcd` | [ガウス整数の最大公約数を求める](math.md#example-gaussian-gcd) |
@@ -277,6 +279,7 @@
 | 互いに素な部分集合への分割を数え上げる畳み込み | [subset_convolution.hpp](../math/convolution/subset_convolution.hpp) | `subset_convolution` | [部分集合畳み込み](math.md#example-subset-convolution) |
 | 集合冪級数の対数・集合分割の重みの復元 | [set_power_series_log.hpp](../math/polynomial/set_power_series_log.hpp) | `set_power_series_log` | [集合冪級数の対数](math.md#example-set-power-series-log) |
 | 集合冪級数と多項式の合成 | [set_power_series_composition.hpp](../math/polynomial/set_power_series_composition.hpp) | `set_power_series_composition` | [多項式に集合冪級数を代入する](math.md#example-set-power-series-composition) |
+| 集合冪級数の重み付き係数和・Power Projection | [set_power_series_projection.hpp](../math/polynomial/set_power_series_projection.hpp) | `set_power_series_projection` | [集合冪級数の各べきと重みの内積を求める](math.md#example-set-power-series-projection) |
 | XOR 基底・部分集合 XOR の最大化 | [xor_basis.hpp](../math/xor_basis.hpp) | `XorBasis64` | — |
 | 合同式の離散対数 | [discrete_log.hpp](../math/discrete_log.hpp) | `discrete_log` | [離散対数の最小非負解を求める](math.md#example-discrete-log) |
 | 素数と原始根を固定した離散対数 | [fixed_discrete_log.hpp](../math/fixed_discrete_log.hpp) | `FixedDiscreteLog` | [素数と原始根を固定して離散対数を求める](math.md#example-fixed-discrete-log) |
@@ -306,6 +309,7 @@
 | 形式的冪級数の合成逆元・逆関数（FPS） | [fps_compositional_inverse.hpp](../math/polynomial/fps_compositional_inverse.hpp) | `fps_compositional_inverse` | [形式的冪級数の合成逆元を求める](math.md#example-fps-compositional-inverse) |
 | 任意の法での畳み込み | [convolution_mod.hpp](../math/convolution/convolution_mod.hpp) | `convolution_mod` | [任意の法での畳み込み](math.md#example-convolution-mod) |
 | 2⁶⁴ を法とする畳み込み | [convolution_mod_2_64.hpp](../math/convolution/convolution_mod_2_64.hpp) | `convolution_mod_2_64` | [2⁶⁴ を法とする畳み込み](math.md#example-convolution-mod-2-64) |
+| 2⁶⁴ 元体・GF(2^64)・加法 FFT | [convolution_gf_2_64.hpp](../math/convolution/convolution_gf_2_64.hpp) | `convolution_gf_2_64` | [2⁶⁴ 元体での畳み込み](math.md#example-convolution-gf-2-64) |
 | 凸・凹な列の min-plus 畳み込み | [min_plus_convolution.hpp](../math/convolution/min_plus_convolution.hpp) | `min_plus_convolution_convex_arbitrary / convex_convex / concave_arbitrary` | [凸列・凹列の min-plus 畳み込み](math.md#example-min-plus-convolution) |
 | 多点評価・多項式補間（法 998244353） | [multipoint_evaluation.hpp](../math/polynomial/multipoint_evaluation.hpp) | `multipoint_evaluation / polynomial_interpolation` | [任意の点での多点評価と多項式補間](math.md#example-multipoint-evaluation) |
 | Newton 基底への変換・ニュートン基底（法 998244353） | [newton_basis.hpp](../math/polynomial/newton_basis.hpp) | `monomial_to_newton` | [単項式基底から Newton 基底に変換する](math.md#example-newton-basis) |

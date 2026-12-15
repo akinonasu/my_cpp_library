@@ -1,6 +1,6 @@
 # Library Checker 全問一覧
 
-**全256問：AC 245問（ソース収録 238、過去AC 7）、既存ヘッダの候補 0問、未整理 11問。** [検証記録とビルド方法](README.md)
+**全256問：AC 249問（ソース収録 242、過去AC 7）、既存ヘッダの候補 0問、未整理 7問。** [検証記録とビルド方法](README.md)
 
 - 2026-12-15（日本時間）の[公式問題一覧](https://v3.api.judge.yosupo.jp/problems)を、[公式リポジトリ `6a94d97`](https://github.com/yosupo06/library-checker-problems/tree/6a94d97d96c5857de0c4b2a96ff85b49062ce9d3) の `*/*/info.toml`（`test/` を除く）と照合。問題 ID は完全一致。
 - [カテゴリ一覧](https://v3.api.judge.yosupo.jp/categories)の236問（Sample 3問を含む）に、カテゴリ未掲載の20問を加えた。区分はこの時点のもの。
@@ -103,7 +103,7 @@
 | [counting_spanning_tree_undirected](https://judge.yosupo.jp/problem/counting_spanning_tree_undirected) | [AC #424232](https://judge.yosupo.jp/submission/424232) |  |
 | [counting_spanning_tree_directed](https://judge.yosupo.jp/problem/counting_spanning_tree_directed) | [AC #424233](https://judge.yosupo.jp/submission/424233) |  |
 
-## Tree（AC 19/20）
+## Tree（AC 20/20）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
@@ -119,7 +119,7 @@
 | [vertex_add_range_contour_sum_on_tree](https://judge.yosupo.jp/problem/vertex_add_range_contour_sum_on_tree) | [AC #423939](https://judge.yosupo.jp/submission/423939) |  |
 | [vertex_get_range_contour_add_on_tree](https://judge.yosupo.jp/problem/vertex_get_range_contour_add_on_tree) | [AC #423940](https://judge.yosupo.jp/submission/423940) |  |
 | [point_set_tree_path_composite_sum_fixed_root](https://judge.yosupo.jp/problem/point_set_tree_path_composite_sum_fixed_root) | [AC #424386](https://judge.yosupo.jp/submission/424386) |  |
-| [point_set_tree_path_composite_sum](https://judge.yosupo.jp/problem/point_set_tree_path_composite_sum) | 未整理 |  |
+| [point_set_tree_path_composite_sum](https://judge.yosupo.jp/problem/point_set_tree_path_composite_sum) | [AC #424469](https://judge.yosupo.jp/submission/424469) |  |
 | [dynamic_tree_vertex_add_path_sum](https://judge.yosupo.jp/problem/dynamic_tree_vertex_add_path_sum) | [AC #423909](https://judge.yosupo.jp/submission/423909) |  |
 | [dynamic_tree_vertex_set_path_composite](https://judge.yosupo.jp/problem/dynamic_tree_vertex_set_path_composite) | [AC #423911](https://judge.yosupo.jp/submission/423911) |  |
 | [dynamic_tree_vertex_add_subtree_sum](https://judge.yosupo.jp/problem/dynamic_tree_vertex_add_subtree_sum) | [AC #424263](https://judge.yosupo.jp/submission/424263) |  |
@@ -206,12 +206,12 @@
 | [composition_of_formal_power_series_large](https://judge.yosupo.jp/problem/composition_of_formal_power_series_large) | [AC #424441](https://judge.yosupo.jp/submission/424441) |  |
 | [compositional_inverse_of_formal_power_series_large](https://judge.yosupo.jp/problem/compositional_inverse_of_formal_power_series_large) | [AC #424456](https://judge.yosupo.jp/submission/424456) |  |
 
-## Set Power Series（AC 3/4）
+## Set Power Series（AC 4/4）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
 | [subset_convolution](https://judge.yosupo.jp/problem/subset_convolution) | [AC #424169](https://judge.yosupo.jp/submission/424169) |  |
-| [power_projection_of_set_power_series](https://judge.yosupo.jp/problem/power_projection_of_set_power_series) | 未整理 |  |
+| [power_projection_of_set_power_series](https://judge.yosupo.jp/problem/power_projection_of_set_power_series) | [AC #424468](https://judge.yosupo.jp/submission/424468) |  |
 | [exp_of_set_power_series](https://judge.yosupo.jp/problem/exp_of_set_power_series) | [AC #424267](https://judge.yosupo.jp/submission/424267) |  |
 | [polynomial_composite_set_power_series](https://judge.yosupo.jp/problem/polynomial_composite_set_power_series) | [AC #424464](https://judge.yosupo.jp/submission/424464) |  |
 
@@ -289,13 +289,13 @@
 | [manhattanmst](https://judge.yosupo.jp/problem/manhattanmst) | [AC #424202](https://judge.yosupo.jp/submission/424202) |  |
 | [euclidean_mst](https://judge.yosupo.jp/problem/euclidean_mst) | 未整理 |  |
 
-## Big Integer（AC 4/6）
+## Big Integer（AC 5/6）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
 | [addition_of_big_integers](https://judge.yosupo.jp/problem/addition_of_big_integers) | [AC #424370](https://judge.yosupo.jp/submission/424370) |  |
 | [multiplication_of_big_integers](https://judge.yosupo.jp/problem/multiplication_of_big_integers) | [AC #424269](https://judge.yosupo.jp/submission/424269) |  |
-| [division_of_big_integers](https://judge.yosupo.jp/problem/division_of_big_integers) | 未整理 |  |
+| [division_of_big_integers](https://judge.yosupo.jp/problem/division_of_big_integers) | [AC #424472](https://judge.yosupo.jp/submission/424472) |  |
 | [addition_of_hex_big_integers](https://judge.yosupo.jp/problem/addition_of_hex_big_integers) | [AC #424296](https://judge.yosupo.jp/submission/424296) |  |
 | [multiplication_of_hex_big_integers](https://judge.yosupo.jp/problem/multiplication_of_hex_big_integers) | [AC #424297](https://judge.yosupo.jp/submission/424297) |  |
 | [division_of_hex_big_integers](https://judge.yosupo.jp/problem/division_of_hex_big_integers) | 未整理 |  |
@@ -312,14 +312,14 @@
 | [kth_term_of_linearly_recurrent_sequence](https://judge.yosupo.jp/problem/kth_term_of_linearly_recurrent_sequence) | [過去AC #423899](https://judge.yosupo.jp/submission/423899) |  |
 | [consecutive_terms_of_linear_recurrent_sequence](https://judge.yosupo.jp/problem/consecutive_terms_of_linear_recurrent_sequence) | [AC #424364](https://judge.yosupo.jp/submission/424364) |  |
 
-## カテゴリ未掲載（AC 19/20）
+## カテゴリ未掲載（AC 20/20）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
 | [aho_corasick](https://judge.yosupo.jp/problem/aho_corasick) | [AC #424261](https://judge.yosupo.jp/submission/424261) |  |
 | [all_furthest_neighbors](https://judge.yosupo.jp/problem/all_furthest_neighbors) | [AC #424417](https://judge.yosupo.jp/submission/424417) |  |
 | [bipartite_independent_set](https://judge.yosupo.jp/problem/bipartite_independent_set) | [AC #424252](https://judge.yosupo.jp/submission/424252) |  |
-| [convolution_F_2_64](https://judge.yosupo.jp/problem/convolution_F_2_64) | 未整理 |  |
+| [convolution_F_2_64](https://judge.yosupo.jp/problem/convolution_F_2_64) | [AC #424470](https://judge.yosupo.jp/submission/424470) |  |
 | [deque](https://judge.yosupo.jp/problem/deque) | [AC #424253](https://judge.yosupo.jp/submission/424253) |  |
 | [dirichlet_convolution_and_prefix_sums](https://judge.yosupo.jp/problem/dirichlet_convolution_and_prefix_sums) | [AC #424402](https://judge.yosupo.jp/submission/424402) |  |
 | [dirichlet_inverse_and_prefix_sums](https://judge.yosupo.jp/problem/dirichlet_inverse_and_prefix_sums) | [AC #424426](https://judge.yosupo.jp/submission/424426) |  |
