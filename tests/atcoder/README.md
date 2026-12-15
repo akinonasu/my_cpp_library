@@ -6,6 +6,30 @@
 bash tests/atcoder/run_examples.sh
 ```
 
+## 最近のABC（新しい回から）
+
+使用例は開催済みの新しい回から、既存 API の使い方が他の問題にも応用しやすいものを優先します。
+
+| 問題 | 使用例 | ポイント |
+|---|---|---|
+| [ABC488 D](https://atcoder.jp/contests/abc488/tasks/abc488_d) | [abc488_d.cpp](abc488_d.cpp) | FunctionalGraph のジャンプで N 歩後の部屋を求め、同室になる組を数える |
+| [ABC488 E](https://atcoder.jp/contests/abc488/tasks/abc488_e) | [abc488_e.cpp](abc488_e.cpp) | 平均がしきい値未満の区間数を累積和の転倒数で数え、答えを整数二分探索する |
+| [ABC488 G](https://atcoder.jp/contests/abc488/tasks/abc488_g) | [abc488_g.cpp](abc488_g.cpp) | Stern–Brocot 木で平方根を有理数に近似し、床関数の総和に帰着する |
+| [ABC487 E](https://atcoder.jp/contests/abc487/tasks/abc487_e) | [abc487_e.cpp](abc487_e.cpp) | 9が並ぶ整数を 10 の累乗 − 1 とみなし、乗法位数で除外する桁数を飛ばす |
+| [ABC487 F](https://atcoder.jp/contests/abc487/tasks/abc487_f) | [abc487_f.cpp](abc487_f.cpp) | 木を葉から処理し、子に任せるより安くなる辺をまとめて塗る木 DP |
+| [ABC486 E](https://atcoder.jp/contests/abc486/tasks/abc486_e) | [abc486_e.cpp](abc486_e.cpp) | 重みごとの処理前後を分け、重みが狭義増加する歩道を DAG の最長路にする |
+| [ABC486 G](https://atcoder.jp/contests/abc486/tasks/abc486_g) | [abc486_g.cpp](abc486_g.cpp) | BFS で全頂点への到達を確かめ、入出次数の余りを最小費用流で埋めて再通過を減らす |
+| [ABC485 D](https://atcoder.jp/contests/abc485/tasks/abc485_d) | [abc485_d.cpp](abc485_d.cpp) | 文字集合の OR をスライド窓で保ち、3区間それぞれが A・B・C を含む分割を数える |
+| [ABC485 E](https://atcoder.jp/contests/abc485/tasks/abc485_e) | [abc485_e.cpp](abc485_e.cpp) | 異色の道路へ進む遷移を圧縮し、0-1 BFS で通る道路の最小本数を求める |
+| [ABC485 G](https://atcoder.jp/contests/abc485/tasks/abc485_g) | [abc485_g.cpp](abc485_g.cpp) | 最長共通接頭辞で一致範囲を飛ばし、ちょうど1か所だけ異なる隣接区間の組を数える |
+| [ABC484 E](https://atcoder.jp/contests/abc484/tasks/abc484_e) | [abc484_e.cpp](abc484_e.cpp) | 負数も含む区間和の上下限を、順序付き多重集合に入れた累積和の順位差で数える |
+| [ABC484 F](https://atcoder.jp/contests/abc484/tasks/abc484_f) | [abc484_f.cpp](abc484_f.cpp) | 未定・単色・矛盾をモノイドにし、一点更新しながら区間を単色にできるか判定する |
+| [ABC483 D](https://atcoder.jp/contests/abc483/tasks/abc483_d) | [abc483_d.cpp](abc483_d.cpp) | 合計と途中の最小・最大を非可換な集約にし、1手だけ反転したときの座標範囲を求める |
+| [ABC483 E](https://atcoder.jp/contests/abc483/tasks/abc483_e) | [abc483_e.cpp](abc483_e.cpp) | 2文字ずつ伏せて近い文字列を集計し、同じ組の重複を補正する |
+| [ABC483 G](https://atcoder.jp/contests/abc483/tasks/abc483_g) | [abc483_g.cpp](abc483_g.cpp) | 上位の人が重なる人数で場合分けし、組合せを使って条件付き期待値を合計する |
+
+## 以前のABC
+
 | 問題 | 使用例 | ポイント |
 |---|---|---|
 | [ABC032 D](https://atcoder.jp/contests/abc032/tasks/abc032_d) | [abc032_d.cpp](abc032_d.cpp) | 品物数・重さ・価値の上限に応じて、半分全列挙と2種類のナップサックDPを使い分ける |
