@@ -61,6 +61,10 @@
 - [二変数の形式的冪級数の逆元を求める](#example-fps-inv-2d)
 - [64 ビット整数の Nim 積を求める](#example-nim-product)
 - [各変数の次数を制限して多項式を掛ける](#example-multivariate-convolution)
+- [生成元から置換群の位数を求める](#example-permutation-group-order)
+- [大きな n の階乗を 998244353 で割った余り](#example-large-factorial)
+- [ディリクレ積の逆元の累積和を求める](#example-dirichlet-inverse)
+- [多項式を法とする逆元](#example-polynomial-inverse)
 
 </details>
 
@@ -1184,5 +1188,79 @@ int main() {
     std::vector<int> a{1, 1, 1, 0, 0, 0};
     auto c = multivariate_convolution(a, a, {2, 3});
     assert((c == std::vector{1, 2, 2, 2, 1, 0}));
+}
+```
+
+<a name="example-permutation-group-order"></a>
+
+## 生成元から置換群の位数を求める
+`permutation_group_order<T>(n, generators)` は、与えた置換とその逆を何度でも合成して作れる置換の個数を、恒等置換も含めて返します。各置換は `[0, n)` 上で `p[i]` が `i` の移動先です。生成元が空なら答えは 1 です。位数は最大で `n!` になるため、必要に応じて `T` に ModInt や多倍長整数を使います。
+
+```cpp
+#include "math/permutation_group_order.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // 正方形の回転だけなら 4 通り。反転も許すと 8 通り。
+    std::vector<int> rotate{1, 2, 3, 0}, flip{0, 3, 2, 1};
+    assert(permutation_group_order<int>(4, {rotate}) == 4);
+    assert(permutation_group_order<int>(4, {rotate, flip}) == 8);
+}
+```
+
+<a name="example-large-factorial"></a>
+
+## 大きな n の階乗を 998244353 で割った余り
+`large_factorial(n)` は非負の `long` を受け取り、`n!` を `mint` で返します。法以上なら 0 です。小さな階乗を繰り返し使うなら `Combination<mint>::fact`、数億までの階乗が必要ならこちらを使います。
+
+法の後半はウィルソンの定理で前半に折り返します。4096 ごとの階乗を初めて必要になったときにまとめて求め、以降は端数の最大 4095 項だけを掛けます。反転した場合はさらに逆元を 1 回計算します。
+
+```cpp
+#include "math/large_factorial.hpp"
+#include <cassert>
+
+int main() {
+    assert(large_factorial(100'000'000) == 808258749);
+    assert(large_factorial(998244352) == -1);
+    assert(large_factorial(998244353) == 0);
+}
+```
+
+<a name="example-dirichlet-inverse"></a>
+
+## ディリクレ積の逆元の累積和を求める
+[ディリクレ畳み込み](#example-dirichlet-convolution)と同じ商の昇順で f の累積和を渡すと、積が単位元（1 でのみ 1、他は 0）になる g の累積和を返します。`T(1) / f(1)` が逆元になる型で使います。n = 0 なら入出力は空です。時間 O(n^(2/3)+1) と除算 1 回、追加空間 O(√n+1) です。
+
+```cpp
+#include "math/convolution/dirichlet_inverse.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // f(i) = 1 の逆元はメビウス関数。商 1, 2, 3, 5, 10 までの和を求める。
+    std::vector<long> sums{1, 2, 3, 5, 10};
+    auto g = dirichlet_inverse_prefix_sums(10, sums);
+    assert((g == std::vector<long>{1, 0, -1, -2, -1}));
+}
+```
+
+<a name="example-polynomial-inverse"></a>
+
+## 多項式を法とする逆元
+`polynomial_inverse(f, g)` は係数を法 998244353 とし、`f h ≡ 1 (mod g)` かつ `deg(h) < deg(g)` となる `{true, h}` を返します。共通因子があって逆元が存在しないときは `{false, {}}`、`g` が非零定数のときは `{true, {}}` です。法が `x^k` で、結果をちょうど k 項ほしいときは `fps_inv(f, k)` を使います。
+
+係数は定数項から並べ、`g` は零でない多項式を指定します。出力は末尾の 0 を除きます。長い方の項数を n として n ≤ 2²²、時間 O(n log²(n+2))、追加空間 O(n) です。
+
+```cpp
+#include "math/polynomial/polynomial_inverse.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // x² ≡ 1 (mod x² - 1) なので、x の逆元は x 自身。
+    auto [ok, h] = polynomial_inverse({0, 1}, {-1, 0, 1});
+    assert(ok && (h == std::vector<int>{0, 1}));
+    assert(!polynomial_inverse({0, 1}, {0, 0, 1}).first);
 }
 ```
