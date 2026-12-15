@@ -6,9 +6,14 @@
 bash tests/atcoder/run_examples.sh
 ```
 
+## 基本・発展の入り口
+
+- 基本の操作： [一点更新と区間和（ABC442 D）](abc442_d.cpp) · [集合の前後検索（ABC217 D）](abc217_d.cpp) · [最短路（ABC340 D）](abc340_d.cpp)
+- 発展の使い方： [区間ソート（ABC237 G）](abc237_g.cpp) · [動的な木のパス（ABC350 G）](abc350_g.cpp) · [複数パターンの出現を追う DP（ABC419 F）](abc419_f.cpp)
+
 ## 最近のABC（新しい回から）
 
-使用例は開催済みの新しい回から、既存 API の使い方が他の問題にも応用しやすいものを優先します。
+基本的な API は操作そのものが分かる素直な問題を、発展的な API はその機能が必要になる問題を選びます。同じくらい自然な候補では、開催済みの新しい回を優先します。
 
 | 問題 | 使用例 | ポイント |
 |---|---|---|
@@ -47,9 +52,12 @@ bash tests/atcoder/run_examples.sh
 | [ABC193 E](https://atcoder.jp/contests/abc193/tasks/abc193_e) | [abc193_e.cpp](abc193_e.cpp) | 2 つの周期の区間が初めて重なる時刻を、中国剰余定理（CRT）で求める |
 | [ABC203 D](https://atcoder.jp/contests/abc203/tasks/abc203_d) | [abc203_d.cpp](abc203_d.cpp) | しきい値より大きいマスを二次元累積和で数え、正方形の中央値の最小値を二分探索する |
 | [ABC205 F](https://atcoder.jp/contests/abc205/tasks/abc205_f) | [abc205_f.cpp](abc205_f.cpp) | 行・駒・列をそれぞれ1回まで使う配置を、頂点分割と最大流で求める |
+| [ABC208 C](https://atcoder.jp/contests/abc208/tasks/abc208_c) | [abc208_c.cpp](abc208_c.cpp) | 番号順にお菓子を均等に分配し、各人の個数を入力順に戻す |
 | [ABC214 D](https://atcoder.jp/contests/abc214/tasks/abc214_d) | [abc214_d.cpp](abc214_d.cpp) | 辺を軽い順に併合し、木のパス上の最大辺が各頂点対に何回現れるかを数える |
+| [ABC217 D](https://atcoder.jp/contests/abc217/tasks/abc217_d) | [abc217_d.cpp](abc217_d.cpp) | 切れ目を順序付き集合に追加し、指定位置のすぐ左右の切れ目から長さを求める |
 | [ABC223 F](https://atcoder.jp/contests/abc223/tasks/abc223_f) | [abc223_f.cpp](abc223_f.cpp) | 2点の括弧を交換し、任意の区間が正しい括弧列か判定する |
 | [ABC234 B](https://atcoder.jp/contests/abc234/tasks/abc234_b) | [abc234_b.cpp](abc234_b.cpp) | 最遠点対の添字を取得し、距離の二乗の平方根は最後に一度だけ計算する |
+| [ABC237 G](https://atcoder.jp/contests/abc237/tasks/abc237_g) | [abc237_g.cpp](abc237_g.cpp) | 昇順・降順の区間ソートをそのまま実行し、指定の値が最後にある位置を読む |
 | [ABC241 D](https://atcoder.jp/contests/abc241/tasks/abc241_d) | [abc241_d.cpp](abc241_d.cpp) | 重複を含む多重集合で、境界値以下・以上の k 番目の要素を探す |
 | [ABC250 D](https://atcoder.jp/contests/abc250/tasks/abc250_d) | [abc250_d.cpp](abc250_d.cpp) | 整数の立方根で素数の探索範囲を絞り、p < q かつ p q³ ≤ N の組を数える |
 | [ABC253 F](https://atcoder.jp/contests/abc253/tasks/abc253_f) | [abc253_f.cpp](abc253_f.cpp) | 列への区間加算を差分の永続セグ木で記録し、最後の行代入以降の加算だけを取得する |
@@ -75,16 +83,20 @@ bash tests/atcoder/run_examples.sh
 | [ABC322 D](https://atcoder.jp/contests/abc322/tasks/abc322_d) | [abc322_d.cpp](abc322_d.cpp) | 各ピースを回転・移動して盤面を埋められるか判定する。裏返しは許さない |
 | [ABC328 F](https://atcoder.jp/contests/abc328/tasks/abc328_f) | [abc328_f.cpp](abc328_f.cpp) | 差分制約を順に追加し、既存の制約と矛盾しないものだけを採用する |
 | [ABC331 D](https://atcoder.jp/contests/abc331/tasks/abc331_d) | [abc331_d.cpp](abc331_d.cpp) | 周期的な盤面の矩形を、1 周期だけの二次元累積和で数える |
+| [ABC334 B](https://atcoder.jp/contests/abc334/tasks/abc334_b) | [abc334_b.cpp](abc334_b.cpp) | 閉区間に入る等間隔の木を、負の商にも対応する切り上げ・切り捨てで数える |
 | [ABC339 G](https://atcoder.jp/contests/abc339/tasks/abc339_g) | [abc339_g.cpp](abc339_g.cpp) | Wavelet Matrix で直前の答えに依存する区間のしきい値以下の総和を求める |
+| [ABC340 D](https://atcoder.jp/contests/abc340/tasks/abc340_d) | [abc340_d.cpp](abc340_d.cpp) | 各ステージの二通りの行動を有向辺にし、Dijkstra で最短時間を求める |
 | [ABC341 E](https://atcoder.jp/contests/abc341/tasks/abc341_e) | [abc341_e.cpp](abc341_e.cpp) | 区間反転では境界の隣接一致だけを更新し、区間内の一致数で交互列かを判定する |
 | [ABC342 G](https://atcoder.jp/contests/abc342/tasks/abc342_g) | [abc342_g.cpp](abc342_g.cpp) | 範囲更新の任意取り消しと一点最大値 |
 | [ABC348 D](https://atcoder.jp/contests/abc348/tasks/abc348_d) | [abc348_d.cpp](abc348_d.cpp) | 格子 BFS で各薬から届く場所を探し、薬同士の有向グラフに直して到達可能性を判定する |
+| [ABC350 G](https://atcoder.jp/contests/abc350/tasks/abc350_g) | [abc350_g.cpp](abc350_g.cpp) | 動的に辺が増える森を Link-Cut Tree で管理し、長さ2の経路の真ん中の頂点を求める |
 | [ABC351 D](https://atcoder.jp/contests/abc351/tasks/abc351_d) | [abc351_d.cpp](abc351_d.cpp) | 自由に動ける連結成分と、磁石に隣り合う終点を分けて数える |
 | [ABC351 E](https://atcoder.jp/contests/abc351/tasks/abc351_e) | [abc351_e.cpp](abc351_e.cpp) | 斜め移動の距離を座標変換でマンハッタン距離に直し、偶奇別に点対の総和を求める |
 | [ABC353 E](https://atcoder.jp/contests/abc353/tasks/abc353_e) | [abc353_e.cpp](abc353_e.cpp) | Trie で同じ接頭辞を持つペアの数を深さごとに足す |
 | [ABC354 F](https://atcoder.jp/contests/abc354/tasks/abc354_f) | [abc354_f.cpp](abc354_f.cpp) | 少なくとも1つの最長増加部分列（LIS）に使える添字を列挙する |
 | [ABC356 F](https://atcoder.jp/contests/abc356/tasks/abc356_f) | [abc356_f.cpp](abc356_f.cpp) | 座標集合の更新と近接成分のサイズ |
 | [ABC357 E](https://atcoder.jp/contests/abc357/tasks/abc357_e) | [abc357_e.cpp](abc357_e.cpp) | 各頂点から到達できる頂点数を、閉路までの距離と閉路長に分ける |
+| [ABC357 F](https://atcoder.jp/contests/abc357/tasks/abc357_f) | [abc357_f.cpp](abc357_f.cpp) | 2列への区間加算を別々に処理し、対応する要素の積の区間和を求める |
 | [ABC358 E](https://atcoder.jp/contests/abc358/tasks/abc358_e) | [abc358_e.cpp](abc358_e.cpp) | 各文字の使用回数に上限がある文字列を、逆階乗を係数にした多項式の積で数える |
 | [ABC359 G](https://atcoder.jp/contests/abc359/tasks/abc359_g) | [abc359_g.cpp](abc359_g.cpp) | 同じ値の頂点を補助木にまとめ、各辺を通るペアの数から距離和を求める |
 | [ABC361 F](https://atcoder.jp/contests/abc361/tasks/abc361_f) | [abc361_f.cpp](abc361_f.cpp) | 同じ完全累乗数を重複なく数え、別扱いの 1 を加える |
@@ -95,7 +107,13 @@ bash tests/atcoder/run_examples.sh
 | [ABC383 C](https://atcoder.jp/contests/abc383/tasks/abc383_c) | [abc383_c.cpp](abc383_c.cpp) | 格子のすべての加湿器を始点に BFS し、距離 D 以下のマスを数える |
 | [ABC389 F](https://atcoder.jp/contests/abc389/tasks/abc389_f) | [abc389_f.cpp](abc389_f.cpp) | 単調な配列を遅延セグ木で持ち、値域の両端を `max_right` で探して区間加算する |
 | [ABC392 F](https://atcoder.jp/contests/abc392/tasks/abc392_f) | [abc392_f.cpp](abc392_f.cpp) | 挿入を逆からたどり、Fenwick 木の境界探索で左から k 番目の空き位置を埋める |
+| [ABC392 G](https://atcoder.jp/contests/abc392/tasks/abc392_g) | [abc392_g.cpp](abc392_g.cpp) | 集合を表す多項式を自己畳み込みし、等差数列になる三つ組の両端を数える |
 | [ABC398 F](https://atcoder.jp/contests/abc398/tasks/abc398_f) | [abc398_f.cpp](abc398_f.cpp) | 最長の回文接尾辞を見つけ、末尾に最小限の文字を足して回文を作る |
+| [ABC399 C](https://atcoder.jp/contests/abc399/tasks/abc399_c) | [abc399_c.cpp](abc399_c.cpp) | Union-Find の併合が失敗した辺だけを除き、森にするのに必要な削除数を数える |
+| [ABC419 F](https://atcoder.jp/contests/abc419/tasks/abc419_f) | [abc419_f.cpp](abc419_f.cpp) | Aho–Corasick で一度に検出した語を集合に加え、全単語を含む文字列を DP で数える |
+| [ABC424 C](https://atcoder.jp/contests/abc424/tasks/abc424_c) | [abc424_c.cpp](abc424_c.cpp) | 最初に習得できるスキルをすべて始点にし、多始点 BFS で習得可能なスキルを数える |
+| [ABC442 D](https://atcoder.jp/contests/abc442/tasks/abc442_d) | [abc442_d.cpp](abc442_d.cpp) | 隣接交換を Fenwick 木の2回の一点更新にし、区間和を求める |
+| [ABC472 G](https://atcoder.jp/contests/abc472/tasks/abc472_g) | [abc472_g.cpp](abc472_g.cpp) | マスを消すと別のマスも消える依存関係を辺にし、最小カットで最適な選択を求める |
 
 ABC294 G の辺更新と経路和の組み立て方は、[グラフの使用例](../../docs/graphs.md#example-hld-edge-path-sum)も参照してください。
 
