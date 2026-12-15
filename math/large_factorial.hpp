@@ -33,7 +33,10 @@ inline mint large_factorial(long n) {
         }();
         ans = fact[m / block];
     }
-    for (int i = m / block * block + 1; i <= m; ++i) ans *= i;
+    // 2 項の積は long に収まるので、ans に掛ける回数を半分にする。
+    int i = m / block * block + 1;
+    for (; i < m; i += 2) ans *= long(i) * (i + 1);
+    if (i == m) ans *= i;
 
     // ウィルソンの定理より n! (p-1-n)! = (-1)^(n+1)。
     if (m == n) return ans;

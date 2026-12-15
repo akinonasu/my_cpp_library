@@ -65,6 +65,8 @@
 - [大きな n の階乗を 998244353 で割った余り](#example-large-factorial)
 - [ディリクレ積の逆元の累積和を求める](#example-dirichlet-inverse)
 - [多項式を法とする逆元](#example-polynomial-inverse)
+- [乗法的関数の総和（Min_25 篩）](#example-sum-of-multiplicative-function)
+- [完全マッチングの重みの総和を求める（ハフニアン）](#example-hafnian)
 
 </details>
 
@@ -1264,3 +1266,46 @@ int main() {
     assert(!polynomial_inverse({0, 1}, {0, 0, 1}).first);
 }
 ```
+
+<a name="example-sum-of-multiplicative-function"></a>
+
+## 乗法的関数の総和（Min_25 篩）
+
+`sum_of_multiplicative_function(n, a, b, prime_power)` は、互いに素な x, y について f(xy) = f(x)f(y) を満たす関数の f(1) + … + f(n) を返します。f(1) = 1、素数では f(p) = a + bp とし、指数 e ≥ 2 のときだけ `prime_power(p, e)` で f(p^e) を指定します。
+
+0 ≤ n ≤ 10¹¹。n = 0 なら 0 です。n を整数で割った商ごとに素数の寄与を求め、最小素因数の大きい順に合成数を加えます。各演算と `prime_power` が O(1) なら時間 O(n^(3/4)/log(n+2)+1)、追加空間 O(√n+1)。途中で b 倍した整数の和も扱うので、剰余を取らない場合は型の範囲に注意してください。
+
+```cpp
+#include "math/sum_of_multiplicative_function.hpp"
+#include "math/modint.hpp"
+#include <cassert>
+
+int main() {
+    // 約数の個数は f(p) = 2、f(p^e) = e+1。
+    auto divisors = [](int, int e) { return e + 1; };
+    assert(sum_of_multiplicative_function(10, 2L, 0L, divisors) == 27);
+
+    // f(p^e) = 2e + 3p の場合。f(6) = f(2)f(3) = 8 × 11。
+    using Mint = StaticModInt<469762049>;
+    auto power = [](int p, int e) { return 2 * e + 3 * Mint(p); };
+    assert(sum_of_multiplicative_function(6, Mint(2), Mint(3), power) == 135);
+}
+```
+
+<a name="example-hafnian"></a>
+
+## 完全マッチングの重みの総和を求める（ハフニアン）
+`hafnian(a)` は対称行列の成分を無向辺の重みとし、各完全マッチングの辺の重みの積を合計します。対角成分は無視し、0 次なら 1、奇数次なら 0 を返します。辺の有無を 1 と 0 で表すと、完全マッチングの個数になります。
+
+```cpp
+#include "math/hafnian.hpp"
+#include "math/modint.hpp"
+#include <cassert>
+
+int main() {
+    Matrix<mint> a{{0, 1, 2, 3}, {1, 0, 4, 5}, {2, 4, 0, 6}, {3, 5, 6, 0}};
+    assert(hafnian(a) == 28);  // 1·6 + 2·5 + 3·4
+}
+```
+
+時間 O(n² 2^(n/2))、追加空間 O(n⁴) で、n = 38 程度までが目安です。除算を使わないため、合成数を法としても計算できます。
