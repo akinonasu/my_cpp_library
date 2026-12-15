@@ -74,9 +74,11 @@
 | 無向グラフの連結成分 | [connected_components.hpp](../graph/connected_components.hpp) | `connected_components`, `connected_component_ids` | [橋と関節点を求める](graphs.md#example-connected-components) |
 | 辺の追加・削除を含む連結性の一括処理 | [offline_dynamic_connectivity.hpp](../graph/offline_dynamic_connectivity.hpp) | `OfflineDynamicConnectivity` | [辺の追加・削除を挟む連結性の問い合わせ](graphs.md#example-offline-dynamic-connectivity) |
 | 橋・関節点・二重辺連結成分 | [lowlink.hpp](../graph/lowlink.hpp) | `lowlink` | [橋と関節点を求める](graphs.md#example-connected-components) |
+| 三辺連結成分（3 辺連結・3-edge-connected） | [three_edge_connected_components.hpp](../graph/three_edge_connected_components.hpp) | `three_edge_connected_components` | [2 辺まで消しても離れない頂点をまとめる（三辺連結成分）](graphs.md#example-three-edge-connected-components) |
 | st 番号付け（st-Numbering）・双極向き付け | [st_numbering.hpp](../graph/st_numbering.hpp) | `st_numbering` | [始点と終点を指定して無向グラフを DAG にする](graphs.md#example-st-numbering) |
 | 弦グラフ判定（Chordal Graph Recognition）・MCS・完全消去順序（PEO） | [chordal_graph_recognition.hpp](../graph/chordal_graph_recognition.hpp) | `chordal_graph_recognition` | [弦グラフを判定し、完全消去順序または誘導閉路を得る](graphs.md#example-chordal-graph-recognition) |
 | 強連結成分と縮約グラフ | [scc.hpp](../graph/scc.hpp) | `StronglyConnectedComponents` | [閉路を強連結成分にまとめて処理順を求める](graphs.md#example-scc) |
+| 辺追加時の強連結成分（オフライン Incremental SCC） | [incremental_scc.hpp](../graph/incremental_scc.hpp) | `incremental_scc` | [辺の追加で強連結成分が合流する時刻を求める](graphs.md#example-incremental-scc) |
 | DAG の処理順・辞書順最小の処理順 | [topological_sort.hpp](../graph/topological_sort.hpp) | `topological_sort` | [閉路を強連結成分にまとめて処理順を求める](graphs.md#example-scc) |
 | 閉路の復元 | [cycle_detection.hpp](../graph/cycle_detection.hpp) | `CycleDetector` | — |
 | 最小全域木・最小全域森 | [minimum_spanning_tree.hpp](../graph/minimum_spanning_tree.hpp) | `minimum_spanning_tree`, `minimum_spanning_forest` | [最小全域木のコストと採用した辺を求める](graphs.md#example-minimum-spanning-tree) |
@@ -229,8 +231,10 @@
 | 固定法・実行時に決める法での計算 | [modint.hpp](../math/modint.hpp) | `mint`, `mint1000000007`, `dmint` | [行列累乗と連立一次方程式](math.md#example-matrix) |
 | 998244353 での Montgomery 乗算 | [modint_fast.hpp](../math/modint_fast.hpp) | `fps_mint` | [法と組合せの選び方](math.md#example-combination) |
 | 組合せ・多項係数・カタラン数 | [combination.hpp](../math/combination.hpp) | `Combination`, `PascalCombination` | [法と組合せの選び方](math.md#example-combination) |
+| 大きな n の階乗・n! mod 998244353 | [large_factorial.hpp](../math/large_factorial.hpp) | `large_factorial` | [大きな n の階乗を 998244353 で割った余り](math.md#example-large-factorial) |
 | 二項係数の累積和・部分和 | [binomial_prefix_sum.hpp](../math/binomial_prefix_sum.hpp) | `binomial_prefix_sum` | [二項係数の累積和をまとめて求める](math.md#example-binomial-prefix-sum) |
 | 撹乱順列・完全順列の個数（モンモール数） | [montmort.hpp](../math/montmort.hpp) | `montmort_numbers_mod` | [撹乱順列（モンモール数）を数える](math.md#example-montmort) |
+| 置換群の位数・Schreier–Sims 法 | [permutation_group_order.hpp](../math/permutation_group_order.hpp) | `permutation_group_order` | [生成元から置換群の位数を求める](math.md#example-permutation-group-order) |
 | 拡張 GCD・逆元・合同式 | [ext_gcd.hpp](../math/ext_gcd.hpp) | `ext_gcd`, `mod_inv`, `linear_congruence`, `crt` | [合同式を解く](math.md#example-ext-gcd) |
 | 一次式を割って切り捨てた値の和 | [floor_sum.hpp](../math/floor_sum.hpp) | `floor_sum` | [切り捨ての和と商が一定の区間](math.md#example-floor-sum) |
 | 整数除算の商が一定の区間 | [quotient_ranges.hpp](../math/quotient_ranges.hpp) | `for_each_quotient` | [切り捨ての和と商が一定の区間](math.md#example-floor-sum) |
@@ -270,6 +274,7 @@
 | GF(2)上の連立一次方程式・解空間の基底・逆行列 | [solve_gf2.hpp](../math/solve_gf2.hpp) | `solve_gf2`, `solve_gf2_space`, `inverse_gf2` | [XOR の連立方程式を解く](math.md#example-solve-gf2) |
 | 約数・倍数変換、GCD・LCM畳み込み | [divisor_convolution.hpp](../math/convolution/divisor_convolution.hpp) | `gcd_convolution` | [最大公約数・最小公倍数ごとに積を集計する](math.md#example-divisor-convolution) |
 | ディリクレ積の累積和（商列・Dirichlet convolution） | [dirichlet_convolution.hpp](../math/convolution/dirichlet_convolution.hpp) | `dirichlet_convolution_prefix_sums` | [ディリクレ畳み込みの累積和を求める](math.md#example-dirichlet-convolution) |
+| ディリクレ積の逆元・メビウス関数の累積和（Dirichlet inverse） | [dirichlet_inverse.hpp](../math/convolution/dirichlet_inverse.hpp) | `dirichlet_inverse_prefix_sums` | [ディリクレ積の逆元の累積和を求める](math.md#example-dirichlet-inverse) |
 | 多項式 f(x+c) の係数 | [taylor_shift.hpp](../math/polynomial/taylor_shift.hpp) | `taylor_shift` | [多項式の変数を平行移動する](math.md#example-taylor-shift) |
 | 剰余がしきい値未満になる個数 | [count_mod_less.hpp](../math/count_mod_less.hpp) | `count_mod_less` | [等差数列の剰余が指定範囲に入る個数を数える](math.md#example-count-mod-less) |
 | 合同式の乗法位数 | [multiplicative_order.hpp](../math/multiplicative_order.hpp) | `multiplicative_order` | [合同式の乗法位数を求める](math.md#example-multiplicative-order) |
@@ -287,6 +292,7 @@
 | 多点評価・多項式補間（法 998244353） | [multipoint_evaluation.hpp](../math/polynomial/multipoint_evaluation.hpp) | `multipoint_evaluation / polynomial_interpolation` | [任意の点での多点評価と多項式補間](math.md#example-multipoint-evaluation) |
 | Newton 基底への変換・ニュートン基底（法 998244353） | [newton_basis.hpp](../math/polynomial/newton_basis.hpp) | `monomial_to_newton` | [単項式基底から Newton 基底に変換する](math.md#example-newton-basis) |
 | 多項式の商と余り（法 998244353） | [polynomial_division.hpp](../math/polynomial/polynomial_division.hpp) | `polynomial_divmod` | [多項式の商と余り](math.md#example-polynomial-division) |
+| 多項式を法とする逆元（拡張 Euclid・Half-GCD） | [polynomial_inverse.hpp](../math/polynomial/polynomial_inverse.hpp) | `polynomial_inverse` | [多項式を法とする逆元](math.md#example-polynomial-inverse) |
 | 多項式の根・有限体上の方程式（法 998244353） | [polynomial_root_finding.hpp](../math/polynomial/polynomial_root_finding.hpp) | `polynomial_roots` | [有限体上で多項式の根を列挙する](math.md#example-polynomial-root-finding) |
 | 完全累乗数・重複を除いた個数 | [count_perfect_powers.hpp](../math/count_perfect_powers.hpp) | `count_perfect_powers` | — |
 

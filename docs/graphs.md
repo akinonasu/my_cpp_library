@@ -57,6 +57,8 @@
 - [二部グラフの辺を最小限の色で塗り分ける](#example-bipartite-edge-coloring)
 - [根付き木の重み付き転倒数を最小化する](#example-tree-minimum-inversions)
 - [隣り合う頂点を異なる色で塗る最小色数を求める](#example-chromatic-number)
+- [2 辺まで消しても離れない頂点をまとめる（三辺連結成分）](#example-three-edge-connected-components)
+- [辺の追加で強連結成分が合流する時刻を求める](#example-incremental-scc)
 
 </details>
 
@@ -1121,5 +1123,54 @@ int main() {
     assert(chromatic_number(g) == 3);  // 奇数長の閉路
     g[4].clear();
     assert(chromatic_number(g) == 2);  // パス
+}
+```
+
+<a name="example-three-edge-connected-components"></a>
+
+## 2 辺まで消しても離れない頂点をまとめる（三辺連結成分）
+```cpp
+#include "graph/three_edge_connected_components.hpp"
+#include <algorithm>
+#include <cassert>
+#include <vector>
+
+int main() {
+    // 0 と 1 の間には、直接・2 経由・3 経由の辺を共有しない 3 本のパスがある。
+    std::vector<std::vector<int>> g{{1, 2, 3}, {0, 2, 3}, {0, 1}, {0, 1}};
+    auto groups = three_edge_connected_components(g);
+    std::sort(groups.begin(), groups.end());  // 成分の順序は不定
+    assert((groups == std::vector<std::vector<int>>{{0, 1}, {2}, {3}}));
+}
+```
+
+<a name="example-incremental-scc"></a>
+
+## 辺の追加で強連結成分が合流する時刻を求める
+辺を追加する順序が決まっているときに使います。返り値の `time[i]` は、辺 `i` が存在し、両端が同じ強連結成分になる最初の時刻です。辺を追加する前から両端が同じ成分なら `i`、最後まで別なら `-1` です。
+
+```cpp
+#include "graph/incremental_scc.hpp"
+#include "data_structure/unionfind/unionfind.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<std::pair<int, int>> edges{{0, 1}, {1, 2}, {1, 0}, {2, 0}, {0, 2}, {2, 3}};
+    auto time = incremental_scc(4, edges);
+    assert((time == std::vector{2, 3, 2, 3, 4, -1}));
+    int m = int(edges.size());
+    std::vector<std::vector<int>> at(m);
+    for (int i = 0; i < m; ++i)
+        if (time[i] != -1) at[time[i]].push_back(i);
+
+    UnionFind uf(4);
+    std::vector<int> count;
+    for (int t = 0; t < m; ++t) {
+        for (int i : at[t]) uf.merge(edges[i].first, edges[i].second);
+        count.push_back(uf.count());  // 辺 t を追加した直後の強連結成分数
+    }
+    assert((count == std::vector{4, 4, 3, 2, 2, 2}));
 }
 ```
