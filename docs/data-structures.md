@@ -33,6 +33,7 @@
 - [区間内でしきい値以下の値の和を求める](#example-wavelet-matrix-sum)
 - [過去の版を残して区間更新・区間コピーを行う](#example-persistent-lazy-segtree)
 - [添字の一次式を区間に加えて最小値を求める](#example-range-linear-add-range-min)
+- [区間ソート後の順序で一次関数を合成する](#example-sortable-segtree)
 
 </details>
 
@@ -617,5 +618,30 @@ int main() {
     assert(a.prod(0, 3) == 2);
     assert(a.prod(1, 5) == -2);
     assert(a.get(2) == 3);
+}
+```
+
+<a name="example-sortable-segtree"></a>
+
+## 区間ソート後の順序で一次関数を合成する
+`{キー, 値}` を並べ、`sort(l, r)` はキーの昇順、`sort(l, r, true)` は降順に区間を並べ替えます。
+`set(i, key, value)` の位置は並べ替え後の添字です。キーは負でも構いませんが、各時点で列内に重複がないようにします。
+`prod(l, r)` は現在の左から右へ値を合成します。空区間なら恒等写像です。
+
+```cpp
+#include "data_structure/segtree/applied_segtree.hpp"
+#include "data_structure/segtree/sortable_segtree.hpp"
+#include <cassert>
+
+int main() {
+    using F = applied_seg::Affine<>;
+    SortableSegTree<F::S, F::op, F::e> seg({{2, {2, 1}}, {1, {3, 4}}});
+    assert(seg.all_prod().eval(2) == 19);  // 2 → 5 → 19
+    seg.sort(0, 2);
+    assert(seg.prod(0, 2).eval(2) == 21);  // 2 → 10 → 21
+    seg.set(0, -1, {1, 5});               // 先頭を x+5 に変更
+    seg.sort(0, 2, true);
+    assert(seg.get(0).first == 2);
+    assert(seg.all_prod().eval(2) == 10);  // 2 → 5 → 10
 }
 ```

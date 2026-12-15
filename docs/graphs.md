@@ -62,6 +62,9 @@
 - [最小直径全域木の直径と採用辺を求める](#example-minimum-diameter-spanning-tree)
 - [色数を変えたときの塗り分け方を数える（彩色多項式）](#example-chromatic-polynomial)
 - [木幅が 2 以下か判定して木分解を求める](#example-tree-decomposition-width-2)
+- [上下限と需給を指定して総費用を最小化する（最小費用 b フロー）](#example-min-cost-b-flow)
+- [順列から強区間の包含木を作る](#example-common-interval-decomposition-tree)
+- [辺をつなぎ替えながら部分木に加算し、総和を求める（Euler Tour Tree）](#example-euler-tour-tree)
 
 </details>
 
@@ -1250,5 +1253,74 @@ int main() {
     // 対角線を 2 本とも加えると K4 になり、幅 2 では分解できない。
     for (int i = 0; i < 4; ++i) g[i].push_back((i + 2) % 4);
     assert(tree_decomposition_width_2(g).width == -1);
+}
+```
+
+<a name="example-min-cost-b-flow"></a>
+
+## 上下限と需給を指定して総費用を最小化する（最小費用 b フロー）
+`min_cost_b_flow(b, edges)` は各頂点の「流出量 − 流入量」を `b[v]` にします。正なら供給、負なら需要です。辺は `{始点, 終点, 下限, 上限, 単価}` で、負の下限や負閉路も扱えます。条件を満たせなければ `ok == false`、満たせれば最小費用 `cost`（`__int128_t`）、入力順の流量 `flow`、頂点ごとの双対変数 `potential` を返します。
+
+```cpp
+#include "graph/min_cost_b_flow.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // 0 から 1 へ正味 2 単位。さらに 1 単位を往復させると費用が 1 減る。
+    std::vector<MinCostBFlowEdge> edges{{0, 1, 1, 3, 4}, {1, 0, 0, 2, -5}};
+    auto [ok, ans] = min_cost_b_flow({2, -2}, edges);
+    assert(ok && ans.cost == 7);
+    assert((ans.flow == std::vector<long>{3, 1}));
+    assert(ans.potential[1] - ans.potential[0] == 5);
+    assert(!min_cost_b_flow({4, -4}, edges).first);
+}
+```
+
+負閉路がなく、単一の始点と終点の間で下限なしに流すなら [MinCostFlow](#example-min-cost-flow) が使えます。
+
+<a name="example-common-interval-decomposition-tree"></a>
+
+## 順列から強区間の包含木を作る
+順列の位置区間 `[l, r)` の値を並べ替えて連続整数にできるとき、これを共通区間と呼びます。ほかのどの共通区間に対しても、交わらないか一方が他方を含むものを強区間と呼びます。`common_interval_decomposition_tree(p)` は `[0, n)` の順列から強区間の包含木を作り、親を先に、子を左から順に訪ねる行きがけ順で返します。空なら空配列です。
+
+`linear` が真なら、連続する子をいくつまとめても共通区間になります。葉も真で、偽の頂点は prime です。再帰を使わず、時間 O(n log(n+1))、空間 O(n) で構築します。
+
+```cpp
+#include "graph/common_interval_decomposition_tree.hpp"
+#include <cassert>
+
+int main() {
+    auto tree = common_interval_decomposition_tree({1, 3, 0, 2, 4});
+    // 根の子は [0, 4) と [4, 5)。左の子では先頭 2 要素 {1, 3} が連続しない。
+    assert(tree.size() == 7);
+    assert(tree[0].parent == -1 && tree[0].linear);
+    assert(tree[1].parent == 0 && tree[1].l == 0 && tree[1].r == 4 && !tree[1].linear);
+    assert(tree[6].parent == 0 && tree[6].l == 4 && tree[6].r == 5);
+}
+```
+
+<a name="example-euler-tour-tree"></a>
+
+## 辺をつなぎ替えながら部分木に加算し、総和を求める（Euler Tour Tree）
+`EulerTourTree` は頂点の初期値から辺のない森を作ります。`subtree_add(v, p, delta)` と `subtree_sum(v, p)` は、現在の辺 `{v, p}` を外したときの **v 側**（v 自身を含む）を対象にします。根は固定せず、引数を逆にすれば反対側を扱えます。
+
+初期値と加算値は `long` で負でもよく、`get(v)` と部分木和は `__int128_t` を返します。`same(u, v)` は連結判定です。`link(u, v)` は既に連結なら、`cut(u, v)` は辺がなければ、変更せず `false` を返します。構築・空間は O(n)、各操作は償却 O(log(n+2)) です。
+
+```cpp
+#include "graph/euler_tour_tree.hpp"
+#include <cassert>
+
+int main() {
+    EulerTourTree tree({2, 3, 5, 7});
+    tree.link(0, 1);
+    tree.link(1, 2);
+    tree.link(1, 3);
+    tree.subtree_add(1, 0, -1); // 頂点 1, 2, 3 に加算
+    assert(tree.subtree_sum(1, 0) == 12);
+    assert(tree.subtree_sum(0, 1) == 2);
+    tree.cut(1, 3);
+    tree.link(0, 3);
+    assert(tree.subtree_sum(0, 1) == 8);
 }
 ```

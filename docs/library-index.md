@@ -21,6 +21,7 @@
 | 静的な列で結合的な演算の区間積 | [disjoint_sparse_table.hpp](../data_structure/disjoint_sparse_table.hpp) | `DisjointSparseTable` | [更新のない配列で区間積を求める](data-structures.md#example-sparse-table) |
 | 一点更新・区間積・境界探索 | [segtree.hpp](../data_structure/segtree/segtree.hpp) | `SegTree`, `RangeMin`, `RangeSum` | [一点更新と区間最小値（セグメント木）](data-structures.md#example-segtree) |
 | 最小値の位置・最大部分列和・関数合成・括弧列 | [applied_segtree.hpp](../data_structure/segtree/applied_segtree.hpp) | `RangeArgMin`, `RangeMaxSubarraySum`, `RangeAffine`, `RangeBracket` | — |
+| 区間ソート・一点更新・非可換な区間積 | [sortable_segtree.hpp](../data_structure/segtree/sortable_segtree.hpp) | `SortableSegTree` | [区間ソート後の順序で一次関数を合成する](data-structures.md#example-sortable-segtree) |
 | 区間更新・区間積 | [lazy_segtree.hpp](../data_structure/segtree/lazy_segtree.hpp) | `LazySegTree`, `RangeAddSum`, `RangeUpdateSum`, `RangeAffineSum` | [区間加算と区間和（遅延セグメント木）](data-structures.md#example-lazy-segtree) |
 | 等差数列の加算 | [arithmetic.hpp](../data_structure/segtree/arithmetic.hpp) | `RangeArithmetic` | — |
 | 添字で重み付けした区間和 | [index_sum.hpp](../data_structure/segtree/index_sum.hpp) | `RangeIndexSum` | — |
@@ -87,6 +88,7 @@
 | 少数の指定頂点を最小コストで結ぶ | [minimum_steiner_tree.hpp](../graph/minimum_steiner_tree.hpp) | `minimum_steiner_tree`, `MinimumSteinerTree` | [指定頂点だけを最小コストで結ぶ](graphs.md#example-minimum-steiner-tree) |
 | 最大流・最小カット | [max_flow.hpp](../graph/max_flow.hpp) | `MaxFlow` | [最大流を求めて最小カットを復元する](graphs.md#example-max-flow) |
 | 最小費用流（負費用辺にも対応） | [min_cost_flow.hpp](../graph/min_cost_flow.hpp) | `MinCostFlow` | [指定量を最小費用で流す](graphs.md#example-min-cost-flow) |
+| 最小費用 b フロー・上下限制約付き最小費用流・負閉路 | [min_cost_b_flow.hpp](../graph/min_cost_b_flow.hpp) | `min_cost_b_flow`, `MinCostBFlowEdge`, `MinCostBFlowResult` | [上下限と需給を指定して総費用を最小化する（最小費用 b フロー）](graphs.md#example-min-cost-b-flow) |
 | 二部グラフの判定・彩色 | [bipartite_coloring.hpp](../graph/bipartite_coloring.hpp) | `bipartite_coloring` | [同じ木で二部彩色・直径・部分木サイズを求める](graphs.md#example-bipartite-coloring) |
 | 二部グラフの最小辺彩色・同時に行える組の振り分け | [bipartite_edge_coloring.hpp](../graph/bipartite_edge_coloring.hpp) | `bipartite_edge_coloring` | [二部グラフの辺を最小限の色で塗り分ける](graphs.md#example-bipartite-edge-coloring) |
 | 二部グラフの最大マッチング | [bipartite_matching.hpp](../graph/bipartite_matching.hpp) | `bipartite_matching` | [二部グラフから重複のない組を最大限選ぶ](graphs.md#example-bipartite-matching) |
@@ -107,6 +109,7 @@
 | 一般グラフの最大マッチング | [general_matching.hpp](../graph/general_matching.hpp) | `general_matching` | [奇閉路のあるグラフで最大マッチングを求める](graphs.md#example-general-matching) |
 | 2-SATの充足判定・割り当て | [two_sat.hpp](../graph/two_sat.hpp) | `TwoSat` | [2-SAT で条件をすべて満たす割り当てを求める](graphs.md#example-two-sat) |
 | 配列のカルテジアン木 | [cartesian_tree.hpp](../graph/cartesian_tree.hpp) | `cartesian_tree` | [区間の最小要素で再帰的に分割する（Cartesian 木）](graphs.md#example-cartesian-tree) |
+| 順列の共通区間分解木（強区間・Permutation Tree） | [common_interval_decomposition_tree.hpp](../graph/common_interval_decomposition_tree.hpp) | `common_interval_decomposition_tree`, `CommonIntervalNode` | [順列から強区間の包含木を作る](graphs.md#example-common-interval-decomposition-tree) |
 | 三角形の列挙・辺ごとの 4 閉路数（C4） | [small_cycles.hpp](../graph/small_cycles.hpp) | `enumerate_triangles`, `count_four_cycles_per_edge` | [三角形の列挙と辺ごとの 4 閉路数](graphs.md#example-small-cycles) |
 | 非空クリークの全列挙（Clique） | [enumerate_cliques.hpp](../graph/enumerate_cliques.hpp) | `enumerate_cliques` | [空でないクリークの列挙](graphs.md#example-enumerate-cliques) |
 | トポロジカル順序の個数 | [count_topological_orders.hpp](../graph/count_topological_orders.hpp) | `count_topological_orders` | [トポロジカル順序の個数を数える](graphs.md#example-count-topological-orders) |
@@ -125,6 +128,7 @@
 | DAG の頂点を最少本数のパスに分割 | [dag_path_cover.hpp](../graph/dag_path_cover.hpp) | `dag_path_cover` | [DAG を最少本数のパスに分ける](graphs.md#example-dag-path-cover) |
 | 辺の追加・削除と頂点加算を含む連結成分の総和 | [offline_dynamic_component_sum.hpp](../graph/offline_dynamic_component_sum.hpp) | `OfflineDynamicComponentSum` | [辺の追加・削除と頂点加算を含む連結成分の総和](graphs.md#example-offline-dynamic-component-sum) |
 | 辺を張り替えられる木のパス集約 | [link_cut_tree.hpp](../graph/link_cut_tree.hpp) | `LinkCutTree` | [辺をつなぎ替えながらパス上の頂点の積を求める（Link-Cut Tree）](graphs.md#example-link-cut-tree) |
+| 動的木の部分木加算・部分木和 | [euler_tour_tree.hpp](../graph/euler_tour_tree.hpp) | `EulerTourTree` | [辺をつなぎ替えながら部分木に加算し、総和を求める（Euler Tour Tree）](graphs.md#example-euler-tour-tree) |
 | 木の距離区間の重み和・距離区間加算 | [tree_distance_range.hpp](../graph/tree_distance_range.hpp) | `TreeDistanceRangeSum`, `TreeDistanceRangeAdd` | [木の距離区間の集計と加算](graphs.md#example-tree-distance-range) |
 | ダブリング・遷移と重みの集約 | [doubling.hpp](../algorithm/doubling.hpp) | `Doubling`, `DoublingMonoid` | [大きな回数だけ遷移する（ダブリング）](graphs.md#example-doubling) |
 | ダブリング（旧 include パスとの互換用） | [doubling_new.hpp](../algorithm/doubling_new.hpp) | `Doubling`, `DoublingMonoid` | — |
@@ -267,10 +271,12 @@
 | 線形漸化式の連続項・区間取得 | [linear_recurrence_range.hpp](../math/polynomial/linear_recurrence_range.hpp) | `linear_recurrence_range` | [線形漸化式の遠くの連続項を求める](math.md#example-linear-recurrence-range) |
 | 多項式の積・数論変換 | [convolution.hpp](../math/convolution/convolution.hpp) | `convolution`, `ntt` | [多項式とビット演算の畳み込み](math.md#example-convolution) |
 | 多変数多項式の積・打ち切り多次元畳み込み | [multivariate_convolution.hpp](../math/convolution/multivariate_convolution.hpp) | `multivariate_convolution` | [各変数の次数を制限して多項式を掛ける](math.md#example-multivariate-convolution) |
+| 多変数多項式の積・多次元巡回畳み込み | [multivariate_convolution_cyclic.hpp](../math/convolution/multivariate_convolution_cyclic.hpp) | `multivariate_convolution_cyclic` | [各軸の端を折り返して多次元配列を畳み込む](math.md#example-multivariate-convolution-cyclic) |
 | 2 冪を法とする乗法モノイド上の畳み込み | [mul_mod2n_convolution.hpp](../math/convolution/mul_mod2n_convolution.hpp) | `mul_mod2n_convolution` | [添字の積を 2 冪で割った余りごとに集計する](math.md#example-mul-mod2n-convolution) |
 | OR・AND・XOR 畳み込み、集合のゼータ変換 | [bitwise_convolution.hpp](../math/convolution/bitwise_convolution.hpp) | `or_convolution`, `and_convolution`, `xor_convolution` | [多項式とビット演算の畳み込み](math.md#example-convolution) |
 | 互いに素な部分集合への分割を数え上げる畳み込み | [subset_convolution.hpp](../math/convolution/subset_convolution.hpp) | `subset_convolution` | [部分集合畳み込み](math.md#example-subset-convolution) |
 | 集合冪級数の対数・集合分割の重みの復元 | [set_power_series_log.hpp](../math/polynomial/set_power_series_log.hpp) | `set_power_series_log` | [集合冪級数の対数](math.md#example-set-power-series-log) |
+| 集合冪級数と多項式の合成 | [set_power_series_composition.hpp](../math/polynomial/set_power_series_composition.hpp) | `set_power_series_composition` | [多項式に集合冪級数を代入する](math.md#example-set-power-series-composition) |
 | XOR 基底・部分集合 XOR の最大化 | [xor_basis.hpp](../math/xor_basis.hpp) | `XorBasis64` | — |
 | 合同式の離散対数 | [discrete_log.hpp](../math/discrete_log.hpp) | `discrete_log` | [離散対数の最小非負解を求める](math.md#example-discrete-log) |
 | 素数と原始根を固定した離散対数 | [fixed_discrete_log.hpp](../math/fixed_discrete_log.hpp) | `FixedDiscreteLog` | [素数と原始根を固定して離散対数を求める](math.md#example-fixed-discrete-log) |

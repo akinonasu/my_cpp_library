@@ -74,6 +74,8 @@
 - [小さい素数を法として符号付き第 1 種スターリング数を求める](#example-stirling-first-kind-small-prime)
 - [小さい素数を法として第 2 種スターリング数を求める](#example-stirling-second-kind-small-prime)
 - [乗法的関数の総和を求める（大きな n）](#example-sum-of-multiplicative-function-large)
+- [多項式に集合冪級数を代入する](#example-set-power-series-composition)
+- [各軸の端を折り返して多次元配列を畳み込む](#example-multivariate-convolution-cyclic)
 
 </details>
 
@@ -1455,5 +1457,43 @@ int main() {
     using Mint = StaticModInt<469762049>;
     auto radical = [](int p, int) { return Mint(p); };
     assert(sum_of_multiplicative_function_large(10, Mint(0), Mint(1), radical) == 41);
+}
+```
+
+<a name="example-set-power-series-composition"></a>
+
+## 多項式に集合冪級数を代入する
+`set_power_series_composition(f, s)` は、[部分集合畳み込み](#example-subset-convolution)を積として `f(s)` を求めます。`f` は定数項から順に並べ、空なら零多項式です。`s` と戻り値の添字は集合のビットマスクで、空集合の係数 `s[0]` は 0 でなくても構いません。
+
+```cpp
+#include "math/polynomial/set_power_series_composition.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // x² = y² = 0 としたときの (2 + x + 3y + 4xy)²。xy の係数は 2×2×4 + 2×1×3。
+    std::vector<int> f{0, 0, 1}, s{2, 1, 3, 4};
+    auto c = set_power_series_composition(f, s);
+    assert((c == std::vector{4, 4, 12, 22}));
+}
+```
+
+`f` の長さを m、`s` の長さを 2ⁿ とすると、時間 O((n+1)m + (n+1)² 2ⁿ)、追加空間 O((n+1) 2ⁿ) です。除算しないので整数や合成数を法とする ModInt でも使えます。途中の和・差・積も型に収まるようにしてください。
+
+<a name="example-multivariate-convolution-cyclic"></a>
+
+## 各軸の端を折り返して多次元配列を畳み込む
+`multivariate_convolution_cyclic(a, b, shape, mod)` は、各軸の添字の和をその軸の長さで割った余りに戻します。法は素数で、各軸の長さは `mod - 1` の正の約数、長さの積は 2¹⁸ 以下です。最初の軸が最下位なので、`{2, 3}` なら `x^i y^j` の係数は添字 `i + 2*j` です。
+
+```cpp
+#include "math/convolution/multivariate_convolution_cyclic.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // (1 + x + y)² を x² = 1, y³ = 1 として計算。打ち切りの場合と違い x² が定数項に加わる。
+    std::vector<int> a{1, 1, 1, 0, 0, 0};
+    auto c = multivariate_convolution_cyclic(a, a, {2, 3}, 7);
+    assert((c == std::vector{2, 2, 2, 2, 1, 0}));
 }
 ```
