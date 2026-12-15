@@ -23,7 +23,7 @@
 | 一点更新・区間積・境界探索 | [segtree.hpp](../data_structure/segtree/segtree.hpp) | `SegTree`, `RangeMin`, `RangeSum` | [一点更新と区間最小値（セグメント木）](data-structures.md#example-segtree) |
 | 最小値の位置・最大部分列和・関数合成・括弧列 | [applied_segtree.hpp](../data_structure/segtree/applied_segtree.hpp) | `RangeArgMin`, `RangeMaxSubarraySum`, `RangeAffine`, `RangeBracket` | — |
 | 区間ソート・一点更新・非可換な区間積 | [sortable_segtree.hpp](../data_structure/segtree/sortable_segtree.hpp) | `SortableSegTree` | [区間ソート後の順序で一次関数を合成する](data-structures.md#example-sortable-segtree) |
-| 区間更新・区間積 | [lazy_segtree.hpp](../data_structure/segtree/lazy_segtree.hpp) | `LazySegTree`, `RangeAddSum`, `RangeUpdateSum`, `RangeAffineSum` | [区間加算と区間和（遅延セグメント木）](data-structures.md#example-lazy-segtree) |
+| 区間更新・区間積 | [lazy_segtree.hpp](../data_structure/segtree/lazy_segtree.hpp) | `LazySegTree`, `RangeAddSum`, `RangeUpdateSum`, `RangeAffineSum`, `RangeAddMax` | [区間加算と区間和（遅延セグメント木）](data-structures.md#example-lazy-segtree) / [ABC389 F](../tests/atcoder/abc389_f.cpp) |
 | 等差数列の加算 | [arithmetic.hpp](../data_structure/segtree/arithmetic.hpp) | `RangeArithmetic` | — |
 | 添字で重み付けした区間和 | [index_sum.hpp](../data_structure/segtree/index_sum.hpp) | `RangeIndexSum` | — |
 | 2 列の区間内積 | [inner_product.hpp](../data_structure/segtree/inner_product.hpp) | `RangeInnerProduct` | — |
@@ -57,7 +57,7 @@
 | 過去の連結状態から分岐して併合 | [persistent_unionfind.hpp](../data_structure/unionfind/persistent_unionfind.hpp) | `PersistentUnionFind` | [過去の連結状態から分岐して併合する](data-structures.md#example-persistent-unionfind) |
 | 差分制約・矛盾判定・巻き戻し | [rollback_weighted_unionfind.hpp](../data_structure/unionfind/rollback_weighted_unionfind.hpp) | `RollbackWeightedUnionFind` | [差分制約を追加して巻き戻す](data-structures.md#example-rollback-weighted-unionfind) |
 | 静的な二次元配列の矩形最小値・最大値・GCD | [sparse_table_2d.hpp](../data_structure/sparse_table_2d.hpp) | `SparseMin2D, SparseMax2D, SparseGcd2D` | [更新のない二次元配列の矩形最小値・最大値・GCD](data-structures.md#example-sparse-table-2d) |
-| 隣接要素の寄与を管理する集合 | [neighbor_contribution_set.hpp](../algorithm/neighbor_contribution_set.hpp) | `NeighborContributionSet`, `NearestNeighborDist`, `AdjacentDiffSq` | — |
+| 隣接要素の寄与（差・XOR など）を管理する集合 | [neighbor_contribution_set.hpp](../algorithm/neighbor_contribution_set.hpp) | `NeighborContributionSet`, `NearestNeighborDist`, `AdjacentDiffSq` | [ABC308 G](../tests/atcoder/abc308_g.cpp) |
 | 集合・多重集合の Zobrist ハッシュ | [zobrist_hash.hpp](../algorithm/zobrist_hash.hpp) | `zobrist::ZobristSet`, `zobrist::ZobristMultiset` | — |
 
 <a name="section-graphs"></a>
@@ -95,7 +95,7 @@
 | 二部グラフの最小辺彩色・同時に行える組の振り分け | [bipartite_edge_coloring.hpp](../graph/bipartite_edge_coloring.hpp) | `bipartite_edge_coloring` | [二部グラフの辺を最小限の色で塗り分ける](graphs.md#example-bipartite-edge-coloring) |
 | 二部グラフの最大マッチング | [bipartite_matching.hpp](../graph/bipartite_matching.hpp) | `bipartite_matching` | [二部グラフから重複のない組を最大限選ぶ](graphs.md#example-bipartite-matching) |
 | 無向グラフの形状判定 | [graph_type.hpp](../graph/graph_type.hpp) | `UndirectedGraphClassifier` | — |
-| 各頂点から出る辺が 1 本のグラフ | [functional_graph.hpp](../graph/functional_graph.hpp) | `FunctionalGraph` | — |
+| 各頂点から出る辺が 1 本のグラフ（閉路・到達可能数） | [functional_graph.hpp](../graph/functional_graph.hpp) | `FunctionalGraph` | [ABC357 E](../tests/atcoder/abc357_e.cpp) |
 | 一般グラフの同型判定 | [graph_isomorphism.hpp](../graph/graph_isomorphism.hpp) | `graph_isomorphism` | [グラフの同型判定と頂点の対応](graphs.md#example-graph-isomorphism) |
 | 木・森の同型判定 | [tree_isomorphism.hpp](../graph/tree_isomorphism.hpp) | `tree_isomorphism`, `forest_isomorphism` | [根付き木・根なし木・森の同型判定と部分木の分類](graphs.md#example-tree-isomorphism) |
 | 親配列から祖先・LCA・経路を取得 | [parent_tree.hpp](../graph/parent_tree.hpp) | `Tree` | [指定した頂点を結ぶ補助木を作る](graphs.md#example-virtual-tree) |
@@ -106,7 +106,7 @@
 | 木 DP・全方位木 DP | [tree_dp.hpp](../graph/tree_dp.hpp) | `tree_dp`, `rerooting` | [同じ木で二部彩色・直径・部分木サイズを求める](graphs.md#example-bipartite-coloring) |
 | 木の重心分解 | [centroid_decomposition.hpp](../graph/centroid_decomposition.hpp) | `centroid_decomposition` | [木を重心で分割する](graphs.md#example-centroid-decomposition) |
 | 木の距離の度数分布（重心分解・畳み込み） | [frequency_table_of_tree_distance.hpp](../graph/frequency_table_of_tree_distance.hpp) | `frequency_table_of_tree_distance` | [木の頂点対を距離ごとに数える](graphs.md#example-frequency-table-of-tree-distance) |
-| 指定頂点と必要なLCAを結ぶ補助木 | [virtual_tree.hpp](../graph/virtual_tree.hpp) | `virtual_tree` | [指定した頂点を結ぶ補助木を作る](graphs.md#example-virtual-tree) |
+| 指定頂点と必要なLCAを結ぶ補助木 | [virtual_tree.hpp](../graph/virtual_tree.hpp) | `virtual_tree` | [指定した頂点を結ぶ補助木を作る](graphs.md#example-virtual-tree) / [ABC359 G](../tests/atcoder/abc359_g.cpp) |
 | 二重頂点連結成分とブロックカット森 | [block_cut_forest.hpp](../graph/block_cut_forest.hpp) | `block_cut_forest` | [関節点で分かれるブロックと森を求める](graphs.md#example-block-cut-forest) |
 | 全ての辺を一度ずつ通る道 | [eulerian_trail.hpp](../graph/eulerian_trail.hpp) | `eulerian_trail` | [全辺を 1 回ずつ通るオイラー路を復元する](graphs.md#example-eulerian-trail) |
 | 一般グラフの最大マッチング | [general_matching.hpp](../graph/general_matching.hpp) | `general_matching` | [奇閉路のあるグラフで最大マッチングを求める](graphs.md#example-general-matching) |
@@ -166,7 +166,7 @@
 | 最小包含円・円周上の点の判定 | [minimum_enclosing_circle.hpp](../geometry/minimum_enclosing_circle.hpp) | `minimum_enclosing_circle, minimum_enclosing_circle_with_boundary` | [すべての点を含む最小の円を求める](geometry.md#example-minimum-enclosing-circle) |
 | 直線で切った凸多角形の面積 | [convex_cut_area.hpp](../geometry/convex_cut_area.hpp) | `convex_cut_area` | [直線で切った凸多角形の面積を求める](geometry.md#example-convex-cut-area) |
 | 凸多角形で内積最大の頂点 | [convex_support.hpp](../geometry/convex_support.hpp) | `convex_support` | [凸多角形で内積が最大になる頂点を探す](geometry.md#example-convex-support) |
-| 円と円・円と直線の交点 | [circle_intersections.hpp](../geometry/circle_intersections.hpp) | `circle_intersections, circle_line_intersections` | [円と円・円と直線の交点](geometry.md#example-circle-intersections) |
+| 円と円・円と直線の交点 | [circle_intersections.hpp](../geometry/circle_intersections.hpp) | `circle_intersections, circle_line_intersections` | [円と円・円と直線の交点](geometry.md#example-circle-intersections) / [ABC259 D](../tests/atcoder/abc259_d.cpp) |
 | マンハッタン距離が上限以下の点対数 | [count_manhattan_pairs.hpp](../geometry/count_manhattan_pairs.hpp) | `count_manhattan_pairs` | [マンハッタン距離が指定値以下の点対数](geometry.md#example-count-manhattan-pairs) |
 
 <a name="section-grid-graph"></a>
@@ -182,9 +182,9 @@
 | 単位コスト・0/1 の最短路 | [bfs.hpp](../grid_graph/bfs.hpp) | `grid_bfs`, `grid_01bfs`, `grid_bfs_path`, `grid_01bfs_path` | [迷路の最短経路を移動文字列にする](grid-graph.md#example-bfs) |
 | 非負コストの最短路 | [dijkstra.hpp](../grid_graph/dijkstra.hpp) | `grid_dijkstra`, `grid_dijkstra_path` | [壁を壊す回数や移動費用を最小化する](grid-graph.md#example-bfs-3) |
 | 経路を移動文字列に変換 | [path.hpp](../grid_graph/path.hpp) | `grid_path_string`（BFS と Dijkstra からも読み込み済み） | — |
-| 島や部屋の個数・大きさ | [connected_components.hpp](../grid_graph/connected_components.hpp) | `grid_components`, `GridComponents` | [複数の始点からの距離と連結成分](grid-graph.md#example-bfs-2) |
+| 島や部屋の個数・大きさ | [connected_components.hpp](../grid_graph/connected_components.hpp) | `grid_components`, `GridComponents` | [複数の始点からの距離と連結成分](grid-graph.md#example-bfs-2) / [ABC351 D](../tests/atcoder/abc351_d.cpp) |
 | 通常のグラフに変換 | [to_graph.hpp](../grid_graph/to_graph.hpp) | `grid_to_graph`, `grid_to_weighted_graph` | [隣接リストに変換してワープ辺を足す](grid-graph.md#example-to-graph) |
-| 2 次元累積和・いもす法 | [prefix_sum_2d.hpp](../grid_graph/prefix_sum_2d.hpp) | `PrefixSum2D`, `add` → `build` → `sum` または `add_rect` → `build` → `get` | — |
+| 2 次元累積和・いもす法 | [prefix_sum_2d.hpp](../grid_graph/prefix_sum_2d.hpp) | `PrefixSum2D`, `add` → `build` → `sum` または `add_rect` → `build` → `get` | [ABC331 D](../tests/atcoder/abc331_d.cpp) |
 | 格子グラフ関連ヘッダのまとめ読み込み | [grid.hpp](../grid_graph/grid.hpp) | `Grid`, `GridPos`, `grid_bfs`, `grid_dijkstra` | — |
 
 <a name="section-grid-tiling"></a>
@@ -243,7 +243,7 @@
 |---|---|---|---|
 | 固定法・実行時に決める法での計算 | [modint.hpp](../math/modint.hpp) | `mint`, `mint1000000007`, `dmint` | [行列累乗と連立一次方程式](math.md#example-matrix) |
 | 998244353 での Montgomery 乗算 | [modint_fast.hpp](../math/modint_fast.hpp) | `fps_mint` | [法と組合せの選び方](math.md#example-combination) |
-| 組合せ・多項係数・カタラン数 | [combination.hpp](../math/combination.hpp) | `Combination`, `PascalCombination` | [法と組合せの選び方](math.md#example-combination) |
+| 組合せ・多項係数・カタラン数 | [combination.hpp](../math/combination.hpp) | `Combination`, `PascalCombination` | [法と組合せの選び方](math.md#example-combination) / [ABC358 E](../tests/atcoder/abc358_e.cpp) |
 | q 二項係数・ガウス二項係数（q-Lucas） | [q_binomial_coefficient.hpp](../math/q_binomial_coefficient.hpp) | `QBinomialCoefficient` | [素数を法として q 二項係数を求める](math.md#example-q-binomial-coefficient) |
 | 第 2 種スターリング数・集合の分割数 | [stirling_second_kind_small_prime.hpp](../math/stirling_second_kind_small_prime.hpp) | `StirlingSecondKindSmallPrime` | [小さい素数を法として第 2 種スターリング数を求める](math.md#example-stirling-second-kind-small-prime) |
 | 符号付き第 1 種スターリング数・下降階乗の係数 | [stirling_first_kind_small_prime.hpp](../math/stirling_first_kind_small_prime.hpp) | `StirlingFirstKindSmallPrime` | [小さい素数を法として符号付き第 1 種スターリング数を求める](math.md#example-stirling-first-kind-small-prime) |
@@ -252,7 +252,7 @@
 | 各項の上下限つき非減少列・格子経路 | [count_nondecreasing_sequences.hpp](../math/count_nondecreasing_sequences.hpp) | `count_nondecreasing_sequences` | [位置ごとに上下限がある広義単調増加列を数える](math.md#example-count-nondecreasing-sequences) |
 | 撹乱順列・完全順列の個数（モンモール数） | [montmort.hpp](../math/montmort.hpp) | `montmort_numbers_mod` | [撹乱順列（モンモール数）を数える](math.md#example-montmort) |
 | 置換群の位数・Schreier–Sims 法 | [permutation_group_order.hpp](../math/permutation_group_order.hpp) | `permutation_group_order` | [生成元から置換群の位数を求める](math.md#example-permutation-group-order) |
-| 拡張 GCD・逆元・合同式 | [ext_gcd.hpp](../math/ext_gcd.hpp) | `ext_gcd`, `mod_inv`, `linear_congruence`, `crt` | [合同式を解く](math.md#example-ext-gcd) |
+| 拡張 GCD・逆元・合同式 | [ext_gcd.hpp](../math/ext_gcd.hpp) | `ext_gcd`, `mod_inv`, `linear_congruence`, `crt` | [合同式を解く](math.md#example-ext-gcd) / [ABC186 E](../tests/atcoder/abc186_e.cpp) |
 | 一次式を割って切り捨てた値の和 | [floor_sum.hpp](../math/floor_sum.hpp) | `floor_sum` | [切り捨ての和と商が一定の区間](math.md#example-floor-sum) |
 | 整数除算の商が一定の区間 | [quotient_ranges.hpp](../math/quotient_ranges.hpp) | `for_each_quotient` | [切り捨ての和と商が一定の区間](math.md#example-floor-sum) |
 | 多倍長整数の除算・商と余り（10 進・16 進） | [big_integer_division.hpp](../math/big_integer_division.hpp) | `big_integer_divmod` | [多倍長整数を割る](math.md#example-big-integer-division) |
@@ -266,7 +266,7 @@
 | 整数の k 乗根・累乗数判定 | [kth_root_integer.hpp](../math/kth_root_integer.hpp), [perfect_power.hpp](../math/perfect_power.hpp) | `kth_root_integer`, `is_perfect_power` | — |
 | 平方根・有理数・実数の分数近似 | [stern_brocot_tree.hpp](../math/stern_brocot_tree.hpp) | `sqrt_approximation`, `sqrt_bounds`, `limit_denominator`, `stern_brocot_search`, `SternBrocotTree` | [分母の上限を指定して平方根を近似する](math.md#example-stern-brocot-tree) |
 | 等差数列・等比数列の列挙 | [enumerate_sequence.hpp](../math/enumerate_sequence.hpp) | `seq::ap_range`, `seq::gp_take` | — |
-| 行列累乗・行列式・階数・逆行列・連立方程式 | [matrix.hpp](../math/matrix.hpp) | `Matrix<T>` | [行列累乗・逆行列と連立一次方程式](math.md#example-matrix) |
+| 行列累乗・行列式・階数・逆行列・連立方程式 | [matrix.hpp](../math/matrix.hpp) | `Matrix<T>` | [行列累乗・逆行列と連立一次方程式](math.md#example-matrix) / [ABC305 G](../tests/atcoder/abc305_g.cpp) |
 | 余因子行列（随伴行列） | [adjugate_matrix.hpp](../math/adjugate_matrix.hpp) | `adjugate_matrix` | [余因子行列を求める](math.md#example-adjugate-matrix) |
 | 交代行列のパフィアン（Pfaffian） | [pfaffian.hpp](../math/pfaffian.hpp) | `pfaffian` | [交代行列のパフィアンを求める](math.md#example-pfaffian) |
 | 対称行列のハフニアン（Hafnian）・完全マッチング数 | [hafnian.hpp](../math/hafnian.hpp) | `hafnian` | [完全マッチングの重みの総和を求める（ハフニアン）](math.md#example-hafnian) |
@@ -276,7 +276,7 @@
 | 線形漸化式の第 n 項・係数復元 | [linear_recurrence.hpp](../math/polynomial/linear_recurrence.hpp) | `linear_recurrence`, `berlekamp_massey` | [線形漸化式の第 n 項を求める](math.md#example-linear-recurrence) |
 | 線形漸化式の高速な第 n 項・先頭列からの外挿 | [bostan_mori.hpp](../math/polynomial/bostan_mori.hpp) | `bostan_mori`, `linear_recurrence_nth`, `infer_linear_recurrence_nth` | [ボスタン–モリ法で遠い項を求める](math.md#example-bostan-mori) |
 | 線形漸化式の連続項・区間取得 | [linear_recurrence_range.hpp](../math/polynomial/linear_recurrence_range.hpp) | `linear_recurrence_range` | [線形漸化式の遠くの連続項を求める](math.md#example-linear-recurrence-range) |
-| 多項式の積・数論変換 | [convolution.hpp](../math/convolution/convolution.hpp) | `convolution`, `ntt` | [多項式とビット演算の畳み込み](math.md#example-convolution) |
+| 多項式の積・数論変換 | [convolution.hpp](../math/convolution/convolution.hpp) | `convolution`, `ntt` | [多項式とビット演算の畳み込み](math.md#example-convolution) / [ABC358 E](../tests/atcoder/abc358_e.cpp) |
 | 大規模畳み込み・NTT の変換長を超える積 | [convolution_large.hpp](../math/convolution/convolution_large.hpp) | `convolution_large` | [変換長の上限を超える多項式の積](math.md#example-convolution-large) |
 | 多変数多項式の積・打ち切り多次元畳み込み | [multivariate_convolution.hpp](../math/convolution/multivariate_convolution.hpp) | `multivariate_convolution` | [各変数の次数を制限して多項式を掛ける](math.md#example-multivariate-convolution) |
 | 多変数多項式の積・多次元巡回畳み込み | [multivariate_convolution_cyclic.hpp](../math/convolution/multivariate_convolution_cyclic.hpp) | `multivariate_convolution_cyclic` | [各軸の端を折り返して多次元配列を畳み込む](math.md#example-multivariate-convolution-cyclic) |
@@ -335,8 +335,8 @@
 |---|---|---|---|
 | 1 パターンの出現位置・周期 | [kmp.hpp](../string/kmp.hpp) | `kmp_search`, `prefix_function`, `minimum_period` | [重なりを含む出現位置と周期を求める](strings.md#example-kmp) |
 | 先頭との一致長 | [z_algorithm.hpp](../string/z_algorithm.hpp) | `z_algorithm` | [重なりを含む出現位置と周期を求める](strings.md#example-kmp) |
-| 複数パターンを一括検索 | [aho_corasick.hpp](../string/aho_corasick.hpp) | `AhoCorasick` | [複数のパターンを一度に検索する](strings.md#example-aho-corasick) |
-| 単語の追加・削除、接頭辞の個数 | [trie.hpp](../string/trie.hpp) | `Trie` | — |
+| 複数パターンを一括検索 | [aho_corasick.hpp](../string/aho_corasick.hpp) | `AhoCorasick` | [複数のパターンを一度に検索する](strings.md#example-aho-corasick) / [ABC305 G](../tests/atcoder/abc305_g.cpp) |
+| 単語の追加・削除、接頭辞の個数・最長共通接頭辞（LCP）の総和 | [trie.hpp](../string/trie.hpp) | `Trie` | [ABC353 E](../tests/atcoder/abc353_e.cpp) |
 | 区間の回文判定・最長回文・回文の個数 | [manacher.hpp](../string/manacher.hpp) | `Manacher`, `manacher` | [区間が回文か判定する](strings.md#example-manacher) |
 | 異なる回文部分文字列・出現回数 | [palindromic_tree.hpp](../string/palindromic_tree.hpp) | `PalindromicTree` | [異なる回文部分文字列と出現回数](strings.md#example-palindromic-tree) |
 | 両端の追加・削除に対応する回文木（両端 Eertree） | [palindromic_deque.hpp](../string/palindromic_deque.hpp) | `PalindromicDeque` | [両端を更新しながら回文の種類数と最長回文長を求める](strings.md#example-palindromic-deque) |
