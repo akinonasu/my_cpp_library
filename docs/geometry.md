@@ -25,6 +25,7 @@
 - [マンハッタン距離が指定値以下の点対数](#example-count-manhattan-pairs)
 - [凸包を外側から順に剥がす](#example-convex-layers)
 - [三角形の内部の点を繰り返し数える](#example-triangle-point-counter)
+- [凸多角形の各頂点から最も遠い頂点を探す](#example-all-furthest-neighbors)
 
 </details>
 
@@ -369,5 +370,22 @@ int main() {
     assert(counter.count(0, 1, 2) == 2);  // (2,2) は辺上
     assert(counter.count(2, 1, 0) == 2);  // 逆順でも同じ
     assert(counter.count(0, 1, 3) == 0);  // 3 頂点が一直線上
+}
+```
+
+<a name="example-all-furthest-neighbors"></a>
+
+## 凸多角形の各頂点から最も遠い頂点を探す
+`all_furthest_neighbors(hull)` は狭義凸多角形の周順（時計回り・反時計回りどちらでも可）で頂点を受け取り、各頂点の最遠点を入力の添字で返します。同距離ならその頂点から入力順にたどって最初のものを選びます。
+
+```cpp
+#include "geometry/all_furthest_neighbors.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<Point> hull{{0, 0}, {10, 0}, {7, 7}, {0, 12}};
+    auto far = all_furthest_neighbors(hull);
+    assert((far == std::vector{3, 3, 0, 1}));
 }
 ```

@@ -32,6 +32,7 @@
 - [更新のない二次元配列の矩形最小値・最大値・GCD](#example-sparse-table-2d)
 - [区間内でしきい値以下の値の和を求める](#example-wavelet-matrix-sum)
 - [過去の版を残して区間更新・区間コピーを行う](#example-persistent-lazy-segtree)
+- [添字の一次式を区間に加えて最小値を求める](#example-range-linear-add-range-min)
 
 </details>
 
@@ -597,5 +598,24 @@ int main() {
     assert(seg.prod(a, 1, 3).sum == 12);
     assert(seg.all_prod(b).sum == 17);
     assert(seg.all_prod(0).sum == 10);
+}
+```
+
+<a name="example-range-linear-add-range-min"></a>
+
+## 添字の一次式を区間に加えて最小値を求める
+`apply(l, r, b, c)` は各 `i` に `b*i+c` を足します。`i` は区間の左端からではなく配列全体での添字です。
+更新後の各値は `long` に収まる必要があります。空区間の最小値は `long` の最大値です。
+
+```cpp
+#include "data_structure/range_linear_add_range_min.hpp"
+#include <cassert>
+
+int main() {
+    RangeLinearAddRangeMin a({3, 1, 4, 1, 5});
+    a.apply(1, 4, -2, 3);  // [3, 2, 3, -2, 5]
+    assert(a.prod(0, 3) == 2);
+    assert(a.prod(1, 5) == -2);
+    assert(a.get(2) == 3);
 }
 ```
