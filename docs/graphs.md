@@ -55,6 +55,7 @@
 - [弦グラフを判定し、完全消去順序または誘導閉路を得る](#example-chordal-graph-recognition)
 - [固定根への関数合成の総和を更新する](#example-root-path-affine-sum)
 - [二部グラフの辺を最小限の色で塗り分ける](#example-bipartite-edge-coloring)
+- [根付き木の重み付き転倒数を最小化する](#example-tree-minimum-inversions)
 
 </details>
 
@@ -1086,3 +1087,20 @@ int main() {
 ```
 
 左右の頂点はそれぞれ 0 始まりで、色は入力順に `[0, k)` で返ります。左から右への隣接リストなら `bipartite_edge_coloring(g, right_size)` と呼び、左の頂点番号順・各行の記録順に色を受け取ります。
+
+<a name="example-tree-minimum-inversions"></a>
+
+## 根付き木の重み付き転倒数を最小化する
+親を子より先に並べる制約のもと、先に置く頂点 `u` と後に置く頂点 `v` の全組で `d[u] * c[v]` の総和を最小化します。`parent` は根だけを `-1` とし、`c, d` は非負です。各総和と最小値が `long` に収まる範囲で使えます。時間 O(n log(n+1))、追加空間 O(n) です。
+
+```cpp
+#include "graph/tree_minimum_inversions.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    auto [cost, order] = tree_minimum_inversions({-1, 0, 0, 1}, {0, 0, 1, 10}, {0, 2, 1, 0});
+    assert(cost == 22);  // 頂点 3 の寄与が 20、頂点 2 の寄与が 2
+    assert((order == std::vector{0, 1, 3, 2}));
+}
+```

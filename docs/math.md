@@ -54,6 +54,10 @@
 - [形式的冪級数を合成する](#example-fps-composition)
 - [ディリクレ畳み込みの累積和を求める](#example-dirichlet-convolution)
 - [素数と原始根を固定して離散対数を求める](#example-fixed-discrete-log)
+- [交代行列のパフィアンを求める](#example-pfaffian)
+- [形式的冪級数の合成逆元を求める](#example-fps-compositional-inverse)
+- [単項式基底から Newton 基底に変換する](#example-newton-basis)
+- [二項係数の累積和をまとめて求める](#example-binomial-prefix-sum)
 
 </details>
 
@@ -1057,3 +1061,74 @@ int main() {
 ```
 
 √p 以下の素数の個数を k とすると、構築はハッシュが一様なら期待時間・作業空間 O(√(p(k+1)))。構築後は √p 以下の整数の対数だけを保存し、各クエリを互除法で小さい整数の比に直して O(log p) で答えます。
+
+<a name="example-pfaffian"></a>
+
+## 交代行列のパフィアンを求める
+`pfaffian(a)` は対角成分が 0 で `a[j][i] = -a[i][j]` を満たす行列を受け取ります。0 次なら 1、奇数次なら 0 です。
+パフィアンの二乗は行列式ですが、行列式だけでは分からない符号も求まります。素数法などの体上で時間 O(n³)、追加空間 O(n²) です。
+
+```cpp
+#include "math/pfaffian.hpp"
+#include "math/modint.hpp"
+#include <cassert>
+
+int main() {
+    Matrix<mint> a{{0, 0, 2, 0}, {0, 0, 0, 3}, {-2, 0, 0, 0}, {0, -3, 0, 0}};
+    mint p = pfaffian(a);
+    assert(p == -6);  // 0·0 - 2·3 + 0·0
+    assert(p * p == a.det());
+}
+```
+
+<a name="example-fps-compositional-inverse"></a>
+
+## 形式的冪級数の合成逆元を求める
+`fps_compositional_inverse(f, n)` は、[合成](#example-fps-composition)すると `x` に戻る級数 `g` の先頭 n 項を法 998244353 で返します。積の逆元 `1/f(x)` を求める [fps_inv](#example-formal-power-series) とは異なります。
+
+`0 <= n <= 2^21`。n が正なら定数項は 0、n が 2 以上なら一次の係数は非零とします。時間 O(n log²(n+2))、追加空間 O(n log(n+2)) です。
+
+```cpp
+#include "math/polynomial/fps_compositional_inverse.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // g - g² = x なので、一次以降の係数はカタラン数。
+    auto g = fps_compositional_inverse({0, 1, -1}, 6);
+    assert((g == std::vector<int>{0, 1, 1, 2, 5, 14}));
+}
+```
+
+<a name="example-newton-basis"></a>
+
+## 単項式基底から Newton 基底に変換する
+`monomial_to_newton(f, p)` は、昇べき順の係数列を基底 `1, (x-p[0]), (x-p[0])(x-p[1]), …` に変換します。法は 998244353。節点は重複しても構いません。`f` と `p` は同じ長さで、最後の節点は結果に影響しません。
+
+```cpp
+#include "math/polynomial/newton_basis.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // 1 + 2x + 3x² = 6 + 11(x-1) + 3(x-1)(x-2)
+    auto b = monomial_to_newton({1, 2, 3}, {1, 2, 0});
+    assert((b == std::vector{6, 11, 3}));
+}
+```
+
+<a name="example-binomial-prefix-sum"></a>
+
+## 二項係数の累積和をまとめて求める
+各 `(n, k)` について、`C(n, 0) + … + C(n, k)` を入力順に返します。`k < 0` なら 0、`k >= n` なら `2^n` です。法は奇素数で、`0 <= n < 法` が必要です。既定は 998244353 で、`binomial_prefix_sum<mint1000000007>(queries)` のように変更できます。
+
+```cpp
+#include "math/binomial_prefix_sum.hpp"
+#include <cassert>
+
+int main() {
+    auto a = binomial_prefix_sum({{5, 2}, {5, 4}, {5, 5}, {0, -1}});
+    assert(a[0] == 16);  // 1 + 5 + 10
+    assert(a[1] == 31 && a[2] == 32 && a[3] == 0);
+}
+```

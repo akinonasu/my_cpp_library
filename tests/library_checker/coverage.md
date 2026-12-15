@@ -1,6 +1,6 @@
 # Library Checker 全問一覧
 
-**全256問：AC 203問（ソース収録 196、過去AC 7）、既存ヘッダの候補 0問、未整理 53問。** [検証記録とビルド方法](README.md)
+**全256問：AC 209問（ソース収録 202、過去AC 7）、既存ヘッダの候補 0問、未整理 47問。** [検証記録とビルド方法](README.md)
 
 - 2026-12-15（日本時間）の[公式問題一覧](https://v3.api.judge.yosupo.jp/problems)を、[公式リポジトリ `6a94d97`](https://github.com/yosupo06/library-checker-problems/tree/6a94d97d96c5857de0c4b2a96ff85b49062ce9d3) の `*/*/info.toml`（`test/` を除く）と照合。問題 ID は完全一致。
 - [カテゴリ一覧](https://v3.api.judge.yosupo.jp/categories)の236問（Sample 3問を含む）に、カテゴリ未掲載の20問を加えた。区分はこの時点のもの。
@@ -103,7 +103,7 @@
 | [counting_spanning_tree_undirected](https://judge.yosupo.jp/problem/counting_spanning_tree_undirected) | [AC #424232](https://judge.yosupo.jp/submission/424232) |  |
 | [counting_spanning_tree_directed](https://judge.yosupo.jp/problem/counting_spanning_tree_directed) | [AC #424233](https://judge.yosupo.jp/submission/424233) |  |
 
-## Tree（AC 16/20）
+## Tree（AC 17/20）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
@@ -126,7 +126,7 @@
 | [dynamic_tree_subtree_add_subtree_sum](https://judge.yosupo.jp/problem/dynamic_tree_subtree_add_subtree_sum) | 未整理 |  |
 | [cartesian_tree](https://judge.yosupo.jp/problem/cartesian_tree) | [AC #424193](https://judge.yosupo.jp/submission/424193) |  |
 | [common_interval_decomposition_tree](https://judge.yosupo.jp/problem/common_interval_decomposition_tree) | 未整理 |  |
-| [rooted_tree_topological_order_with_minimum_inversions](https://judge.yosupo.jp/problem/rooted_tree_topological_order_with_minimum_inversions) | 未整理 |  |
+| [rooted_tree_topological_order_with_minimum_inversions](https://judge.yosupo.jp/problem/rooted_tree_topological_order_with_minimum_inversions) | [AC #424409](https://judge.yosupo.jp/submission/424409) |  |
 
 ## Convolution（AC 11/15）
 
@@ -175,7 +175,7 @@
 | [two_square_sum](https://judge.yosupo.jp/problem/two_square_sum) | [AC #424396](https://judge.yosupo.jp/submission/424396) |  |
 | [nim_product_64](https://judge.yosupo.jp/problem/nim_product_64) | 未整理 |  |
 
-## Polynomial（AC 20/26）
+## Polynomial（AC 22/26）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
@@ -185,7 +185,7 @@
 | [pow_of_formal_power_series](https://judge.yosupo.jp/problem/pow_of_formal_power_series) | [過去AC #423876](https://judge.yosupo.jp/submission/423876) |  |
 | [sqrt_of_formal_power_series](https://judge.yosupo.jp/problem/sqrt_of_formal_power_series) | [過去AC #423877](https://judge.yosupo.jp/submission/423877) |  |
 | [composition_of_formal_power_series](https://judge.yosupo.jp/problem/composition_of_formal_power_series) | [AC #424400](https://judge.yosupo.jp/submission/424400) |  |
-| [compositional_inverse_of_formal_power_series](https://judge.yosupo.jp/problem/compositional_inverse_of_formal_power_series) | 未整理 |  |
+| [compositional_inverse_of_formal_power_series](https://judge.yosupo.jp/problem/compositional_inverse_of_formal_power_series) | [AC #424408](https://judge.yosupo.jp/submission/424408) |  |
 | [inv_of_formal_power_series_sparse](https://judge.yosupo.jp/problem/inv_of_formal_power_series_sparse) | [AC #424239](https://judge.yosupo.jp/submission/424239) |  |
 | [exp_of_formal_power_series_sparse](https://judge.yosupo.jp/problem/exp_of_formal_power_series_sparse) | [AC #424249](https://judge.yosupo.jp/submission/424249) |  |
 | [log_of_formal_power_series_sparse](https://judge.yosupo.jp/problem/log_of_formal_power_series_sparse) | [AC #424240](https://judge.yosupo.jp/submission/424240) |  |
@@ -201,7 +201,7 @@
 | [division_of_polynomials](https://judge.yosupo.jp/problem/division_of_polynomials) | [AC #423915](https://judge.yosupo.jp/submission/423915) |  |
 | [inv_of_polynomials](https://judge.yosupo.jp/problem/inv_of_polynomials) | 未整理 |  |
 | [factorization_of_polynomials](https://judge.yosupo.jp/problem/factorization_of_polynomials) | 未整理 |  |
-| [conversion_from_monomial_basis_to_newton_basis](https://judge.yosupo.jp/problem/conversion_from_monomial_basis_to_newton_basis) | 未整理 |  |
+| [conversion_from_monomial_basis_to_newton_basis](https://judge.yosupo.jp/problem/conversion_from_monomial_basis_to_newton_basis) | [AC #424407](https://judge.yosupo.jp/submission/424407) |  |
 | [polynomial_root_finding](https://judge.yosupo.jp/problem/polynomial_root_finding) | [AC #424388](https://judge.yosupo.jp/submission/424388) |  |
 | [composition_of_formal_power_series_large](https://judge.yosupo.jp/problem/composition_of_formal_power_series_large) | 未整理 |  |
 | [compositional_inverse_of_formal_power_series_large](https://judge.yosupo.jp/problem/compositional_inverse_of_formal_power_series_large) | 未整理 |  |
@@ -215,7 +215,7 @@
 | [exp_of_set_power_series](https://judge.yosupo.jp/problem/exp_of_set_power_series) | [AC #424267](https://judge.yosupo.jp/submission/424267) |  |
 | [polynomial_composite_set_power_series](https://judge.yosupo.jp/problem/polynomial_composite_set_power_series) | 未整理 |  |
 
-## Enumerative Combinatorics（AC 11/18）
+## Enumerative Combinatorics（AC 12/18）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
@@ -224,7 +224,7 @@
 | [montmort_number_mod](https://judge.yosupo.jp/problem/montmort_number_mod) | [AC #424366](https://judge.yosupo.jp/submission/424366) |  |
 | [bell_number](https://judge.yosupo.jp/problem/bell_number) | [AC #424236](https://judge.yosupo.jp/submission/424236) |  |
 | [binomial_coefficient](https://judge.yosupo.jp/problem/binomial_coefficient) | [AC #424237](https://judge.yosupo.jp/submission/424237) |  |
-| [prefix_sum_of_binomial_coefficient](https://judge.yosupo.jp/problem/prefix_sum_of_binomial_coefficient) | 未整理 |  |
+| [prefix_sum_of_binomial_coefficient](https://judge.yosupo.jp/problem/prefix_sum_of_binomial_coefficient) | [AC #424406](https://judge.yosupo.jp/submission/424406) |  |
 | [binomial_coefficient_prime_mod](https://judge.yosupo.jp/problem/binomial_coefficient_prime_mod) | [AC #424238](https://judge.yosupo.jp/submission/424238) |  |
 | [q_binomial_coefficient_prime_mod](https://judge.yosupo.jp/problem/q_binomial_coefficient_prime_mod) | 未整理 |  |
 | [partition_function](https://judge.yosupo.jp/problem/partition_function) | [AC #424260](https://judge.yosupo.jp/submission/424260) |  |
@@ -276,13 +276,13 @@
 | [palindromes_in_deque](https://judge.yosupo.jp/problem/palindromes_in_deque) | 未整理 |  |
 | [wildcard_pattern_matching](https://judge.yosupo.jp/problem/wildcard_pattern_matching) | [AC #424283](https://judge.yosupo.jp/submission/424283) |  |
 
-## Geometry（AC 6/8）
+## Geometry（AC 7/8）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
 | [sort_points_by_argument](https://judge.yosupo.jp/problem/sort_points_by_argument) | [AC #424179](https://judge.yosupo.jp/submission/424179) |  |
 | [static_convex_hull](https://judge.yosupo.jp/problem/static_convex_hull) | [AC #424180](https://judge.yosupo.jp/submission/424180) |  |
-| [count_points_in_triangle](https://judge.yosupo.jp/problem/count_points_in_triangle) | 未整理 |  |
+| [count_points_in_triangle](https://judge.yosupo.jp/problem/count_points_in_triangle) | [AC #424405](https://judge.yosupo.jp/submission/424405) |  |
 | [closest_pair](https://judge.yosupo.jp/problem/closest_pair) | [AC #424181](https://judge.yosupo.jp/submission/424181) |  |
 | [furthest_pair](https://judge.yosupo.jp/problem/furthest_pair) | [AC #424183](https://judge.yosupo.jp/submission/424183) |  |
 | [convex_layers](https://judge.yosupo.jp/problem/convex_layers) | [AC #424384](https://judge.yosupo.jp/submission/424384) |  |
@@ -312,7 +312,7 @@
 | [kth_term_of_linearly_recurrent_sequence](https://judge.yosupo.jp/problem/kth_term_of_linearly_recurrent_sequence) | [過去AC #423899](https://judge.yosupo.jp/submission/423899) |  |
 | [consecutive_terms_of_linear_recurrent_sequence](https://judge.yosupo.jp/problem/consecutive_terms_of_linear_recurrent_sequence) | [AC #424364](https://judge.yosupo.jp/submission/424364) |  |
 
-## カテゴリ未掲載（AC 13/20）
+## カテゴリ未掲載（AC 14/20）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
@@ -331,7 +331,7 @@
 | [minimum_enclosing_circle](https://judge.yosupo.jp/problem/minimum_enclosing_circle) | [AC #424361](https://judge.yosupo.jp/submission/424361) |  |
 | [minimum_steiner_tree](https://judge.yosupo.jp/problem/minimum_steiner_tree) | [AC #424006](https://judge.yosupo.jp/submission/424006) |  |
 | [permutation_group_order](https://judge.yosupo.jp/problem/permutation_group_order) | 未整理 |  |
-| [pfaffian_of_matrix](https://judge.yosupo.jp/problem/pfaffian_of_matrix) | 未整理 |  |
+| [pfaffian_of_matrix](https://judge.yosupo.jp/problem/pfaffian_of_matrix) | [AC #424404](https://judge.yosupo.jp/submission/424404) |  |
 | [prefix_sum_of_polynomial](https://judge.yosupo.jp/problem/prefix_sum_of_polynomial) | [AC #424369](https://judge.yosupo.jp/submission/424369) |  |
 | [range_add_range_min](https://judge.yosupo.jp/problem/range_add_range_min) | [AC #424242](https://judge.yosupo.jp/submission/424242) |  |
 | [static_range_sum_with_upper_bound](https://judge.yosupo.jp/problem/static_range_sum_with_upper_bound) | [AC #424243](https://judge.yosupo.jp/submission/424243) |  |

@@ -24,6 +24,7 @@
 - [円と円・円と直線の交点](#example-circle-intersections)
 - [マンハッタン距離が指定値以下の点対数](#example-count-manhattan-pairs)
 - [凸包を外側から順に剥がす](#example-convex-layers)
+- [三角形の内部の点を繰り返し数える](#example-triangle-point-counter)
 
 </details>
 
@@ -351,5 +352,22 @@ int main() {
     std::vector<Point> p{{0, 0}, {4, 0}, {4, 4}, {0, 4}, {2, 0}, {2, 2}, {2, 2}};
     auto layer = convex_layers(p);
     assert((layer == std::vector<int>{1, 1, 1, 1, 1, 2, 2}));
+}
+```
+
+<a name="example-triangle-point-counter"></a>
+
+## 三角形の内部の点を繰り返し数える
+頂点候補と数えたい点を固定し、`count(a, b, c)` に頂点番号を 0 始まりで渡します。順番は任意で、辺上と頂点上は除きます。同じ座標の対象点は別々に数えます。候補が n 個、対象点が m 個なら、前計算 O(m log(m+1) + n²(m+1))、1 回の問い合わせ O(1) です。
+
+```cpp
+#include "geometry/triangle_point_counter.hpp"
+#include <cassert>
+
+int main() {
+    TrianglePointCounter counter({{0, 0}, {4, 0}, {0, 4}, {2, 0}}, {{1, 1}, {1, 1}, {2, 2}});
+    assert(counter.count(0, 1, 2) == 2);  // (2,2) は辺上
+    assert(counter.count(2, 1, 0) == 2);  // 逆順でも同じ
+    assert(counter.count(0, 1, 3) == 0);  // 3 頂点が一直線上
 }
 ```
