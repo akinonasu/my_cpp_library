@@ -43,6 +43,9 @@
 - [合成数を含む任意の法での行列式](#example-matrix-det-arbitrary-mod)
 - [撹乱順列（モンモール数）を数える](#example-montmort)
 - [線形漸化式の遠くの連続項を求める](#example-linear-recurrence-range)
+- [行列の特性多項式を求める](#example-characteristic-polynomial)
+- [多項式の累積和を求める](#example-prefix-sum-of-polynomial)
+- [等比数列にべき乗を掛けた和を求める](#example-exponential-power-sum)
 
 </details>
 
@@ -834,5 +837,65 @@ int main() {
     // フィボナッチ数列の [10, 14) をまとめて取る。
     auto a = linear_recurrence_range({0, 1}, {1, 1}, 10, 4);
     assert(a == std::vector<int>({55, 89, 144, 233}));
+}
+```
+
+<a name="example-characteristic-polynomial"></a>
+
+## 行列の特性多項式を求める
+`characteristic_polynomial(a)` は正方行列 A の特性多項式 `det(xI - A)` を、定数項から最高次の係数 1 まで順に返します。空行列なら `{1}` です。
+素数法の `ModInt` など、厳密に除算できる体で使います。時間 O(n³)、追加空間 O(n²) です。
+
+```cpp
+#include "math/characteristic_polynomial.hpp"
+#include "math/modint.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    Matrix<mint> a{{1, 2}, {3, 4}};
+    // det(xI - A) = (x - 1)(x - 4) - 6 = x² - 5x - 2
+    auto p = characteristic_polynomial(a);
+    assert(p == std::vector<mint>({-2, -5, 1}));
+}
+```
+
+<a name="example-prefix-sum-of-polynomial"></a>
+
+## 多項式の累積和を求める
+`prefix_sum_of_polynomial(f)` は `g(k) = f(0) + ... + f(k-1)` を満たす多項式の係数を返します。入力も出力も定数項から順に並べます。入力が n 項なら答えは n+1 項で、空なら `{0}` です。
+
+法は 998244353、n ≤ 2²²。係数は `int`、`long` または同じ法の ModInt。時間 O(n log(n+1))、追加空間 O(n+1) です。
+
+```cpp
+#include "math/polynomial/prefix_sum_of_polynomial.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // 最初の k 個の奇数の和は k²。
+    auto g = prefix_sum_of_polynomial({1, 2});
+    assert(g == std::vector<int>({0, 0, 1}));
+}
+```
+
+<a name="example-exponential-power-sum"></a>
+
+## 等比数列にべき乗を掛けた和を求める
+`exponential_power_sum(r, d, n)` は区間 `[0, n)` で `r^i * i^d` を足します。等比級数（d = 0）や、べき乗和（r = 1）にも使えます。0 の 0 乗は 1 とします。
+
+`exponential_power_sum_limit(r, d)` は、無限和を有理関数にしてから r を代入した値です。こちらは r = 1 を指定できません。
+素数法 p の ModInt で 0 ≤ d、d + 1 < p、n ≥ 0 とします。時間 O(d + log p + log(n+1))、追加空間 O(d+1) です。
+
+```cpp
+#include "math/polynomial/exponential_power_sum.hpp"
+#include "math/modint.hpp"
+#include <cassert>
+
+int main() {
+    // 0 + 2 + 8 + 24
+    assert(exponential_power_sum(mint(2), 1, 4) == 34);
+    // Σ i / 2^i = 2
+    assert(exponential_power_sum_limit(mint(1) / 2, 1) == 2);
 }
 ```
