@@ -51,6 +51,8 @@
 - [木の距離区間の集計と加算](#example-tree-distance-range)
 - [辺の重みを更新して木の経路和を求める](#example-hld-edge-path-sum)
 - [始点と終点を指定して無向グラフを DAG にする](#example-st-numbering)
+- [空でないクリークの列挙](#example-enumerate-cliques)
+- [弦グラフを判定し、完全消去順序または誘導閉路を得る](#example-chordal-graph-recognition)
 
 </details>
 
@@ -997,5 +999,48 @@ int main() {
     // 0→1→3 と 0→2→3 の 2 経路に分かれる。1 と 2 の前後は問わない。
     std::vector<std::vector<int>> path{{1}, {0, 2}, {1}};
     assert(!st_numbering(path, 0, 1).first);  // 末端 2 を通って 1 に着くことはできない
+}
+```
+
+<a name="example-enumerate-cliques"></a>
+
+## 空でないクリークの列挙
+`enumerate_cliques(g, f)` は単純無向グラフの空でないクリークを、極大でないものや孤立点 1 個も含めて 1 回ずつ列挙します。各クリーク内の頂点は（次数、頂点番号）の昇順です。後で使う場合は `f` の中でコピーしてください。非空クリーク数を K として、`f` を除き時間 O(n + m + K√m)、追加空間 O(n + m) です。完全グラフでは K が指数的に増えます。
+
+```cpp
+#include "graph/enumerate_cliques.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1, 2}, {0, 2}, {0, 1}, {}};
+    std::vector<int> count(5);
+    enumerate_cliques(g, [&](const std::vector<int>& clique) {
+        ++count[clique.size()];
+    });
+    // 三角形と孤立点。1 頂点が 4 個、辺が 3 本、三角形が 1 個。
+    assert((count == std::vector<int>{0, 4, 3, 1, 0}));
+}
+```
+
+<a name="example-chordal-graph-recognition"></a>
+
+## 弦グラフを判定し、完全消去順序または誘導閉路を得る
+`chordal_graph_recognition(g)` は単純無向グラフ（非連結可）を最大濃度探索（MCS）で判定します。弦グラフなら各頂点の後方の隣接頂点がクリークになる順序を、そうでなければ長さ 4 以上の弦のない閉路を返します。どちらも頂点番号の列で、閉路の始点は末尾に重ねません。時間・追加空間 O(n+m)。
+
+```cpp
+#include "graph/chordal_graph_recognition.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1, 3}, {0, 2}, {1, 3}, {2, 0}};
+    auto [ok, cycle] = chordal_graph_recognition(g);
+    assert(!ok && cycle.size() == 4);  // 四角形には弦がない
+    g[0].push_back(2);
+    g[2].push_back(0);
+    auto [chordal, order] = chordal_graph_recognition(g);
+    assert(chordal && order.size() == 4);
+    assert(order[0] == 1 || order[0] == 3);  // 最初に消せるのは、隣の 2 頂点が結ばれた頂点
 }
 ```

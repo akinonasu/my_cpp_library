@@ -14,6 +14,7 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 
 | 問題 | 検証用ソース | Library Checker (C++23) |
 |---|---|---|
+| [addition_of_big_integers](https://judge.yosupo.jp/problem/addition_of_big_integers) | [addition_of_big_integers.cpp](addition_of_big_integers.cpp) | [AC #424370](https://judge.yosupo.jp/submission/424370) |
 | [addition_of_hex_big_integers](https://judge.yosupo.jp/problem/addition_of_hex_big_integers) | [addition_of_hex_big_integers.cpp](addition_of_hex_big_integers.cpp) | [AC #424296](https://judge.yosupo.jp/submission/424296) |
 | [aho_corasick](https://judge.yosupo.jp/problem/aho_corasick) | [aho_corasick.cpp](aho_corasick.cpp) | [AC #424261](https://judge.yosupo.jp/submission/424261) |
 | [aplusb](https://judge.yosupo.jp/problem/aplusb) | [aplusb.cpp](aplusb.cpp) | [AC #424256](https://judge.yosupo.jp/submission/424256) |
@@ -30,6 +31,8 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 | [bitwise_and_convolution](https://judge.yosupo.jp/problem/bitwise_and_convolution) | [bitwise_and_convolution.cpp](bitwise_and_convolution.cpp) | [AC #424168](https://judge.yosupo.jp/submission/424168) |
 | [bitwise_xor_convolution](https://judge.yosupo.jp/problem/bitwise_xor_convolution) | [bitwise_xor_convolution.cpp](bitwise_xor_convolution.cpp) | [AC #424149](https://judge.yosupo.jp/submission/424149) |
 | [cartesian_tree](https://judge.yosupo.jp/problem/cartesian_tree) | [cartesian_tree.cpp](cartesian_tree.cpp) | [AC #424193](https://judge.yosupo.jp/submission/424193) |
+| [characteristic_polynomial](https://judge.yosupo.jp/problem/characteristic_polynomial) | [characteristic_polynomial.cpp](characteristic_polynomial.cpp) | [AC #424371](https://judge.yosupo.jp/submission/424371) |
+| [chordal_graph_recognition](https://judge.yosupo.jp/problem/chordal_graph_recognition) | [chordal_graph_recognition.cpp](chordal_graph_recognition.cpp) | [AC #424368](https://judge.yosupo.jp/submission/424368) |
 | [closest_pair](https://judge.yosupo.jp/problem/closest_pair) | [closest_pair.cpp](closest_pair.cpp) | [AC #424181](https://judge.yosupo.jp/submission/424181) |
 | [connected_components_of_complement_graph](https://judge.yosupo.jp/problem/connected_components_of_complement_graph) | [connected_components_of_complement_graph.cpp](connected_components_of_complement_graph.cpp) | [AC #424264](https://judge.yosupo.jp/submission/424264) |
 | [consecutive_terms_of_linear_recurrent_sequence](https://judge.yosupo.jp/problem/consecutive_terms_of_linear_recurrent_sequence) | [consecutive_terms_of_linear_recurrent_sequence.cpp](consecutive_terms_of_linear_recurrent_sequence.cpp) | [AC #424364](https://judge.yosupo.jp/submission/424364) |
@@ -56,6 +59,7 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 | [dynamic_tree_vertex_add_subtree_sum](https://judge.yosupo.jp/problem/dynamic_tree_vertex_add_subtree_sum) | [dynamic_tree_vertex_add_subtree_sum.cpp](dynamic_tree_vertex_add_subtree_sum.cpp) | [AC #424263](https://judge.yosupo.jp/submission/424263) |
 | [dynamic_tree_vertex_set_path_composite](https://judge.yosupo.jp/problem/dynamic_tree_vertex_set_path_composite) | [dynamic_tree_vertex_set_path_composite.cpp](dynamic_tree_vertex_set_path_composite.cpp) | [AC #423911](https://judge.yosupo.jp/submission/423911) |
 | [eertree](https://judge.yosupo.jp/problem/eertree) | [eertree.cpp](eertree.cpp) | [AC #424201](https://judge.yosupo.jp/submission/424201) |
+| [enumerate_cliques](https://judge.yosupo.jp/problem/enumerate_cliques) | [enumerate_cliques.cpp](enumerate_cliques.cpp) | [AC #424367](https://judge.yosupo.jp/submission/424367) |
 | [enumerate_palindromes](https://judge.yosupo.jp/problem/enumerate_palindromes) | [enumerate_palindromes.cpp](enumerate_palindromes.cpp) | [AC #424175](https://judge.yosupo.jp/submission/424175) |
 | [enumerate_primes](https://judge.yosupo.jp/problem/enumerate_primes) | [enumerate_primes.cpp](enumerate_primes.cpp) | [AC #424214](https://judge.yosupo.jp/submission/424214) |
 | [enumerate_quotients](https://judge.yosupo.jp/problem/enumerate_quotients) | [enumerate_quotients.cpp](enumerate_quotients.cpp) | [AC #424195](https://judge.yosupo.jp/submission/424195) |
@@ -128,6 +132,7 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 | [pow_of_formal_power_series_sparse](https://judge.yosupo.jp/problem/pow_of_formal_power_series_sparse) | [pow_of_formal_power_series_sparse.cpp](pow_of_formal_power_series_sparse.cpp) | [AC #424254](https://judge.yosupo.jp/submission/424254) |
 | [pow_of_matrix](https://judge.yosupo.jp/problem/pow_of_matrix) | [pow_of_matrix.cpp](pow_of_matrix.cpp) | [AC #424199](https://judge.yosupo.jp/submission/424199) |
 | [predecessor_problem](https://judge.yosupo.jp/problem/predecessor_problem) | [predecessor_problem.cpp](predecessor_problem.cpp) | [AC #424158](https://judge.yosupo.jp/submission/424158) |
+| [prefix_sum_of_polynomial](https://judge.yosupo.jp/problem/prefix_sum_of_polynomial) | [prefix_sum_of_polynomial.cpp](prefix_sum_of_polynomial.cpp) | [AC #424369](https://judge.yosupo.jp/submission/424369) |
 | [primality_test](https://judge.yosupo.jp/problem/primality_test) | [primality_test.cpp](primality_test.cpp) | [AC #424172](https://judge.yosupo.jp/submission/424172) |
 | [primitive_root](https://judge.yosupo.jp/problem/primitive_root) | [primitive_root.cpp](primitive_root.cpp) | [AC #424196](https://judge.yosupo.jp/submission/424196) |
 | [product_of_polynomial_sequence](https://judge.yosupo.jp/problem/product_of_polynomial_sequence) | [product_of_polynomial_sequence.cpp](product_of_polynomial_sequence.cpp) | [AC #424241](https://judge.yosupo.jp/submission/424241) |
@@ -173,6 +178,8 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 | [stirling_number_of_the_second_kind_fixed_k](https://judge.yosupo.jp/problem/stirling_number_of_the_second_kind_fixed_k) | [stirling_number_of_the_second_kind_fixed_k.cpp](stirling_number_of_the_second_kind_fixed_k.cpp) | [AC #424273](https://judge.yosupo.jp/submission/424273) |
 | [subset_convolution](https://judge.yosupo.jp/problem/subset_convolution) | [subset_convolution.cpp](subset_convolution.cpp) | [AC #424169](https://judge.yosupo.jp/submission/424169) |
 | [suffixarray](https://judge.yosupo.jp/problem/suffixarray) | [suffixarray.cpp](suffixarray.cpp) | [AC #423931](https://judge.yosupo.jp/submission/423931) |
+| [sum_of_exponential_times_polynomial](https://judge.yosupo.jp/problem/sum_of_exponential_times_polynomial) | [sum_of_exponential_times_polynomial.cpp](sum_of_exponential_times_polynomial.cpp) | [AC #424372](https://judge.yosupo.jp/submission/424372) |
+| [sum_of_exponential_times_polynomial_limit](https://judge.yosupo.jp/problem/sum_of_exponential_times_polynomial_limit) | [sum_of_exponential_times_polynomial_limit.cpp](sum_of_exponential_times_polynomial_limit.cpp) | [AC #424373](https://judge.yosupo.jp/submission/424373) |
 | [sum_of_floor_of_linear](https://judge.yosupo.jp/problem/sum_of_floor_of_linear) | [sum_of_floor_of_linear.cpp](sum_of_floor_of_linear.cpp) | [AC #424173](https://judge.yosupo.jp/submission/424173) |
 | [sum_of_totient_function](https://judge.yosupo.jp/problem/sum_of_totient_function) | [sum_of_totient_function.cpp](sum_of_totient_function.cpp) | [AC #424197](https://judge.yosupo.jp/submission/424197) |
 | [system_of_linear_equations](https://judge.yosupo.jp/problem/system_of_linear_equations) | [system_of_linear_equations.cpp](system_of_linear_equations.cpp) | [AC #424292](https://judge.yosupo.jp/submission/424292) |

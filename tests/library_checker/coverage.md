@@ -1,6 +1,6 @@
 # Library Checker 全問一覧
 
-**全256問：AC 185問（ソース収録 178、過去AC 7）、既存ヘッダの候補 0問、未整理 71問。** [検証記録とビルド方法](README.md)
+**全256問：AC 192問（ソース収録 185、過去AC 7）、既存ヘッダの候補 0問、未整理 64問。** [検証記録とビルド方法](README.md)
 
 - 2026-12-15（日本時間）の[公式問題一覧](https://v3.api.judge.yosupo.jp/problems)を、[公式リポジトリ `6a94d97`](https://github.com/yosupo06/library-checker-problems/tree/6a94d97d96c5857de0c4b2a96ff85b49062ce9d3) の `*/*/info.toml`（`test/` を除く）と照合。問題 ID は完全一致。
 - [カテゴリ一覧](https://v3.api.judge.yosupo.jp/categories)の236問（Sample 3問を含む）に、カテゴリ未掲載の20問を加えた。区分はこの時点のもの。
@@ -62,7 +62,7 @@
 | [persistent_queue](https://judge.yosupo.jp/problem/persistent_queue) | [AC #424247](https://judge.yosupo.jp/submission/424247) |  |
 | [persistent_unionfind](https://judge.yosupo.jp/problem/persistent_unionfind) | [AC #423905](https://judge.yosupo.jp/submission/423905) |  |
 
-## Graph（AC 24/36）
+## Graph（AC 26/36）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
@@ -93,11 +93,11 @@
 | [chromatic_number](https://judge.yosupo.jp/problem/chromatic_number) | 未整理 |  |
 | [chromatic_polynomial](https://judge.yosupo.jp/problem/chromatic_polynomial) | 未整理 |  |
 | [enumerate_triangles](https://judge.yosupo.jp/problem/enumerate_triangles) | [AC #424298](https://judge.yosupo.jp/submission/424298) |  |
-| [enumerate_cliques](https://judge.yosupo.jp/problem/enumerate_cliques) | 未整理 |  |
+| [enumerate_cliques](https://judge.yosupo.jp/problem/enumerate_cliques) | [AC #424367](https://judge.yosupo.jp/submission/424367) |  |
 | [counting_c4](https://judge.yosupo.jp/problem/counting_c4) | [AC #424299](https://judge.yosupo.jp/submission/424299) |  |
 | [tree_decomposition_width_2](https://judge.yosupo.jp/problem/tree_decomposition_width_2) | 未整理 |  |
 | [global_minimum_cut_of_dynamic_star_augmented_graph](https://judge.yosupo.jp/problem/global_minimum_cut_of_dynamic_star_augmented_graph) | 未整理 |  |
-| [chordal_graph_recognition](https://judge.yosupo.jp/problem/chordal_graph_recognition) | 未整理 |  |
+| [chordal_graph_recognition](https://judge.yosupo.jp/problem/chordal_graph_recognition) | [AC #424368](https://judge.yosupo.jp/submission/424368) |  |
 | [dynamic_graph_vertex_add_component_sum](https://judge.yosupo.jp/problem/dynamic_graph_vertex_add_component_sum) | [AC #423910](https://judge.yosupo.jp/submission/423910) |  |
 | [counting_eulerian_circuits](https://judge.yosupo.jp/problem/counting_eulerian_circuits) | [AC #424265](https://judge.yosupo.jp/submission/424265) |  |
 | [counting_spanning_tree_undirected](https://judge.yosupo.jp/problem/counting_spanning_tree_undirected) | [AC #424232](https://judge.yosupo.jp/submission/424232) |  |
@@ -238,7 +238,7 @@
 | [number_of_subsequences](https://judge.yosupo.jp/problem/number_of_subsequences) | [AC #424359](https://judge.yosupo.jp/submission/424359) |  |
 | [number_of_increasing_sequences_between_two_sequences](https://judge.yosupo.jp/problem/number_of_increasing_sequences_between_two_sequences) | 未整理 |  |
 
-## Linear Algebra（AC 14/17）
+## Linear Algebra（AC 15/17）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
@@ -256,7 +256,7 @@
 | [inverse_matrix](https://judge.yosupo.jp/problem/inverse_matrix) | [AC #424290](https://judge.yosupo.jp/submission/424290) |  |
 | [inverse_matrix_mod_2](https://judge.yosupo.jp/problem/inverse_matrix_mod_2) | [AC #424293](https://judge.yosupo.jp/submission/424293) |  |
 | [adjugate_matrix](https://judge.yosupo.jp/problem/adjugate_matrix) | 未整理 |  |
-| [characteristic_polynomial](https://judge.yosupo.jp/problem/characteristic_polynomial) | 未整理 |  |
+| [characteristic_polynomial](https://judge.yosupo.jp/problem/characteristic_polynomial) | [AC #424371](https://judge.yosupo.jp/submission/424371) |  |
 | [hafnian_of_matrix](https://judge.yosupo.jp/problem/hafnian_of_matrix) | 未整理 |  |
 | [intersection_of_f2_vector_spaces](https://judge.yosupo.jp/problem/intersection_of_f2_vector_spaces) | [AC #424268](https://judge.yosupo.jp/submission/424268) |  |
 
@@ -289,30 +289,30 @@
 | [manhattanmst](https://judge.yosupo.jp/problem/manhattanmst) | [AC #424202](https://judge.yosupo.jp/submission/424202) |  |
 | [euclidean_mst](https://judge.yosupo.jp/problem/euclidean_mst) | 未整理 |  |
 
-## Big Integer（AC 3/6）
+## Big Integer（AC 4/6）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
-| [addition_of_big_integers](https://judge.yosupo.jp/problem/addition_of_big_integers) | 未整理 |  |
+| [addition_of_big_integers](https://judge.yosupo.jp/problem/addition_of_big_integers) | [AC #424370](https://judge.yosupo.jp/submission/424370) |  |
 | [multiplication_of_big_integers](https://judge.yosupo.jp/problem/multiplication_of_big_integers) | [AC #424269](https://judge.yosupo.jp/submission/424269) |  |
 | [division_of_big_integers](https://judge.yosupo.jp/problem/division_of_big_integers) | 未整理 |  |
 | [addition_of_hex_big_integers](https://judge.yosupo.jp/problem/addition_of_hex_big_integers) | [AC #424296](https://judge.yosupo.jp/submission/424296) |  |
 | [multiplication_of_hex_big_integers](https://judge.yosupo.jp/problem/multiplication_of_hex_big_integers) | [AC #424297](https://judge.yosupo.jp/submission/424297) |  |
 | [division_of_hex_big_integers](https://judge.yosupo.jp/problem/division_of_hex_big_integers) | 未整理 |  |
 
-## Other（AC 5/7）
+## Other（AC 7/7）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
 | [two_sat](https://judge.yosupo.jp/problem/two_sat) | [AC #424207](https://judge.yosupo.jp/submission/424207) |  |
 | [longest_increasing_subsequence](https://judge.yosupo.jp/problem/longest_increasing_subsequence) | [AC #424203](https://judge.yosupo.jp/submission/424203) |  |
-| [sum_of_exponential_times_polynomial](https://judge.yosupo.jp/problem/sum_of_exponential_times_polynomial) | 未整理 |  |
-| [sum_of_exponential_times_polynomial_limit](https://judge.yosupo.jp/problem/sum_of_exponential_times_polynomial_limit) | 未整理 |  |
+| [sum_of_exponential_times_polynomial](https://judge.yosupo.jp/problem/sum_of_exponential_times_polynomial) | [AC #424372](https://judge.yosupo.jp/submission/424372) |  |
+| [sum_of_exponential_times_polynomial_limit](https://judge.yosupo.jp/problem/sum_of_exponential_times_polynomial_limit) | [AC #424373](https://judge.yosupo.jp/submission/424373) |  |
 | [find_linear_recurrence](https://judge.yosupo.jp/problem/find_linear_recurrence) | [過去AC #423898](https://judge.yosupo.jp/submission/423898) |  |
 | [kth_term_of_linearly_recurrent_sequence](https://judge.yosupo.jp/problem/kth_term_of_linearly_recurrent_sequence) | [過去AC #423899](https://judge.yosupo.jp/submission/423899) |  |
 | [consecutive_terms_of_linear_recurrent_sequence](https://judge.yosupo.jp/problem/consecutive_terms_of_linear_recurrent_sequence) | [AC #424364](https://judge.yosupo.jp/submission/424364) |  |
 
-## カテゴリ未掲載（AC 9/20）
+## カテゴリ未掲載（AC 10/20）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
@@ -332,7 +332,7 @@
 | [minimum_steiner_tree](https://judge.yosupo.jp/problem/minimum_steiner_tree) | [AC #424006](https://judge.yosupo.jp/submission/424006) |  |
 | [permutation_group_order](https://judge.yosupo.jp/problem/permutation_group_order) | 未整理 |  |
 | [pfaffian_of_matrix](https://judge.yosupo.jp/problem/pfaffian_of_matrix) | 未整理 |  |
-| [prefix_sum_of_polynomial](https://judge.yosupo.jp/problem/prefix_sum_of_polynomial) | 未整理 |  |
+| [prefix_sum_of_polynomial](https://judge.yosupo.jp/problem/prefix_sum_of_polynomial) | [AC #424369](https://judge.yosupo.jp/submission/424369) |  |
 | [range_add_range_min](https://judge.yosupo.jp/problem/range_add_range_min) | [AC #424242](https://judge.yosupo.jp/submission/424242) |  |
 | [static_range_sum_with_upper_bound](https://judge.yosupo.jp/problem/static_range_sum_with_upper_bound) | [AC #424243](https://judge.yosupo.jp/submission/424243) |  |
 | [sum_of_multiplicative_function](https://judge.yosupo.jp/problem/sum_of_multiplicative_function) | 未整理 |  |

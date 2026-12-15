@@ -74,6 +74,7 @@
 | 辺の追加・削除を含む連結性の一括処理 | [offline_dynamic_connectivity.hpp](../graph/offline_dynamic_connectivity.hpp) | `OfflineDynamicConnectivity` | [辺の追加・削除を挟む連結性の問い合わせ](graphs.md#example-offline-dynamic-connectivity) |
 | 橋・関節点・二重辺連結成分 | [lowlink.hpp](../graph/lowlink.hpp) | `lowlink` | [橋と関節点を求める](graphs.md#example-connected-components) |
 | st 番号付け（st-Numbering）・双極向き付け | [st_numbering.hpp](../graph/st_numbering.hpp) | `st_numbering` | [始点と終点を指定して無向グラフを DAG にする](graphs.md#example-st-numbering) |
+| 弦グラフ判定（Chordal Graph Recognition）・MCS・完全消去順序（PEO） | [chordal_graph_recognition.hpp](../graph/chordal_graph_recognition.hpp) | `chordal_graph_recognition` | [弦グラフを判定し、完全消去順序または誘導閉路を得る](graphs.md#example-chordal-graph-recognition) |
 | 強連結成分と縮約グラフ | [scc.hpp](../graph/scc.hpp) | `StronglyConnectedComponents` | [閉路を強連結成分にまとめて処理順を求める](graphs.md#example-scc) |
 | DAG の処理順・辞書順最小の処理順 | [topological_sort.hpp](../graph/topological_sort.hpp) | `topological_sort` | [閉路を強連結成分にまとめて処理順を求める](graphs.md#example-scc) |
 | 閉路の復元 | [cycle_detection.hpp](../graph/cycle_detection.hpp) | `CycleDetector` | — |
@@ -100,6 +101,7 @@
 | 2-SATの充足判定・割り当て | [two_sat.hpp](../graph/two_sat.hpp) | `TwoSat` | [2-SAT で条件をすべて満たす割り当てを求める](graphs.md#example-two-sat) |
 | 配列のカルテジアン木 | [cartesian_tree.hpp](../graph/cartesian_tree.hpp) | `cartesian_tree` | [区間の最小要素で再帰的に分割する（Cartesian 木）](graphs.md#example-cartesian-tree) |
 | 三角形の列挙・辺ごとの 4 閉路数（C4） | [small_cycles.hpp](../graph/small_cycles.hpp) | `enumerate_triangles`, `count_four_cycles_per_edge` | [三角形の列挙と辺ごとの 4 閉路数](graphs.md#example-small-cycles) |
+| 非空クリークの全列挙（Clique） | [enumerate_cliques.hpp](../graph/enumerate_cliques.hpp) | `enumerate_cliques` | [空でないクリークの列挙](graphs.md#example-enumerate-cliques) |
 | トポロジカル順序の個数 | [count_topological_orders.hpp](../graph/count_topological_orders.hpp) | `count_topological_orders` | [トポロジカル順序の個数を数える](graphs.md#example-count-topological-orders) |
 | 有向グラフの直接支配点 | [dominator_tree.hpp](../graph/dominator_tree.hpp) | `dominator_tree` | [始点から必ず通る頂点を調べる（支配木）](graphs.md#example-dominator-tree) |
 | 辺の追加・削除を含む二部グラフ判定 | [offline_dynamic_bipartiteness.hpp](../graph/offline_dynamic_bipartiteness.hpp) | `OfflineDynamicBipartiteness` | [辺の追加・削除を挟んで二部グラフかを調べる](graphs.md#example-offline-dynamic-bipartiteness) |
@@ -232,6 +234,7 @@
 | 平方根・有理数・実数の分数近似 | [stern_brocot_tree.hpp](../math/stern_brocot_tree.hpp) | `sqrt_approximation`, `sqrt_bounds`, `limit_denominator`, `stern_brocot_search`, `SternBrocotTree` | [分母の上限を指定して平方根を近似する](math.md#example-stern-brocot-tree) |
 | 等差数列・等比数列の列挙 | [enumerate_sequence.hpp](../math/enumerate_sequence.hpp) | `seq::ap_range`, `seq::gp_take` | — |
 | 行列累乗・行列式・階数・逆行列・連立方程式 | [matrix.hpp](../math/matrix.hpp) | `Matrix<T>` | [行列累乗・逆行列と連立一次方程式](math.md#example-matrix) |
+| 特性多項式（Hessenberg 行列） | [characteristic_polynomial.hpp](../math/characteristic_polynomial.hpp) | `characteristic_polynomial` | [行列の特性多項式を求める](math.md#example-characteristic-polynomial) |
 | 合成数を含む任意の法での行列式 | [matrix_det_arbitrary_mod.hpp](../math/matrix_det_arbitrary_mod.hpp) | `matrix_det_arbitrary_mod` | [合成数を含む任意の法での行列式](math.md#example-matrix-det-arbitrary-mod) |
 | 疎行列の行列式（Wiedemann 法） | [sparse_matrix_det.hpp](../math/sparse_matrix_det.hpp) | `try_sparse_matrix_det` | [疎行列の行列式](math.md#example-sparse-matrix-det) |
 | 線形漸化式の第 n 項・係数復元 | [linear_recurrence.hpp](../math/polynomial/linear_recurrence.hpp) | `linear_recurrence`, `berlekamp_massey` | [線形漸化式の第 n 項を求める](math.md#example-linear-recurrence) |
@@ -244,6 +247,8 @@
 | 合同式の離散対数 | [discrete_log.hpp](../math/discrete_log.hpp) | `discrete_log` | [離散対数の最小非負解を求める](math.md#example-discrete-log) |
 | 連続整数点からの多項式補間 | [interpolate_consecutive.hpp](../math/polynomial/interpolate_consecutive.hpp) | `interpolate_consecutive` | [連続する整数での値から多項式を補間する](math.md#example-interpolate-consecutive) |
 | 多項式の標本点の平行移動 | [shift_of_sampling_points.hpp](../math/polynomial/shift_of_sampling_points.hpp) | `shift_of_sampling_points` | [連続する整数での値から別の区間の値を求める](math.md#example-shift-of-sampling-points) |
+| 多項式の累積和・離散積分 | [prefix_sum_of_polynomial.hpp](../math/polynomial/prefix_sum_of_polynomial.hpp) | `prefix_sum_of_polynomial` | [多項式の累積和を求める](math.md#example-prefix-sum-of-polynomial) |
+| 等比数列とべき乗の積の和・べき乗和・無限和 | [exponential_power_sum.hpp](../math/polynomial/exponential_power_sum.hpp) | `exponential_power_sum`, `exponential_power_sum_limit` | [等比数列にべき乗を掛けた和を求める](math.md#example-exponential-power-sum) |
 | 素数法での平方根 | [mod_sqrt.hpp](../math/mod_sqrt.hpp) | `mod_sqrt` | [素数を法とする平方根を求める](math.md#example-mod-sqrt) |
 | GF(2)上の連立一次方程式・解空間の基底・逆行列 | [solve_gf2.hpp](../math/solve_gf2.hpp) | `solve_gf2`, `solve_gf2_space`, `inverse_gf2` | [XOR の連立方程式を解く](math.md#example-solve-gf2) |
 | 約数・倍数変換、GCD・LCM畳み込み | [divisor_convolution.hpp](../math/convolution/divisor_convolution.hpp) | `gcd_convolution` | [最大公約数・最小公倍数ごとに積を集計する](math.md#example-divisor-convolution) |
