@@ -15,6 +15,7 @@
 - [整数の多重集合で XOR を最小化する](#example-binary-trie)
 - [直線・線分を追加して指定した x で最小値を求める](#example-li-chao-tree)
 - [連結判定（Union-Find）](#example-unionfind)
+- [置換や行列の積の制約を追加する（非可換群）](#example-group-unionfind)
 - [区間に写像を作用させて一点の値を読む（双対セグメント木）](#example-dual-segtree)
 - [区間の最大・最小値更新を任意の順で取り消す](#example-retroactive-range-extreme)
 - [過去の版を残して一点更新・区間積を求める](#example-persistent-segtree)
@@ -29,6 +30,7 @@
 - [差分制約を追加して巻き戻す](#example-rollback-weighted-unionfind)
 - [更新のない二次元配列の矩形最小値・最大値・GCD](#example-sparse-table-2d)
 - [区間内でしきい値以下の値の和を求める](#example-wavelet-matrix-sum)
+- [過去の版を残して区間更新・区間コピーを行う](#example-persistent-lazy-segtree)
 
 </details>
 
@@ -235,6 +237,35 @@ int main() {
     assert(uf.same(0, 3));
     assert(uf.size(0) == 3);
     assert(uf.count() == 2);
+}
+```
+
+<a name="example-group-unionfind"></a>
+
+## 置換や行列の積の制約を追加する（非可換群）
+`merge(u, v, w)` は `a[v] = a[u] * w` と矛盾しないときに限り制約を受理します。既に同じ成分でも矛盾しなければ `true` です。`same(u, v)` のとき、`diff(u, v)` は `a[u]⁻¹ * a[v]` を返します。群演算が O(1) なら各操作は償却 O(α(n)) です。
+
+```cpp
+#include "data_structure/unionfind/group_unionfind.hpp"
+#include <array>
+#include <cassert>
+
+using Perm = std::array<int, 3>;
+Perm mul(Perm p, Perm q) { return {p[q[0]], p[q[1]], p[q[2]]}; }
+Perm id() { return {0, 1, 2}; }
+Perm inv(Perm p) {
+    Perm q;
+    for (int i = 0; i < 3; ++i) q[p[i]] = i;
+    return q;
+}
+
+int main() {
+    GroupUnionFind<Perm, mul, id, inv> uf(3);
+    Perm p{1, 0, 2}, q{0, 2, 1};
+    uf.merge(0, 1, p);
+    uf.merge(1, 2, q);
+    assert(uf.diff(0, 2) == mul(p, q));
+    assert(!uf.merge(0, 2, mul(q, p))); // 順序を逆にすると矛盾
 }
 ```
 
@@ -521,5 +552,25 @@ int main() {
     assert(wm.sum_less(0, 5, 3) == 4); // 2 以下。2 を二つとも足す。
     assert(wm.sum_less(1, 4, 8) == 9); // [1, 4) で 7 以下。
     assert(wm.sum_less(2, 2, 100) == 0);
+}
+```
+
+<a name="example-persistent-lazy-segtree"></a>
+
+## 過去の版を残して区間更新・区間コピーを行う
+`RangeAffineSum<>` など、普段使う `LazySegTree` の型を指定します。初期版は 0 です。`copy_range(v, s, l, r)` は版 `v` の区間 `[l, r)` だけを版 `s` の同じ区間で置き換えます。`apply` と `copy_range` はどちらも新しい版番号を返し、元の版は変わりません。構築は O(n+1)、更新・コピーは償却 O(log(n+2))、区間積は O(log(n+2)) です。
+
+```cpp
+#include "data_structure/segtree/persistent_lazy_segtree.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    PersistentLazySegTree<RangeAffineSum<>> seg(std::vector<long>{1, 2, 3, 4});
+    int a = seg.apply(0, 0, 4, {2, 1});  // x を 2x+1 に変換: [3, 5, 7, 9]
+    int b = seg.copy_range(a, 0, 1, 3);  // 中央だけ初期版に戻す: [3, 2, 3, 9]
+    assert(seg.prod(a, 1, 3).sum == 12);
+    assert(seg.all_prod(b).sum == 17);
+    assert(seg.all_prod(0).sum == 10);
 }
 ```
