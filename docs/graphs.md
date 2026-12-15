@@ -59,6 +59,9 @@
 - [隣り合う頂点を異なる色で塗る最小色数を求める](#example-chromatic-number)
 - [2 辺まで消しても離れない頂点をまとめる（三辺連結成分）](#example-three-edge-connected-components)
 - [辺の追加で強連結成分が合流する時刻を求める](#example-incremental-scc)
+- [最小直径全域木の直径と採用辺を求める](#example-minimum-diameter-spanning-tree)
+- [色数を変えたときの塗り分け方を数える（彩色多項式）](#example-chromatic-polynomial)
+- [木幅が 2 以下か判定して木分解を求める](#example-tree-decomposition-width-2)
 
 </details>
 
@@ -1172,5 +1175,80 @@ int main() {
         count.push_back(uf.count());  // 辺 t を追加した直後の強連結成分数
     }
     assert((count == std::vector{4, 4, 3, 2, 2, 2}));
+}
+```
+
+<a name="example-minimum-diameter-spanning-tree"></a>
+
+## 最小直径全域木の直径と採用辺を求める
+`minimum_diameter_spanning_tree(n, edges)` は辺の総和ではなく、木の中で最も遠い 2 頂点の距離を最小化します。非負重みの無向辺 `{u, v, cost}` を 1 本ずつ渡すと、最小直径 `diameter` と採用した入力辺の 0 始まりの番号 `edge_ids` が得られます。多重辺・自己ループも扱えます。非連結なら `{-1, {}}`、0〜1 頂点なら `{0, {}}` です。
+
+全点対の最短距離を使い、頂点だけでなく辺の途中も中心の候補にします。最小直径は `long` に収まることが前提です。時間 O(n(n+m) log(n+m+2))、追加空間 O(n²+m) です。
+
+```cpp
+#include "graph/minimum_diameter_spanning_tree.hpp"
+#include <algorithm>
+#include <cassert>
+#include <tuple>
+#include <vector>
+
+int main() {
+    // 重み 2 の 3 辺だけを採ると総和は最小だが、直径は 6。
+    std::vector<std::tuple<int, int, long>> edges{
+        {0, 1, 2}, {1, 2, 2}, {2, 3, 2}, {1, 3, 3}
+    };
+    auto [diameter, ids] = minimum_diameter_spanning_tree(4, edges);
+    assert(diameter == 5);
+    std::sort(ids.begin(), ids.end());
+    assert((ids == std::vector<int>{0, 1, 3}));
+}
+```
+
+<a name="example-chromatic-polynomial"></a>
+
+## 色数を変えたときの塗り分け方を数える（彩色多項式）
+
+`chromatic_polynomial<T>(g)` は、隣り合う頂点が異なる色になるように x 色から選んで塗る方法の数を、定数項から n 次までの係数で返します。全色を使う必要はありません。必要な色数の最小値だけを求めるなら [彩色数](#example-chromatic-number) を使えます。
+
+頂点数は 0〜20、係数型には 1 から n までの逆元を持つ `mint` などを使います。辺は片方向の記録でもよく、多重辺は 1 本と同じです。自己ループがあれば全係数が 0、頂点がなければ定数 1 です。
+
+```cpp
+#include "graph/chromatic_polynomial.hpp"
+#include "math/modint.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1}, {2}, {0}};
+    auto p = chromatic_polynomial<mint>(g);
+    assert((p == std::vector<mint>{0, 2, -3, 1}));  // 三角形では x(x-1)(x-2)
+    mint ways = 0;
+    for (int i = 3; i >= 0; --i) ways = ways * 4 + p[i];
+    assert(ways == 24);  // 4 色から選ぶ場合
+}
+```
+
+<a name="example-tree-decomposition-width-2"></a>
+
+## 木幅が 2 以下か判定して木分解を求める
+`tree_decomposition_width_2(g)` は無向グラフの各辺を両端に記録して使います。自己辺や重複辺は無視します。木幅が 2 以下なら、最小幅と、最大 3 頂点ずつの集合（バッグ）をつないだ木を返します。各辺の両端はどこかのバッグに同居し、ある頂点を含むバッグは連結です。木幅が 3 以上なら幅は `-1`、空グラフなら `0` で、どちらも配列は空です。
+
+バッグは 1 頂点につき 1 つで、`bags[i][0]` がその時点で消去する頂点です。根の親は `-1`、それ以外は `parent[i] > i` なので、木 DP では添字の昇順が子から親への処理順になります。非連結でも 1 本の木を返します。時間 O((n+m) log(n+2))、追加空間 O(n+m)。
+
+```cpp
+#include "graph/tree_decomposition_width_2.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1, 3}, {0, 2}, {1, 3}, {0, 2}};  // 4 頂点の閉路
+    auto [width, bags, parent] = tree_decomposition_width_2(g);
+    assert(width == 2 && bags.size() == 4 && parent.back() == -1);
+    std::vector<int> size(4, 1);
+    for (int i = 0; i < 3; ++i) size[parent[i]] += size[i];
+    assert(size.back() == 4);
+    // 対角線を 2 本とも加えると K4 になり、幅 2 では分解できない。
+    for (int i = 0; i < 4; ++i) g[i].push_back((i + 2) % 4);
+    assert(tree_decomposition_width_2(g).width == -1);
 }
 ```

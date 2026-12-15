@@ -37,6 +37,7 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 | [characteristic_polynomial](https://judge.yosupo.jp/problem/characteristic_polynomial) | [characteristic_polynomial.cpp](characteristic_polynomial.cpp) | [AC #424371](https://judge.yosupo.jp/submission/424371) |
 | [chordal_graph_recognition](https://judge.yosupo.jp/problem/chordal_graph_recognition) | [chordal_graph_recognition.cpp](chordal_graph_recognition.cpp) | [AC #424368](https://judge.yosupo.jp/submission/424368) |
 | [chromatic_number](https://judge.yosupo.jp/problem/chromatic_number) | [chromatic_number.cpp](chromatic_number.cpp) | [AC #424418](https://judge.yosupo.jp/submission/424418) |
+| [chromatic_polynomial](https://judge.yosupo.jp/problem/chromatic_polynomial) | [chromatic_polynomial.cpp](chromatic_polynomial.cpp) | [AC #424434](https://judge.yosupo.jp/submission/424434) |
 | [closest_pair](https://judge.yosupo.jp/problem/closest_pair) | [closest_pair.cpp](closest_pair.cpp) | [AC #424181](https://judge.yosupo.jp/submission/424181) |
 | [composition_of_formal_power_series](https://judge.yosupo.jp/problem/composition_of_formal_power_series) | [composition_of_formal_power_series.cpp](composition_of_formal_power_series.cpp) | [AC #424400](https://judge.yosupo.jp/submission/424400) |
 | [compositional_inverse_of_formal_power_series](https://judge.yosupo.jp/problem/compositional_inverse_of_formal_power_series) | [compositional_inverse_of_formal_power_series.cpp](compositional_inverse_of_formal_power_series.cpp) | [AC #424408](https://judge.yosupo.jp/submission/424408) |
@@ -87,6 +88,7 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 | [gcd_convolution](https://judge.yosupo.jp/problem/gcd_convolution) | [gcd_convolution.cpp](gcd_convolution.cpp) | [AC #424147](https://judge.yosupo.jp/submission/424147) |
 | [gcd_of_gaussian_integers](https://judge.yosupo.jp/problem/gcd_of_gaussian_integers) | [gcd_of_gaussian_integers.cpp](gcd_of_gaussian_integers.cpp) | [AC #424356](https://judge.yosupo.jp/submission/424356) |
 | [general_matching](https://judge.yosupo.jp/problem/general_matching) | [general_matching.cpp](general_matching.cpp) | [AC #424189](https://judge.yosupo.jp/submission/424189) |
+| [hafnian_of_matrix](https://judge.yosupo.jp/problem/hafnian_of_matrix) | [hafnian_of_matrix.cpp](hafnian_of_matrix.cpp) | [AC #424436](https://judge.yosupo.jp/submission/424436) |
 | [incremental_minimum_spanning_forest](https://judge.yosupo.jp/problem/incremental_minimum_spanning_forest) | [incremental_minimum_spanning_forest.cpp](incremental_minimum_spanning_forest.cpp) | [AC #424270](https://judge.yosupo.jp/submission/424270) |
 | [incremental_scc](https://judge.yosupo.jp/problem/incremental_scc) | [incremental_scc.cpp](incremental_scc.cpp) | [AC #424423](https://judge.yosupo.jp/submission/424423) |
 | [intersection_of_f2_vector_spaces](https://judge.yosupo.jp/problem/intersection_of_f2_vector_spaces) | [intersection_of_f2_vector_spaces.cpp](intersection_of_f2_vector_spaces.cpp) | [AC #424268](https://judge.yosupo.jp/submission/424268) |
@@ -111,6 +113,7 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 | [manhattanmst](https://judge.yosupo.jp/problem/manhattanmst) | [manhattanmst.cpp](manhattanmst.cpp) | [AC #424202](https://judge.yosupo.jp/submission/424202) |
 | [many_aplusb](https://judge.yosupo.jp/problem/many_aplusb) | [many_aplusb.cpp](many_aplusb.cpp) | [AC #424257](https://judge.yosupo.jp/submission/424257) |
 | [many_aplusb_128bit](https://judge.yosupo.jp/problem/many_aplusb_128bit) | [many_aplusb_128bit.cpp](many_aplusb_128bit.cpp) | [AC #424258](https://judge.yosupo.jp/submission/424258) |
+| [many_factorials](https://judge.yosupo.jp/problem/many_factorials) | [many_factorials.cpp](many_factorials.cpp) | [AC #424433](https://judge.yosupo.jp/submission/424433) |
 | [matrix_det](https://judge.yosupo.jp/problem/matrix_det) | [matrix_det.cpp](matrix_det.cpp) | [AC #424218](https://judge.yosupo.jp/submission/424218) |
 | [matrix_det_arbitrary_mod](https://judge.yosupo.jp/problem/matrix_det_arbitrary_mod) | [matrix_det_arbitrary_mod.cpp](matrix_det_arbitrary_mod.cpp) | [AC #424363](https://judge.yosupo.jp/submission/424363) |
 | [matrix_det_mod_2](https://judge.yosupo.jp/problem/matrix_det_mod_2) | [matrix_det_mod_2.cpp](matrix_det_mod_2.cpp) | [AC #424200](https://judge.yosupo.jp/submission/424200) |
@@ -123,6 +126,7 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 | [min_plus_convolution_concave_arbitrary](https://judge.yosupo.jp/problem/min_plus_convolution_concave_arbitrary) | [min_plus_convolution_concave_arbitrary.cpp](min_plus_convolution_concave_arbitrary.cpp) | [AC #423914](https://judge.yosupo.jp/submission/423914) |
 | [min_plus_convolution_convex_arbitrary](https://judge.yosupo.jp/problem/min_plus_convolution_convex_arbitrary) | [min_plus_convolution_convex_arbitrary.cpp](min_plus_convolution_convex_arbitrary.cpp) | [AC #423912](https://judge.yosupo.jp/submission/423912) |
 | [min_plus_convolution_convex_convex](https://judge.yosupo.jp/problem/min_plus_convolution_convex_convex) | [min_plus_convolution_convex_convex.cpp](min_plus_convolution_convex_convex.cpp) | [AC #423913](https://judge.yosupo.jp/submission/423913) |
+| [minimum_diameter_spanning_tree](https://judge.yosupo.jp/problem/minimum_diameter_spanning_tree) | [minimum_diameter_spanning_tree.cpp](minimum_diameter_spanning_tree.cpp) | [AC #424437](https://judge.yosupo.jp/submission/424437) |
 | [minimum_enclosing_circle](https://judge.yosupo.jp/problem/minimum_enclosing_circle) | [minimum_enclosing_circle.cpp](minimum_enclosing_circle.cpp) | [AC #424361](https://judge.yosupo.jp/submission/424361) |
 | [minimum_spanning_tree](https://judge.yosupo.jp/problem/minimum_spanning_tree) | [minimum_spanning_tree.cpp](minimum_spanning_tree.cpp) | [AC #424163](https://judge.yosupo.jp/submission/424163) |
 | [minimum_steiner_tree](https://judge.yosupo.jp/problem/minimum_steiner_tree) | [minimum_steiner_tree.cpp](minimum_steiner_tree.cpp) | [AC #424006](https://judge.yosupo.jp/submission/424006) |
@@ -208,11 +212,13 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 | [sum_of_exponential_times_polynomial](https://judge.yosupo.jp/problem/sum_of_exponential_times_polynomial) | [sum_of_exponential_times_polynomial.cpp](sum_of_exponential_times_polynomial.cpp) | [AC #424372](https://judge.yosupo.jp/submission/424372) |
 | [sum_of_exponential_times_polynomial_limit](https://judge.yosupo.jp/problem/sum_of_exponential_times_polynomial_limit) | [sum_of_exponential_times_polynomial_limit.cpp](sum_of_exponential_times_polynomial_limit.cpp) | [AC #424373](https://judge.yosupo.jp/submission/424373) |
 | [sum_of_floor_of_linear](https://judge.yosupo.jp/problem/sum_of_floor_of_linear) | [sum_of_floor_of_linear.cpp](sum_of_floor_of_linear.cpp) | [AC #424173](https://judge.yosupo.jp/submission/424173) |
+| [sum_of_multiplicative_function](https://judge.yosupo.jp/problem/sum_of_multiplicative_function) | [sum_of_multiplicative_function.cpp](sum_of_multiplicative_function.cpp) | [AC #424435](https://judge.yosupo.jp/submission/424435) |
 | [sum_of_totient_function](https://judge.yosupo.jp/problem/sum_of_totient_function) | [sum_of_totient_function.cpp](sum_of_totient_function.cpp) | [AC #424197](https://judge.yosupo.jp/submission/424197) |
 | [system_of_linear_equations](https://judge.yosupo.jp/problem/system_of_linear_equations) | [system_of_linear_equations.cpp](system_of_linear_equations.cpp) | [AC #424292](https://judge.yosupo.jp/submission/424292) |
 | [system_of_linear_equations_mod_2](https://judge.yosupo.jp/problem/system_of_linear_equations_mod_2) | [system_of_linear_equations_mod_2.cpp](system_of_linear_equations_mod_2.cpp) | [AC #424294](https://judge.yosupo.jp/submission/424294) |
 | [tetration_mod](https://judge.yosupo.jp/problem/tetration_mod) | [tetration_mod.cpp](tetration_mod.cpp) | [AC #424355](https://judge.yosupo.jp/submission/424355) |
 | [three_edge_connected_components](https://judge.yosupo.jp/problem/three_edge_connected_components) | [three_edge_connected_components.cpp](three_edge_connected_components.cpp) | [AC #424428](https://judge.yosupo.jp/submission/424428) |
+| [tree_decomposition_width_2](https://judge.yosupo.jp/problem/tree_decomposition_width_2) | [tree_decomposition_width_2.cpp](tree_decomposition_width_2.cpp) | [AC #424438](https://judge.yosupo.jp/submission/424438) |
 | [tree_diameter](https://judge.yosupo.jp/problem/tree_diameter) | [tree_diameter.cpp](tree_diameter.cpp) | [AC #424165](https://judge.yosupo.jp/submission/424165) |
 | [tree_path_composite_sum](https://judge.yosupo.jp/problem/tree_path_composite_sum) | [tree_path_composite_sum.cpp](tree_path_composite_sum.cpp) | [AC #424235](https://judge.yosupo.jp/submission/424235) |
 | [two_edge_connected_components](https://judge.yosupo.jp/problem/two_edge_connected_components) | [two_edge_connected_components.cpp](two_edge_connected_components.cpp) | [AC #424164](https://judge.yosupo.jp/submission/424164) |

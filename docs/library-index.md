@@ -77,11 +77,13 @@
 | 三辺連結成分（3 辺連結・3-edge-connected） | [three_edge_connected_components.hpp](../graph/three_edge_connected_components.hpp) | `three_edge_connected_components` | [2 辺まで消しても離れない頂点をまとめる（三辺連結成分）](graphs.md#example-three-edge-connected-components) |
 | st 番号付け（st-Numbering）・双極向き付け | [st_numbering.hpp](../graph/st_numbering.hpp) | `st_numbering` | [始点と終点を指定して無向グラフを DAG にする](graphs.md#example-st-numbering) |
 | 弦グラフ判定（Chordal Graph Recognition）・MCS・完全消去順序（PEO） | [chordal_graph_recognition.hpp](../graph/chordal_graph_recognition.hpp) | `chordal_graph_recognition` | [弦グラフを判定し、完全消去順序または誘導閉路を得る](graphs.md#example-chordal-graph-recognition) |
+| 木幅 2 以下の判定・木分解（Tree Decomposition） | [tree_decomposition_width_2.hpp](../graph/tree_decomposition_width_2.hpp) | `TreeDecompositionWidth2`, `tree_decomposition_width_2` | [木幅が 2 以下か判定して木分解を求める](graphs.md#example-tree-decomposition-width-2) |
 | 強連結成分と縮約グラフ | [scc.hpp](../graph/scc.hpp) | `StronglyConnectedComponents` | [閉路を強連結成分にまとめて処理順を求める](graphs.md#example-scc) |
 | 辺追加時の強連結成分（オフライン Incremental SCC） | [incremental_scc.hpp](../graph/incremental_scc.hpp) | `incremental_scc` | [辺の追加で強連結成分が合流する時刻を求める](graphs.md#example-incremental-scc) |
 | DAG の処理順・辞書順最小の処理順 | [topological_sort.hpp](../graph/topological_sort.hpp) | `topological_sort` | [閉路を強連結成分にまとめて処理順を求める](graphs.md#example-scc) |
 | 閉路の復元 | [cycle_detection.hpp](../graph/cycle_detection.hpp) | `CycleDetector` | — |
 | 最小全域木・最小全域森 | [minimum_spanning_tree.hpp](../graph/minimum_spanning_tree.hpp) | `minimum_spanning_tree`, `minimum_spanning_forest` | [最小全域木のコストと採用した辺を求める](graphs.md#example-minimum-spanning-tree) |
+| 最小直径全域木・MDST | [minimum_diameter_spanning_tree.hpp](../graph/minimum_diameter_spanning_tree.hpp) | `MinimumDiameterSpanningTree`, `minimum_diameter_spanning_tree` | [最小直径全域木の直径と採用辺を求める](graphs.md#example-minimum-diameter-spanning-tree) |
 | 少数の指定頂点を最小コストで結ぶ | [minimum_steiner_tree.hpp](../graph/minimum_steiner_tree.hpp) | `minimum_steiner_tree`, `MinimumSteinerTree` | [指定頂点だけを最小コストで結ぶ](graphs.md#example-minimum-steiner-tree) |
 | 最大流・最小カット | [max_flow.hpp](../graph/max_flow.hpp) | `MaxFlow` | [最大流を求めて最小カットを復元する](graphs.md#example-max-flow) |
 | 最小費用流（負費用辺にも対応） | [min_cost_flow.hpp](../graph/min_cost_flow.hpp) | `MinCostFlow` | [指定量を最小費用で流す](graphs.md#example-min-cost-flow) |
@@ -113,6 +115,7 @@
 | 辺の追加・削除を含む二部グラフ判定 | [offline_dynamic_bipartiteness.hpp](../graph/offline_dynamic_bipartiteness.hpp) | `OfflineDynamicBipartiteness` | [辺の追加・削除を挟んで二部グラフかを調べる](graphs.md#example-offline-dynamic-bipartiteness) |
 | 最大独立集合の復元 | [maximum_independent_set.hpp](../graph/maximum_independent_set.hpp) | `maximum_independent_set` | [互いに隣接しない頂点を最多でいくつ選べるか調べる](graphs.md#example-maximum-independent-set) |
 | 彩色数・最小頂点彩色 | [chromatic_number.hpp](../graph/chromatic_number.hpp) | `chromatic_number` | [隣り合う頂点を異なる色で塗る最小色数を求める](graphs.md#example-chromatic-number) |
+| 彩色多項式・頂点の塗り分け方の数 | [chromatic_polynomial.hpp](../graph/chromatic_polynomial.hpp) | `chromatic_polynomial` | [色数を変えたときの塗り分け方を数える（彩色多項式）](graphs.md#example-chromatic-polynomial) |
 | 有向最小全域木の費用 | [minimum_arborescence.hpp](../graph/minimum_arborescence.hpp) | `minimum_arborescence` | [根から全頂点へ届く有向木のコストを最小化する](graphs.md#example-minimum-arborescence) |
 | 有向最小全域木の復元 | [directed_mst.hpp](../graph/directed_mst.hpp) | `DirectedMst`, `directed_mst` | [有向最小全域木の親と採用辺を復元する](graphs.md#example-directed-mst) |
 | 長方形の割当問題の最小費用と復元 | [hungarian.hpp](../graph/hungarian.hpp) | `hungarian` | [費用が最小の割り当てを復元する](graphs.md#example-hungarian) |
@@ -251,6 +254,7 @@
 | 行列累乗・行列式・階数・逆行列・連立方程式 | [matrix.hpp](../math/matrix.hpp) | `Matrix<T>` | [行列累乗・逆行列と連立一次方程式](math.md#example-matrix) |
 | 余因子行列（随伴行列） | [adjugate_matrix.hpp](../math/adjugate_matrix.hpp) | `adjugate_matrix` | [余因子行列を求める](math.md#example-adjugate-matrix) |
 | 交代行列のパフィアン（Pfaffian） | [pfaffian.hpp](../math/pfaffian.hpp) | `pfaffian` | [交代行列のパフィアンを求める](math.md#example-pfaffian) |
+| 対称行列のハフニアン（Hafnian）・完全マッチング数 | [hafnian.hpp](../math/hafnian.hpp) | `hafnian` | [完全マッチングの重みの総和を求める（ハフニアン）](math.md#example-hafnian) |
 | 特性多項式（Hessenberg 行列） | [characteristic_polynomial.hpp](../math/characteristic_polynomial.hpp) | `characteristic_polynomial` | [行列の特性多項式を求める](math.md#example-characteristic-polynomial) |
 | 合成数を含む任意の法での行列式 | [matrix_det_arbitrary_mod.hpp](../math/matrix_det_arbitrary_mod.hpp) | `matrix_det_arbitrary_mod` | [合成数を含む任意の法での行列式](math.md#example-matrix-det-arbitrary-mod) |
 | 疎行列の行列式（Wiedemann 法） | [sparse_matrix_det.hpp](../math/sparse_matrix_det.hpp) | `try_sparse_matrix_det` | [疎行列の行列式](math.md#example-sparse-matrix-det) |
@@ -280,6 +284,7 @@
 | 合同式の乗法位数 | [multiplicative_order.hpp](../math/multiplicative_order.hpp) | `multiplicative_order` | [合同式の乗法位数を求める](math.md#example-multiplicative-order) |
 | 巨大な周期を扱う中国剰余定理（指定した法で出力） | [crt_mod.hpp](../math/crt_mod.hpp) | `crt_mod` | [巨大な周期の連立合同式（拡張 Garner 法）](math.md#example-crt-mod) |
 | オイラーのトーシェント関数の総和 | [summatory_totient.hpp](../math/summatory_totient.hpp) | `summatory_totient` | [オイラー関数の総和](math.md#example-summatory-totient) |
+| 乗法的関数の総和・Min_25 篩 | [sum_of_multiplicative_function.hpp](../math/sum_of_multiplicative_function.hpp) | `sum_of_multiplicative_function` | [乗法的関数の総和](math.md#example-sum-of-multiplicative-function) |
 | 大きな n の組合せを合成数の法で計算 | [composite_binomial.hpp](../math/composite_binomial.hpp) | `CompositeBinomial` | [n が大きく法が合成数のときの組合せ](math.md#example-composite-binomial) |
 | 長方形内の一次不定方程式の整数解数 | [count_diophantine.hpp](../math/count_diophantine.hpp) | `count_diophantine` | [長方形内の一次不定方程式の解の個数](math.md#example-count-diophantine) |
 | 形式的冪級数の逆元・対数・指数・整数べき・平方根 | [formal_power_series.hpp](../math/polynomial/formal_power_series.hpp) | `fps_inv`, `fps_log`, `fps_exp`, `fps_pow`, `fps_sqrt` | [形式的冪級数（FPS）](math.md#example-formal-power-series) |
