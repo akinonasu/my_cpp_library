@@ -27,6 +27,7 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 | [biconnected_components](https://judge.yosupo.jp/problem/biconnected_components) | [biconnected_components.cpp](biconnected_components.cpp) | [AC #424188](https://judge.yosupo.jp/submission/424188) |
 | [binomial_coefficient](https://judge.yosupo.jp/problem/binomial_coefficient) | [binomial_coefficient.cpp](binomial_coefficient.cpp) | [AC #424237](https://judge.yosupo.jp/submission/424237) |
 | [binomial_coefficient_prime_mod](https://judge.yosupo.jp/problem/binomial_coefficient_prime_mod) | [binomial_coefficient_prime_mod.cpp](binomial_coefficient_prime_mod.cpp) | [AC #424238](https://judge.yosupo.jp/submission/424238) |
+| [bipartite_edge_coloring](https://judge.yosupo.jp/problem/bipartite_edge_coloring) | [bipartite_edge_coloring.cpp](bipartite_edge_coloring.cpp) | [AC #424399](https://judge.yosupo.jp/submission/424399) |
 | [bipartite_independent_set](https://judge.yosupo.jp/problem/bipartite_independent_set) | [bipartite_independent_set.cpp](bipartite_independent_set.cpp) | [AC #424252](https://judge.yosupo.jp/submission/424252) |
 | [bipartitematching](https://judge.yosupo.jp/problem/bipartitematching) | [bipartitematching.cpp](bipartitematching.cpp) | [AC #423932](https://judge.yosupo.jp/submission/423932) |
 | [bitwise_and_convolution](https://judge.yosupo.jp/problem/bitwise_and_convolution) | [bitwise_and_convolution.cpp](bitwise_and_convolution.cpp) | [AC #424168](https://judge.yosupo.jp/submission/424168) |
@@ -35,6 +36,7 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 | [characteristic_polynomial](https://judge.yosupo.jp/problem/characteristic_polynomial) | [characteristic_polynomial.cpp](characteristic_polynomial.cpp) | [AC #424371](https://judge.yosupo.jp/submission/424371) |
 | [chordal_graph_recognition](https://judge.yosupo.jp/problem/chordal_graph_recognition) | [chordal_graph_recognition.cpp](chordal_graph_recognition.cpp) | [AC #424368](https://judge.yosupo.jp/submission/424368) |
 | [closest_pair](https://judge.yosupo.jp/problem/closest_pair) | [closest_pair.cpp](closest_pair.cpp) | [AC #424181](https://judge.yosupo.jp/submission/424181) |
+| [composition_of_formal_power_series](https://judge.yosupo.jp/problem/composition_of_formal_power_series) | [composition_of_formal_power_series.cpp](composition_of_formal_power_series.cpp) | [AC #424400](https://judge.yosupo.jp/submission/424400) |
 | [connected_components_of_complement_graph](https://judge.yosupo.jp/problem/connected_components_of_complement_graph) | [connected_components_of_complement_graph.cpp](connected_components_of_complement_graph.cpp) | [AC #424264](https://judge.yosupo.jp/submission/424264) |
 | [consecutive_terms_of_linear_recurrent_sequence](https://judge.yosupo.jp/problem/consecutive_terms_of_linear_recurrent_sequence) | [consecutive_terms_of_linear_recurrent_sequence.cpp](consecutive_terms_of_linear_recurrent_sequence.cpp) | [AC #424364](https://judge.yosupo.jp/submission/424364) |
 | [convex_layers](https://judge.yosupo.jp/problem/convex_layers) | [convex_layers.cpp](convex_layers.cpp) | [AC #424384](https://judge.yosupo.jp/submission/424384) |
@@ -51,6 +53,8 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 | [deque](https://judge.yosupo.jp/problem/deque) | [deque.cpp](deque.cpp) | [AC #424253](https://judge.yosupo.jp/submission/424253) |
 | [deque_operate_all_composite](https://judge.yosupo.jp/problem/deque_operate_all_composite) | [deque_operate_all_composite.cpp](deque_operate_all_composite.cpp) | [AC #424004](https://judge.yosupo.jp/submission/424004) |
 | [directedmst](https://judge.yosupo.jp/problem/directedmst) | [directedmst.cpp](directedmst.cpp) | [AC #424289](https://judge.yosupo.jp/submission/424289) |
+| [dirichlet_convolution_and_prefix_sums](https://judge.yosupo.jp/problem/dirichlet_convolution_and_prefix_sums) | [dirichlet_convolution_and_prefix_sums.cpp](dirichlet_convolution_and_prefix_sums.cpp) | [AC #424402](https://judge.yosupo.jp/submission/424402) |
+| [discrete_logarithm_fixed_mod](https://judge.yosupo.jp/problem/discrete_logarithm_fixed_mod) | [discrete_logarithm_fixed_mod.cpp](discrete_logarithm_fixed_mod.cpp) | [AC #424397](https://judge.yosupo.jp/submission/424397) |
 | [discrete_logarithm_mod](https://judge.yosupo.jp/problem/discrete_logarithm_mod) | [discrete_logarithm_mod.cpp](discrete_logarithm_mod.cpp) | [AC #424171](https://judge.yosupo.jp/submission/424171) |
 | [division_of_polynomials](https://judge.yosupo.jp/problem/division_of_polynomials) | [division_of_polynomials.cpp](division_of_polynomials.cpp) | [AC #423915](https://judge.yosupo.jp/submission/423915) |
 | [dominatortree](https://judge.yosupo.jp/problem/dominatortree) | [dominatortree.cpp](dominatortree.cpp) | [AC #424209](https://judge.yosupo.jp/submission/424209) |
@@ -89,6 +93,7 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 | [lcm_convolution](https://judge.yosupo.jp/problem/lcm_convolution) | [lcm_convolution.cpp](lcm_convolution.cpp) | [AC #424148](https://judge.yosupo.jp/submission/424148) |
 | [line_add_get_min](https://judge.yosupo.jp/problem/line_add_get_min) | [line_add_get_min.cpp](line_add_get_min.cpp) | [AC #424186](https://judge.yosupo.jp/submission/424186) |
 | [log_of_formal_power_series_sparse](https://judge.yosupo.jp/problem/log_of_formal_power_series_sparse) | [log_of_formal_power_series_sparse.cpp](log_of_formal_power_series_sparse.cpp) | [AC #424240](https://judge.yosupo.jp/submission/424240) |
+| [log_of_set_power_series](https://judge.yosupo.jp/problem/log_of_set_power_series) | [log_of_set_power_series.cpp](log_of_set_power_series.cpp) | [AC #424401](https://judge.yosupo.jp/submission/424401) |
 | [longest_common_substring](https://judge.yosupo.jp/problem/longest_common_substring) | [longest_common_substring.cpp](longest_common_substring.cpp) | [AC #424178](https://judge.yosupo.jp/submission/424178) |
 | [longest_increasing_subsequence](https://judge.yosupo.jp/problem/longest_increasing_subsequence) | [longest_increasing_subsequence.cpp](longest_increasing_subsequence.cpp) | [AC #424203](https://judge.yosupo.jp/submission/424203) |
 | [lyndon_factorization](https://judge.yosupo.jp/problem/lyndon_factorization) | [lyndon_factorization.cpp](lyndon_factorization.cpp) | [AC #424176](https://judge.yosupo.jp/submission/424176) |
@@ -194,6 +199,7 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 | [tree_path_composite_sum](https://judge.yosupo.jp/problem/tree_path_composite_sum) | [tree_path_composite_sum.cpp](tree_path_composite_sum.cpp) | [AC #424235](https://judge.yosupo.jp/submission/424235) |
 | [two_edge_connected_components](https://judge.yosupo.jp/problem/two_edge_connected_components) | [two_edge_connected_components.cpp](two_edge_connected_components.cpp) | [AC #424164](https://judge.yosupo.jp/submission/424164) |
 | [two_sat](https://judge.yosupo.jp/problem/two_sat) | [two_sat.cpp](two_sat.cpp) | [AC #424207](https://judge.yosupo.jp/submission/424207) |
+| [two_square_sum](https://judge.yosupo.jp/problem/two_square_sum) | [two_square_sum.cpp](two_square_sum.cpp) | [AC #424396](https://judge.yosupo.jp/submission/424396) |
 | [unionfind](https://judge.yosupo.jp/problem/unionfind) | [unionfind.cpp](unionfind.cpp) | [AC #423923](https://judge.yosupo.jp/submission/423923) |
 | [unionfind_with_potential](https://judge.yosupo.jp/problem/unionfind_with_potential) | [unionfind_with_potential.cpp](unionfind_with_potential.cpp) | [AC #424245](https://judge.yosupo.jp/submission/424245) |
 | [unionfind_with_potential_non_commutative_group](https://judge.yosupo.jp/problem/unionfind_with_potential_non_commutative_group) | [unionfind_with_potential_non_commutative_group.cpp](unionfind_with_potential_non_commutative_group.cpp) | [AC #424351](https://judge.yosupo.jp/submission/424351) |

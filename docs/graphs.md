@@ -54,6 +54,7 @@
 - [空でないクリークの列挙](#example-enumerate-cliques)
 - [弦グラフを判定し、完全消去順序または誘導閉路を得る](#example-chordal-graph-recognition)
 - [固定根への関数合成の総和を更新する](#example-root-path-affine-sum)
+- [二部グラフの辺を最小限の色で塗り分ける](#example-bipartite-edge-coloring)
 
 </details>
 
@@ -1066,3 +1067,22 @@ int main() {
     assert(tree.sum() == 29);  // 1 + 4*2 + 4*(3*0+5)
 }
 ```
+
+<a name="example-bipartite-edge-coloring"></a>
+
+## 二部グラフの辺を最小限の色で塗り分ける
+左の選手と右の選手の対戦を、誰も同時に 2 試合に出ないように時間帯に分けます。必要な時間帯数は最多出場選手の試合数（最大次数）と一致します。同じ組の再戦も別の辺として渡せます。
+
+```cpp
+#include "graph/bipartite_edge_coloring.hpp"
+#include <cassert>
+
+int main() {
+    auto [k, c] = bipartite_edge_coloring(2, 2, {{0, 0}, {0, 1}, {1, 1}, {0, 0}});
+    assert(k == 3);
+    assert(c[0] != c[1] && c[0] != c[3] && c[1] != c[3]);  // 左の選手 0
+    assert(c[1] != c[2]);                                  // 右の選手 1
+}
+```
+
+左右の頂点はそれぞれ 0 始まりで、色は入力順に `[0, k)` で返ります。左から右への隣接リストなら `bipartite_edge_coloring(g, right_size)` と呼び、左の頂点番号順・各行の記録順に色を受け取ります。
