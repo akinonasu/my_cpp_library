@@ -185,3 +185,88 @@ check abc389_f '4
 3
 499999
 500001'
+
+check abc032_d '4 7
+8 6
+5 3
+6 4
+7 5' '11'
+
+check abc172_d '6' '57'
+
+check abc223_f '4 6
+()()
+2 1 4
+2 2 3
+1 2 3
+2 2 3
+1 1 4
+2 1 4' 'Yes
+No
+Yes
+No'
+
+check abc267_f '4
+1 2
+2 3
+3 4
+4
+1 3
+4 2
+2 2
+3 3' '4
+2
+4
+-1'
+
+check abc280_d '72' '6'
+
+check abc296_g '4
+0 0
+2 0
+2 2
+0 2
+4
+1 1
+2 1
+3 0
+0 0' 'IN
+ON
+OUT
+ON'
+
+check abc328_f '3 6
+1 2 4
+2 3 -1
+1 3 3
+3 1 -4
+2 2 0
+1 2 4' '1 2 3 5 6'
+
+check abc354_f '2
+5
+3 1 2 2 4
+3
+7 7 7' '4
+2 3 4 5
+3
+1 2 3'
+
+check abc362_d '4 4
+5 100 2 3
+1 2 0
+2 4 1
+1 4 4
+3 4 0' '105 14 12'
+
+check abc362_g 'ababa
+4
+aba
+bab
+abab
+aa' '2
+1
+1
+0'
+
+check abc398_f 'XYZABBA' 'XYZABBAZYX'
