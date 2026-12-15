@@ -79,6 +79,8 @@
 - [集合冪級数の各べきと重みの内積を求める](#example-set-power-series-projection)
 - [2⁶⁴ 元体での畳み込み](#example-convolution-gf-2-64)
 - [多倍長整数を割る](#example-big-integer-division)
+- [位置ごとに上下限がある広義単調増加列を数える](#example-count-nondecreasing-sequences)
+- [変換長の上限を超える多項式の積](#example-convolution-large)
 
 </details>
 
@@ -1559,3 +1561,40 @@ int main() {
 ```
 
 短い入力は筆算で、長い入力は Newton 法で求めた逆数を使って処理します。長い方の桁数を n として時間 O(n log(n+1))、追加空間 O(n) です。
+
+<a name="example-count-nondecreasing-sequences"></a>
+
+## 位置ごとに上下限がある広義単調増加列を数える
+
+`count_nondecreasing_sequences(lower, upper)` は各位置の値を半開区間 `[lower[i], upper[i])` から選び、全体が非減少になる整数列を数えます。答えは 998244353 を法とする `mint` です。上下限はそれぞれ単調でなくてもよく、負の値も使えます。空列は 1 通りです。
+
+```cpp
+#include "math/count_nondecreasing_sequences.hpp"
+#include <cassert>
+
+int main() {
+    // 先頭は 0 または 1、後ろ 2 項は (1,1), (1,2), (2,2) のいずれか。
+    assert(count_nondecreasing_sequences({0, 1, 1}, {2, 3, 3}) == 6);
+    assert(count_nondecreasing_sequences({2, 0}, {3, 2}) == 0);
+}
+```
+
+空でないとき、長さと `upper.back() - lower.front()` の大きい方を s として、s は 2²² 以下。格子経路の DP を正方形に分割し、制約にかからない部分を畳み込みでまとめます。時間 O(s log²(s+1))、追加空間 O(s) です。
+
+<a name="example-convolution-large"></a>
+
+## 変換長の上限を超える多項式の積
+法 998244353 で出力が 2²³ 項を超える場合は、通常の [畳み込み](#example-convolution) の代わりに `convolution_large(a, b)` を使えます。各入力は 2²⁴ 項以下、係数は任意の `int` です。片方が空なら結果も空です。
+
+係数の添字を 2 または 4 で割った余りごとに分け、1 列の長さを変換長の上限に収めます。n = |a| + |b| として時間 O(n log(n+2))、追加空間 O(n)。両入力が最大の場合は入力込みで約 400 MiB を使います。
+
+```cpp
+#include "math/convolution/convolution_large.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    auto c = convolution_large({1, -1, 2}, {1, 1});
+    assert((c == std::vector{1, 0, 1, 2}));
+}
+```

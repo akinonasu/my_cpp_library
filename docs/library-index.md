@@ -17,6 +17,7 @@
 | 一点加算・区間和・累積和の境界探索 | [fenwick_tree.hpp](../data_structure/fenwick_tree.hpp) | `FenwickTree` | [一点加算と区間和（Fenwick 木）](data-structures.md#example-fenwick-tree) |
 | 二次元の一点加算・矩形和 | [fenwick_tree_2d.hpp](../data_structure/fenwick_tree_2d.hpp) | `FenwickTree2D` | [一点を更新しながら矩形和を求める](data-structures.md#example-fenwick-tree-2d) |
 | 大きい座標の点集合で矩形和 | [compressed_fenwick_tree_2d.hpp](../data_structure/compressed_fenwick_tree_2d.hpp) | `CompressedFenwickTree2D` | [一点を更新しながら矩形和を求める](data-structures.md#example-fenwick-tree-2d) |
+| 矩形アフィン変換・矩形和（k-d 木、KD Tree） | [rectangle_affine_sum.hpp](../data_structure/rectangle_affine_sum.hpp) | `RectangleAffineSum` | [矩形内の点をまとめてアフィン変換し、和を求める](data-structures.md#example-rectangle-affine-sum) |
 | 静的な区間最小値・最大値・GCD | [sparse_table.hpp](../data_structure/sparse_table.hpp) | `SparseMin`, `SparseMax`, `SparseGcd` | [更新のない配列で区間積を求める](data-structures.md#example-sparse-table) |
 | 静的な列で結合的な演算の区間積 | [disjoint_sparse_table.hpp](../data_structure/disjoint_sparse_table.hpp) | `DisjointSparseTable` | [更新のない配列で区間積を求める](data-structures.md#example-sparse-table) |
 | 一点更新・区間積・境界探索 | [segtree.hpp](../data_structure/segtree/segtree.hpp) | `SegTree`, `RangeMin`, `RangeSum` | [一点更新と区間最小値（セグメント木）](data-structures.md#example-segtree) |
@@ -87,6 +88,7 @@
 | 最小直径全域木・MDST | [minimum_diameter_spanning_tree.hpp](../graph/minimum_diameter_spanning_tree.hpp) | `MinimumDiameterSpanningTree`, `minimum_diameter_spanning_tree` | [最小直径全域木の直径と採用辺を求める](graphs.md#example-minimum-diameter-spanning-tree) |
 | 少数の指定頂点を最小コストで結ぶ | [minimum_steiner_tree.hpp](../graph/minimum_steiner_tree.hpp) | `minimum_steiner_tree`, `MinimumSteinerTree` | [指定頂点だけを最小コストで結ぶ](graphs.md#example-minimum-steiner-tree) |
 | 最大流・最小カット | [max_flow.hpp](../graph/max_flow.hpp) | `MaxFlow` | [最大流を求めて最小カットを復元する](graphs.md#example-max-flow) |
+| スター辺の重み更新・全域最小カット | [dynamic_star_min_cut.hpp](../graph/dynamic_star_min_cut.hpp) | `DynamicStarMinCut` | [中心から伸びる辺の重みを変更して全域最小カットを求める](graphs.md#example-dynamic-star-min-cut) |
 | 最小費用流（負費用辺にも対応） | [min_cost_flow.hpp](../graph/min_cost_flow.hpp) | `MinCostFlow` | [指定量を最小費用で流す](graphs.md#example-min-cost-flow) |
 | 最小費用 b フロー・上下限制約付き最小費用流・負閉路 | [min_cost_b_flow.hpp](../graph/min_cost_b_flow.hpp) | `min_cost_b_flow`, `MinCostBFlowEdge`, `MinCostBFlowResult` | [上下限と需給を指定して総費用を最小化する（最小費用 b フロー）](graphs.md#example-min-cost-b-flow) |
 | 二部グラフの判定・彩色 | [bipartite_coloring.hpp](../graph/bipartite_coloring.hpp) | `bipartite_coloring` | [同じ木で二部彩色・直径・部分木サイズを求める](graphs.md#example-bipartite-coloring) |
@@ -108,6 +110,7 @@
 | 二重頂点連結成分とブロックカット森 | [block_cut_forest.hpp](../graph/block_cut_forest.hpp) | `block_cut_forest` | [関節点で分かれるブロックと森を求める](graphs.md#example-block-cut-forest) |
 | 全ての辺を一度ずつ通る道 | [eulerian_trail.hpp](../graph/eulerian_trail.hpp) | `eulerian_trail` | [全辺を 1 回ずつ通るオイラー路を復元する](graphs.md#example-eulerian-trail) |
 | 一般グラフの最大マッチング | [general_matching.hpp](../graph/general_matching.hpp) | `general_matching` | [奇閉路のあるグラフで最大マッチングを求める](graphs.md#example-general-matching) |
+| 一般グラフの最大重みマッチング（重み付き花算法） | [general_weighted_matching.hpp](../graph/general_weighted_matching.hpp) | `general_weighted_matching` | [辺数ではなく重みの総和を最大にする](graphs.md#example-general-weighted-matching) |
 | 2-SATの充足判定・割り当て | [two_sat.hpp](../graph/two_sat.hpp) | `TwoSat` | [2-SAT で条件をすべて満たす割り当てを求める](graphs.md#example-two-sat) |
 | 配列のカルテジアン木 | [cartesian_tree.hpp](../graph/cartesian_tree.hpp) | `cartesian_tree` | [区間の最小要素で再帰的に分割する（Cartesian 木）](graphs.md#example-cartesian-tree) |
 | 順列の共通区間分解木（強区間・Permutation Tree） | [common_interval_decomposition_tree.hpp](../graph/common_interval_decomposition_tree.hpp) | `common_interval_decomposition_tree`, `CommonIntervalNode` | [順列から強区間の包含木を作る](graphs.md#example-common-interval-decomposition-tree) |
@@ -155,6 +158,7 @@
 | 凸多角形の全頂点の最遠点 | [all_furthest_neighbors.hpp](../geometry/all_furthest_neighbors.hpp) | `all_furthest_neighbors` | [凸多角形の各頂点から最も遠い頂点を探す](geometry.md#example-all-furthest-neighbors) |
 | マンハッタン距離・チェビシェフ距離と座標変換 | [chebyshev_manhattan_dist.hpp](../geometry/chebyshev_manhattan_dist.hpp) | `manhattan_dist`, `chebyshev_dist`, `ManhattanFarthest` | [点を追加しながらマンハッタン距離の最大値を求める](geometry.md#example-chebyshev-manhattan-dist) |
 | マンハッタン距離での最小全域木 | [manhattan_mst.hpp](../geometry/manhattan_mst.hpp) | `manhattan_mst` | [マンハッタン距離の最小全域木](geometry.md#example-manhattan-mst) |
+| ユークリッド距離での最小全域木（ドロネー三角形分割） | [euclidean_mst.hpp](../geometry/euclidean_mst.hpp) | `euclidean_mst` | [ユークリッド距離の最小全域木](geometry.md#example-euclidean-mst) |
 | 軸平行長方形の和集合の周長 | [rectangle_union_perimeter.hpp](../geometry/rectangle_union_perimeter.hpp) | `rectangle_union_perimeter` | [長方形の和集合の周長を求める](geometry.md#example-rectangle-union-perimeter) |
 | 凸多角形のミンコフスキー和 | [minkowski_sum.hpp](../geometry/minkowski_sum.hpp) | `minkowski_sum` | [凸多角形同士を足す（ミンコフスキー和）](geometry.md#example-minkowski-sum) |
 | 長方形に指定回数以上覆われる面積 | [rectangle_coverage_areas.hpp](../geometry/rectangle_coverage_areas.hpp) | `rectangle_coverage_areas` | [長方形が何枚以上重なるかごとに面積を求める](geometry.md#example-rectangle-coverage-areas) |
@@ -245,6 +249,7 @@
 | 符号付き第 1 種スターリング数・下降階乗の係数 | [stirling_first_kind_small_prime.hpp](../math/stirling_first_kind_small_prime.hpp) | `StirlingFirstKindSmallPrime` | [小さい素数を法として符号付き第 1 種スターリング数を求める](math.md#example-stirling-first-kind-small-prime) |
 | 大きな n の階乗・n! mod 998244353 | [large_factorial.hpp](../math/large_factorial.hpp) | `large_factorial` | [大きな n の階乗を 998244353 で割った余り](math.md#example-large-factorial) |
 | 二項係数の累積和・部分和 | [binomial_prefix_sum.hpp](../math/binomial_prefix_sum.hpp) | `binomial_prefix_sum` | [二項係数の累積和をまとめて求める](math.md#example-binomial-prefix-sum) |
+| 各項の上下限つき非減少列・格子経路 | [count_nondecreasing_sequences.hpp](../math/count_nondecreasing_sequences.hpp) | `count_nondecreasing_sequences` | [位置ごとに上下限がある広義単調増加列を数える](math.md#example-count-nondecreasing-sequences) |
 | 撹乱順列・完全順列の個数（モンモール数） | [montmort.hpp](../math/montmort.hpp) | `montmort_numbers_mod` | [撹乱順列（モンモール数）を数える](math.md#example-montmort) |
 | 置換群の位数・Schreier–Sims 法 | [permutation_group_order.hpp](../math/permutation_group_order.hpp) | `permutation_group_order` | [生成元から置換群の位数を求める](math.md#example-permutation-group-order) |
 | 拡張 GCD・逆元・合同式 | [ext_gcd.hpp](../math/ext_gcd.hpp) | `ext_gcd`, `mod_inv`, `linear_congruence`, `crt` | [合同式を解く](math.md#example-ext-gcd) |
@@ -272,6 +277,7 @@
 | 線形漸化式の高速な第 n 項・先頭列からの外挿 | [bostan_mori.hpp](../math/polynomial/bostan_mori.hpp) | `bostan_mori`, `linear_recurrence_nth`, `infer_linear_recurrence_nth` | [ボスタン–モリ法で遠い項を求める](math.md#example-bostan-mori) |
 | 線形漸化式の連続項・区間取得 | [linear_recurrence_range.hpp](../math/polynomial/linear_recurrence_range.hpp) | `linear_recurrence_range` | [線形漸化式の遠くの連続項を求める](math.md#example-linear-recurrence-range) |
 | 多項式の積・数論変換 | [convolution.hpp](../math/convolution/convolution.hpp) | `convolution`, `ntt` | [多項式とビット演算の畳み込み](math.md#example-convolution) |
+| 大規模畳み込み・NTT の変換長を超える積 | [convolution_large.hpp](../math/convolution/convolution_large.hpp) | `convolution_large` | [変換長の上限を超える多項式の積](math.md#example-convolution-large) |
 | 多変数多項式の積・打ち切り多次元畳み込み | [multivariate_convolution.hpp](../math/convolution/multivariate_convolution.hpp) | `multivariate_convolution` | [各変数の次数を制限して多項式を掛ける](math.md#example-multivariate-convolution) |
 | 多変数多項式の積・多次元巡回畳み込み | [multivariate_convolution_cyclic.hpp](../math/convolution/multivariate_convolution_cyclic.hpp) | `multivariate_convolution_cyclic` | [各軸の端を折り返して多次元配列を畳み込む](math.md#example-multivariate-convolution-cyclic) |
 | 2 冪を法とする乗法モノイド上の畳み込み | [mul_mod2n_convolution.hpp](../math/convolution/mul_mod2n_convolution.hpp) | `mul_mod2n_convolution` | [添字の積を 2 冪で割った余りごとに集計する](math.md#example-mul-mod2n-convolution) |

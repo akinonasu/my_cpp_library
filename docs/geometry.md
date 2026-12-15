@@ -26,6 +26,7 @@
 - [凸包を外側から順に剥がす](#example-convex-layers)
 - [三角形の内部の点を繰り返し数える](#example-triangle-point-counter)
 - [凸多角形の各頂点から最も遠い頂点を探す](#example-all-furthest-neighbors)
+- [ユークリッド距離の最小全域木](#example-euclidean-mst)
 
 </details>
 
@@ -389,3 +390,23 @@ int main() {
     assert((far == std::vector{3, 3, 0, 1}));
 }
 ```
+
+<a name="example-euclidean-mst"></a>
+
+## ユークリッド距離の最小全域木
+`euclidean_mst(points)` は平面上の点を直線距離の総和が最小になるように結びます。各座標の絶対値は 10⁹ 以下で、6n は `int` に収まることが条件です。同じ座標でも別の頂点とし、空または 1 点なら辺はなく総距離は 0 です。
+
+```cpp
+#include "geometry/euclidean_mst.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<Point> p{{0, 0}, {3, 0}, {3, 4}, {3, 4}};
+    auto [cost, edges] = euclidean_mst(p);
+    assert(cost == 7 && edges.size() == 3);  // 長さ 0, 3, 4 の辺
+    for (auto [i, j] : edges) assert(i < j);
+}
+```
+
+ドロネー三角形分割の辺だけを候補にして Kruskal 法を使います。辺は元の添字で返り、同率ならいずれかの最小全域木になります。辺の選択には整数の距離の二乗を使い、総距離だけを `long double` で近似します。時間 O(n log(n+1))、追加空間 O(n) です。
