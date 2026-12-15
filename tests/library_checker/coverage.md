@@ -1,6 +1,6 @@
 # Library Checker 全問一覧
 
-**全256問：AC 192問（ソース収録 185、過去AC 7）、既存ヘッダの候補 0問、未整理 64問。** [検証記録とビルド方法](README.md)
+**全256問：AC 197問（ソース収録 190、過去AC 7）、既存ヘッダの候補 0問、未整理 59問。** [検証記録とビルド方法](README.md)
 
 - 2026-12-15（日本時間）の[公式問題一覧](https://v3.api.judge.yosupo.jp/problems)を、[公式リポジトリ `6a94d97`](https://github.com/yosupo06/library-checker-problems/tree/6a94d97d96c5857de0c4b2a96ff85b49062ce9d3) の `*/*/info.toml`（`test/` を除く）と照合。問題 ID は完全一致。
 - [カテゴリ一覧](https://v3.api.judge.yosupo.jp/categories)の236問（Sample 3問を含む）に、カテゴリ未掲載の20問を加えた。区分はこの時点のもの。
@@ -103,7 +103,7 @@
 | [counting_spanning_tree_undirected](https://judge.yosupo.jp/problem/counting_spanning_tree_undirected) | [AC #424232](https://judge.yosupo.jp/submission/424232) |  |
 | [counting_spanning_tree_directed](https://judge.yosupo.jp/problem/counting_spanning_tree_directed) | [AC #424233](https://judge.yosupo.jp/submission/424233) |  |
 
-## Tree（AC 15/20）
+## Tree（AC 16/20）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
@@ -118,7 +118,7 @@
 | [vertex_add_subtree_sum](https://judge.yosupo.jp/problem/vertex_add_subtree_sum) | [AC #424213](https://judge.yosupo.jp/submission/424213) |  |
 | [vertex_add_range_contour_sum_on_tree](https://judge.yosupo.jp/problem/vertex_add_range_contour_sum_on_tree) | [AC #423939](https://judge.yosupo.jp/submission/423939) |  |
 | [vertex_get_range_contour_add_on_tree](https://judge.yosupo.jp/problem/vertex_get_range_contour_add_on_tree) | [AC #423940](https://judge.yosupo.jp/submission/423940) |  |
-| [point_set_tree_path_composite_sum_fixed_root](https://judge.yosupo.jp/problem/point_set_tree_path_composite_sum_fixed_root) | 未整理 |  |
+| [point_set_tree_path_composite_sum_fixed_root](https://judge.yosupo.jp/problem/point_set_tree_path_composite_sum_fixed_root) | [AC #424386](https://judge.yosupo.jp/submission/424386) |  |
 | [point_set_tree_path_composite_sum](https://judge.yosupo.jp/problem/point_set_tree_path_composite_sum) | 未整理 |  |
 | [dynamic_tree_vertex_add_path_sum](https://judge.yosupo.jp/problem/dynamic_tree_vertex_add_path_sum) | [AC #423909](https://judge.yosupo.jp/submission/423909) |  |
 | [dynamic_tree_vertex_set_path_composite](https://judge.yosupo.jp/problem/dynamic_tree_vertex_set_path_composite) | [AC #423911](https://judge.yosupo.jp/submission/423911) |  |
@@ -148,7 +148,7 @@
 | [min_plus_convolution_convex_convex](https://judge.yosupo.jp/problem/min_plus_convolution_convex_convex) | [AC #423913](https://judge.yosupo.jp/submission/423913) |  |
 | [min_plus_convolution_concave_arbitrary](https://judge.yosupo.jp/problem/min_plus_convolution_concave_arbitrary) | [AC #423914](https://judge.yosupo.jp/submission/423914) |  |
 
-## Number Theory（AC 17/22）
+## Number Theory（AC 18/22）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
@@ -167,7 +167,7 @@
 | [sum_of_multiplicative_function_large](https://judge.yosupo.jp/problem/sum_of_multiplicative_function_large) | 未整理 |  |
 | [bernoulli_number](https://judge.yosupo.jp/problem/bernoulli_number) | [AC #424259](https://judge.yosupo.jp/submission/424259) |  |
 | [sqrt_mod](https://judge.yosupo.jp/problem/sqrt_mod) | [AC #424005](https://judge.yosupo.jp/submission/424005) |  |
-| [kth_root_mod](https://judge.yosupo.jp/problem/kth_root_mod) | 未整理 |  |
+| [kth_root_mod](https://judge.yosupo.jp/problem/kth_root_mod) | [AC #424382](https://judge.yosupo.jp/submission/424382) |  |
 | [kth_root_integer](https://judge.yosupo.jp/problem/kth_root_integer) | [AC #423924](https://judge.yosupo.jp/submission/423924) |  |
 | [discrete_logarithm_mod](https://judge.yosupo.jp/problem/discrete_logarithm_mod) | [AC #424171](https://judge.yosupo.jp/submission/424171) |  |
 | [tetration_mod](https://judge.yosupo.jp/problem/tetration_mod) | [AC #424355](https://judge.yosupo.jp/submission/424355) |  |
@@ -175,7 +175,7 @@
 | [two_square_sum](https://judge.yosupo.jp/problem/two_square_sum) | 未整理 |  |
 | [nim_product_64](https://judge.yosupo.jp/problem/nim_product_64) | 未整理 |  |
 
-## Polynomial（AC 18/26）
+## Polynomial（AC 19/26）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
@@ -202,7 +202,7 @@
 | [inv_of_polynomials](https://judge.yosupo.jp/problem/inv_of_polynomials) | 未整理 |  |
 | [factorization_of_polynomials](https://judge.yosupo.jp/problem/factorization_of_polynomials) | 未整理 |  |
 | [conversion_from_monomial_basis_to_newton_basis](https://judge.yosupo.jp/problem/conversion_from_monomial_basis_to_newton_basis) | 未整理 |  |
-| [polynomial_root_finding](https://judge.yosupo.jp/problem/polynomial_root_finding) | 未整理 |  |
+| [polynomial_root_finding](https://judge.yosupo.jp/problem/polynomial_root_finding) | [AC #424388](https://judge.yosupo.jp/submission/424388) |  |
 | [composition_of_formal_power_series_large](https://judge.yosupo.jp/problem/composition_of_formal_power_series_large) | 未整理 |  |
 | [compositional_inverse_of_formal_power_series_large](https://judge.yosupo.jp/problem/compositional_inverse_of_formal_power_series_large) | 未整理 |  |
 
@@ -238,7 +238,7 @@
 | [number_of_subsequences](https://judge.yosupo.jp/problem/number_of_subsequences) | [AC #424359](https://judge.yosupo.jp/submission/424359) |  |
 | [number_of_increasing_sequences_between_two_sequences](https://judge.yosupo.jp/problem/number_of_increasing_sequences_between_two_sequences) | 未整理 |  |
 
-## Linear Algebra（AC 15/17）
+## Linear Algebra（AC 16/17）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
@@ -255,7 +255,7 @@
 | [system_of_linear_equations_mod_2](https://judge.yosupo.jp/problem/system_of_linear_equations_mod_2) | [AC #424294](https://judge.yosupo.jp/submission/424294) |  |
 | [inverse_matrix](https://judge.yosupo.jp/problem/inverse_matrix) | [AC #424290](https://judge.yosupo.jp/submission/424290) |  |
 | [inverse_matrix_mod_2](https://judge.yosupo.jp/problem/inverse_matrix_mod_2) | [AC #424293](https://judge.yosupo.jp/submission/424293) |  |
-| [adjugate_matrix](https://judge.yosupo.jp/problem/adjugate_matrix) | 未整理 |  |
+| [adjugate_matrix](https://judge.yosupo.jp/problem/adjugate_matrix) | [AC #424381](https://judge.yosupo.jp/submission/424381) |  |
 | [characteristic_polynomial](https://judge.yosupo.jp/problem/characteristic_polynomial) | [AC #424371](https://judge.yosupo.jp/submission/424371) |  |
 | [hafnian_of_matrix](https://judge.yosupo.jp/problem/hafnian_of_matrix) | 未整理 |  |
 | [intersection_of_f2_vector_spaces](https://judge.yosupo.jp/problem/intersection_of_f2_vector_spaces) | [AC #424268](https://judge.yosupo.jp/submission/424268) |  |
@@ -276,7 +276,7 @@
 | [palindromes_in_deque](https://judge.yosupo.jp/problem/palindromes_in_deque) | 未整理 |  |
 | [wildcard_pattern_matching](https://judge.yosupo.jp/problem/wildcard_pattern_matching) | [AC #424283](https://judge.yosupo.jp/submission/424283) |  |
 
-## Geometry（AC 5/8）
+## Geometry（AC 6/8）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
@@ -285,7 +285,7 @@
 | [count_points_in_triangle](https://judge.yosupo.jp/problem/count_points_in_triangle) | 未整理 |  |
 | [closest_pair](https://judge.yosupo.jp/problem/closest_pair) | [AC #424181](https://judge.yosupo.jp/submission/424181) |  |
 | [furthest_pair](https://judge.yosupo.jp/problem/furthest_pair) | [AC #424183](https://judge.yosupo.jp/submission/424183) |  |
-| [convex_layers](https://judge.yosupo.jp/problem/convex_layers) | 未整理 |  |
+| [convex_layers](https://judge.yosupo.jp/problem/convex_layers) | [AC #424384](https://judge.yosupo.jp/submission/424384) |  |
 | [manhattanmst](https://judge.yosupo.jp/problem/manhattanmst) | [AC #424202](https://judge.yosupo.jp/submission/424202) |  |
 | [euclidean_mst](https://judge.yosupo.jp/problem/euclidean_mst) | 未整理 |  |
 

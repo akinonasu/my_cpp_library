@@ -23,6 +23,7 @@
 - [凸多角形で内積が最大になる頂点を探す](#example-convex-support)
 - [円と円・円と直線の交点](#example-circle-intersections)
 - [マンハッタン距離が指定値以下の点対数](#example-count-manhattan-pairs)
+- [凸包を外側から順に剥がす](#example-convex-layers)
 
 </details>
 
@@ -333,5 +334,22 @@ int main() {
     assert(count_manhattan_pairs(p, 0) == 1);
     assert(count_manhattan_pairs(p, 2) == 3);
     assert(count_manhattan_pairs(p, 3) == 6);
+}
+```
+
+<a name="example-convex-layers"></a>
+
+## 凸包を外側から順に剥がす
+`convex_layers(points)` は、各点が何回目に消えるかを入力順に返します。最外層は 1 で、頂点だけでなく辺上の点もまとめて取り除きます。同じ座標の点は同じ層です。整数座標の絶対値は 10^9 以下、時間 O(n log²(n+1))、追加空間 O(n) です。
+
+```cpp
+#include "geometry/convex_layers.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<Point> p{{0, 0}, {4, 0}, {4, 4}, {0, 4}, {2, 0}, {2, 2}, {2, 2}};
+    auto layer = convex_layers(p);
+    assert((layer == std::vector<int>{1, 1, 1, 1, 1, 2, 2}));
 }
 ```
