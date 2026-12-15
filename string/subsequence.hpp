@@ -4,6 +4,7 @@
 #include <cassert>
 #include <iostream>
 #include <limits>
+#include <numeric>
 #include <string_view>
 #include <vector>
 
@@ -73,6 +74,33 @@ inline int count_distinct_subsequences(std::string_view s, int mod) {
         last[c] = old;
     }
     return int((long(total) + mod - 1) % mod);
+}
+
+// 数列版。要素の大小で圧縮し、同値は !(a<b) && !(b<a) とする。
+// 異なる空でない部分列の個数を正の mod で割った余り。
+// 長さ n は int に収まること。時間 O(n log(n+1))、追加空間 O(n)。
+template <class T>
+int count_distinct_subsequences(const std::vector<T>& a, int mod) {
+    assert(mod > 0 && a.size() <= std::numeric_limits<int>::max());
+    int n = int(a.size());
+    std::vector<int> order(n), id(n);
+    std::iota(order.begin(), order.end(), 0);
+    std::sort(order.begin(), order.end(), [&](int i, int j) { return a[i] < a[j]; });
+    int kinds = 0;
+    for (int i = 0; i < n; ++i) {
+        if (i == 0 || a[order[i - 1]] < a[order[i]]) ++kinds;
+        id[order[i]] = kinds - 1;
+    }
+    std::vector<int> last(kinds);
+    int total = 1 % mod;
+    for (int i : id) {
+        long next = 2L * total - last[i];
+        if (next < 0) next += mod;
+        if (next >= mod) next -= mod;
+        last[i] = total;
+        total = int(next);
+    }
+    return total == 0 ? mod - 1 : total - 1;
 }
 
 // 長さ n の s の空でない部分文字列のうち、長さ m の t を部分列として含むものを数える。

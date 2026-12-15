@@ -36,6 +36,10 @@
 - [凸列・凹列の min-plus 畳み込み](#example-min-plus-convolution)
 - [任意の点での多点評価と多項式補間](#example-multipoint-evaluation)
 - [多項式の商と余り](#example-polynomial-division)
+- [連続する整数での値から別の区間の値を求める](#example-shift-of-sampling-points)
+- [テトレーションの余りを求める](#example-tetration-mod)
+- [ガウス整数の最大公約数を求める](#example-gaussian-gcd)
+- [疎行列の行列式](#example-sparse-matrix-det)
 
 </details>
 
@@ -699,5 +703,82 @@ int main() {
     assert((q == std::vector<int>{1, 1}));
     assert(r == std::vector<int>{2});
     assert(polynomial_divmod({-1, 0, 1}, {1, 1}).second.empty());
+}
+```
+
+<a name="example-shift-of-sampling-points"></a>
+
+## 連続する整数での値から別の区間の値を求める
+`shift_of_sampling_points(y, c, m)` は `y[i] = f(i)` を満たす次数 `n = y.size()` 未満の多項式について、`f(c), ..., f(c+m-1)` をまとめて返します。係数を移動する `taylor_shift` と違い、入力も出力も標本値です。空列は零多項式として扱います。
+
+法は 998244353 で、`y` の要素と `c` には `int`、`long` または同じ法の ModInt を使えます。`m >= 0`、`n+m-1 <= 2^23` が条件です。時間 O((n+m) log(n+m+2))、追加空間 O(n+m) です。
+
+```cpp
+#include "math/polynomial/shift_of_sampling_points.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> y{0, 1, 4};  // f(x) = x² の x = 0, 1, 2 での値
+    auto z = shift_of_sampling_points(y, -1, 5);
+    assert((z == std::vector<int>{1, 0, 1, 4, 9}));  // x = -1, 0, 1, 2, 3
+}
+```
+
+<a name="example-tetration-mod"></a>
+
+## テトレーションの余りを求める
+`tetration_mod(a, h, m)` は、`a` を右から `h` 段積み重ねた累乗を `m` で割った余りを返します。引数はすべて `int` で、`a, h >= 0`、`m > 0`。底と法が互いに素でなくても使えます。高さ 0 の値と `0^0` は 1 です。
+
+```cpp
+#include "math/tetration_mod.hpp"
+#include <cassert>
+
+int main() {
+    assert(tetration_mod(2, 3, 32) == 16);  // 2^(2^2)
+    assert(tetration_mod(2, 4, 32) == 0);   // 2^16
+    assert(tetration_mod(0, 1'000'000'000, 7) == 1);
+}
+```
+
+<a name="example-gaussian-gcd"></a>
+
+## ガウス整数の最大公約数を求める
+`gaussian_gcd(x, y)` はガウス整数を `{実部, 虚部}` で受け取ります。各成分の絶対値は 10^18 以下。最大公約数は ±1, ±i 倍してもよいので、実部が正で虚部が非負のものを返します。両方が 0 なら `{0, 0}` です。
+
+```cpp
+#include "math/gaussian_gcd.hpp"
+#include <cassert>
+
+int main() {
+    auto [a, b] = gaussian_gcd({5, 0}, {3, 4});  // 5 = (2+i)(2-i), 3+4i = (2+i)^2
+    assert(a == 2 && b == 1);
+}
+```
+
+<a name="example-sparse-matrix-det"></a>
+
+## 疎行列の行列式
+各行を `{列番号, 値}` の列で渡します。列番号は 0 始まりで、重複した値は加算します。n 次で全行の項数が m なら、Wiedemann 法の 1 回の計算時間は O(n(n+m)) です。
+
+`ok` が真なら値は確定です。偽は行列式 0 ではなく**判定不能**なので、乱数生成器を初期化し直さずに再試行します。素数法 p が n(n+1) より十分大きいときに向きます。小さい法や密な行列には `Matrix<T>::det()` を使います。
+
+```cpp
+#include "math/sparse_matrix_det.hpp"
+#include "math/modint.hpp"
+#include <cassert>
+#include <random>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<std::pair<int, mint>>> a{{{1, 3}}, {{0, 4}}};
+    std::mt19937_64 rng(1729);
+    while (true) {
+        auto [ok, det] = try_sparse_matrix_det(a, rng);
+        if (!ok) continue;
+        assert(det == -12);
+        break;
+    }
 }
 ```

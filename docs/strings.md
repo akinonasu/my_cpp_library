@@ -93,16 +93,20 @@ int main() {
 ## 部分列の判定・数え上げ・最長共通部分列の復元
 1 回の判定には `is_subsequence(探す列, 本文)`、同じ本文に何度も問い合わせる場合は `SubsequenceIndex` を使えます。長さ n, m の 2 列からの LCS 復元は時間 O(nm) で、DP 表は行単位で保持します。
 
+`count_distinct_subsequences` は空でない相異なる部分列を数えます。文字列のほか、大小で並べられる要素の `std::vector<T>` にも使えます。数列版は長さ n に対して O(n log(n+1)) です。
+
 ```cpp
 #include "string/lcs.hpp"
 #include "string/subsequence.hpp"
 #include <cassert>
+#include <vector>
 
 int main() {
     assert(is_subsequence("ace", "abcde"));
     SubsequenceIndex index("abcde");
     assert(index.next(1, 'c') == 2 && !index.contains("ca"));
     assert(count_distinct_subsequences("aba", 998244353) == 6);
+    assert(count_distinct_subsequences(std::vector{1000, -1, 1000}, 998244353) == 6);
     assert(count_substrings_containing_subsequence("abc", "ac") == 1);
     assert(lcs_length("abcde", "ace") == 3);
     assert(longest_common_subsequence("abcde", "ace") == "ace");

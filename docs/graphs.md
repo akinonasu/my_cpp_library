@@ -27,6 +27,7 @@
 - [辺の追加・削除を挟む連結性の問い合わせ](#example-offline-dynamic-connectivity)
 - [指定量を最小費用で流す](#example-min-cost-flow)
 - [木を重心で分割する](#example-centroid-decomposition)
+- [木の頂点対を距離ごとに数える](#example-frequency-table-of-tree-distance)
 - [指定した頂点を結ぶ補助木を作る](#example-virtual-tree)
 - [関節点で分かれるブロックと森を求める](#example-block-cut-forest)
 - [全辺を 1 回ずつ通るオイラー路を復元する](#example-eulerian-trail)
@@ -476,6 +477,23 @@ int main() {
         int p = cd.parent[v];
         assert(cd.component_size[v] <= cd.component_size[p] / 2);
     }
+}
+```
+
+<a name="example-frequency-table-of-tree-distance"></a>
+
+## 木の頂点対を距離ごとに数える
+`frequency_table_of_tree_distance(g)` は重みなし無向森の各距離 `d` について、距離が `d` の頂点対 `u < v` の個数を `std::vector<long>` で返します。長さは頂点数 `n` で、別の連結成分に属する対は数えません。重心分解と畳み込みを使い、`n <= 2^23` で時間 O(n log²(n+1))、追加空間 O(n) です。
+
+```cpp
+#include "graph/frequency_table_of_tree_distance.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1}, {0, 2, 3}, {1}, {1}};
+    auto count = frequency_table_of_tree_distance(g);
+    assert((count == std::vector<long>{0, 3, 3, 0}));
 }
 ```
 
