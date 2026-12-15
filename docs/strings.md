@@ -27,6 +27,7 @@
 - [極大な繰り返し区間を列挙する](#example-enumerate-runs)
 - [連続とは限らない最長回文部分列の復元](#example-longest-palindromic-subsequence)
 - [各位置から始まる一意な部分文字列の最短長](#example-shortest-unique-substring)
+- [接頭辞と部分文字列の最長共通部分列をまとめて求める](#example-prefix-substring-lcs)
 
 </details>
 
@@ -414,5 +415,24 @@ int main() {
     auto len = shortest_unique_substring("banana");
     // 位置 1 の "ana" は位置 3 にも現れ、"anan" は一意。
     assert((len == std::vector<int>{1, 4, 3, -1, -1, -1}));
+}
+```
+
+<a name="example-prefix-substring-lcs"></a>
+
+## 接頭辞と部分文字列の最長共通部分列をまとめて求める
+各 `{a, l, r}` は `s[0,a)` と `t[l,r)` の LCS 長を表します。クエリを先にまとめて渡すと、入力順に長さが返ります。空の接頭辞・空区間の答えは 0 です。1 組だけなら `lcs_length` の方が簡単です。
+
+`m = |s|, n = |t|`、クエリ数を `q` として、時間は `O(m+n+(mn+q) log(n+2))`、追加空間は `O(m+n+q)` です。
+
+```cpp
+#include "string/prefix_substring_lcs.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // "abc" と "adbc"、"ab" と "dbc"、"abc" と空文字列の順。
+    auto ans = prefix_substring_lcs("abc", "xadbc", {{3, 1, 5}, {2, 2, 5}, {3, 2, 2}});
+    assert((ans == std::vector{3, 1, 0}));
 }
 ```

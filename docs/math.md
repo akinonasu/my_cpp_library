@@ -67,6 +67,10 @@
 - [多項式を法とする逆元](#example-polynomial-inverse)
 - [乗法的関数の総和（Min_25 篩）](#example-sum-of-multiplicative-function)
 - [完全マッチングの重みの総和を求める（ハフニアン）](#example-hafnian)
+- [素数を法として q 二項係数を求める](#example-q-binomial-coefficient)
+- [無平方数の個数](#example-count-squarefrees)
+- [素数を法として多項式を既約因子に分解する](#example-polynomial-factorization)
+- [添字の積を 2 冪で割った余りごとに集計する](#example-mul-mod2n-convolution)
 
 </details>
 
@@ -1309,3 +1313,81 @@ int main() {
 ```
 
 時間 O(n² 2^(n/2))、追加空間 O(n⁴) で、n = 38 程度までが目安です。除算を使わないため、合成数を法としても計算できます。
+
+<a name="example-q-binomial-coefficient"></a>
+
+## 素数を法として q 二項係数を求める
+
+素数 `p` と `q` を固定し、`QBinomialCoefficient<Mint>(max_n, q)` で `0 <= n <= max_n < p` の表を準備します。`C(n, k)` は O(1) です。`k < 0` または `k > n` なら 0、それ以外では `q = 0` なら 1、`q = 1` なら通常の二項係数になります。
+
+`q` の位数が `d > 1` なら、`[d]_q = 0` なので q 階乗をそのまま割れません。q-Lucas の定理で、`n, k` を `d` で割った商には通常の組合せ、余りには q 二項係数を使います。
+
+```cpp
+#include "math/q_binomial_coefficient.hpp"
+#include <cassert>
+
+int main() {
+    QBinomialCoefficient<StaticModInt<7>> comb(6, 2);  // 2 の位数は 3
+    assert(comb.C(6, 3) == 2);  // C(2, 1) × [0, 0]₂
+    assert(comb.C(4, 2) == 0);  // 余りが 1 < 2
+    assert(comb.C(5, 1) == 3);
+}
+```
+
+<a name="example-count-squarefrees"></a>
+
+## 無平方数の個数
+`count_squarefrees(n)` は 1 以上 n 以下で、2 以上の整数の平方で割り切れない数の個数を返します。1 は含めます。0 ≤ n ≤ 10¹⁸。時間・追加空間 O(n^(2/5)+1)、上限での前計算は約 66 MB です。
+
+無平方数の個数は Σ μ(d)⌊n/d²⌋ です。小さい d は線形篩で求め、大きい d は和の順序を入れ替えて、⌊√(n/i)⌋ までのメビウス関数の累積和を使います。平方根や 5 乗根は整数演算で求めます。
+
+```cpp
+#include "math/count_squarefrees.hpp"
+#include <cassert>
+
+int main() {
+    assert(count_squarefrees(0) == 0);
+    assert(count_squarefrees(10) == 7);  // 1, 2, 3, 5, 6, 7, 10
+    // [10, 20) の無平方数は 10, 11, 13, 14, 15, 17, 19。
+    assert(count_squarefrees(19) - count_squarefrees(9) == 7);
+}
+```
+
+<a name="example-polynomial-factorization"></a>
+
+## 素数を法として多項式を既約因子に分解する
+`factorize_polynomial(f, p)` は、素数 `p` を法とする非零多項式を、最高次係数 `leading` と `{モニック既約因子, 重複度}` の列 `factors` に分けます。係数は定数項から並べ、負数や末尾の 0 も指定できます。因子の係数は `[0, p)` に直し、係数列の辞書順で返します。定数のときは因子がありません。
+
+同じ次数の因子は乱択で分割し、分かれなければ再試行します。法が 2 の場合や、微分すると 0 になる場合にも使えます。項数 n に対して期待時間 O(n³ log p)、追加空間 O(n) で、次数 100 程度向けです。
+
+```cpp
+#include "math/polynomial/polynomial_factorization.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // 法 3 では -(x⁴ + 2x² + 1) = 2(x² + 1)² で、x² + 1 は既約。
+    auto [leading, factors] = factorize_polynomial({-1, 0, -2, 0, -1}, 3);
+    assert(leading == 2 && factors.size() == 1);
+    const auto& [g, e] = factors[0];
+    assert((g == std::vector<int>{1, 0, 1} && e == 2));
+}
+```
+
+<a name="example-mul-mod2n-convolution"></a>
+
+## 添字の積を 2 冪で割った余りごとに集計する
+
+`mul_mod2n_convolution(a, b)` は、すべての組について `c[i*j % n]` に `a[i]*b[j]` を加えます。添字の法は配列の長さ `n`（1 以上 2²⁵ 以下の 2 冪）、係数の法は 998244353 です。長さの等しい `int` 配列を渡し、負の値も使えます。時間 O(n log(n+1))、追加空間 O(n) です。
+
+```cpp
+#include "math/convolution/mul_mod2n_convolution.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // 添字を 2 倍すると、偶数は 0、奇数は 2 に集まる。
+    auto c = mul_mod2n_convolution({0, 0, 1, 0}, {1, 2, 3, 4});
+    assert((c == std::vector{4, 0, 6, 0}));
+}
+```
