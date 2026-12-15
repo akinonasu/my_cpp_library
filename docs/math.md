@@ -76,6 +76,9 @@
 - [乗法的関数の総和を求める（大きな n）](#example-sum-of-multiplicative-function-large)
 - [多項式に集合冪級数を代入する](#example-set-power-series-composition)
 - [各軸の端を折り返して多次元配列を畳み込む](#example-multivariate-convolution-cyclic)
+- [集合冪級数の各べきと重みの内積を求める](#example-set-power-series-projection)
+- [2⁶⁴ 元体での畳み込み](#example-convolution-gf-2-64)
+- [多倍長整数を割る](#example-big-integer-division)
 
 </details>
 
@@ -1497,3 +1500,62 @@ int main() {
     assert((c == std::vector{2, 2, 2, 2, 1, 0}));
 }
 ```
+
+<a name="example-set-power-series-projection"></a>
+
+## 集合冪級数の各べきと重みの内積を求める
+`set_power_series_projection(s, w, m)` は、[部分集合畳み込み](#example-subset-convolution)を積として、`s` の 0 乗から `m-1` 乗までの係数と `w` の内積を順に返します。`s` と `w` はともに長さ 2ⁿ のビットマスク順の配列で、`s[0]` は任意です。`m = 0` なら空、`m > 0` なら先頭は `w[0]` です。
+
+```cpp
+#include "math/polynomial/set_power_series_projection.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // x² = y² = 0 として、(2 + x + 3y + 4xy) の各べきから xy の係数だけを取り出す。
+    std::vector<int> s{2, 1, 3, 4}, w{0, 0, 0, 1};
+    auto c = set_power_series_projection(s, w, 3);
+    assert((c == std::vector{0, 4, 22}));
+}
+```
+
+重みをすべて 1 にすれば、各べきの係数の総和が得られます。時間 O((n+1)² 2ⁿ + (n+1)m)、出力を除く追加空間 O((n+1) 2ⁿ) です。除算しないので整数や合成数を法とする ModInt でも使えます。途中の和・差・積も型に収まるようにしてください。
+
+<a name="example-convolution-gf-2-64"></a>
+## 2⁶⁴ 元体での畳み込み
+
+`convolution_gf_2_64(a, b)` は添字の和ごとに、GF(2⁶⁴) 上の積を XOR します。各係数は `std::uint64_t` で、ビット i は x^i を表します。積は桁上がりなしで計算し、x⁶⁴ を x⁴ + x³ + x + 1（`0x1b`）に置き換えます。[整数を 2⁶⁴ で割った余り](#example-convolution-mod-2-64)や [Nim 積](#example-nim-product)とは異なります。
+
+片方が空なら空配列を返します。結果の長さ n は 2³⁰ 以下で、時間 O(n log²(n+1))、追加空間 O(n) です。
+
+```cpp
+#include "math/convolution/convolution_gf_2_64.hpp"
+#include <cassert>
+#include <cstdint>
+#include <vector>
+
+int main() {
+    using U = std::uint64_t;
+    assert((convolution_gf_2_64({1, 1}, {1, 1}) == std::vector<U>{1, 0, 1}));
+    assert(convolution_gf_2_64({U(1) << 63}, {2})[0] == 0x1b);
+}
+```
+
+<a name="example-big-integer-division"></a>
+
+## 多倍長整数を割る
+`big_integer_divmod(a, b)` は非負整数を正整数で割り、商と余りを先頭の 0 を除いた文字列で返します。10 進なら各 300 万桁まで、`<16>` を指定すると 16 進（英字は大文字）で各 250 万桁まで扱えます。
+
+```cpp
+#include "math/big_integer_division.hpp"
+#include <cassert>
+
+int main() {
+    auto [q, r] = big_integer_divmod("100000000000000000000", "9999999999");
+    assert(q == "10000000001" && r == "1");
+    auto [x, y] = big_integer_divmod<16>("FFFFFFFF", "1000");
+    assert(x == "FFFFF" && y == "FFF");
+}
+```
+
+短い入力は筆算で、長い入力は Newton 法で求めた逆数を使って処理します。長い方の桁数を n として時間 O(n log(n+1))、追加空間 O(n) です。

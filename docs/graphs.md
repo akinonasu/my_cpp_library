@@ -65,6 +65,7 @@
 - [上下限と需給を指定して総費用を最小化する（最小費用 b フロー）](#example-min-cost-b-flow)
 - [順列から強区間の包含木を作る](#example-common-interval-decomposition-tree)
 - [辺をつなぎ替えながら部分木に加算し、総和を求める（Euler Tour Tree）](#example-euler-tour-tree)
+- [根を毎回選んでパス上の関数合成の総和を求める](#example-tree-path-affine-sum)
 
 </details>
 
@@ -1324,3 +1325,26 @@ int main() {
     assert(tree.subtree_sum(0, 1) == 8);
 }
 ```
+
+<a name="example-tree-path-affine-sum"></a>
+
+## 根を毎回選んでパス上の関数合成の総和を求める
+`TreePathAffineSum<T>::sum(r)` は、各頂点の値に **その頂点から r へ進む順** で辺の関数を適用して足します。頂点 `r` 自身の値も含みます。
+無向辺の `{u, v, b, c}` はどちら向きにも `x ↦ b*x+c` を適用します。木の形は固定で、傾き `b` が 0 でも使えます。
+
+```cpp
+#include "graph/tree_path_affine_sum.hpp"
+#include <cassert>
+
+int main() {
+    TreePathAffineSum<long> tree({1, 2, 4}, {{1, 0, 2, 1}, {1, 2, 3, 5}});
+    assert(tree.sum(0) == 41);  // 1 + (2*2+1) + (2*(3*4+5)+1)
+    assert(tree.sum(2) == 29);  // (3*(2*1+1)+5) + (3*2+5) + 4
+    tree.set_edge(1, 0, 7);     // 辺配列の 1 番を定数関数に変更
+    tree.set_vertex(0, 10);
+    assert(tree.sum(0) == 30 && tree.sum(2) == 18);
+}
+```
+
+構築 O(n log(n+1))、頂点・辺の更新と総和の取得は各 O(log(n+1))、空間 O(n) です。
+根が固定で全ての傾きに逆元があるなら、[固定根版](#example-root-path-affine-sum) は総和を O(1) で取得できます。
