@@ -44,6 +44,7 @@
 | 世代を残した一点更新・区間積 | [persistent_segtree.hpp](../data_structure/segtree/persistent_segtree.hpp) | `PersistentSegTree` | [過去の版を残して一点更新・区間積を求める](data-structures.md#example-persistent-segtree) |
 | 世代を残した区間更新・区間コピー・区間積 | [persistent_lazy_segtree.hpp](../data_structure/segtree/persistent_lazy_segtree.hpp) | `PersistentLazySegTree` | [過去の版を残して区間更新・区間コピーを行う](data-structures.md#example-persistent-lazy-segtree) |
 | 単調な傾き・質問で直線の最小値 | [monotone_cht.hpp](../data_structure/monotone_cht.hpp) | `MonotoneCHT` | [傾きと問い合わせ位置が単調な直線の最小値](data-structures.md#example-monotone-cht) |
+| 区間への一次式加算・区間最小値 | [range_linear_add_range_min.hpp](../data_structure/range_linear_add_range_min.hpp) | `RangeLinearAddRangeMin` | [添字の一次式を区間に加えて最小値を求める](data-structures.md#example-range-linear-add-range-min) |
 | XOR制約、矛盾判定、巻き戻し | [rollback_parity_unionfind.hpp](../data_structure/unionfind/rollback_parity_unionfind.hpp) | `RollbackParityUnionFind` | [XOR 制約の矛盾を調べ、追加前の状態に戻す](data-structures.md#example-rollback-parity-unionfind) |
 | 区間の上下限・加算・総和 | [segtree_beats.hpp](../data_structure/segtree/segtree_beats.hpp) | `SegTreeBeats` | [区間の上限・下限を変更しながら和を求める（Segment Tree Beats）](data-structures.md#example-segtree-beats) |
 | 永続多重集合と版の差のXOR最小・最大 | [persistent_binary_trie.hpp](../data_structure/persistent_binary_trie.hpp) | `PersistentBinaryTrie` | [配列の区間内で XOR の最小値・最大値を求める（永続 Binary Trie）](data-structures.md#example-persistent-binary-trie) |
@@ -109,6 +110,7 @@
 | 有向グラフの直接支配点 | [dominator_tree.hpp](../graph/dominator_tree.hpp) | `dominator_tree` | [始点から必ず通る頂点を調べる（支配木）](graphs.md#example-dominator-tree) |
 | 辺の追加・削除を含む二部グラフ判定 | [offline_dynamic_bipartiteness.hpp](../graph/offline_dynamic_bipartiteness.hpp) | `OfflineDynamicBipartiteness` | [辺の追加・削除を挟んで二部グラフかを調べる](graphs.md#example-offline-dynamic-bipartiteness) |
 | 最大独立集合の復元 | [maximum_independent_set.hpp](../graph/maximum_independent_set.hpp) | `maximum_independent_set` | [互いに隣接しない頂点を最多でいくつ選べるか調べる](graphs.md#example-maximum-independent-set) |
+| 彩色数・最小頂点彩色 | [chromatic_number.hpp](../graph/chromatic_number.hpp) | `chromatic_number` | [隣り合う頂点を異なる色で塗る最小色数を求める](graphs.md#example-chromatic-number) |
 | 有向最小全域木の費用 | [minimum_arborescence.hpp](../graph/minimum_arborescence.hpp) | `minimum_arborescence` | [根から全頂点へ届く有向木のコストを最小化する](graphs.md#example-minimum-arborescence) |
 | 有向最小全域木の復元 | [directed_mst.hpp](../graph/directed_mst.hpp) | `DirectedMst`, `directed_mst` | [有向最小全域木の親と採用辺を復元する](graphs.md#example-directed-mst) |
 | 長方形の割当問題の最小費用と復元 | [hungarian.hpp](../graph/hungarian.hpp) | `hungarian` | [費用が最小の割り当てを復元する](graphs.md#example-hungarian) |
@@ -140,6 +142,7 @@
 | 線分上・多角形の境界・内部の格子点数 | [lattice_points.hpp](../geometry/lattice_points.hpp) | `segment_lattice_points`, `boundary_lattice_points`, `interior_lattice_points` | [凸包を作り、面積と格子点数を求める](geometry.md#example-convex-hull) |
 | 最も近い 2 点 | [closest_pair.hpp](../geometry/closest_pair.hpp) | `closest_pair` | [最近点対と最遠点対を求める](geometry.md#example-closest-pair) |
 | 最も遠い 2 点・凸多角形の直径 | [farthest_pair.hpp](../geometry/farthest_pair.hpp) | `farthest_pair`, `convex_diameter` | [最近点対と最遠点対を求める](geometry.md#example-closest-pair) |
+| 凸多角形の全頂点の最遠点 | [all_furthest_neighbors.hpp](../geometry/all_furthest_neighbors.hpp) | `all_furthest_neighbors` | [凸多角形の各頂点から最も遠い頂点を探す](geometry.md#example-all-furthest-neighbors) |
 | マンハッタン距離・チェビシェフ距離と座標変換 | [chebyshev_manhattan_dist.hpp](../geometry/chebyshev_manhattan_dist.hpp) | `manhattan_dist`, `chebyshev_dist`, `ManhattanFarthest` | [点を追加しながらマンハッタン距離の最大値を求める](geometry.md#example-chebyshev-manhattan-dist) |
 | マンハッタン距離での最小全域木 | [manhattan_mst.hpp](../geometry/manhattan_mst.hpp) | `manhattan_mst` | [マンハッタン距離の最小全域木](geometry.md#example-manhattan-mst) |
 | 軸平行長方形の和集合の周長 | [rectangle_union_perimeter.hpp](../geometry/rectangle_union_perimeter.hpp) | `rectangle_union_perimeter` | [長方形の和集合の周長を求める](geometry.md#example-rectangle-union-perimeter) |
@@ -235,6 +238,7 @@
 | テトレーション・累乗塔の剰余 | [tetration_mod.hpp](../math/tetration_mod.hpp) | `tetration_mod` | [テトレーションの余りを求める](math.md#example-tetration-mod) |
 | ガウス整数の GCD | [gaussian_gcd.hpp](../math/gaussian_gcd.hpp) | `gaussian_gcd` | [ガウス整数の最大公約数を求める](math.md#example-gaussian-gcd) |
 | 二平方和・平方数 2 個の和 | [two_square_sum.hpp](../math/two_square_sum.hpp) | `two_square_sum` | [二平方和の表し方を列挙する](math.md#example-two-square-sum) |
+| Nim 積・ニム積・ニム数の乗算 | [nim_product.hpp](../math/nim_product.hpp) | `nim_product` | [64 ビット整数の Nim 積を求める](math.md#example-nim-product) |
 | 半開区間の素数列挙・個数 | [fast_prime_sieve.hpp](../math/fast_prime_sieve.hpp) | `segmented_sieve`, `count_primes` | — |
 | 大きな n 以下の素数の個数 | [fast_prime_count.hpp](../math/fast_prime_count.hpp) | `prime_pi` | — |
 | 整数の k 乗根・累乗数判定 | [kth_root_integer.hpp](../math/kth_root_integer.hpp), [perfect_power.hpp](../math/perfect_power.hpp) | `kth_root_integer`, `is_perfect_power` | — |
@@ -250,6 +254,7 @@
 | 線形漸化式の高速な第 n 項・先頭列からの外挿 | [bostan_mori.hpp](../math/polynomial/bostan_mori.hpp) | `bostan_mori`, `linear_recurrence_nth`, `infer_linear_recurrence_nth` | [ボスタン–モリ法で遠い項を求める](math.md#example-bostan-mori) |
 | 線形漸化式の連続項・区間取得 | [linear_recurrence_range.hpp](../math/polynomial/linear_recurrence_range.hpp) | `linear_recurrence_range` | [線形漸化式の遠くの連続項を求める](math.md#example-linear-recurrence-range) |
 | 多項式の積・数論変換 | [convolution.hpp](../math/convolution/convolution.hpp) | `convolution`, `ntt` | [多項式とビット演算の畳み込み](math.md#example-convolution) |
+| 多変数多項式の積・打ち切り多次元畳み込み | [multivariate_convolution.hpp](../math/convolution/multivariate_convolution.hpp) | `multivariate_convolution` | [各変数の次数を制限して多項式を掛ける](math.md#example-multivariate-convolution) |
 | OR・AND・XOR 畳み込み、集合のゼータ変換 | [bitwise_convolution.hpp](../math/convolution/bitwise_convolution.hpp) | `or_convolution`, `and_convolution`, `xor_convolution` | [多項式とビット演算の畳み込み](math.md#example-convolution) |
 | 互いに素な部分集合への分割を数え上げる畳み込み | [subset_convolution.hpp](../math/convolution/subset_convolution.hpp) | `subset_convolution` | [部分集合畳み込み](math.md#example-subset-convolution) |
 | 集合冪級数の対数・集合分割の重みの復元 | [set_power_series_log.hpp](../math/polynomial/set_power_series_log.hpp) | `set_power_series_log` | [集合冪級数の対数](math.md#example-set-power-series-log) |
@@ -273,6 +278,7 @@
 | 大きな n の組合せを合成数の法で計算 | [composite_binomial.hpp](../math/composite_binomial.hpp) | `CompositeBinomial` | [n が大きく法が合成数のときの組合せ](math.md#example-composite-binomial) |
 | 長方形内の一次不定方程式の整数解数 | [count_diophantine.hpp](../math/count_diophantine.hpp) | `count_diophantine` | [長方形内の一次不定方程式の解の個数](math.md#example-count-diophantine) |
 | 形式的冪級数の逆元・対数・指数・整数べき・平方根 | [formal_power_series.hpp](../math/polynomial/formal_power_series.hpp) | `fps_inv`, `fps_log`, `fps_exp`, `fps_pow`, `fps_sqrt` | [形式的冪級数（FPS）](math.md#example-formal-power-series) |
+| 二変数の形式的冪級数の逆元（2D FPS） | [fps_inv_2d.hpp](../math/polynomial/fps_inv_2d.hpp) | `fps_inv_2d` | [二変数の形式的冪級数の逆元を求める](math.md#example-fps-inv-2d) |
 | 形式的冪級数の合成 f(g(x))（FPS） | [fps_composition.hpp](../math/polynomial/fps_composition.hpp) | `fps_compose` | [形式的冪級数を合成する](math.md#example-fps-composition) |
 | 形式的冪級数の合成逆元・逆関数（FPS） | [fps_compositional_inverse.hpp](../math/polynomial/fps_compositional_inverse.hpp) | `fps_compositional_inverse` | [形式的冪級数の合成逆元を求める](math.md#example-fps-compositional-inverse) |
 | 任意の法での畳み込み | [convolution_mod.hpp](../math/convolution/convolution_mod.hpp) | `convolution_mod` | [任意の法での畳み込み](math.md#example-convolution-mod) |

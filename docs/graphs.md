@@ -56,6 +56,7 @@
 - [固定根への関数合成の総和を更新する](#example-root-path-affine-sum)
 - [二部グラフの辺を最小限の色で塗り分ける](#example-bipartite-edge-coloring)
 - [根付き木の重み付き転倒数を最小化する](#example-tree-minimum-inversions)
+- [隣り合う頂点を異なる色で塗る最小色数を求める](#example-chromatic-number)
 
 </details>
 
@@ -1102,5 +1103,23 @@ int main() {
     auto [cost, order] = tree_minimum_inversions({-1, 0, 0, 1}, {0, 0, 1, 10}, {0, 2, 1, 0});
     assert(cost == 22);  // 頂点 3 の寄与が 20、頂点 2 の寄与が 2
     assert((order == std::vector{0, 1, 3, 2}));
+}
+```
+
+<a name="example-chromatic-number"></a>
+
+## 隣り合う頂点を異なる色で塗る最小色数を求める
+`chromatic_number(g)` は 20 頂点以下の無向グラフの彩色数を厳密に求めます。片方向の記録や多重辺も使えます。頂点がなければ 0、自己ループがあれば -1 です。独立集合の数と包除原理を使い、時間 O(m + n 2ⁿ)、追加空間 O(2ⁿ) です。
+
+```cpp
+#include "graph/chromatic_number.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1}, {2}, {3}, {4}, {0}};
+    assert(chromatic_number(g) == 3);  // 奇数長の閉路
+    g[4].clear();
+    assert(chromatic_number(g) == 2);  // パス
 }
 ```

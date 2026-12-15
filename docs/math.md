@@ -58,6 +58,9 @@
 - [形式的冪級数の合成逆元を求める](#example-fps-compositional-inverse)
 - [単項式基底から Newton 基底に変換する](#example-newton-basis)
 - [二項係数の累積和をまとめて求める](#example-binomial-prefix-sum)
+- [二変数の形式的冪級数の逆元を求める](#example-fps-inv-2d)
+- [64 ビット整数の Nim 積を求める](#example-nim-product)
+- [各変数の次数を制限して多項式を掛ける](#example-multivariate-convolution)
 
 </details>
 
@@ -1130,5 +1133,56 @@ int main() {
     auto a = binomial_prefix_sum({{5, 2}, {5, 4}, {5, 5}, {0, -1}});
     assert(a[0] == 16);  // 1 + 5 + 10
     assert(a[1] == 31 && a[2] == 32 && a[3] == 0);
+}
+```
+
+<a name="example-fps-inv-2d"></a>
+
+## 二変数の形式的冪級数の逆元を求める
+`fps_inv_2d(a, n, m)` は法 998244353 で `1/a(x,y)` の先頭 n 行 m 列を返します。
+`x^i y^j` の係数は入出力とも `i*m+j` 番目。要素数は 2²² 以下で、空でなければ定数項は非零です。
+
+```cpp
+#include "math/polynomial/fps_inv_2d.hpp"
+#include <cassert>
+
+int main() {
+    // 1/(1-x-y) を x², y³ で打ち切る。
+    auto g = fps_inv_2d({1, -1, 0, -1, 0, 0}, 2, 3);
+    assert((g == std::vector{1, 1, 1, 1, 2, 3}));
+}
+```
+
+<a name="example-nim-product"></a>
+
+## 64 ビット整数の Nim 積を求める
+`nim_product(a, b)` はニム数の積を返します。和は XOR です。通常の整数の積や、法 2⁶⁴ の積とは異なります。
+
+```cpp
+#include "math/nim_product.hpp"
+#include <cassert>
+
+int main() {
+    assert(nim_product(2, 2) == 3);
+    assert(nim_product(2, 3) == 1);
+    assert(nim_product(4, 4) == 6);
+}
+```
+
+<a name="example-multivariate-convolution"></a>
+
+## 各変数の次数を制限して多項式を掛ける
+`multivariate_convolution(a, b, shape)` は法 998244353 で積を求め、各軸の次数が `shape[i]` 以上になる項を捨てます。各軸の長さは正で、積は 2²² 以下です。最初の軸から順に添字が変わり、たとえば `{2, 3}` なら `x^i y^j` の係数は添字 `i + 2*j` です。
+
+```cpp
+#include "math/convolution/multivariate_convolution.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // (1 + x + y)² から x² を捨てる。係数の順は 1, x, y, xy, y², xy²。
+    std::vector<int> a{1, 1, 1, 0, 0, 0};
+    auto c = multivariate_convolution(a, a, {2, 3});
+    assert((c == std::vector{1, 2, 2, 2, 1, 0}));
 }
 ```

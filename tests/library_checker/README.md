@@ -18,6 +18,7 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 | [addition_of_hex_big_integers](https://judge.yosupo.jp/problem/addition_of_hex_big_integers) | [addition_of_hex_big_integers.cpp](addition_of_hex_big_integers.cpp) | [AC #424296](https://judge.yosupo.jp/submission/424296) |
 | [adjugate_matrix](https://judge.yosupo.jp/problem/adjugate_matrix) | [adjugate_matrix.cpp](adjugate_matrix.cpp) | [AC #424381](https://judge.yosupo.jp/submission/424381) |
 | [aho_corasick](https://judge.yosupo.jp/problem/aho_corasick) | [aho_corasick.cpp](aho_corasick.cpp) | [AC #424261](https://judge.yosupo.jp/submission/424261) |
+| [all_furthest_neighbors](https://judge.yosupo.jp/problem/all_furthest_neighbors) | [all_furthest_neighbors.cpp](all_furthest_neighbors.cpp) | [AC #424417](https://judge.yosupo.jp/submission/424417) |
 | [aplusb](https://judge.yosupo.jp/problem/aplusb) | [aplusb.cpp](aplusb.cpp) | [AC #424256](https://judge.yosupo.jp/submission/424256) |
 | [area_of_union_of_rectangles](https://judge.yosupo.jp/problem/area_of_union_of_rectangles) | [area_of_union_of_rectangles.cpp](area_of_union_of_rectangles.cpp) | [AC #424222](https://judge.yosupo.jp/submission/424222) |
 | [assignment](https://judge.yosupo.jp/problem/assignment) | [assignment.cpp](assignment.cpp) | [AC #424191](https://judge.yosupo.jp/submission/424191) |
@@ -35,6 +36,7 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 | [cartesian_tree](https://judge.yosupo.jp/problem/cartesian_tree) | [cartesian_tree.cpp](cartesian_tree.cpp) | [AC #424193](https://judge.yosupo.jp/submission/424193) |
 | [characteristic_polynomial](https://judge.yosupo.jp/problem/characteristic_polynomial) | [characteristic_polynomial.cpp](characteristic_polynomial.cpp) | [AC #424371](https://judge.yosupo.jp/submission/424371) |
 | [chordal_graph_recognition](https://judge.yosupo.jp/problem/chordal_graph_recognition) | [chordal_graph_recognition.cpp](chordal_graph_recognition.cpp) | [AC #424368](https://judge.yosupo.jp/submission/424368) |
+| [chromatic_number](https://judge.yosupo.jp/problem/chromatic_number) | [chromatic_number.cpp](chromatic_number.cpp) | [AC #424418](https://judge.yosupo.jp/submission/424418) |
 | [closest_pair](https://judge.yosupo.jp/problem/closest_pair) | [closest_pair.cpp](closest_pair.cpp) | [AC #424181](https://judge.yosupo.jp/submission/424181) |
 | [composition_of_formal_power_series](https://judge.yosupo.jp/problem/composition_of_formal_power_series) | [composition_of_formal_power_series.cpp](composition_of_formal_power_series.cpp) | [AC #424400](https://judge.yosupo.jp/submission/424400) |
 | [compositional_inverse_of_formal_power_series](https://judge.yosupo.jp/problem/compositional_inverse_of_formal_power_series) | [compositional_inverse_of_formal_power_series.cpp](compositional_inverse_of_formal_power_series.cpp) | [AC #424408](https://judge.yosupo.jp/submission/424408) |
@@ -85,6 +87,7 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 | [general_matching](https://judge.yosupo.jp/problem/general_matching) | [general_matching.cpp](general_matching.cpp) | [AC #424189](https://judge.yosupo.jp/submission/424189) |
 | [incremental_minimum_spanning_forest](https://judge.yosupo.jp/problem/incremental_minimum_spanning_forest) | [incremental_minimum_spanning_forest.cpp](incremental_minimum_spanning_forest.cpp) | [AC #424270](https://judge.yosupo.jp/submission/424270) |
 | [intersection_of_f2_vector_spaces](https://judge.yosupo.jp/problem/intersection_of_f2_vector_spaces) | [intersection_of_f2_vector_spaces.cpp](intersection_of_f2_vector_spaces.cpp) | [AC #424268](https://judge.yosupo.jp/submission/424268) |
+| [inv_of_formal_power_series_2d](https://judge.yosupo.jp/problem/inv_of_formal_power_series_2d) | [inv_of_formal_power_series_2d.cpp](inv_of_formal_power_series_2d.cpp) | [AC #424414](https://judge.yosupo.jp/submission/424414) |
 | [inv_of_formal_power_series_sparse](https://judge.yosupo.jp/problem/inv_of_formal_power_series_sparse) | [inv_of_formal_power_series_sparse.cpp](inv_of_formal_power_series_sparse.cpp) | [AC #424239](https://judge.yosupo.jp/submission/424239) |
 | [inverse_matrix](https://judge.yosupo.jp/problem/inverse_matrix) | [inverse_matrix.cpp](inverse_matrix.cpp) | [AC #424290](https://judge.yosupo.jp/submission/424290) |
 | [inverse_matrix_mod_2](https://judge.yosupo.jp/problem/inverse_matrix_mod_2) | [inverse_matrix_mod_2.cpp](inverse_matrix_mod_2.cpp) | [AC #424293](https://judge.yosupo.jp/submission/424293) |
@@ -125,6 +128,8 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 | [multiplication_of_hex_big_integers](https://judge.yosupo.jp/problem/multiplication_of_hex_big_integers) | [multiplication_of_hex_big_integers.cpp](multiplication_of_hex_big_integers.cpp) | [AC #424297](https://judge.yosupo.jp/submission/424297) |
 | [multipoint_evaluation](https://judge.yosupo.jp/problem/multipoint_evaluation) | [multipoint_evaluation.cpp](multipoint_evaluation.cpp) | [AC #423916](https://judge.yosupo.jp/submission/423916) |
 | [multipoint_evaluation_on_geometric_sequence](https://judge.yosupo.jp/problem/multipoint_evaluation_on_geometric_sequence) | [multipoint_evaluation_on_geometric_sequence.cpp](multipoint_evaluation_on_geometric_sequence.cpp) | [AC #424275](https://judge.yosupo.jp/submission/424275) |
+| [multivariate_convolution](https://judge.yosupo.jp/problem/multivariate_convolution) | [multivariate_convolution.cpp](multivariate_convolution.cpp) | [AC #424413](https://judge.yosupo.jp/submission/424413) |
+| [nim_product_64](https://judge.yosupo.jp/problem/nim_product_64) | [nim_product_64.cpp](nim_product_64.cpp) | [AC #424415](https://judge.yosupo.jp/submission/424415) |
 | [number_of_subsequences](https://judge.yosupo.jp/problem/number_of_subsequences) | [number_of_subsequences.cpp](number_of_subsequences.cpp) | [AC #424359](https://judge.yosupo.jp/submission/424359) |
 | [number_of_substrings](https://judge.yosupo.jp/problem/number_of_substrings) | [number_of_substrings.cpp](number_of_substrings.cpp) | [AC #424177](https://judge.yosupo.jp/submission/424177) |
 | [ordered_set](https://judge.yosupo.jp/problem/ordered_set) | [ordered_set.cpp](ordered_set.cpp) | [AC #424157](https://judge.yosupo.jp/submission/424157) |
@@ -158,6 +163,7 @@ g++ -std=c++23 -O2 -I. tests/library_checker/range_kth_smallest.cpp -o check
 | [range_affine_range_sum_large_array](https://judge.yosupo.jp/problem/range_affine_range_sum_large_array) | [range_affine_range_sum_large_array.cpp](range_affine_range_sum_large_array.cpp) | [AC #424226](https://judge.yosupo.jp/submission/424226) |
 | [range_chmin_chmax_add_range_sum](https://judge.yosupo.jp/problem/range_chmin_chmax_add_range_sum) | [range_chmin_chmax_add_range_sum.cpp](range_chmin_chmax_add_range_sum.cpp) | [AC #424227](https://judge.yosupo.jp/submission/424227) |
 | [range_kth_smallest](https://judge.yosupo.jp/problem/range_kth_smallest) | [range_kth_smallest.cpp](range_kth_smallest.cpp) | [AC #423903](https://judge.yosupo.jp/submission/423903) |
+| [range_linear_add_range_min](https://judge.yosupo.jp/problem/range_linear_add_range_min) | [range_linear_add_range_min.cpp](range_linear_add_range_min.cpp) | [AC #424419](https://judge.yosupo.jp/submission/424419) |
 | [range_parallel_unionfind](https://judge.yosupo.jp/problem/range_parallel_unionfind) | [range_parallel_unionfind.cpp](range_parallel_unionfind.cpp) | [AC #424262](https://judge.yosupo.jp/submission/424262) |
 | [range_reverse_range_sum](https://judge.yosupo.jp/problem/range_reverse_range_sum) | [range_reverse_range_sum.cpp](range_reverse_range_sum.cpp) | [AC #424229](https://judge.yosupo.jp/submission/424229) |
 | [range_set_range_composite](https://judge.yosupo.jp/problem/range_set_range_composite) | [range_set_range_composite.cpp](range_set_range_composite.cpp) | [AC #424246](https://judge.yosupo.jp/submission/424246) |
