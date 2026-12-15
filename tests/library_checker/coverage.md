@@ -1,6 +1,6 @@
 # Library Checker 全問一覧
 
-**全256問：AC 255問（ソース収録 248、過去AC 7）、既存ヘッダの候補 0問、未整理 1問。** [検証記録とビルド方法](README.md)
+**全256問：AC 256問（ソース収録 249、過去AC 7）、既存ヘッダの候補 0問、未整理 0問。** [検証記録とビルド方法](README.md)
 
 - 2026-12-15（日本時間）の[公式問題一覧](https://v3.api.judge.yosupo.jp/problems)を、[公式リポジトリ `6a94d97`](https://github.com/yosupo06/library-checker-problems/tree/6a94d97d96c5857de0c4b2a96ff85b49062ce9d3) の `*/*/info.toml`（`test/` を除く）と照合。問題 ID は完全一致。
 - [カテゴリ一覧](https://v3.api.judge.yosupo.jp/categories)の236問（Sample 3問を含む）に、カテゴリ未掲載の20問を加えた。区分はこの時点のもの。
@@ -289,7 +289,7 @@
 | [manhattanmst](https://judge.yosupo.jp/problem/manhattanmst) | [AC #424202](https://judge.yosupo.jp/submission/424202) |  |
 | [euclidean_mst](https://judge.yosupo.jp/problem/euclidean_mst) | [AC #424477](https://judge.yosupo.jp/submission/424477) |  |
 
-## Big Integer（AC 5/6）
+## Big Integer（AC 6/6）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
@@ -298,7 +298,7 @@
 | [division_of_big_integers](https://judge.yosupo.jp/problem/division_of_big_integers) | [AC #424472](https://judge.yosupo.jp/submission/424472) |  |
 | [addition_of_hex_big_integers](https://judge.yosupo.jp/problem/addition_of_hex_big_integers) | [AC #424296](https://judge.yosupo.jp/submission/424296) |  |
 | [multiplication_of_hex_big_integers](https://judge.yosupo.jp/problem/multiplication_of_hex_big_integers) | [AC #424297](https://judge.yosupo.jp/submission/424297) |  |
-| [division_of_hex_big_integers](https://judge.yosupo.jp/problem/division_of_hex_big_integers) | 未整理 |  |
+| [division_of_hex_big_integers](https://judge.yosupo.jp/problem/division_of_hex_big_integers) | [AC #424486](https://judge.yosupo.jp/submission/424486) |  |
 
 ## Other（AC 7/7）
 
