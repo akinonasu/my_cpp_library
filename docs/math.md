@@ -71,6 +71,9 @@
 - [無平方数の個数](#example-count-squarefrees)
 - [素数を法として多項式を既約因子に分解する](#example-polynomial-factorization)
 - [添字の積を 2 冪で割った余りごとに集計する](#example-mul-mod2n-convolution)
+- [小さい素数を法として符号付き第 1 種スターリング数を求める](#example-stirling-first-kind-small-prime)
+- [小さい素数を法として第 2 種スターリング数を求める](#example-stirling-second-kind-small-prime)
+- [乗法的関数の総和を求める（大きな n）](#example-sum-of-multiplicative-function-large)
 
 </details>
 
@@ -1101,6 +1104,8 @@ int main() {
 
 `0 <= n <= 2^21`。n が正なら定数項は 0、n が 2 以上なら一次の係数は非零とします。時間 O(n log²(n+2))、追加空間 O(n log(n+2)) です。
 
+先頭 `m = (n + 1) / 2` 項から Newton 法で残りを求めます。補正の先頭 1 項を先に計算することで、n が 2 の冪でも同じ大きさの NTT で合成を繰り返さずに済みます。
+
 ```cpp
 #include "math/polynomial/fps_compositional_inverse.hpp"
 #include <cassert>
@@ -1389,5 +1394,66 @@ int main() {
     // 添字を 2 倍すると、偶数は 0、奇数は 2 に集まる。
     auto c = mul_mod2n_convolution({0, 0, 1, 0}, {1, 2, 3, 4});
     assert((c == std::vector{4, 0, 6, 0}));
+}
+```
+
+<a name="example-stirling-first-kind-small-prime"></a>
+
+## 小さい素数を法として符号付き第 1 種スターリング数を求める
+
+`StirlingFirstKindSmallPrime(p).get(n, k)` は下降階乗 `x(x-1)…(x-n+1)` の `x^k` の係数を素数 `p` で割った余りです。`n >= 0` で、`k < 0` または `k > n` なら 0 を返します。
+
+`n = ap + b` とすると、長さ p の積が `x^p - x` になるため、長さ b の下降階乗の係数を 1 つと二項係数を 1 つ調べれば十分です。構築時間・空間は O(p²)、1 回の問い合わせは O(1 + log_p(n+1)) です。`p <= 65535` で、係数表は p(p+1) バイト（p = 4999 なら約 25 MB）使います。
+
+```cpp
+#include "math/stirling_first_kind_small_prime.hpp"
+#include <cassert>
+
+int main() {
+    StirlingFirstKindSmallPrime s(5);
+    assert(s.get(0, 0) == 1);
+    assert(s.get(3, 2) == 2);  // x(x-1)(x-2) の 2 次の係数は -3
+    assert(s.get(1'000'000'000'000'000'000L, 200'000'000'000'000'000L) == 1);
+}
+```
+
+<a name="example-stirling-second-kind-small-prime"></a>
+
+## 小さい素数を法として第 2 種スターリング数を求める
+
+`StirlingSecondKindSmallPrime(p).get(n, k)` は、区別できる n 個の要素を、順序を付けずに空でない k 組に分ける方法の数を素数 p で割った余りです。n は非負の `long` で、`S(0, 0) = 1`、`k < 0` または `k > n` なら 0 です。
+
+`2 <= p <= 65535` で、同じ法で何度も求めるときに使います。構築時間・空間は O(p²)（p = 4999 の三角表で約 25 MB）、1 回の計算は O(1 + log_p(n+1)) です。
+
+```cpp
+#include "math/stirling_second_kind_small_prime.hpp"
+#include <cassert>
+
+int main() {
+    StirlingSecondKindSmallPrime s(5);
+    assert(s.get(4, 2) == 2);  // 7 通り
+    assert(s.get(9, 5) == 1);  // k が法の倍数でもよい
+    assert(s.get(1'000'000'000'000'000'000L, 2) == 2);
+}
+```
+
+<a name="example-sum-of-multiplicative-function-large"></a>
+
+## 乗法的関数の総和を求める（大きな n）
+
+`sum_of_multiplicative_function_large(n, a, b, prime_power)` は [通常版](#example-sum-of-multiplicative-function) と同じ引数で、0 ≤ n ≤ 10¹³ に対応します。f(1) = 1、素数で f(p) = a + bp、指数 e ≥ 2 では f(p^e) = `prime_power(p, e)` とし、f(1) + … + f(n) を返します。n = 0 なら 0 です。
+
+大きな素数 p を処理するとき、小さい商については全件を更新せず、最小素因数が p の合成数だけを列挙して Fenwick 木に加えます。演算と `prime_power` が O(1) なら時間 O(n^(2/3) log(n+2)+1)、追加空間 O(√n+1)。通常版よりメモリを多く使います。途中で b 倍した整数の和も扱うため、型の範囲に注意してください。
+
+```cpp
+#include "math/sum_of_multiplicative_function_large.hpp"
+#include "math/modint.hpp"
+#include <cassert>
+
+int main() {
+    // 相異なる素因数の積 rad(i) を足す。指数によらず rad(p^e) = p。
+    using Mint = StaticModInt<469762049>;
+    auto radical = [](int p, int) { return Mint(p); };
+    assert(sum_of_multiplicative_function_large(10, Mint(0), Mint(1), radical) == 41);
 }
 ```
