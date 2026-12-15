@@ -1,6 +1,6 @@
 # Library Checker 全問一覧
 
-**全256問：AC 239問（ソース収録 232、過去AC 7）、既存ヘッダの候補 0問、未整理 17問。** [検証記録とビルド方法](README.md)
+**全256問：AC 245問（ソース収録 238、過去AC 7）、既存ヘッダの候補 0問、未整理 11問。** [検証記録とビルド方法](README.md)
 
 - 2026-12-15（日本時間）の[公式問題一覧](https://v3.api.judge.yosupo.jp/problems)を、[公式リポジトリ `6a94d97`](https://github.com/yosupo06/library-checker-problems/tree/6a94d97d96c5857de0c4b2a96ff85b49062ce9d3) の `*/*/info.toml`（`test/` を除く）と照合。問題 ID は完全一致。
 - [カテゴリ一覧](https://v3.api.judge.yosupo.jp/categories)の236問（Sample 3問を含む）に、カテゴリ未掲載の20問を加えた。区分はこの時点のもの。
@@ -14,7 +14,7 @@
 | [many_aplusb](https://judge.yosupo.jp/problem/many_aplusb) | [AC #424257](https://judge.yosupo.jp/submission/424257) |  |
 | [many_aplusb_128bit](https://judge.yosupo.jp/problem/many_aplusb_128bit) | [AC #424258](https://judge.yosupo.jp/submission/424258) |  |
 
-## Data Structure（AC 41/43）
+## Data Structure（AC 42/43）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
@@ -38,7 +38,7 @@
 | [range_set_range_composite](https://judge.yosupo.jp/problem/range_set_range_composite) | [AC #424246](https://judge.yosupo.jp/submission/424246) |  |
 | [range_chmin_chmax_add_range_sum](https://judge.yosupo.jp/problem/range_chmin_chmax_add_range_sum) | [AC #424227](https://judge.yosupo.jp/submission/424227) |  |
 | [range_kth_smallest](https://judge.yosupo.jp/problem/range_kth_smallest) | [AC #423903](https://judge.yosupo.jp/submission/423903) |  |
-| [point_set_range_sort_range_composite](https://judge.yosupo.jp/problem/point_set_range_sort_range_composite) | 未整理 |  |
+| [point_set_range_sort_range_composite](https://judge.yosupo.jp/problem/point_set_range_sort_range_composite) | [AC #424460](https://judge.yosupo.jp/submission/424460) |  |
 | [range_reverse_range_sum](https://judge.yosupo.jp/problem/range_reverse_range_sum) | [AC #424229](https://judge.yosupo.jp/submission/424229) |  |
 | [dynamic_sequence_range_affine_range_sum](https://judge.yosupo.jp/problem/dynamic_sequence_range_affine_range_sum) | [AC #424230](https://judge.yosupo.jp/submission/424230) |  |
 | [range_linear_add_range_min](https://judge.yosupo.jp/problem/range_linear_add_range_min) | [AC #424419](https://judge.yosupo.jp/submission/424419) |  |
@@ -62,7 +62,7 @@
 | [persistent_queue](https://judge.yosupo.jp/problem/persistent_queue) | [AC #424247](https://judge.yosupo.jp/submission/424247) |  |
 | [persistent_unionfind](https://judge.yosupo.jp/problem/persistent_unionfind) | [AC #423905](https://judge.yosupo.jp/submission/423905) |  |
 
-## Graph（AC 33/36）
+## Graph（AC 34/36）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
@@ -79,7 +79,7 @@
 | [eulerian_trail_directed](https://judge.yosupo.jp/problem/eulerian_trail_directed) | [AC #424152](https://judge.yosupo.jp/submission/424152) |  |
 | [eulerian_trail_undirected](https://judge.yosupo.jp/problem/eulerian_trail_undirected) | [AC #424153](https://judge.yosupo.jp/submission/424153) |  |
 | [st_numbering](https://judge.yosupo.jp/problem/st_numbering) | [AC #424365](https://judge.yosupo.jp/submission/424365) |  |
-| [min_cost_b_flow](https://judge.yosupo.jp/problem/min_cost_b_flow) | 未整理 |  |
+| [min_cost_b_flow](https://judge.yosupo.jp/problem/min_cost_b_flow) | [AC #424461](https://judge.yosupo.jp/submission/424461) |  |
 | [bipartitematching](https://judge.yosupo.jp/problem/bipartitematching) | [AC #423932](https://judge.yosupo.jp/submission/423932) |  |
 | [general_matching](https://judge.yosupo.jp/problem/general_matching) | [AC #424189](https://judge.yosupo.jp/submission/424189) |  |
 | [general_weighted_matching](https://judge.yosupo.jp/problem/general_weighted_matching) | 未整理 |  |
@@ -103,7 +103,7 @@
 | [counting_spanning_tree_undirected](https://judge.yosupo.jp/problem/counting_spanning_tree_undirected) | [AC #424232](https://judge.yosupo.jp/submission/424232) |  |
 | [counting_spanning_tree_directed](https://judge.yosupo.jp/problem/counting_spanning_tree_directed) | [AC #424233](https://judge.yosupo.jp/submission/424233) |  |
 
-## Tree（AC 17/20）
+## Tree（AC 19/20）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
@@ -123,12 +123,12 @@
 | [dynamic_tree_vertex_add_path_sum](https://judge.yosupo.jp/problem/dynamic_tree_vertex_add_path_sum) | [AC #423909](https://judge.yosupo.jp/submission/423909) |  |
 | [dynamic_tree_vertex_set_path_composite](https://judge.yosupo.jp/problem/dynamic_tree_vertex_set_path_composite) | [AC #423911](https://judge.yosupo.jp/submission/423911) |  |
 | [dynamic_tree_vertex_add_subtree_sum](https://judge.yosupo.jp/problem/dynamic_tree_vertex_add_subtree_sum) | [AC #424263](https://judge.yosupo.jp/submission/424263) |  |
-| [dynamic_tree_subtree_add_subtree_sum](https://judge.yosupo.jp/problem/dynamic_tree_subtree_add_subtree_sum) | 未整理 |  |
+| [dynamic_tree_subtree_add_subtree_sum](https://judge.yosupo.jp/problem/dynamic_tree_subtree_add_subtree_sum) | [AC #424462](https://judge.yosupo.jp/submission/424462) |  |
 | [cartesian_tree](https://judge.yosupo.jp/problem/cartesian_tree) | [AC #424193](https://judge.yosupo.jp/submission/424193) |  |
-| [common_interval_decomposition_tree](https://judge.yosupo.jp/problem/common_interval_decomposition_tree) | 未整理 |  |
+| [common_interval_decomposition_tree](https://judge.yosupo.jp/problem/common_interval_decomposition_tree) | [AC #424465](https://judge.yosupo.jp/submission/424465) |  |
 | [rooted_tree_topological_order_with_minimum_inversions](https://judge.yosupo.jp/problem/rooted_tree_topological_order_with_minimum_inversions) | [AC #424409](https://judge.yosupo.jp/submission/424409) |  |
 
-## Convolution（AC 13/15）
+## Convolution（AC 14/15）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
@@ -141,7 +141,7 @@
 | [gcd_convolution](https://judge.yosupo.jp/problem/gcd_convolution) | [AC #424147](https://judge.yosupo.jp/submission/424147) |  |
 | [lcm_convolution](https://judge.yosupo.jp/problem/lcm_convolution) | [AC #424148](https://judge.yosupo.jp/submission/424148) |  |
 | [multivariate_convolution](https://judge.yosupo.jp/problem/multivariate_convolution) | [AC #424413](https://judge.yosupo.jp/submission/424413) |  |
-| [multivariate_convolution_cyclic](https://judge.yosupo.jp/problem/multivariate_convolution_cyclic) | 未整理 |  |
+| [multivariate_convolution_cyclic](https://judge.yosupo.jp/problem/multivariate_convolution_cyclic) | [AC #424463](https://judge.yosupo.jp/submission/424463) |  |
 | [mul_modp_convolution](https://judge.yosupo.jp/problem/mul_modp_convolution) | [AC #424266](https://judge.yosupo.jp/submission/424266) |  |
 | [mul_mod2n_convolution](https://judge.yosupo.jp/problem/mul_mod2n_convolution) | [AC #424445](https://judge.yosupo.jp/submission/424445) |  |
 | [min_plus_convolution_convex_arbitrary](https://judge.yosupo.jp/problem/min_plus_convolution_convex_arbitrary) | [AC #423912](https://judge.yosupo.jp/submission/423912) |  |
@@ -206,14 +206,14 @@
 | [composition_of_formal_power_series_large](https://judge.yosupo.jp/problem/composition_of_formal_power_series_large) | [AC #424441](https://judge.yosupo.jp/submission/424441) |  |
 | [compositional_inverse_of_formal_power_series_large](https://judge.yosupo.jp/problem/compositional_inverse_of_formal_power_series_large) | [AC #424456](https://judge.yosupo.jp/submission/424456) |  |
 
-## Set Power Series（AC 2/4）
+## Set Power Series（AC 3/4）
 
 | 問題 | 状態 | 利用候補・補足 |
 |---|---|---|
 | [subset_convolution](https://judge.yosupo.jp/problem/subset_convolution) | [AC #424169](https://judge.yosupo.jp/submission/424169) |  |
 | [power_projection_of_set_power_series](https://judge.yosupo.jp/problem/power_projection_of_set_power_series) | 未整理 |  |
 | [exp_of_set_power_series](https://judge.yosupo.jp/problem/exp_of_set_power_series) | [AC #424267](https://judge.yosupo.jp/submission/424267) |  |
-| [polynomial_composite_set_power_series](https://judge.yosupo.jp/problem/polynomial_composite_set_power_series) | 未整理 |  |
+| [polynomial_composite_set_power_series](https://judge.yosupo.jp/problem/polynomial_composite_set_power_series) | [AC #424464](https://judge.yosupo.jp/submission/424464) |  |
 
 ## Enumerative Combinatorics（AC 17/18）
 
