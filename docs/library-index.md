@@ -83,6 +83,7 @@
 | 最大流・最小カット | [max_flow.hpp](../graph/max_flow.hpp) | `MaxFlow` | [最大流を求めて最小カットを復元する](graphs.md#example-max-flow) |
 | 最小費用流（負費用辺にも対応） | [min_cost_flow.hpp](../graph/min_cost_flow.hpp) | `MinCostFlow` | [指定量を最小費用で流す](graphs.md#example-min-cost-flow) |
 | 二部グラフの判定・彩色 | [bipartite_coloring.hpp](../graph/bipartite_coloring.hpp) | `bipartite_coloring` | [同じ木で二部彩色・直径・部分木サイズを求める](graphs.md#example-bipartite-coloring) |
+| 二部グラフの最小辺彩色・同時に行える組の振り分け | [bipartite_edge_coloring.hpp](../graph/bipartite_edge_coloring.hpp) | `bipartite_edge_coloring` | [二部グラフの辺を最小限の色で塗り分ける](graphs.md#example-bipartite-edge-coloring) |
 | 二部グラフの最大マッチング | [bipartite_matching.hpp](../graph/bipartite_matching.hpp) | `bipartite_matching` | [二部グラフから重複のない組を最大限選ぶ](graphs.md#example-bipartite-matching) |
 | 無向グラフの形状判定 | [graph_type.hpp](../graph/graph_type.hpp) | `UndirectedGraphClassifier` | — |
 | 各頂点から出る辺が 1 本のグラフ | [functional_graph.hpp](../graph/functional_graph.hpp) | `FunctionalGraph` | — |
@@ -230,6 +231,7 @@
 | 素数判定・素因数分解・約数・数論関数 | [prime.hpp](../math/prime.hpp) | `PrimeSieve`, `prime::factorize`, `prime::divisor_sum` | [素因数分解・約数・数論関数](math.md#example-prime) |
 | テトレーション・累乗塔の剰余 | [tetration_mod.hpp](../math/tetration_mod.hpp) | `tetration_mod` | [テトレーションの余りを求める](math.md#example-tetration-mod) |
 | ガウス整数の GCD | [gaussian_gcd.hpp](../math/gaussian_gcd.hpp) | `gaussian_gcd` | [ガウス整数の最大公約数を求める](math.md#example-gaussian-gcd) |
+| 二平方和・平方数 2 個の和 | [two_square_sum.hpp](../math/two_square_sum.hpp) | `two_square_sum` | [二平方和の表し方を列挙する](math.md#example-two-square-sum) |
 | 半開区間の素数列挙・個数 | [fast_prime_sieve.hpp](../math/fast_prime_sieve.hpp) | `segmented_sieve`, `count_primes` | — |
 | 大きな n 以下の素数の個数 | [fast_prime_count.hpp](../math/fast_prime_count.hpp) | `prime_pi` | — |
 | 整数の k 乗根・累乗数判定 | [kth_root_integer.hpp](../math/kth_root_integer.hpp), [perfect_power.hpp](../math/perfect_power.hpp) | `kth_root_integer`, `is_perfect_power` | — |
@@ -246,8 +248,10 @@
 | 多項式の積・数論変換 | [convolution.hpp](../math/convolution/convolution.hpp) | `convolution`, `ntt` | [多項式とビット演算の畳み込み](math.md#example-convolution) |
 | OR・AND・XOR 畳み込み、集合のゼータ変換 | [bitwise_convolution.hpp](../math/convolution/bitwise_convolution.hpp) | `or_convolution`, `and_convolution`, `xor_convolution` | [多項式とビット演算の畳み込み](math.md#example-convolution) |
 | 互いに素な部分集合への分割を数え上げる畳み込み | [subset_convolution.hpp](../math/convolution/subset_convolution.hpp) | `subset_convolution` | [部分集合畳み込み](math.md#example-subset-convolution) |
+| 集合冪級数の対数・集合分割の重みの復元 | [set_power_series_log.hpp](../math/polynomial/set_power_series_log.hpp) | `set_power_series_log` | [集合冪級数の対数](math.md#example-set-power-series-log) |
 | XOR 基底・部分集合 XOR の最大化 | [xor_basis.hpp](../math/xor_basis.hpp) | `XorBasis64` | — |
 | 合同式の離散対数 | [discrete_log.hpp](../math/discrete_log.hpp) | `discrete_log` | [離散対数の最小非負解を求める](math.md#example-discrete-log) |
+| 素数と原始根を固定した離散対数 | [fixed_discrete_log.hpp](../math/fixed_discrete_log.hpp) | `FixedDiscreteLog` | [素数と原始根を固定して離散対数を求める](math.md#example-fixed-discrete-log) |
 | 連続整数点からの多項式補間 | [interpolate_consecutive.hpp](../math/polynomial/interpolate_consecutive.hpp) | `interpolate_consecutive` | [連続する整数での値から多項式を補間する](math.md#example-interpolate-consecutive) |
 | 多項式の標本点の平行移動 | [shift_of_sampling_points.hpp](../math/polynomial/shift_of_sampling_points.hpp) | `shift_of_sampling_points` | [連続する整数での値から別の区間の値を求める](math.md#example-shift-of-sampling-points) |
 | 多項式の累積和・離散積分 | [prefix_sum_of_polynomial.hpp](../math/polynomial/prefix_sum_of_polynomial.hpp) | `prefix_sum_of_polynomial` | [多項式の累積和を求める](math.md#example-prefix-sum-of-polynomial) |
@@ -256,6 +260,7 @@
 | 素数法での k 乗根 | [kth_root_mod.hpp](../math/kth_root_mod.hpp) | `kth_root_mod` | [素数を法とする k 乗根を求める](math.md#example-kth-root-mod) |
 | GF(2)上の連立一次方程式・解空間の基底・逆行列 | [solve_gf2.hpp](../math/solve_gf2.hpp) | `solve_gf2`, `solve_gf2_space`, `inverse_gf2` | [XOR の連立方程式を解く](math.md#example-solve-gf2) |
 | 約数・倍数変換、GCD・LCM畳み込み | [divisor_convolution.hpp](../math/convolution/divisor_convolution.hpp) | `gcd_convolution` | [最大公約数・最小公倍数ごとに積を集計する](math.md#example-divisor-convolution) |
+| ディリクレ積の累積和（商列・Dirichlet convolution） | [dirichlet_convolution.hpp](../math/convolution/dirichlet_convolution.hpp) | `dirichlet_convolution_prefix_sums` | [ディリクレ畳み込みの累積和を求める](math.md#example-dirichlet-convolution) |
 | 多項式 f(x+c) の係数 | [taylor_shift.hpp](../math/polynomial/taylor_shift.hpp) | `taylor_shift` | [多項式の変数を平行移動する](math.md#example-taylor-shift) |
 | 剰余がしきい値未満になる個数 | [count_mod_less.hpp](../math/count_mod_less.hpp) | `count_mod_less` | [等差数列の剰余が指定範囲に入る個数を数える](math.md#example-count-mod-less) |
 | 合同式の乗法位数 | [multiplicative_order.hpp](../math/multiplicative_order.hpp) | `multiplicative_order` | [合同式の乗法位数を求める](math.md#example-multiplicative-order) |
@@ -264,6 +269,7 @@
 | 大きな n の組合せを合成数の法で計算 | [composite_binomial.hpp](../math/composite_binomial.hpp) | `CompositeBinomial` | [n が大きく法が合成数のときの組合せ](math.md#example-composite-binomial) |
 | 長方形内の一次不定方程式の整数解数 | [count_diophantine.hpp](../math/count_diophantine.hpp) | `count_diophantine` | [長方形内の一次不定方程式の解の個数](math.md#example-count-diophantine) |
 | 形式的冪級数の逆元・対数・指数・整数べき・平方根 | [formal_power_series.hpp](../math/polynomial/formal_power_series.hpp) | `fps_inv`, `fps_log`, `fps_exp`, `fps_pow`, `fps_sqrt` | [形式的冪級数（FPS）](math.md#example-formal-power-series) |
+| 形式的冪級数の合成 f(g(x))（FPS） | [fps_composition.hpp](../math/polynomial/fps_composition.hpp) | `fps_compose` | [形式的冪級数を合成する](math.md#example-fps-composition) |
 | 任意の法での畳み込み | [convolution_mod.hpp](../math/convolution/convolution_mod.hpp) | `convolution_mod` | [任意の法での畳み込み](math.md#example-convolution-mod) |
 | 2⁶⁴ を法とする畳み込み | [convolution_mod_2_64.hpp](../math/convolution/convolution_mod_2_64.hpp) | `convolution_mod_2_64` | [2⁶⁴ を法とする畳み込み](math.md#example-convolution-mod-2-64) |
 | 凸・凹な列の min-plus 畳み込み | [min_plus_convolution.hpp](../math/convolution/min_plus_convolution.hpp) | `min_plus_convolution_convex_arbitrary / convex_convex / concave_arbitrary` | [凸列・凹列の min-plus 畳み込み](math.md#example-min-plus-convolution) |

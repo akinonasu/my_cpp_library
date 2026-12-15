@@ -49,6 +49,11 @@
 - [余因子行列を求める](#example-adjugate-matrix)
 - [素数を法とする k 乗根を求める](#example-kth-root-mod)
 - [有限体上で多項式の根を列挙する](#example-polynomial-root-finding)
+- [集合冪級数の対数](#example-set-power-series-log)
+- [二平方和の表し方を列挙する](#example-two-square-sum)
+- [形式的冪級数を合成する](#example-fps-composition)
+- [ディリクレ畳み込みの累積和を求める](#example-dirichlet-convolution)
+- [素数と原始根を固定して離散対数を求める](#example-fixed-discrete-log)
 
 </details>
 
@@ -960,3 +965,95 @@ int main() {
     assert(polynomial_roots({-3, 0, 1}).empty()); // 3 は平方非剰余
 }
 ```
+
+<a name="example-set-power-series-log"></a>
+
+## 集合冪級数の対数
+`set_power_series_log(a)` は、各集合の分割に対する重みの総和から、分割前のブロック一つの重みを復元します。分割の重みは各ブロックの重みの積です。添字はビットマスクで、空集合には `a[0] = 1` を与え、結果の空集合は 0 です。
+
+```cpp
+#include "math/polynomial/set_power_series_log.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // 2 要素を別々に分けた場合の 2×3 を引くと、1 ブロックの重みは 10−6 = 4。
+    auto c = set_power_series_log(std::vector{1, 2, 3, 10});
+    assert((c == std::vector{0, 2, 3, 4}));
+}
+```
+
+長さ 2ⁿ の配列に対して時間 O((n+1)² 2ⁿ)、追加空間 O((n+1) 2ⁿ) です。[部分集合畳み込み](#example-subset-convolution)を使い、除算しないので整数や合成数を法とする ModInt でも使えます。途中の和・差・積も型に収まるようにしてください。
+
+<a name="example-two-square-sum"></a>
+
+## 二平方和の表し方を列挙する
+`two_square_sum(n)` は `x² + y² = n` を満たす非負整数の組を順不同で返します。`0 <= n <= 10^18`。座標を交換した組は区別し、解がなければ空です。
+
+```cpp
+#include "math/two_square_sum.hpp"
+#include <cassert>
+
+int main() {
+    auto ans = two_square_sum(25);  // (0,5), (3,4), (4,3), (5,0)
+    assert(ans.size() == 4);
+    assert(two_square_sum(0).size() == 1);  // (0,0)
+    assert(two_square_sum(3).empty());
+}
+```
+
+<a name="example-fps-composition"></a>
+
+## 形式的冪級数を合成する
+`fps_compose(f, g, n)` は `f(g(x))` の先頭 n 項を法 998244353 で返します。係数は定数項から並べ、不足分は 0 とします。内側の `g` の定数項が 0 なら、外側の `f` の n 次以降は結果に影響しません。
+
+`0 <= n <= 2^21`、n が正なら `g(0) = 0` が必要です。時間 O(n log²(n+2))、追加空間 O(n log(n+2)) です。
+
+```cpp
+#include "math/polynomial/fps_composition.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // f(x) = 1 + 2x + 3x² に g(x) = x + x² を代入する。
+    assert((fps_compose({1, 2, 3}, {0, 1, 1}, 5) == std::vector<int>{1, 2, 5, 6, 3}));
+}
+```
+
+<a name="example-dirichlet-convolution"></a>
+
+## ディリクレ畳み込みの累積和を求める
+`floor(n/k)`（1 ≤ k ≤ n）の異なる値 x を昇順に並べ、各 x までの f と g の累積和を渡します。戻り値は同じ順の `Σ_{ij≤x} f(i)g(j)` です。n = 0 なら入出力は空です。時間 O(n^(2/3)+1)、追加空間 O(√n+1) で、n 項の配列は不要です。
+
+```cpp
+#include "math/convolution/dirichlet_convolution.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // n = 10 の商は 1, 2, 3, 5, 10。f(i) = g(i) = 1 のとき、積は約数の個数。
+    std::vector<long> sums{1, 2, 3, 5, 10};
+    auto h = dirichlet_convolution_prefix_sums(10, sums, sums);
+    assert((h == std::vector<long>{1, 3, 5, 10, 27}));
+}
+```
+
+<a name="example-fixed-discrete-log"></a>
+
+## 素数と原始根を固定して離散対数を求める
+`FixedDiscreteLog(g, p)` は、同じ素数 `p` とその原始根 `g` に対し、多数の `g^x ≡ a (mod p)` を解くときに使います。`get(a)` は最小の非負指数を返し、`a ≡ 0` なら `-1` です。単発の計算や合成数の法には [discrete_log](#example-discrete-log) を使います。
+
+```cpp
+#include "math/fixed_discrete_log.hpp"
+#include <cassert>
+
+int main() {
+    FixedDiscreteLog log_g(3, 17);
+    assert(log_g.get(1) == 0);
+    assert(log_g.get(8) == 10);  // 3^10 ≡ 8 (mod 17)
+    assert(log_g.get(-1) == 8);
+    assert(log_g.get(0) == -1);
+}
+```
+
+√p 以下の素数の個数を k とすると、構築はハッシュが一様なら期待時間・作業空間 O(√(p(k+1)))。構築後は √p 以下の整数の対数だけを保存し、各クエリを互除法で小さい整数の比に直して O(log p) で答えます。
