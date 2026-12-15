@@ -1,0 +1,31 @@
+#include "graph/root_path_affine_sum.hpp"
+#include "math/modint.hpp"
+
+#include <iostream>
+#include <vector>
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    int n, q;
+    std::cin >> n >> q;
+    std::vector<mint> a(n);
+    for (auto& x : a) std::cin >> x;
+    std::vector<RootPathAffineSum<mint>::Edge> edges(n - 1);
+    for (auto& [u, v, b, c] : edges) std::cin >> u >> v >> b >> c;
+
+    RootPathAffineSum<mint> tree(a, edges);
+    while (q--) {
+        int t, i;
+        mint x, y;
+        std::cin >> t >> i >> x;
+        if (t == 0) {
+            tree.set_vertex(i, x);
+        } else {
+            std::cin >> y;
+            tree.set_edge(i, x, y);
+        }
+        std::cout << tree.sum() << '\n';
+    }
+}

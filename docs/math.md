@@ -46,6 +46,9 @@
 - [行列の特性多項式を求める](#example-characteristic-polynomial)
 - [多項式の累積和を求める](#example-prefix-sum-of-polynomial)
 - [等比数列にべき乗を掛けた和を求める](#example-exponential-power-sum)
+- [余因子行列を求める](#example-adjugate-matrix)
+- [素数を法とする k 乗根を求める](#example-kth-root-mod)
+- [有限体上で多項式の根を列挙する](#example-polynomial-root-finding)
 
 </details>
 
@@ -897,5 +900,63 @@ int main() {
     assert(exponential_power_sum(mint(2), 1, 4) == 34);
     // Σ i / 2^i = 2
     assert(exponential_power_sum_limit(mint(1) / 2, 1) == 2);
+}
+```
+
+<a name="example-adjugate-matrix"></a>
+
+## 余因子行列を求める
+`adjugate_matrix(a)` の成分 `[i][j]` は、正方行列 A の **j 行・i 列**を除いた小行列式に `(-1)^(i+j)` を掛けた値です。
+正則なら `det(A) A⁻¹` と等しく、特異行列でも使えます。0 次なら空、1 次なら元の成分にかかわらず `[1]` です。
+素数法の `ModInt` など、厳密に除算できる体で使います。時間 O(n³)、追加空間 O(n²) です。
+
+```cpp
+#include "math/adjugate_matrix.hpp"
+#include "math/modint.hpp"
+#include <cassert>
+
+int main() {
+    Matrix<mint> a{{1, 2}, {3, 6}};  // 行列式が 0 でも余因子行列は 0 とは限らない
+    auto b = adjugate_matrix(a);
+    assert(b[0][0] == 6 && b[0][1] == -2);
+    assert(b[1][0] == -3 && b[1][1] == 1);
+}
+```
+
+<a name="example-kth-root-mod"></a>
+
+## 素数を法とする k 乗根を求める
+`kth_root_mod(k, y, p)` は `x^k ≡ y (mod p)` を満たす `0 <= x < p` を 1 つ返します。解がなければ `-1` です。
+`k >= 0`、`p` は `int` に収まる素数で、`0^0 = 1` とします。最小の平方根が必要なら `mod_sqrt(y, p)` を使ってください。
+`m = (p-1)/gcd(k,p-1)` と `k` が互いに素なら O(log p) です。それ以外も、共通の素因数 q ごとに位数 q の小さな部分群だけで離散対数を求めます。
+
+```cpp
+#include "math/kth_root_mod.hpp"
+#include <cassert>
+
+int main() {
+    int x = kth_root_mod(3, 8, 19);  // 2, 3, 14 のいずれか
+    assert(x >= 0 && x * x * x % 19 == 8);
+    assert(kth_root_mod(3, 2, 19) == -1);
+    assert(kth_root_mod(0, 0, 19) == -1);
+}
+```
+
+<a name="example-polynomial-root-finding"></a>
+
+## 有限体上で多項式の根を列挙する
+`polynomial_roots(f)` は法 `p = 998244353` で `f(x) = 0` を満たす `0 <= x < p` を昇順で返します。重根は 1 回だけ、解がなければ空列です。係数は定数項から並べ、負数や末尾の 0 も指定できます。法 p で零多項式になる入力は除きます。
+
+まず `x^p - x` との最大公約数で異なる一次因子だけを残し、乱択で分割します。分割できなければ再試行するため、乱数で変わるのは実行時間だけです。入力の項数 n は 2²¹ 以下で、期待時間 O(n² log p)、追加空間 O(n) です。
+
+```cpp
+#include "math/polynomial/polynomial_root_finding.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // x(x-2)² = 4x - 4x² + x³
+    assert((polynomial_roots({0, 4, -4, 1}) == std::vector<int>{0, 2}));
+    assert(polynomial_roots({-3, 0, 1}).empty()); // 3 は平方非剰余
 }
 ```

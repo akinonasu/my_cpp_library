@@ -53,6 +53,7 @@
 - [始点と終点を指定して無向グラフを DAG にする](#example-st-numbering)
 - [空でないクリークの列挙](#example-enumerate-cliques)
 - [弦グラフを判定し、完全消去順序または誘導閉路を得る](#example-chordal-graph-recognition)
+- [固定根への関数合成の総和を更新する](#example-root-path-affine-sum)
 
 </details>
 
@@ -1042,5 +1043,26 @@ int main() {
     auto [chordal, order] = chordal_graph_recognition(g);
     assert(chordal && order.size() == 4);
     assert(order[0] == 1 || order[0] == 3);  // 最初に消せるのは、隣の 2 頂点が結ばれた頂点
+}
+```
+
+<a name="example-root-path-affine-sum"></a>
+
+## 固定根への関数合成の総和を更新する
+`RootPathAffineSum<T>(values, edges, root = 0)` は、各頂点の値に **その頂点から根へ進む順** で辺の関数を適用し、根自身の値も含めて全頂点分を足します。
+無向辺 `{u, v, b, c}` は `x ↦ b*x+c` を表し、端点の順序は問いません。傾き `b` は更新後も逆元が必要です（素数法なら 0 以外）。
+構築時間・空間は O(n)、頂点・辺の更新は O(log(n+1))（辺は別途除算 1 回）、総和は O(1) です。
+
+```cpp
+#include "graph/root_path_affine_sum.hpp"
+#include "math/modint.hpp"
+#include <cassert>
+
+int main() {
+    RootPathAffineSum<mint> tree({1, 2, 4}, {{1, 0, 2, 1}, {1, 2, 3, 5}});
+    assert(tree.sum() == 41);  // 1 + (2*2+1) + (2*(3*4+5)+1)
+    tree.set_edge(0, 4, 0);    // 辺配列の 0 番を x ↦ 4*x に変更
+    tree.set_vertex(2, 0);
+    assert(tree.sum() == 29);  // 1 + 4*2 + 4*(3*0+5)
 }
 ```
