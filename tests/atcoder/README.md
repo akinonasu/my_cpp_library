@@ -210,6 +210,7 @@
 - [閉区間に入る等間隔の木を、負の商にも対応する切り上げ・切り捨てで数える](abc334_b.cpp)（[ABC334 B](https://atcoder.jp/contests/abc334/tasks/abc334_b)）
 - [十進小数を分母の上限内で上下から近似し、同じ誤差なら小さい方の分数を選ぶ](abc333_g.cpp)（[ABC333 G](https://atcoder.jp/contests/abc333/tasks/abc333_g)）
 - [変数を1つ固定し、残る2変数の一次不定方程式の解を長方形内で数える](abc315_g.cpp)（[ABC315 G](https://atcoder.jp/contests/abc315/tasks/abc315_g)）
+- [積の係数から次の項を決める漸化式をオンライン畳み込みで計算する](abc315_h.cpp)（[ABC315 Ex](https://atcoder.jp/contests/abc315/tasks/abc315_h)）
 - [等比数列の和を行列累乗で求め、合成数の法でも逆元なしで計算する](abc293_e.cpp)（[ABC293 E](https://atcoder.jp/contests/abc293/tasks/abc293_e)）
 - [素因数分解の指数を見て、整数を p²q と表す2つの素数を求める](abc284_d.cpp)（[ABC284 D](https://atcoder.jp/contests/abc284/tasks/abc284_d)）
 - [XOR 基底を使い、部分列の XOR として作れる値を小さい順に指定範囲だけ列挙する](abc283_g.cpp)（[ABC283 G](https://atcoder.jp/contests/abc283/tasks/abc283_g)）
