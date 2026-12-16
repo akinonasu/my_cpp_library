@@ -175,6 +175,7 @@
 | 親配列から祖先・最小共通祖先（LCA）・経路を取得 | [parent_tree.hpp](../graph/parent_tree.hpp) | `Tree`, `Tree::subtree_range` | [指定した頂点を結ぶ補助木を作る](graphs.md#example-virtual-tree) / [ABC267 F](../tests/atcoder/abc267_f.cpp) |
 | 木のパスを複数区間に、部分木を 1 区間に分解（重軽分解・HLD） | [heavy_light_decomposition.hpp](../graph/heavy_light_decomposition.hpp) | `HeavyLightDecomposition`, `lca`, `path_query`, `path_non_commutative_query`, `subtree_range` | [辺更新と経路和](graphs.md#example-hld-edge-path-sum) / [ABC294 G](../tests/atcoder/abc294_g.cpp) |
 | 木のパス上の頂点集合を出し入れして一括集計（木上 Mo） | [tree_mo.hpp](../graph/tree_mo.hpp) | `tree_mo` | [木のパスを Mo 法で処理する](graphs.md#example-tree-path-mo) / [ABC477 G](../tests/atcoder/abc477_g.cpp) |
+| 各頂点を根とする部分木の集計（DSU on Tree / Sack） | [dsu_on_tree.hpp](../graph/dsu_on_tree.hpp) | `dsu_on_tree` | [各部分木の最頻色を求める](graphs.md#example-dsu-on-tree) |
 | 辺を張り替えられる動的木のパス集約（Link-Cut Tree） | [link_cut_tree.hpp](../graph/link_cut_tree.hpp) | `LinkCutTree` | [辺をつなぎ替えながらパス上の頂点の積を求める（Link-Cut Tree）](graphs.md#example-link-cut-tree) / [ABC350 G](../tests/atcoder/abc350_g.cpp) |
 | 辺を張り替えながらパス全体を一括更新・集約 | [lazy_link_cut_tree.hpp](../graph/lazy_link_cut_tree.hpp) | `LazyLinkCutTree` | [辺をつなぎ替えながらパス全体を更新する](graphs.md#example-lazy-link-cut-tree) |
 | 動的木の部分木加算・部分木和（Euler Tour Tree） | [euler_tour_tree.hpp](../graph/euler_tour_tree.hpp) | `EulerTourTree` | [辺をつなぎ替えながら部分木に加算し、総和を求める（Euler Tour Tree）](graphs.md#example-euler-tour-tree) |
@@ -469,6 +470,7 @@
 | やりたいこと | ヘッダ | 主な型・関数 | 使用例 |
 |---|---|---|---|
 | 多項式の積・畳み込み・数論変換（NTT） | [convolution.hpp](../math/convolution/convolution.hpp) | `convolution`, `ntt` | [多項式とビット演算の畳み込み](math.md#example-convolution) / [ABC358 E](../tests/atcoder/abc358_e.cpp) / [ABC392 G](../tests/atcoder/abc392_g.cpp) / [ABC196 F](../tests/atcoder/abc196_f.cpp) |
+| 係数を逐次追加して積を求める（オンライン畳み込み・Relaxed Convolution） | [relaxed_convolution.hpp](../math/convolution/relaxed_convolution.hpp) | `RelaxedConvolution` | [積を使って次の係数を決める](math.md#example-online-convolution) / [ABC315 Ex](../tests/atcoder/abc315_h.cpp) |
 | 任意の法での畳み込み | [convolution_mod.hpp](../math/convolution/convolution_mod.hpp) | `convolution_mod` | [任意の法での畳み込み](math.md#example-convolution-mod) |
 | 2⁶⁴ を法とする畳み込み | [convolution_mod_2_64.hpp](../math/convolution/convolution_mod_2_64.hpp) | `convolution_mod_2_64` | [2⁶⁴ を法とする畳み込み](math.md#example-convolution-mod-2-64) |
 | 2⁶⁴ 元体・GF(2^64)・加法 FFT | [convolution_gf_2_64.hpp](../math/convolution/convolution_gf_2_64.hpp) | `convolution_gf_2_64` | [2⁶⁴ 元体での畳み込み](math.md#example-convolution-gf-2-64) |

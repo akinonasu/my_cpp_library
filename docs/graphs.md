@@ -76,6 +76,8 @@
 
 - [自分と異なる分類の始点からの距離](#example-different-color-dijkstra)
 
+- [各部分木の最頻色を求める（DSU on Tree）](#example-dsu-on-tree)
+
 </details>
 
 <a name="example-bfs"></a>
@@ -1612,3 +1614,60 @@ int main() {
 ```
 
 実戦例：[ABC245 G のコード](../tests/atcoder/abc245_g.cpp)。
+
+<a name="example-dsu-on-tree"></a>
+
+## 各部分木の最頻色を求める（DSU on Tree）
+
+`dsu_on_tree(g, add, remove, report, root)` は、根を指定した木の**各頂点の部分木**を集計します。空の状態から `add(v)` と `remove(v)` で頂点を出し入れし、`report(v)` の時点には頂点 `v` の部分木だけが入っています。集計は追加順に依存しないものとします。削除は空になるまでまとまって行われるので、削除中の集計結果は求め直さなくて構いません。実行後の状態も空に戻ります。
+
+各操作が O(1) なら時間 O(n log(n + 1))、追加空間 O(n) です。頂点の出し入れは再帰を使いません。任意の **パス** を集計したい場合は [木上 Mo](#example-tree-path-mo) のほうが向いています。
+
+実戦例：[Codeforces 600E](https://codeforces.com/problemset/problem/600/E)。部分木ごとに最多回現れる色をすべて足します。
+
+```cpp
+#include "graph/dsu_on_tree.hpp"
+
+#include <iostream>
+#include <vector>
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    int n;
+    std::cin >> n;
+    std::vector<int> color(n);
+    for (int& c : color) std::cin >> c;
+    std::vector<std::vector<int>> g(n);
+    for (int i = 1; i < n; ++i) {
+        int u, v;
+        std::cin >> u >> v;
+        --u;
+        --v;
+        g[u].push_back(v);
+        g[v].push_back(u);
+    }
+
+    std::vector<int> count(n + 1);
+    std::vector<long> ans(n);
+    int best = 0;
+    long sum = 0;
+    auto add = [&](int v) {
+        int c = color[v];
+        if (++count[c] > best) {
+            best = count[c];
+            sum = 0;
+        }
+        if (count[c] == best) sum += c;
+    };
+    auto remove = [&](int v) {
+        // 削除が始まると必ず空になる。途中の最頻色は求め直さなくてよい。
+        --count[color[v]];
+        best = 0;
+        sum = 0;
+    };
+    dsu_on_tree(g, add, remove, [&](int v) { ans[v] = sum; });
+    for (int v = 0; v < n; ++v) std::cout << ans[v] << (v + 1 == n ? '\n' : ' ');
+}
+```

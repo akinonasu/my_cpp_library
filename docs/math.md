@@ -85,6 +85,8 @@
 
 - [区間内の各整数をまとめて素因数分解する](#example-factorize-range)
 
+- [積の係数から次の項を決める（オンライン畳み込み）](#example-online-convolution)
+
 </details>
 
 <a name="example-combination"></a>
@@ -1655,3 +1657,25 @@ int main() {
 ```
 
 実戦例：[ABC227 G のコード](../tests/atcoder/abc227_g.cpp)。二項係数の分子をまとめて分解し、分母の階乗の指数を引きます。
+
+<a name="example-online-convolution"></a>
+
+## 積の係数から次の項を決める（オンライン畳み込み）
+
+`RelaxedConvolution` に係数の組 `(a_i, b_i)` を先頭から順に `push` すると、その場で積の `i` 次係数を法 998244353 で返します。高次の係数はまだ決まっていなくても使えます。例えば、漸化式で積の係数から次の入力を決めたいときに使います。長さをあらかじめ指定する必要はありません。
+
+```cpp
+#include "math/convolution/relaxed_convolution.hpp"
+#include <cassert>
+
+int main() {
+    RelaxedConvolution conv;
+    assert(conv.push(2, 3) == 6);
+    assert(conv.push(4, 5) == 22);
+    assert(conv.push(6, 7) == 52);
+}
+```
+
+`n` 組の追加にかかる時間は合計 O(n log²(n + 1))、空間は O(n) です。入力が最初から全部揃っている場合は、従来の一括 `convolution` を使います。
+
+実戦例：[ABC315 Ex のコード](../tests/atcoder/abc315_h.cpp)。積の係数を低次から足した累積和で、次の係数を決めます。
