@@ -265,3 +265,34 @@ inline int edit_distance(std::string_view s, std::string_view t) {
     }
     return edit_distance_detail::bit_parallel(s, t);
 }
+
+// 全文同士の編集距離（1 バイトの挿入・削除・置換が各 1）が k 以下か判定する。k < 0 なら false。
+// 各長さは int に収まること。短い方の長さを n とし、k >= 0 で時間 O((n+1)(k+1))、追加空間 O(k+1)。
+inline bool edit_distance_at_most(std::string_view s, std::string_view t, int k) {
+    assert(s.size() <= std::numeric_limits<int>::max() && t.size() <= std::numeric_limits<int>::max());
+    if (s.size() > t.size()) std::swap(s, t);
+    int n = int(s.size()), m = int(t.size()), gap = m - n;
+    if (k < gap) return false;
+    if (k >= m) return true;
+    if (k == 0) return s == t;
+
+    // 最後に長さの差を gap にするには、削除 1 回につき挿入も 1 回余分に必要。
+    // 消費した長さの差 d = j - i は [-extra, gap + extra] だけを残せばよい。
+    int extra = (k - gap) / 2, right = gap + extra;
+    long base = extra + 1;
+    std::vector<int> dp(base + right + 2, k + 1);
+    for (int j = 0; j <= right; ++j) dp[base + j] = j;
+    for (int i = 0; i < n; ++i) {
+        if (i < extra) dp[base - i - 1] = i + 1;  // t の空接頭辞
+        int first = std::max(-i, -extra), last = std::min(m - i - 1, right);
+        int best = dp[base + first - 1];
+        for (int d = first; d <= last; ++d) {
+            // 左から更新すると p-1 は挿入元、p は置換元、p+1 は削除元。文字が一致すれば p はそのまま。
+            long p = base + d;
+            if (s[i] != t[i + d]) dp[p] = 1 + std::min({k, dp[p - 1], dp[p], dp[p + 1]});
+            best = std::min(best, dp[p]);
+        }
+        if (best > k) return false;
+    }
+    return dp[base + gap] <= k;
+}

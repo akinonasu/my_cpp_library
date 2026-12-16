@@ -699,3 +699,30 @@ int main() {
 ## 代入前の値を区間ごとに列挙する
 
 [IntervalMap](../data_structure/interval_map.hpp) は、値が同じ隣接区間を結合して持ちます。`assign(l, r, value, report)` では代入と同時に、上書きされる古い値を `report(l, r, old_value)` で区間ごとに受け取れます。[ABC255 Ex のコード](../tests/atcoder/abc255_h.cpp)では、木の本数が最大 10¹⁸ でも、前回の収穫日が同じ区間だけを管理します。区間に含まれる座標数ではなく、重なる区間の個数に応じて処理時間が増えます。
+
+<a name="example-compressed-segtree-2d"></a>
+
+## 疎な点集合を一点ずつ代入し、矩形の最大値を求める
+
+[CompressedSegTree2D](../data_structure/segtree/compressed_segtree_2d.hpp) は、更新する座標だけを最初に登録する二次元セグ木です。座標が広くても、登録点数を N として構築・メモリは O(N log(N+1))、一点代入と矩形集約は O(log²(N+1)) です。初期値と空の矩形の結果は単位元で、演算は結合的かつ可換である必要があります。密な配列なら [SegTree2D](#example-segtree-2d) を使います。
+
+```cpp
+#include "data_structure/segtree/compressed_segtree_2d.hpp"
+#include <algorithm>
+#include <cassert>
+#include <limits>
+
+long op(long a, long b) { return std::max(a, b); }
+long e() { return std::numeric_limits<long>::lowest(); }
+
+int main() {
+    CompressedSegTree2D<long, op, e> tree({{-8, 7}, {1000000000, 7}});
+    tree.set(-8, 7, 4);
+    tree.set(1000000000, 7, 9);
+    assert(tree.prod(-10, 0, 1000000001, 8) == 9);
+    tree.set(1000000000, 7, 2);
+    assert(tree.prod(-10, 0, 1000000001, 8) == 4);
+}
+```
+
+矩形の引数は `prod(x1, y1, x2, y2)` で、範囲は `[x1, x2) × [y1, y2)` です。点の座標は `long`、矩形の境界は `__int128_t` なので、`__int128_t(LONG_MAX) + 1` も右端に指定できます。[ABC266 Ex の使用例](../tests/atcoder/abc266_h.cpp)では、到達可能な過去の状態を座標変換で矩形にまとめ、その最大値で DP を進めます。
