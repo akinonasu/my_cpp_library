@@ -190,3 +190,25 @@ auto run_length_encoding(const R& r) {
     }
     return res;
 }
+
+// 連長圧縮された 2 列を展開せず、どちらかの区間が終わるたびに左から f(値 a, 値 b, 長さ) を呼ぶ。
+// 入力は (値, 長さ) の列。各長さは long に収まる正整数で、展開後の長さは等しいこと。両方空なら何もしない。
+// f が O(1) なら、圧縮後の区間数を n, m として時間 O(n + m)、追加空間 O(1)。
+template <class A, class B, class F>
+void run_length_zip(const A& a, const B& b, F f) {
+    auto i = a.begin();
+    auto j = b.begin();
+    long left_a = 0, left_b = 0;
+    while (i != a.end() && j != b.end()) {
+        if (left_a == 0) left_a = i->second;
+        if (left_b == 0) left_b = j->second;
+        const long len = std::min(left_a, left_b);
+        assert(len > 0);
+        f(i->first, j->first, len);
+        left_a -= len;
+        left_b -= len;
+        if (left_a == 0) ++i;
+        if (left_b == 0) ++j;
+    }
+    assert(i == a.end() && j == b.end());
+}

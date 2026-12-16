@@ -27,6 +27,8 @@
 - [正整数を出し入れしながら部分和を数える](#example-dynamic-subset-sum)
 - [各区間の最長増加部分列の長さ](#example-range-lis)
 
+- [ランレングス圧縮した2列を展開せずに比較する](#example-run-length-zip)
+
 </details>
 
 <a name="example-two-pointers"></a>
@@ -449,3 +451,27 @@ int main() {
 ```
 
 [ABC214 E](../tests/atcoder/abc214_e.cpp) は全区間に割り当てられるか、[ABC325 D](../tests/atcoder/abc325_d.cpp) は処理できる時刻を最大で何件割り当てられるかを求めます。入力が閉区間なら、右端を 1 だけ延ばして半開区間にします。延ばした右端も `long` に収まる必要があります。
+
+<a name="example-run-length-zip"></a>
+
+## ランレングス圧縮した2列を展開せずに比較する
+
+`run_length_zip(a, b, f)` は、展開した長さが等しい2列の `(値, 正の長さ)` を受け取ります。どちらかの値が変わる位置で区切って、左から `f(aの値, bの値, 区間長)` を呼びます。展開は不要で、時間は元の区間数の合計に比例します。
+
+```cpp
+#include "utility/util.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<std::pair<int, long>> a{{1, 3}, {2, 5}}, b{{1, 4}, {2, 4}};
+    long equal = 0;
+    run_length_zip(a, b, [&](int x, int y, long len) {
+        if (x == y) equal += len;
+    });
+    assert(equal == 7);
+}
+```
+
+実戦例：[ABC294 E のコード](../tests/atcoder/abc294_e.cpp)。

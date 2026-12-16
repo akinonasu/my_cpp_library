@@ -247,6 +247,25 @@ int main() {
 }
 ```
 
+黒頂点数など、連結成分の代表に情報を持たせる場合は `merge_with(u, v, f)` を使います。併合に成功した直後だけ `f(残る根, 吸収された元の根)` を呼ぶので、同じ成分をつなぎ直しても二重に集計しません。単に連結を管理する場合は、従来どおり `merge` で十分です。
+
+```cpp
+#include "data_structure/unionfind/unionfind.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    UnionFind uf(3);
+    std::vector<int> black{1, 0, 1};
+    auto combine = [&](int root, int old_root) { black[root] += black[old_root]; };
+    uf.merge_with(0, 2, combine);
+    uf.merge_with(2, 0, combine);  // 同じ成分なので combine は呼ばれない
+    assert(black[uf.leader(2)] == 2);
+}
+```
+
+実戦例：[ABC420 E のコード](../tests/atcoder/abc420_e.cpp)。
+
 <a name="example-group-unionfind"></a>
 
 ## 置換や行列の積の制約を追加する（非可換群）

@@ -49,6 +49,13 @@ struct UnionFind {
 
     // すでに同じ連結成分なら false、新しく併合したなら true を返す
     bool merge(int u, int v) {
+        return merge_with(u, v, [](int, int) {});
+    }
+
+    // 戻り値は merge と同じ。併合に成功した直後だけ f(残る根, 吸収された元の根) を 1 回呼ぶ。
+    // 同じ大きさなら u 側の根が残る。f の処理を除いて償却 O(α(N))。
+    template <class F>
+    bool merge_with(int u, int v, F f) {
         u = leader(u);
         v = leader(v);
         if (u == v) return false;
@@ -56,6 +63,7 @@ struct UnionFind {
         data_[u] += data_[v];
         data_[v] = u;
         --comp_;
+        f(u, v);
         return true;
     }
 
