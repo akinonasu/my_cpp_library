@@ -45,20 +45,28 @@ bash tests/atcoder/run_examples.sh
 - [挿入を逆からたどり、Fenwick 木の境界探索で左から k 番目の空き位置を埋める](abc392_f.cpp)（[ABC392 F](https://atcoder.jp/contests/abc392/tasks/abc392_f)）
 - [単調な配列を遅延セグ木で持ち、値域の両端を `max_right` で探して区間加算する](abc389_f.cpp)（[ABC389 F](https://atcoder.jp/contests/abc389/tasks/abc389_f)）
 - [下のバーから順に、区間最小値で着地する行を求め、バーの幅全体に新しい高さを代入する](abc382_f.cpp)（[ABC382 F](https://atcoder.jp/contests/abc382/tasks/abc382_f)）
+- [同色の連続区間を塗り替え、左右の同じ色の区間を Union-Find で併合する](abc380_e.cpp)（[ABC380 E](https://atcoder.jp/contests/abc380/tasks/abc380_e)）
+- [村の座標を圧縮せず、動的セグ木で指定範囲の人口を合計する](abc371_d.cpp)（[ABC371 D](https://atcoder.jp/contests/abc371/tasks/abc371_d)）
 - [2列への区間加算を別々に処理し、対応する要素の積の区間和を求める](abc357_f.cpp)（[ABC357 F](https://atcoder.jp/contests/abc357/tasks/abc357_f)）
 - [座標集合の更新と近接成分のサイズ](abc356_f.cpp)（[ABC356 F](https://atcoder.jp/contests/abc356/tasks/abc356_f)）
 - [閉区間の右端を1だけ延ばし、端点だけで接する場合も含めて交差する組を数える](abc355_d.cpp)（[ABC355 D](https://atcoder.jp/contests/abc355/tasks/abc355_d)）
+- [逆順列の区間最小値と最大値から、連続する K 個の値の位置の差を最小化する](abc352_d.cpp)（[ABC352 D](https://atcoder.jp/contests/abc352/tasks/abc352_d)）
 - [範囲更新の任意取り消しと一点最大値](abc342_g.cpp)（[ABC342 G](https://atcoder.jp/contests/abc342/tasks/abc342_g)）
 - [区間反転では境界の隣接一致だけを更新し、区間内の一致数で交互列かを判定する](abc341_e.cpp)（[ABC341 E](https://atcoder.jp/contests/abc341/tasks/abc341_e)）
 - [双対セグ木で1箱を空にし、全周分と余りの区間加算でボールを配る](abc340_e.cpp)（[ABC340 E](https://atcoder.jp/contests/abc340/tasks/abc340_e)）
 - [Wavelet Matrix で直前の答えに依存する区間のしきい値以下の総和を求める](abc339_g.cpp)（[ABC339 G](https://atcoder.jp/contests/abc339/tasks/abc339_g)）
+- [区間内の1要素をランダムに書き換える操作を、期待値への区間アフィン変換として扱う](abc332_f.cpp)（[ABC332 F](https://atcoder.jp/contests/abc332/tasks/abc332_f)）
 - [出現回数が正の値を区間集合に入れ、一点更新のたびに mex を求める](abc330_e.cpp)（[ABC330 E](https://atcoder.jp/contests/abc330/tasks/abc330_e)）
 - [差分制約を順に追加し、既存の制約と矛盾しないものだけを採用する](abc328_f.cpp)（[ABC328 F](https://atcoder.jp/contests/abc328/tasks/abc328_f)）
+- [同じ日に減る錠数を順序付き連想配列にまとめ、合計が K 以下になる最初の日を求める](abc309_c.cpp)（[ABC309 C](https://atcoder.jp/contests/abc309/tasks/abc309_c)）
 - [多重集合の追加・削除に合わせて隣接する値の XOR を管理し、最小を読む](abc308_g.cpp)（[ABC308 G](https://atcoder.jp/contests/abc308/tasks/abc308_g)）
 - [得点を1つずつ更新し、大きい方から K 個の和を求める](abc306_e.cpp)（[ABC306 E](https://atcoder.jp/contests/abc306/tasks/abc306_e)）
+- [客数ごとの売上を直線として登録し、商品価値ごとの最大売上を Li Chao 木で求める](abc289_g.cpp)（[ABC289 G](https://atcoder.jp/contests/abc289/tasks/abc289_g)）
 - [長さを固定した窓を1つずつずらし、小さい方から k 個の和を更新する](abc281_e.cpp)（[ABC281 E](https://atcoder.jp/contests/abc281/tasks/abc281_e)）
+- [固定長の各区間について左端から順に 1, 2, … と重みを付け、重み付き和の最大値を求める](abc267_c.cpp)（[ABC267 C](https://atcoder.jp/contests/abc267/tasks/abc267_c)）
 - [矩形の GCD を左上の値と、縦横の隣接差の区間 GCD に分ける](abc254_f.cpp)（[ABC254 F](https://atcoder.jp/contests/abc254/tasks/abc254_f)）
 - [列への区間加算を差分の永続セグ木で記録し、最後の行代入以降の加算だけを取得する](abc253_f.cpp)（[ABC253 F](https://atcoder.jp/contests/abc253/tasks/abc253_f)）
+- [指定した区間内で、値が X に等しい要素の個数を Wavelet Matrix の rank で求める](abc248_d.cpp)（[ABC248 D](https://atcoder.jp/contests/abc248/tasks/abc248_d)）
 - [重複を含む多重集合で、境界値以下・以上の k 番目の要素を探す](abc241_d.cpp)（[ABC241 D](https://atcoder.jp/contests/abc241/tasks/abc241_d)）
 - [昇順・降順の区間ソートをそのまま実行し、指定の値が最後にある位置を読む](abc237_g.cpp)（[ABC237 G](https://atcoder.jp/contests/abc237/tasks/abc237_g)）
 - [2点の括弧を交換し、任意の区間が正しい括弧列か判定する](abc223_f.cpp)（[ABC223 F](https://atcoder.jp/contests/abc223/tasks/abc223_f)）
@@ -79,6 +87,8 @@ bash tests/atcoder/run_examples.sh
 - [空港を共通のハブにつなぎ、道路や空港の追加後に全都市間の最短距離を更新する](abc416_e.cpp)（[ABC416 E](https://atcoder.jp/contests/abc416/tasks/abc416_e)）
 - [次数がすべて2でも、無向グラフ全体が1つの閉路かを判定する](abc404_c.cpp)（[ABC404 C](https://atcoder.jp/contests/abc404/tasks/abc404_c)）
 - [階数でビルを有効化して Union-Find でつなぎ、渡れる最高階を並列二分探索する](abc394_g.cpp)（[ABC394 G](https://atcoder.jp/contests/abc394/tasks/abc394_g)）
+- [重み付き Union-Find で差分制約をまとめ、各成分の根を0として頂点の値を復元する](abc373_d.cpp)（[ABC373 D](https://atcoder.jp/contests/abc373/tasks/abc373_d)）
+- [補助木の各辺の長さを合計し、指定頂点を全て含む最小の部分木の頂点数を求める](abc368_d.cpp)（[ABC368 D](https://atcoder.jp/contests/abc368/tasks/abc368_d)）
 - [配列の参照先を辺にし、各位置から K 回たどった先の値を求める](abc367_e.cpp)（[ABC367 E](https://atcoder.jp/contests/abc367/tasks/abc367_e)）
 - [移動先の頂点コストを辺に足し、Dijkstra で最小コストを求める](abc362_d.cpp)（[ABC362 D](https://atcoder.jp/contests/abc362/tasks/abc362_d)）
 - [全辺を往復する距離から木の直径を引き、全ての街を訪れる最短距離を求める](abc361_e.cpp)（[ABC361 E](https://atcoder.jp/contests/abc361/tasks/abc361_e)）
@@ -87,17 +97,23 @@ bash tests/atcoder/run_examples.sh
 - [同じ重みのクリークを星形に置き換え、最小全域木の重みを求める](abc352_e.cpp)（[ABC352 E](https://atcoder.jp/contests/abc352/tasks/abc352_e)）
 - [連結成分ごとに全員が友達になるまでに追加できる友達関係の数を求める](abc350_d.cpp)（[ABC350 D](https://atcoder.jp/contests/abc350/tasks/abc350_d)）
 - [動的に辺が増える森を Link-Cut Tree で管理し、長さ2の経路の真ん中の頂点を求める](abc350_g.cpp)（[ABC350 G](https://atcoder.jp/contests/abc350/tasks/abc350_g)）
+- [全方位木 DP で各頂点からの重み付き距離和を求め、その最小値を出力する](abc348_e.cpp)（[ABC348 E](https://atcoder.jp/contests/abc348/tasks/abc348_e)）
 - [各ステージの二通りの行動を有向辺にし、Dijkstra で最短時間を求める](abc340_d.cpp)（[ABC340 D](https://atcoder.jp/contests/abc340/tasks/abc340_d)）
 - [盤面をブロックカット森に変換し、各マスを取り除いたあとの連結成分数を求める](abc334_g.cpp)（[ABC334 G](https://atcoder.jp/contests/abc334/tasks/abc334_g)）
 - [異なる値を割り当てたい位置同士を結び、二部彩色で0と1を割り当てられるか判定する](abc327_d.cpp)（[ABC327 D](https://atcoder.jp/contests/abc327/tasks/abc327_d)）
+- [同じ頂点を2回使わずに選べる辺の重みの総和を、一般グラフの最大重みマッチングで求める](abc318_d.cpp)（[ABC318 D](https://atcoder.jp/contests/abc318/tasks/abc318_d)）
 - [各頂点から出る辺を登録し、有向閉路を1つ頂点列として復元する](abc311_c.cpp)（[ABC311 C](https://atcoder.jp/contests/abc311/tasks/abc311_c)）
 - [HLD とセグメント木で辺の重みを更新し、経路和を求める](abc294_g.cpp)（[ABC294 G](https://atcoder.jp/contests/abc294/tasks/abc294_g)）
 - [名前変更を依存グラフにし、トポロジカルソートで循環がないか調べる](abc285_d.cpp)（[ABC285 D](https://atcoder.jp/contests/abc285/tasks/abc285_d)）
 - [木の直径の両端を候補にして、頂点から距離 k にある点を復元する](abc267_f.cpp)（[ABC267 F](https://atcoder.jp/contests/abc267/tasks/abc267_f)）
+- [無向グラフの三角形を1回ずつ列挙し、3組の辺が全て存在する頂点の組を数える](abc262_b.cpp)（[ABC262 B](https://atcoder.jp/contests/abc262/tasks/abc262_b)）
 - [強連結成分から閉路を見つけ、各閉路につき最小のコストを払う](abc256_e.cpp)（[ABC256 E](https://atcoder.jp/contests/abc256/tasks/abc256_e)）
+- [ボールを頂点、ひもを辺とみなし、2つのおもちゃが同型か判定する](abc232_c.cpp)（[ABC232 C](https://atcoder.jp/contests/abc232/tasks/abc232_c)）
+- [出現順の条件を有向辺にし、辞書順最小のトポロジカル順を求める](abc223_d.cpp)（[ABC223 D](https://atcoder.jp/contests/abc223/tasks/abc223_d)）
 - [辺を軽い順に併合し、木のパス上の最大辺が各頂点対に何回現れるかを数える](abc214_d.cpp)（[ABC214 D](https://atcoder.jp/contests/abc214/tasks/abc214_d)）
 - [行・駒・列をそれぞれ1回まで使う配置を、頂点分割と最大流で求める](abc205_f.cpp)（[ABC205 F](https://atcoder.jp/contests/abc205/tasks/abc205_f)）
 - [子ごとの順序を組合せで混ぜ、全方位木 DP で全頂点を根とする場合の数を求める](abc160_f.cpp)（[ABC160 F](https://atcoder.jp/contests/abc160/tasks/abc160_f)）
+- [ゴールに影響する負閉路を Bellman-Ford で調べ、コインの利益に上限があるか判定する](abc137_e.cpp)（[ABC137 E](https://atcoder.jp/contests/abc137/tasks/abc137_e)）
 - [無向グラフの橋を列挙し、1 本取り除くと連結でなくなる辺を数える](abc075_c.cpp)（[ABC075 C](https://atcoder.jp/contests/abc075/tasks/abc075_c)）
 
 <a name="examples-grids"></a>
@@ -105,6 +121,7 @@ bash tests/atcoder/run_examples.sh
 ### グリッド
 
 - [二次元いもす法と矩形和を組み合わせ、雲を1つ取り除いたときに晴れるマスを数える](abc434_d.cpp)（[ABC434 D](https://atcoder.jp/contests/abc434/tasks/abc434_d)）
+- [黒マスの上下左右を列挙し、隣り合う黒マスが2個または4個か判定する](abc422_b.cpp)（[ABC422 B](https://atcoder.jp/contests/abc422/tasks/abc422_b)）
 - [全非常口から多始点 BFS を行い、各マスの矢印を距離が1小さい隣へ向ける](abc405_d.cpp)（[ABC405 D](https://atcoder.jp/contests/abc405/tasks/abc405_d)）
 - [盤面を右に90度ずつ回し、回した回数と塗り替えるマス数の和を最小化する](abc404_b.cpp)（[ABC404 B](https://atcoder.jp/contests/abc404/tasks/abc404_b)）
 - [盤面から正方形を切り出し、見本と一致する左上の座標を求める](abc391_b.cpp)（[ABC391 B](https://atcoder.jp/contests/abc391/tasks/abc391_b)）
@@ -114,10 +131,13 @@ bash tests/atcoder/run_examples.sh
 - [行・列ごとに消えた壁を `IntervalSet` で管理](abc370_d.cpp)（[ABC370 D](https://atcoder.jp/contests/abc370/tasks/abc370_d)）
 - [自由に動ける連結成分と、磁石に隣り合う終点を分けて数える](abc351_d.cpp)（[ABC351 D](https://atcoder.jp/contests/abc351/tasks/abc351_d)）
 - [格子 BFS で各薬から届く場所を探し、薬同士の有向グラフに直して到達可能性を判定する](abc348_d.cpp)（[ABC348 D](https://atcoder.jp/contests/abc348/tasks/abc348_d)）
+- [使う長方形の集合を選び、回転を許して盤面をちょうど敷き詰められるか判定する](abc345_d.cpp)（[ABC345 D](https://atcoder.jp/contests/abc345/tasks/abc345_d)）
 - [隣接する緑の連結成分を重複なく数え、赤いマスを1つ緑にした後の連結成分数の期待値を求める](abc334_e.cpp)（[ABC334 E](https://atcoder.jp/contests/abc334/tasks/abc334_e)）
 - [周期的な盤面の矩形を、1 周期だけの二次元累積和で数える](abc331_d.cpp)（[ABC331 D](https://atcoder.jp/contests/abc331/tasks/abc331_d)）
 - [斜めを含む8近傍でつながるセンサのグループ数を求める](abc325_c.cpp)（[ABC325 C](https://atcoder.jp/contests/abc325/tasks/abc325_c)）
 - [各ピースを回転・移動して盤面を埋められるか判定する。裏返しは許さない](abc322_d.cpp)（[ABC322 D](https://atcoder.jp/contests/abc322/tasks/abc322_d)）
+- [人の視線が届くマスを通行禁止にし、格子 BFS でゴールまでの最短距離を求める](abc317_e.cpp)（[ABC317 E](https://atcoder.jp/contests/abc317/tasks/abc317_e)）
+- [長方形の行列を転置し、行と列を入れ替えて出力する](abc237_b.cpp)（[ABC237 B](https://atcoder.jp/contests/abc237/tasks/abc237_b)）
 - [外側の余白を取り除き、90度ずつ回転して2つの図形が一致するか調べる](abc218_c.cpp)（[ABC218 C](https://atcoder.jp/contests/abc218/tasks/abc218_c)）
 - [しきい値より大きいマスを二次元累積和で数え、正方形の中央値の最小値を二分探索する](abc203_d.cpp)（[ABC203 D](https://atcoder.jp/contests/abc203/tasks/abc203_d)）
 - [移動先のコストを指定する格子 Dijkstra で、制限時間に間に合う最大の壁コストを二分探索する](abc020_c.cpp)（[ABC020 C](https://atcoder.jp/contests/abc020/tasks/abc020_c)）
@@ -128,20 +148,28 @@ bash tests/atcoder/run_examples.sh
 
 - [平均がしきい値未満の区間数を累積和の転倒数で数え、答えを整数二分探索する](abc488_e.cpp)（[ABC488 E](https://atcoder.jp/contests/abc488/tasks/abc488_e)）
 - [容量が20億でも、重さが1〜3に限られることを利用して個数制限付きナップサックを解く](abc442_g.cpp)（[ABC442 G](https://atcoder.jp/contests/abc442/tasks/abc442_g)）
+- [等しい値の最短の添字差から、重複を含む最短区間の長さを求める](abc395_c.cpp)（[ABC395 C](https://atcoder.jp/contests/abc395/tasks/abc395_c)）
 - [先頭の数字を桁 DP の状態に持ち、それ以降の桁がすべて小さい整数を数える](abc387_c.cpp)（[ABC387 C](https://atcoder.jp/contests/abc387/tasks/abc387_c)）
 - [開始位置の偶奇ごとに同値ペアを1要素とみなし、異なる値が続く最長区間を尺取りで求める](abc381_d.cpp)（[ABC381 D](https://atcoder.jp/contests/abc381/tasks/abc381_d)）
 - [部署の部分集合ごとの人数を全列挙し、2組のうち多い方の人数を最小化する](abc374_c.cpp)（[ABC374 C](https://atcoder.jp/contests/abc374/tasks/abc374_c)）
 - [コインを行順に並べ、列の最長非減少部分列を復元して最適な移動経路を作る](abc369_f.cpp)（[ABC369 F](https://atcoder.jp/contests/abc369/tasks/abc369_f)）
 - [少なくとも1つの最長増加部分列（LIS）に使える添字を列挙する](abc354_f.cpp)（[ABC354 F](https://atcoder.jp/contests/abc354/tasks/abc354_f)）
+- [末尾の値ごとの最大長をセグ木で管理し、隣接する値の差が D 以下の最長部分列を求める](abc339_e.cpp)（[ABC339 E](https://atcoder.jp/contests/abc339/tasks/abc339_e)）
 - [追加・削除できる部分和の数え上げ](abc321_f.cpp)（[ABC321 F](https://atcoder.jp/contests/abc321/tasks/abc321_f)）
 - [行ごとに整列し、行をまたぐ転倒数として順位和の増分をまとめて数える](abc306_f.cpp)（[ABC306 F](https://atcoder.jp/contests/abc306/tasks/abc306_f)）
 - [各カードの小さい面を基準にし、差分の部分和から表裏の選び方を復元する](abc271_d.cpp)（[ABC271 D](https://atcoder.jp/contests/abc271/tasks/abc271_d)）
+- [各文字を目標の位置に置き換え、転倒数で最小の隣接交換回数を求める](abc264_d.cpp)（[ABC264 D](https://atcoder.jp/contests/abc264/tasks/abc264_d)）
 - [左端を L、右端を R に置き換えたときの最小和を、空区間を許す接頭辞 DP で求める](abc263_d.cpp)（[ABC263 D](https://atcoder.jp/contests/abc263/tasks/abc263_d)）
 - [重なる区間や端点が接する区間をまとめ、和集合を最小個数の半開区間で表す](abc256_d.cpp)（[ABC256 D](https://atcoder.jp/contests/abc256/tasks/abc256_d)）
 - [アメの個数の余りを状態にして、重み付きダブリングで K 回分の増加量を合計する](abc241_e.cpp)（[ABC241 E](https://atcoder.jp/contests/abc241/tasks/abc241_e)）
 - [負の数や0を含む列で、和がちょうど K の空でない連続部分列を数える](abc233_d.cpp)（[ABC233 D](https://atcoder.jp/contests/abc233/tasks/abc233_d)）
+- [2人の評価を座標にし、どちらも相手を羨まないプレゼントの組を矩形和で数える](abc231_f.cpp)（[ABC231 F](https://atcoder.jp/contests/abc231/tasks/abc231_f)）
 - [番号順にお菓子を均等に分配し、各人の個数を入力順に戻す](abc208_c.cpp)（[ABC208 C](https://atcoder.jp/contests/abc208/tasks/abc208_c)）
+- [部分和をビット集合で求め、2台のオーブンの調理時間をなるべく均等に分ける](abc204_d.cpp)（[ABC204 D](https://atcoder.jp/contests/abc204/tasks/abc204_d)）
+- [長さ M の各区間で mex を求め、最小値を取り出す](abc194_e.cpp)（[ABC194 E](https://atcoder.jp/contests/abc194/tasks/abc194_e)）
 - [負の値も含む列から、隣接しない位置をちょうど ⌊N/2⌋ 個選んで和を最大化する](abc162_f.cpp)（[ABC162 F](https://atcoder.jp/contests/abc162/tasks/abc162_f)）
+- [上限を文字列で渡し、0でない桁がちょうど K 個の整数を桁 DP で数える](abc154_e.cpp)（[ABC154 E](https://atcoder.jp/contests/abc154/tasks/abc154_e)）
+- [正整数列で、和が K 以上の連続部分列を尺取り法で数える](abc130_d.cpp)（[ABC130 D](https://atcoder.jp/contests/abc130/tasks/abc130_d)）
 - [品物数・重さ・価値の上限に応じて、半分全列挙と2種類のナップサックDPを使い分ける](abc032_d.cpp)（[ABC032 D](https://atcoder.jp/contests/abc032/tasks/abc032_d)）
 
 <a name="examples-math"></a>
@@ -155,17 +183,25 @@ bash tests/atcoder/run_examples.sh
 - [素因数がちょうど2種類の整数を篩で選び、その平方から指定値以下の最大値を探す](abc400_e.cpp)（[ABC400 E](https://atcoder.jp/contests/abc400/tasks/abc400_e)）
 - [倍数ゼータ変換で倍数の個数を数え、各要素を含む K 個の GCD を最大化する](abc393_e.cpp)（[ABC393 E](https://atcoder.jp/contests/abc393/tasks/abc393_e)）
 - [集合を表す多項式を自己畳み込みし、等差数列になる三つ組の両端を数える](abc392_g.cpp)（[ABC392 G](https://atcoder.jp/contests/abc392/tasks/abc392_g)）
+- [円の中に収まる正方形の個数を、各列の上端を整数平方根で求めて数える](abc389_d.cpp)（[ABC389 D](https://atcoder.jp/contests/abc389/tasks/abc389_d)）
 - [GF(2) の解空間の基底を各ビットに割り当て、隣接頂点の XOR が0になる正整数を構成する](abc366_g.cpp)（[ABC366 G](https://atcoder.jp/contests/abc366/tasks/abc366_g)）
 - [同じ完全累乗数を重複なく数え、別扱いの 1 を加える](abc361_f.cpp)（[ABC361 F](https://atcoder.jp/contests/abc361/tasks/abc361_f)）
+- [黒いボールが先頭かどうかの2状態にまとめ、遷移行列の K 乗で位置の期待値を求める](abc360_e.cpp)（[ABC360 E](https://atcoder.jp/contests/abc360/tasks/abc360_e)）
 - [各文字の使用回数に上限がある文字列を、逆階乗を係数にした多項式の積で数える](abc358_e.cpp)（[ABC358 E](https://atcoder.jp/contests/abc358/tasks/abc358_e)）
+- [N を N 個連結した整数を等比数列の和で表し、剰余を求める](abc357_d.cpp)（[ABC357 D](https://atcoder.jp/contests/abc357/tasks/abc357_d)）
+- [ビットが立つ条件を剰余の範囲に直し、マスク後のビット数の総和を求める](abc356_d.cpp)（[ABC356 D](https://atcoder.jp/contests/abc356/tasks/abc356_d)）
 - [初項・末項・公差を指定し、両端を含む等差数列を順に列挙する](abc340_a.cpp)（[ABC340 A](https://atcoder.jp/contests/abc340/tasks/abc340_a)）
+- [面積が1の三角形の頂点を、拡張 GCD で一次不定方程式を解いて求める](abc340_f.cpp)（[ABC340 F](https://atcoder.jp/contests/abc340/tasks/abc340_f)）
 - [閉区間に入る等間隔の木を、負の商にも対応する切り上げ・切り捨てで数える](abc334_b.cpp)（[ABC334 B](https://atcoder.jp/contests/abc334/tasks/abc334_b)）
+- [十進小数を分母の上限内で上下から近似し、同じ誤差なら小さい方の分数を選ぶ](abc333_g.cpp)（[ABC333 G](https://atcoder.jp/contests/abc333/tasks/abc333_g)）
 - [変数を1つ固定し、残る2変数の一次不定方程式の解を長方形内で数える](abc315_g.cpp)（[ABC315 G](https://atcoder.jp/contests/abc315/tasks/abc315_g)）
 - [等比数列の和を行列累乗で求め、合成数の法でも逆元なしで計算する](abc293_e.cpp)（[ABC293 E](https://atcoder.jp/contests/abc293/tasks/abc293_e)）
+- [素因数分解の指数を見て、整数を p²q と表す2つの素数を求める](abc284_d.cpp)（[ABC284 D](https://atcoder.jp/contests/abc284/tasks/abc284_d)）
 - [XOR 基底を使い、部分列の XOR として作れる値を小さい順に指定範囲だけ列挙する](abc283_g.cpp)（[ABC283 G](https://atcoder.jp/contests/abc283/tasks/abc283_g)）
 - [素因数分解し、階乗に必要な各素数の指数がそろう最小の n を求める](abc280_d.cpp)（[ABC280 D](https://atcoder.jp/contests/abc280/tasks/abc280_d)）
 - [一次漸化式を等比数列に帰着し、離散対数で初めて目標に到達する回数を求める](abc270_g.cpp)（[ABC270 G](https://atcoder.jp/contests/abc270/tasks/abc270_g)）
 - [整数の立方根で素数の探索範囲を絞り、p < q かつ p q³ ≤ N の組を数える](abc250_d.cpp)（[ABC250 D](https://atcoder.jp/contests/abc250/tasks/abc250_d)）
+- [整数除算の商が一定の区間ごとに、商と区間の長さの積を足す](abc230_e.cpp)（[ABC230 E](https://atcoder.jp/contests/abc230/tasks/abc230_e)）
 - [各位置の上限を半開区間に直し、上下限を満たす広義単調増加列の個数を求める](abc222_d.cpp)（[ABC222 D](https://atcoder.jp/contests/abc222/tasks/abc222_d)）
 - [2 つの周期の区間が初めて重なる時刻を、中国剰余定理（CRT）で求める](abc193_e.cpp)（[ABC193 E](https://atcoder.jp/contests/abc193/tasks/abc193_e)）
 - [円環上の移動を一次合同式にし、最小の移動回数と解なしを求める](abc186_e.cpp)（[ABC186 E](https://atcoder.jp/contests/abc186/tasks/abc186_e)）
@@ -186,15 +222,23 @@ bash tests/atcoder/run_examples.sh
 - [接尾辞配列からパターンの出現区間を求め、重なる出現も数える](abc362_g.cpp)（[ABC362 G](https://atcoder.jp/contests/abc362/tasks/abc362_g)）
 - [Trie で同じ接頭辞を持つペアの数を深さごとに足す](abc353_e.cpp)（[ABC353 E](https://atcoder.jp/contests/abc353/tasks/abc353_e)）
 - [空港コードが元の文字列の部分列かを判定し、末尾が X の場合はそれを除いた候補も調べる](abc349_c.cpp)（[ABC349 C](https://atcoder.jp/contests/abc349/tasks/abc349_c)）
+- [接尾辞オートマトンで、空でない部分文字列の種類数を求める](abc347_b.cpp)（[ABC347 B](https://atcoder.jp/contests/abc347/tasks/abc347_b)）
+- [KMP で包含と重なりを調べ、部分集合 DP で全ての単語を含む最短文字列の長さを求める](abc343_g.cpp)（[ABC343 G](https://atcoder.jp/contests/abc343/tasks/abc343_g)）
 - [最長の回文となる連続部分文字列の区間を求め、その長さを出力する](abc320_b.cpp)（[ABC320 B](https://atcoder.jp/contests/abc320/tasks/abc320_b)）
 - [Aho–Corasick の禁止状態を除いた遷移を行列累乗し、長さが巨大な文字列を数える](abc305_g.cpp)（[ABC305 G](https://atcoder.jp/contests/abc305/tasks/abc305_g)）
+- [Trie の各頂点を通る単語数から、各単語が他の語と共有する最長の接頭辞長を求める](abc287_e.cpp)（[ABC287 E](https://atcoder.jp/contests/abc287/tasks/abc287_e)）
 - [ローリングハッシュで中間を切り取った文字列と、その区間を反転した文字列を比較する](abc284_f.cpp)（[ABC284 F](https://atcoder.jp/contests/abc284/tasks/abc284_f)）
 - [2つの文字列の巡回シフトを接尾辞配列で比較し、辞書順で小さいか等しい組を数える](abc272_f.cpp)（[ABC272 F](https://atcoder.jp/contests/abc272/tasks/abc272_f)）
 - [Trie で順位関係が確定する接頭辞を数え、残りは確率 1/2 として期待順位を求める](abc268_g.cpp)（[ABC268 G](https://atcoder.jp/contests/abc268/tasks/abc268_g)）
 - [文字の大小関係を反転し、巡回シフトの辞書順最小と最大を同じ手順で求める](abc223_b.cpp)（[ABC223 B](https://atcoder.jp/contests/abc223/tasks/abc223_b)）
+- [畳み込みで両方が1になる位置を数え、二進文字列をずらしたときの最小ハミング距離を求める](abc196_f.cpp)（[ABC196 F](https://atcoder.jp/contests/abc196/tasks/abc196_f)）
+- [KMP で ABC が始まる位置を列挙し、出現回数を数える](abc150_b.cpp)（[ABC150 B](https://atcoder.jp/contests/abc150/tasks/abc150_b)）
 - [隣接 XOR で全体への XOR を消し、Z アルゴリズムで巡回シフトを照合する](abc150_f.cpp)（[ABC150 F](https://atcoder.jp/contests/abc150/tasks/abc150_f)）
+- [各接尾辞の Z 配列から、重ならずに2回現れる最長の部分文字列の長さを求める](abc141_e.cpp)（[ABC141 E](https://atcoder.jp/contests/abc141/tasks/abc141_e)）
 - [次の文字の位置を部分列索引で探し、足りなければ元の文字列を次の周まで進める](abc138_e.cpp)（[ABC138 E](https://atcoder.jp/contests/abc138/tasks/abc138_e)）
 - [周期列上の一致位置を KMP で探し、Union-Find で連鎖と閉路を区別する](abc135_f.cpp)（[ABC135 F](https://atcoder.jp/contests/abc135/tasks/abc135_f)）
+- [文字の一対一の置き換えで2つの文字列を一致させられるか判定する](abc110_c.cpp)（[ABC110 C](https://atcoder.jp/contests/abc110/tasks/abc110_c)）
+- [異なる部分文字列のうち辞書順で K 番目のものを、元の文字列から切り出す](abc097_c.cpp)（[ABC097 C](https://atcoder.jp/contests/abc097/tasks/arc097_a)）
 
 <a name="examples-geometry"></a>
 
@@ -206,13 +250,17 @@ bash tests/atcoder/run_examples.sh
 - [偏角順に同じ向きの点をまとめ、時計回りの区間に含まれる点を数える](abc442_e.cpp)（[ABC442 E](https://atcoder.jp/contests/abc442/tasks/abc442_e)）
 - [各頂点から出る2辺の内積で、直角三角形かを判定する](abc362_b.cpp)（[ABC362 B](https://atcoder.jp/contests/abc362/tasks/abc362_b)）
 - [斜め移動の距離を座標変換でマンハッタン距離に直し、偶奇別に点対の総和を求める](abc351_e.cpp)（[ABC351 E](https://atcoder.jp/contests/abc351/tasks/abc351_e)）
+- [各点からの距離の二乗を比較し、最も遠い点のうち番号が最小のものを求める](abc348_b.cpp)（[ABC348 B](https://atcoder.jp/contests/abc348/tasks/abc348_b)）
 - [1枚以上の長方形に覆われる面積を、重なりを二重に数えずに求める](abc318_b.cpp)（[ABC318 B](https://atcoder.jp/contests/abc318/tasks/abc318_b)）
 - [凸多角形の内側・辺上・外側を、点ごとに二分探索で判定する](abc296_g.cpp)（[ABC296 G](https://atcoder.jp/contests/abc296/tasks/abc296_g)）
+- [辺のベクトルを90度回して残りの2頂点を求め、ポーンが作る正方形を数える](abc275_c.cpp)（[ABC275 C](https://atcoder.jp/contests/abc275/tasks/abc275_c)）
 - [頂点を周順のまま渡し、四角形の内角がすべて180度未満かを判定する](abc266_c.cpp)（[ABC266 C](https://atcoder.jp/contests/abc266/tasks/abc266_c)）
 - [接する円周同士を Union-Find で結び、2 点間を円周だけで移動できるか判定する](abc259_d.cpp)（[ABC259 D](https://atcoder.jp/contests/abc259/tasks/abc259_d)）
 - [平行移動量の凸包から各辺の条件が最も厳しくなる移動を選び、全ての多角形に含まれるか判定する](abc251_g.cpp)（[ABC251 G](https://atcoder.jp/contests/abc251/tasks/abc251_g)）
+- [凸多角形の面積を外積で更新し、対角線で切り取れる面積を全体の4分の1に近づける](abc250_f.cpp)（[ABC250 F](https://atcoder.jp/contests/abc250/tasks/abc250_f)）
 - [2点を通る直線を正規化し、同じ直線を作る点対の数から K 点以上を通る直線を数える](abc248_e.cpp)（[ABC248 E](https://atcoder.jp/contests/abc248/tasks/abc248_e)）
 - [最遠点対の添字を取得し、距離の二乗の平方根は最後に一度だけ計算する](abc234_b.cpp)（[ABC234 B](https://atcoder.jp/contests/abc234/tasks/abc234_b)）
+- [3点が同一直線上にある場合を除き、面積が正の三角形を数える](abc224_c.cpp)（[ABC224 C](https://atcoder.jp/contests/abc224/tasks/abc224_c)）
 - [点を順に追加し、2点間のマンハッタン距離の最大値を求める](abc178_e.cpp)（[ABC178 E](https://atcoder.jp/contests/abc178/tasks/abc178_e)）
 - [点集合を覆う最小の円の半径を求める](abc151_f.cpp)（[ABC151 F](https://atcoder.jp/contests/abc151/tasks/abc151_f)）
 
