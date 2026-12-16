@@ -80,6 +80,7 @@
 - [BFS で全頂点への到達を確かめ、入出次数の余りを最小費用流で埋めて再通過を減らす](abc486_g.cpp)（[ABC486 G](https://atcoder.jp/contests/abc486/tasks/abc486_g)）
 - [異色の道路へ進む遷移を圧縮し、0-1 BFS で通る道路の最小本数を求める](abc485_e.cpp)（[ABC485 E](https://atcoder.jp/contests/abc485/tasks/abc485_e)）
 - [木の中心から枝を分け、同じ色で距離が直径に等しい頂点の組を数える](abc482_e.cpp)（[ABC482 E](https://atcoder.jp/contests/abc482/tasks/abc482_e)）
+- [不等式を有向辺にし、強連結成分とその順序で条件を満たす値を作る](abc478_e.cpp)（[ABC478 E](https://atcoder.jp/contests/abc478/tasks/abc478_e)）
 - [木のパスを Mo 法で切り替え、指定範囲の頻度をもつ値の個数を数える](abc477_g.cpp)（[ABC477 G](https://atcoder.jp/contests/abc477/tasks/abc477_g)）
 - [マスを消すと別のマスも消える依存関係を辺にし、最小カットで最適な選択を求める](abc472_g.cpp)（[ABC472 G](https://atcoder.jp/contests/abc472/tasks/abc472_g)）
 - [最初に習得できるスキルをすべて始点にし、多始点 BFS で習得可能なスキルを数える](abc424_c.cpp)（[ABC424 C](https://atcoder.jp/contests/abc424/tasks/abc424_c)）
@@ -121,6 +122,7 @@
 - [ゴールに影響する負閉路を Bellman-Ford で調べ、コインの利益に上限があるか判定する](abc137_e.cpp)（[ABC137 E](https://atcoder.jp/contests/abc137/tasks/abc137_e)）
 - [無向グラフの橋を列挙し、1 本取り除くと連結でなくなる辺を数える](abc075_c.cpp)（[ABC075 C](https://atcoder.jp/contests/abc075/tasks/abc075_c)）
 - [各区間の中の点同士を結ぶ辺をまとめて追加し、Dijkstra で最短路を求める](nikkei2019_2_qual_d.cpp)（[日経2019-2 予選 D](https://atcoder.jp/contests/nikkei2019-2-qual/tasks/nikkei2019_2_qual_d)）
+- [有向グラフの到達判定を64ビット単位でまとめて処理する](typical90_059.cpp)（[典型90 059](https://atcoder.jp/contests/typical90/tasks/typical90_bg)）
 
 <a name="examples-grids"></a>
 

@@ -14,6 +14,7 @@
 - [全点対最短路を辺の追加後に更新する](#example-warshall-floyd)
 - [橋と関節点を求める](#example-connected-components)
 - [閉路を強連結成分にまとめて処理順を求める](#example-scc)
+- [有向グラフで複数の到達判定をまとめる](#example-batch-reachability)
 - [最小全域木のコストと採用した辺を求める](#example-minimum-spanning-tree)
 - [指定頂点だけを最小コストで結ぶ](#example-minimum-steiner-tree)
 - [最大流を求めて最小カットを復元する](#example-max-flow)
@@ -206,6 +207,31 @@ int main() {
     assert(s.size() == 1);  // 辺の追加後は自動で再計算
 }
 ```
+
+[ABC478 E のコード](../tests/atcoder/abc478_e.cpp)では、不等式を小さい側から大きい側への辺にします。同じ強連結成分の中に厳密な `<` があれば矛盾です。矛盾しない場合は、トポロジカル順の成分 ID に 1 を足すだけで条件を満たす値を作れます。
+
+<a name="example-batch-reachability"></a>
+
+## 有向グラフで複数の到達判定をまとめる
+
+`batch_reachability(g, queries)` は、有向グラフの各組 `(u, v)` に対して、`u` から `v` に行けるかどうかを入力順に返します。閉路は強連結成分にまとめ、異なる始点の数と異なる終点の数を比べ、少ない側を 64 個ずつ処理します。全頂点対の表は作りません。自分自身には 0 辺で到達できるとします。問い合わせはまとめて渡し、辺は途中で変更しません。
+
+```cpp
+#include "graph/batch_reachability.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1}, {0, 2}, {}, {}};
+    std::vector<std::pair<int, int>> queries{{0, 2}, {2, 0}, {1, 0}, {3, 3}};
+    assert((batch_reachability(g, queries) == std::vector<bool>{true, false, true, true}));
+}
+```
+
+縮約後の頂点数・辺数を `k, e`、未確定の問い合わせの始点・終点の成分数の小さい方を `d` とすると、ビットの伝播部分は O((k + e) ⌈d/64⌉) です。
+
+実戦例：[典型90 059 のコード](../tests/atcoder/typical90_059.cpp)。この問題は DAG ですが、ライブラリは閉路を含む有向グラフにも対応します。
 
 <a name="example-minimum-spanning-tree"></a>
 
