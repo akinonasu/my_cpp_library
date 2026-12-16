@@ -58,6 +58,7 @@
 | 過去の連結状態から分岐して併合 | [persistent_unionfind.hpp](../data_structure/unionfind/persistent_unionfind.hpp) | `PersistentUnionFind` | [過去の連結状態から分岐して併合する](data-structures.md#example-persistent-unionfind) |
 | 差分制約・矛盾判定・巻き戻し | [rollback_weighted_unionfind.hpp](../data_structure/unionfind/rollback_weighted_unionfind.hpp) | `RollbackWeightedUnionFind` | [差分制約を追加して巻き戻す](data-structures.md#example-rollback-weighted-unionfind) |
 | 静的な二次元配列の矩形最小値・最大値・GCD | [sparse_table_2d.hpp](../data_structure/sparse_table_2d.hpp) | `SparseMin2D, SparseMax2D, SparseGcd2D` | [更新のない二次元配列の矩形最小値・最大値・GCD](data-structures.md#example-sparse-table-2d) |
+| 二次元配列の一点代入・矩形最小値・最大値・GCD | [segtree_2d.hpp](../data_structure/segtree/segtree_2d.hpp) | `SegTree2D` | [一点を代入しながら矩形の最小値を求める](data-structures.md#example-segtree-2d) |
 | 隣接要素の寄与（差・XOR など）を管理する集合 | [neighbor_contribution_set.hpp](../algorithm/neighbor_contribution_set.hpp) | `NeighborContributionSet`, `NearestNeighborDist`, `AdjacentDiffSq` | [ABC308 G](../tests/atcoder/abc308_g.cpp) |
 | 集合・多重集合の Zobrist ハッシュ | [zobrist_hash.hpp](../algorithm/zobrist_hash.hpp) | `zobrist::ZobristSet`, `zobrist::ZobristMultiset` | — |
 
@@ -135,6 +136,7 @@
 | DAG の頂点を最少本数のパスに分割 | [dag_path_cover.hpp](../graph/dag_path_cover.hpp) | `dag_path_cover` | [DAG を最少本数のパスに分ける](graphs.md#example-dag-path-cover) |
 | 辺の追加・削除と頂点加算を含む連結成分の総和 | [offline_dynamic_component_sum.hpp](../graph/offline_dynamic_component_sum.hpp) | `OfflineDynamicComponentSum` | [辺の追加・削除と頂点加算を含む連結成分の総和](graphs.md#example-offline-dynamic-component-sum) |
 | 辺を張り替えられる木のパス集約 | [link_cut_tree.hpp](../graph/link_cut_tree.hpp) | `LinkCutTree` | [辺をつなぎ替えながらパス上の頂点の積を求める（Link-Cut Tree）](graphs.md#example-link-cut-tree) / [ABC350 G](../tests/atcoder/abc350_g.cpp) |
+| 辺を張り替えながらパス全体を一括更新・集約 | [lazy_link_cut_tree.hpp](../graph/lazy_link_cut_tree.hpp) | `LazyLinkCutTree` | [辺をつなぎ替えながらパス全体を更新する](graphs.md#example-lazy-link-cut-tree) |
 | 動的木の部分木加算・部分木和 | [euler_tour_tree.hpp](../graph/euler_tour_tree.hpp) | `EulerTourTree` | [辺をつなぎ替えながら部分木に加算し、総和を求める（Euler Tour Tree）](graphs.md#example-euler-tour-tree) |
 | 木の距離区間の重み和・距離区間加算 | [tree_distance_range.hpp](../graph/tree_distance_range.hpp) | `TreeDistanceRangeSum`, `TreeDistanceRangeAdd` | [木の距離区間の集計と加算](graphs.md#example-tree-distance-range) |
 | ダブリング・遷移と重みの集約 | [doubling.hpp](../algorithm/doubling.hpp) | `Doubling`, `DoublingMonoid` | [大きな回数だけ遷移する（ダブリング）](graphs.md#example-doubling) / [ABC241 E](../tests/atcoder/abc241_e.cpp) |
