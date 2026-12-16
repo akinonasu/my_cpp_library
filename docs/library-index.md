@@ -20,7 +20,7 @@
 | 矩形アフィン変換・矩形和（k-d 木、KD Tree） | [rectangle_affine_sum.hpp](../data_structure/rectangle_affine_sum.hpp) | `RectangleAffineSum` | [矩形内の点をまとめてアフィン変換し、和を求める](data-structures.md#example-rectangle-affine-sum) |
 | 静的な区間最小値・最大値・GCD | [sparse_table.hpp](../data_structure/sparse_table.hpp) | `SparseMin`, `SparseMax`, `SparseGcd` | [更新のない配列で区間積を求める](data-structures.md#example-sparse-table) / [ABC254 F](../tests/atcoder/abc254_f.cpp) / [ABC352 D](../tests/atcoder/abc352_d.cpp) |
 | 静的な列で結合的な演算の区間積 | [disjoint_sparse_table.hpp](../data_structure/disjoint_sparse_table.hpp) | `DisjointSparseTable` | [更新のない配列で区間積を求める](data-structures.md#example-sparse-table) |
-| 一点更新・区間積・境界探索 | [segtree.hpp](../data_structure/segtree/segtree.hpp) | `SegTree`, `RangeMin`, `RangeMax`, `RangeSum` | [一点更新と区間最小値（セグメント木）](data-structures.md#example-segtree) / [ABC484 F](../tests/atcoder/abc484_f.cpp) / [ABC294 G](../tests/atcoder/abc294_g.cpp) / [ABC339 E](../tests/atcoder/abc339_e.cpp) |
+| 一点更新・区間積・境界探索 | [segtree.hpp](../data_structure/segtree/segtree.hpp) | `SegTree`, `RangeMin`, `RangeMax`, `RangeSum` | [一点更新と区間最小値（セグメント木）](data-structures.md#example-segtree) / [ABC484 F](../tests/atcoder/abc484_f.cpp) / [ABC294 G](../tests/atcoder/abc294_g.cpp) / [ABC339 E](../tests/atcoder/abc339_e.cpp) / [ABC331 F](../tests/atcoder/abc331_f.cpp) |
 | 最小値の位置・最大部分列和・関数合成・括弧列 | [applied_segtree.hpp](../data_structure/segtree/applied_segtree.hpp) | `RangeArgMin`, `RangeMaxSubarraySum`, `RangeAffine`, `RangeBracket` | [ABC223 F](../tests/atcoder/abc223_f.cpp) |
 | 区間ソート・一点更新・非可換な区間積 | [sortable_segtree.hpp](../data_structure/segtree/sortable_segtree.hpp) | `SortableSegTree` | [区間ソート後の順序で一次関数を合成する](data-structures.md#example-sortable-segtree) / [ABC237 G](../tests/atcoder/abc237_g.cpp) |
 | 区間更新・区間積 | [lazy_segtree.hpp](../data_structure/segtree/lazy_segtree.hpp) | `LazySegTree`, `RangeAddSum`, `RangeUpdateSum`, `RangeAffineSum`, `RangeAddMax`, `RangeUpdateMin` | [区間加算と区間和（遅延セグメント木）](data-structures.md#example-lazy-segtree) / [ABC389 F](../tests/atcoder/abc389_f.cpp) / [ABC441 G](../tests/atcoder/abc441_g.cpp) / [ABC382 F](../tests/atcoder/abc382_f.cpp) / [ABC332 F](../tests/atcoder/abc332_f.cpp) |
@@ -36,6 +36,7 @@
 | 整数の多重集合・一括 XOR・最小 XOR | [binary_trie.hpp](../data_structure/binary_trie.hpp) | `BinaryTrie` | [整数の多重集合で XOR を最小化する](data-structures.md#example-binary-trie) |
 | 直線・線分の追加と最小値 | [li_chao_tree.hpp](../data_structure/li_chao_tree.hpp) | `LiChaoTree` | [直線・線分を追加して指定した x で最小値を求める](data-structures.md#example-li-chao-tree) / [ABC289 G](../tests/atcoder/abc289_g.cpp) |
 | 区間の挿入・削除・mex | [interval_set.hpp](../data_structure/interval_set.hpp) | `IntervalSet` | [ABC370 D の使用例](../tests/atcoder/abc370_d.cpp) / [ABC411 C](../tests/atcoder/abc411_c.cpp) / [ABC330 E](../tests/atcoder/abc330_e.cpp) |
+| 値付き区間の代入・上書き前の区間列挙 | [interval_map.hpp](../data_structure/interval_map.hpp) | `IntervalMap` | [代入前の値を区間ごとに列挙する](data-structures.md#example-interval-map) / [ABC255 Ex](../tests/atcoder/abc255_h.cpp) |
 | 区間の被覆長・重なり | [interval_overlap.hpp](../data_structure/interval_overlap.hpp) | `IntervalOverlap`, `intersect_count` | [ABC355 D](../tests/atcoder/abc355_d.cpp) |
 | キー順に走査できる連想配列 | [fast_ordered_map.hpp](../data_structure/fast_ordered_map.hpp) | `FastOrderedMap` | [ABC309 C](../tests/atcoder/abc309_c.cpp) |
 | ハッシュ表 | [fast_unordered_map.hpp](../data_structure/fast_unordered_map.hpp) | `FastUnorderedMap` | [ABC483 E](../tests/atcoder/abc483_e.cpp) |
@@ -268,6 +269,7 @@
 | 大きな n 以下の素数の個数 | [fast_prime_count.hpp](../math/fast_prime_count.hpp) | `prime_pi` | — |
 | 整数の k 乗根・累乗数判定 | [kth_root_integer.hpp](../math/kth_root_integer.hpp), [perfect_power.hpp](../math/perfect_power.hpp) | `kth_root_integer`, `is_perfect_power` | [ABC250 D](../tests/atcoder/abc250_d.cpp) / [ABC412 E](../tests/atcoder/abc412_e.cpp) / [ABC389 D](../tests/atcoder/abc389_d.cpp) |
 | 平方根・有理数・実数の分数近似 | [stern_brocot_tree.hpp](../math/stern_brocot_tree.hpp) | `sqrt_approximation`, `sqrt_bounds`, `limit_denominator`, `stern_brocot_search`, `SternBrocotTree` | [分母の上限を指定して平方根を近似する](math.md#example-stern-brocot-tree) / [ABC488 G](../tests/atcoder/abc488_g.cpp) / [ABC333 G](../tests/atcoder/abc333_g.cpp) |
+| 丸め誤差のない分数の計算・比較 | [rational.hpp](../math/rational.hpp) | `Rational` | [境界時刻を正確な分数として比較する](math.md#example-rational) / [ABC274 F](../tests/atcoder/abc274_f.cpp) |
 | 等差数列・等比数列の列挙 | [enumerate_sequence.hpp](../math/enumerate_sequence.hpp) | `seq::ap_range`, `seq::gp_take` | [ABC340 A](../tests/atcoder/abc340_a.cpp) |
 | 行列累乗・行列式・階数・逆行列・連立方程式 | [matrix.hpp](../math/matrix.hpp) | `Matrix<T>` | [行列累乗・逆行列と連立一次方程式](math.md#example-matrix) / [ABC305 G](../tests/atcoder/abc305_g.cpp) / [ABC293 E](../tests/atcoder/abc293_e.cpp) / [ABC360 E](../tests/atcoder/abc360_e.cpp) |
 | 余因子行列（随伴行列） | [adjugate_matrix.hpp](../math/adjugate_matrix.hpp) | `adjugate_matrix` | [余因子行列を求める](math.md#example-adjugate-matrix) |
@@ -348,7 +350,7 @@
 | 接頭辞と部分文字列の LCS（半局所 LCS） | [prefix_substring_lcs.hpp](../string/prefix_substring_lcs.hpp) | `prefix_substring_lcs` | [接頭辞と部分文字列の最長共通部分列をまとめて求める](strings.md#example-prefix-substring-lcs) |
 | 接尾辞の辞書順・最長共通部分文字列 | [suffix_array.hpp](../string/suffix_array.hpp) | `suffix_array`, `lcp_array`, `longest_common_substring` | [接尾辞を辞書順に並べて検索する](strings.md#example-suffix-array) / [ABC272 F](../tests/atcoder/abc272_f.cpp) |
 | 辞書順最小の巡回シフト | [minimum_rotation.hpp](../string/minimum_rotation.hpp) | `minimum_rotation_index`, `minimum_rotation` | [回転や文字の置換で一致する文字列を分類する](strings.md#example-minimum-rotation) / [ABC223 B](../tests/atcoder/abc223_b.cpp) |
-| 部分文字列のハッシュ比較・連結 | [rolling_hash.hpp](../string/rolling_hash.hpp) | `RollingHash` | [部分文字列の比較と連結](strings.md#example-rolling-hash) / [ABC284 F](../tests/atcoder/abc284_f.cpp) |
+| 部分文字列のハッシュ比較・連結 | [rolling_hash.hpp](../string/rolling_hash.hpp) | `RollingHash` | [部分文字列の比較と連結](strings.md#example-rolling-hash) / [ABC284 F](../tests/atcoder/abc284_f.cpp) / [ABC331 F](../tests/atcoder/abc331_f.cpp) |
 | 文字の一対一の置換で一致するか | [string_isomorphism.hpp](../string/string_isomorphism.hpp) | `is_string_isomorphic`, `string_pattern` | [回転や文字の置換で一致する文字列を分類する](strings.md#example-minimum-rotation) / [ABC110 C](../tests/atcoder/abc110_c.cpp) |
 | 挿入・削除・置換の最小回数 | [edit_distance.hpp](../string/edit_distance.hpp) | `edit_distance` | — |
 | Lyndon分解 | [lyndon_factorization.hpp](../string/lyndon_factorization.hpp) | `lyndon_factorization` | [文字列を Lyndon 語に分解する](strings.md#example-lyndon-factorization) |
