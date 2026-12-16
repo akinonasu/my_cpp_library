@@ -62,7 +62,7 @@
 | 二次元配列の一点代入・矩形最小値・最大値・GCD | [segtree_2d.hpp](../data_structure/segtree/segtree_2d.hpp) | `SegTree2D` | [一点を代入しながら矩形の最小値を求める](data-structures.md#example-segtree-2d) |
 | 疎な二次元座標の一点代入・矩形最小値・最大値・GCD | [compressed_segtree_2d.hpp](../data_structure/segtree/compressed_segtree_2d.hpp) | `CompressedSegTree2D` | [疎な点集合の矩形最大値](data-structures.md#example-compressed-segtree-2d) / [ABC266 Ex](../tests/atcoder/abc266_h.cpp) |
 | 隣接要素の寄与（差・XOR など）を管理する集合 | [neighbor_contribution_set.hpp](../algorithm/neighbor_contribution_set.hpp) | `NeighborContributionSet`, `NearestNeighborDist`, `AdjacentDiffSq` | [ABC308 G](../tests/atcoder/abc308_g.cpp) |
-| 集合・多重集合の Zobrist ハッシュ | [zobrist_hash.hpp](../algorithm/zobrist_hash.hpp) | `zobrist::ZobristSet`, `zobrist::ZobristMultiset` | — |
+| 集合・多重集合の Zobrist ハッシュ | [zobrist_hash.hpp](../algorithm/zobrist_hash.hpp) | `zobrist::ZobristSet`, `zobrist::ZobristMultiset`, `zobrist::RangeZobristXor`, `zobrist::RangeZobristMultiset` | [ABC367 F](../tests/atcoder/abc367_f.cpp) |
 
 <a name="section-graphs"></a>
 
