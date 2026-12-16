@@ -87,6 +87,7 @@ bash tests/atcoder/run_examples.sh
 - [重みごとの処理前後を分け、重みが狭義増加する歩道を DAG の最長路にする](abc486_e.cpp)（[ABC486 E](https://atcoder.jp/contests/abc486/tasks/abc486_e)）
 - [BFS で全頂点への到達を確かめ、入出次数の余りを最小費用流で埋めて再通過を減らす](abc486_g.cpp)（[ABC486 G](https://atcoder.jp/contests/abc486/tasks/abc486_g)）
 - [異色の道路へ進む遷移を圧縮し、0-1 BFS で通る道路の最小本数を求める](abc485_e.cpp)（[ABC485 E](https://atcoder.jp/contests/abc485/tasks/abc485_e)）
+- [木のパスを Mo 法で切り替え、指定範囲の頻度をもつ値の個数を数える](abc477_g.cpp)（[ABC477 G](https://atcoder.jp/contests/abc477/tasks/abc477_g)）
 - [マスを消すと別のマスも消える依存関係を辺にし、最小カットで最適な選択を求める](abc472_g.cpp)（[ABC472 G](https://atcoder.jp/contests/abc472/tasks/abc472_g)）
 - [最初に習得できるスキルをすべて始点にし、多始点 BFS で習得可能なスキルを数える](abc424_c.cpp)（[ABC424 C](https://atcoder.jp/contests/abc424/tasks/abc424_c)）
 - [空港を共通のハブにつなぎ、道路や空港の追加後に全都市間の最短距離を更新する](abc416_e.cpp)（[ABC416 E](https://atcoder.jp/contests/abc416/tasks/abc416_e)）
@@ -120,6 +121,8 @@ bash tests/atcoder/run_examples.sh
 - [出現順の条件を有向辺にし、辞書順最小のトポロジカル順を求める](abc223_d.cpp)（[ABC223 D](https://atcoder.jp/contests/abc223/tasks/abc223_d)）
 - [辺を軽い順に併合し、木のパス上の最大辺が各頂点対に何回現れるかを数える](abc214_d.cpp)（[ABC214 D](https://atcoder.jp/contests/abc214/tasks/abc214_d)）
 - [行・駒・列をそれぞれ1回まで使う配置を、頂点分割と最大流で求める](abc205_f.cpp)（[ABC205 F](https://atcoder.jp/contests/abc205/tasks/abc205_f)）
+- [出発を遅らせるほど所要時間が変わる辺で、待機も含めた最短到着時刻を求める](abc204_e.cpp)（[ABC204 E](https://atcoder.jp/contests/abc204/tasks/abc204_e)）
+- [列車の次の出発時刻を計算し、乗り継ぎにかかる最短時間を求める](abc192_e.cpp)（[ABC192 E](https://atcoder.jp/contests/abc192/tasks/abc192_e)）
 - [子ごとの順序を組合せで混ぜ、全方位木 DP で全頂点を根とする場合の数を求める](abc160_f.cpp)（[ABC160 F](https://atcoder.jp/contests/abc160/tasks/abc160_f)）
 - [ゴールに影響する負閉路を Bellman-Ford で調べ、コインの利益に上限があるか判定する](abc137_e.cpp)（[ABC137 E](https://atcoder.jp/contests/abc137/tasks/abc137_e)）
 - [無向グラフの橋を列挙し、1 本取り除くと連結でなくなる辺を数える](abc075_c.cpp)（[ABC075 C](https://atcoder.jp/contests/abc075/tasks/abc075_c)）

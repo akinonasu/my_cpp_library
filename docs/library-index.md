@@ -75,6 +75,8 @@
 | 重みなし・重み 0/1 の最短路 | [bfs.hpp](../graph/bfs.hpp) | `bfs`, `zero_one_bfs`, `bfs_path`, `zero_one_bfs_path` | [最も近い始点からの距離と経路の復元](graphs.md#example-bfs) / [ABC485 E](../tests/atcoder/abc485_e.cpp) / [ABC424 C](../tests/atcoder/abc424_c.cpp) |
 | 補グラフを作らずに最短距離と親を求める | [complement_graph_bfs.hpp](../graph/complement_graph_bfs.hpp) | `complement_graph_bfs`, `ComplementGraphBfsResult` | [補グラフの最短路](graphs.md#example-complement-graph-bfs) / [ABC319 G](../tests/atcoder/abc319_g.cpp) |
 | 非負重みの最短路 | [dijkstra.hpp](../graph/dijkstra.hpp) | `dijkstra`, `Dijkstra` | [最も近い始点からの距離と経路の復元](graphs.md#example-bfs) / [ABC362 D](../tests/atcoder/abc362_d.cpp) / [ABC340 D](../tests/atcoder/abc340_d.cpp) |
+| 出発時刻によって変わる最短路・待機つき | [time_dependent_dijkstra.hpp](../graph/time_dependent_dijkstra.hpp) | `time_dependent_dijkstra` | [待機込みで最も早く着く時刻](graphs.md#example-time-dependent-dijkstra) / [ABC192 E](../tests/atcoder/abc192_e.cpp) / [ABC204 E](../tests/atcoder/abc204_e.cpp) |
+| 木のパス上の頂点集合を出し入れして一括集計 | [tree_mo.hpp](../graph/tree_mo.hpp) | `tree_mo` | [木のパスを Mo 法で処理する](graphs.md#example-tree-path-mo) / [ABC477 G](../tests/atcoder/abc477_g.cpp) |
 | 区間をまたぐ辺・区間内の全点対をまとめて追加 | [range_edge_graph.hpp](../graph/range_edge_graph.hpp) | `RangeEdgeGraph` | [区間どうしに辺を張る](graphs.md#example-range-edge-graph) / [日経2019-2 予選 D](../tests/atcoder/nikkei2019_2_qual_d.cpp) |
 | 非負重みの短いウォークを最大 K 本列挙 | [k_shortest_walk.hpp](../graph/k_shortest_walk.hpp) | `k_shortest_walk` | [短いウォークの長さを列挙する](graphs.md#example-k-shortest-walk) |
 | 負辺があるときの最短路・負閉路の影響範囲 | [bellman_ford.hpp](../graph/bellman_ford.hpp) | `bellman_ford` | [負閉路の影響と到達不能を区別する](graphs.md#example-bellman-ford) / [ABC137 E](../tests/atcoder/abc137_e.cpp) |
