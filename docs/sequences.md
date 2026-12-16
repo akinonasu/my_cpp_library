@@ -14,6 +14,7 @@
 - [絶対誤差の合計を最小にして非減少列に直す（Slope Trick）](#example-slope-trick)
 - [各区間に含まれる値の種類数](#example-range-distinct)
 - [各区間の転倒数](#example-range-inversions)
+- [左右端の出し入れで区間の答えを求める（Mo 法）](#example-mo)
 - [区間に含まれない最小の非負整数（mex）](#example-range-mex)
 - [同じ値が現れる最短間隔を区間ごとに求める](#example-range-min-equal-distance)
 - [区間の最頻値とその出現回数を求める](#example-range-mode)
@@ -172,6 +173,12 @@ int main() {
     assert((ans == std::vector<int>{3, 2, 0}));
 }
 ```
+
+<a name="example-mo"></a>
+
+## 左右端の出し入れで区間の答えを求める（Mo 法）
+
+[mo.hpp](../algorithm/mo.hpp) は、列に更新がなく、要素を 1 個出し入れするたびに答えを更新できるときに使います。区間を `[l, r)` でまとめて渡し、`report(id)` で元のクエリ番号に答えを書き戻します。転倒数のように順序が関係する場合は、左右それぞれの追加・削除を渡せます。[ABC242 G のコード](../tests/atcoder/abc242_g.cpp)では、色ごとの人数が奇数から偶数になるたびにペアを 1 組増やします。
 
 <a name="example-range-inversions"></a>
 

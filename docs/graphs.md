@@ -8,6 +8,7 @@
 <summary>このページの使用例</summary>
 
 - [最も近い始点からの距離と経路の復元](#example-bfs)
+- [補グラフを作らずに最短路を求める](#example-complement-graph-bfs)
 - [短いウォークの長さを列挙する](#example-k-shortest-walk)
 - [負閉路の影響と到達不能を区別する](#example-bellman-ford)
 - [全点対最短路を辺の追加後に更新する](#example-warshall-floyd)
@@ -22,6 +23,7 @@
 - [同じ木で二部彩色・直径・部分木サイズを求める](#example-bipartite-coloring)
 - [重み付き木の最短距離と直径](#example-dijkstra)
 - [すべての頂点から最遠点までの距離を求める（全方位木 DP）](#example-tree-dp)
+- [頂点値を更新しながら木 DP を求める（Static Top Tree）](#example-static-top-tree)
 - [大きな回数だけ遷移する（ダブリング）](#example-doubling)
 - [予算内で何歩進めるか（重み付きダブリング）](#example-doubling-2)
 - [辺の追加・削除を挟む連結性の問い合わせ](#example-offline-dynamic-connectivity)
@@ -97,6 +99,12 @@ int main() {
     assert((d.restore_path(2) == std::vector{0, 2}));
 }
 ```
+
+<a name="example-complement-graph-bfs"></a>
+
+## 補グラフを作らずに最短路を求める
+
+[complement_graph_bfs.hpp](../graph/complement_graph_bfs.hpp) に渡すのは「進めない辺」の隣接リストです。補グラフに辺が多くても明示的には生成せず、単一始点なら O(n + m) で距離と復元用の親を得られます。[ABC319 G のコード](../tests/atcoder/abc319_g.cpp)では、距離順に走査して、直前の層の経路数の合計から削除された辺の分を引きます。
 
 <a name="example-k-shortest-walk"></a>
 
@@ -387,6 +395,12 @@ int main() {
     assert((dist == std::vector<int>{2, 1, 2}));
 }
 ```
+
+<a name="example-static-top-tree"></a>
+
+## 頂点値を更新しながら木 DP を求める（Static Top Tree）
+
+木の辺と根が固定され、頂点値だけを更新する場合は [static_top_tree.hpp](../graph/static_top_tree.hpp) を使えます。子の寄与のまとめ方と、重い子から親への遷移の合成を定義します。それぞれが O(1) なら、更新と任意の部分木の DP 値の取得は O(log n)、木全体の答えは O(1) です。[ABC351 G のコード](../tests/atcoder/abc351_g.cpp)では、軽い子の積を係数にし、重い子から親への遷移を一次関数にします。根の付け替えや辺の追加・削除には対応しません。
 
 <a name="example-doubling"></a>
 

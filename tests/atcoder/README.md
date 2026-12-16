@@ -67,6 +67,7 @@ bash tests/atcoder/run_examples.sh
 - [矩形の GCD を左上の値と、縦横の隣接差の区間 GCD に分ける](abc254_f.cpp)（[ABC254 F](https://atcoder.jp/contests/abc254/tasks/abc254_f)）
 - [列への区間加算を差分の永続セグ木で記録し、最後の行代入以降の加算だけを取得する](abc253_f.cpp)（[ABC253 F](https://atcoder.jp/contests/abc253/tasks/abc253_f)）
 - [指定した区間内で、値が X に等しい要素の個数を Wavelet Matrix の rank で求める](abc248_d.cpp)（[ABC248 D](https://atcoder.jp/contests/abc248/tasks/abc248_d)）
+- [区間の左右端を動かして色ごとの個数を管理し、同色のペアを数える](abc242_g.cpp)（[ABC242 G](https://atcoder.jp/contests/abc242/tasks/abc242_g)）
 - [重複を含む多重集合で、境界値以下・以上の k 番目の要素を探す](abc241_d.cpp)（[ABC241 D](https://atcoder.jp/contests/abc241/tasks/abc241_d)）
 - [昇順・降順の区間ソートをそのまま実行し、指定の値が最後にある位置を読む](abc237_g.cpp)（[ABC237 G](https://atcoder.jp/contests/abc237/tasks/abc237_g)）
 - [2点の括弧を交換し、任意の区間が正しい括弧列か判定する](abc223_f.cpp)（[ABC223 F](https://atcoder.jp/contests/abc223/tasks/abc223_f)）
@@ -95,12 +96,14 @@ bash tests/atcoder/run_examples.sh
 - [同じ値の頂点を補助木にまとめ、各辺を通るペアの数から距離和を求める](abc359_g.cpp)（[ABC359 G](https://atcoder.jp/contests/abc359/tasks/abc359_g)）
 - [各頂点から到達できる頂点数を、閉路までの距離と閉路長に分ける](abc357_e.cpp)（[ABC357 E](https://atcoder.jp/contests/abc357/tasks/abc357_e)）
 - [同じ重みのクリークを星形に置き換え、最小全域木の重みを求める](abc352_e.cpp)（[ABC352 E](https://atcoder.jp/contests/abc352/tasks/abc352_e)）
+- [子の値の積を集約し、重い子から親への遷移を一次関数として合成する](abc351_g.cpp)（[ABC351 G](https://atcoder.jp/contests/abc351/tasks/abc351_g)）
 - [連結成分ごとに全員が友達になるまでに追加できる友達関係の数を求める](abc350_d.cpp)（[ABC350 D](https://atcoder.jp/contests/abc350/tasks/abc350_d)）
 - [動的に辺が増える森を Link-Cut Tree で管理し、長さ2の経路の真ん中の頂点を求める](abc350_g.cpp)（[ABC350 G](https://atcoder.jp/contests/abc350/tasks/abc350_g)）
 - [全方位木 DP で各頂点からの重み付き距離和を求め、その最小値を出力する](abc348_e.cpp)（[ABC348 E](https://atcoder.jp/contests/abc348/tasks/abc348_e)）
 - [各ステージの二通りの行動を有向辺にし、Dijkstra で最短時間を求める](abc340_d.cpp)（[ABC340 D](https://atcoder.jp/contests/abc340/tasks/abc340_d)）
 - [盤面をブロックカット森に変換し、各マスを取り除いたあとの連結成分数を求める](abc334_g.cpp)（[ABC334 G](https://atcoder.jp/contests/abc334/tasks/abc334_g)）
 - [異なる値を割り当てたい位置同士を結び、二部彩色で0と1を割り当てられるか判定する](abc327_d.cpp)（[ABC327 D](https://atcoder.jp/contests/abc327/tasks/abc327_d)）
+- [補グラフを作らずに BFS で距離を求め、各層の経路数から通れない辺の寄与を引く](abc319_g.cpp)（[ABC319 G](https://atcoder.jp/contests/abc319/tasks/abc319_g)）
 - [同じ頂点を2回使わずに選べる辺の重みの総和を、一般グラフの最大重みマッチングで求める](abc318_d.cpp)（[ABC318 D](https://atcoder.jp/contests/abc318/tasks/abc318_d)）
 - [各頂点から出る辺を登録し、有向閉路を1つ頂点列として復元する](abc311_c.cpp)（[ABC311 C](https://atcoder.jp/contests/abc311/tasks/abc311_c)）
 - [HLD とセグメント木で辺の重みを更新し、経路和を求める](abc294_g.cpp)（[ABC294 G](https://atcoder.jp/contests/abc294/tasks/abc294_g)）

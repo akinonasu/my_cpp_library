@@ -69,6 +69,7 @@
 | やりたいこと | ヘッダ | 主な型・関数 | 使用例 |
 |---|---|---|---|
 | 重みなし・重み 0/1 の最短路 | [bfs.hpp](../graph/bfs.hpp) | `bfs`, `zero_one_bfs`, `bfs_path`, `zero_one_bfs_path` | [最も近い始点からの距離と経路の復元](graphs.md#example-bfs) / [ABC485 E](../tests/atcoder/abc485_e.cpp) / [ABC424 C](../tests/atcoder/abc424_c.cpp) |
+| 補グラフを作らずに最短距離と親を求める | [complement_graph_bfs.hpp](../graph/complement_graph_bfs.hpp) | `complement_graph_bfs`, `ComplementGraphBfsResult` | [補グラフの最短路](graphs.md#example-complement-graph-bfs) / [ABC319 G](../tests/atcoder/abc319_g.cpp) |
 | 非負重みの最短路 | [dijkstra.hpp](../graph/dijkstra.hpp) | `dijkstra`, `Dijkstra` | [最も近い始点からの距離と経路の復元](graphs.md#example-bfs) / [ABC362 D](../tests/atcoder/abc362_d.cpp) / [ABC340 D](../tests/atcoder/abc340_d.cpp) |
 | 非負重みの短いウォークを最大 K 本列挙 | [k_shortest_walk.hpp](../graph/k_shortest_walk.hpp) | `k_shortest_walk` | [短いウォークの長さを列挙する](graphs.md#example-k-shortest-walk) |
 | 負辺があるときの最短路・負閉路の影響範囲 | [bellman_ford.hpp](../graph/bellman_ford.hpp) | `bellman_ford` | [負閉路の影響と到達不能を区別する](graphs.md#example-bellman-ford) / [ABC137 E](../tests/atcoder/abc137_e.cpp) |
@@ -104,6 +105,7 @@
 | 任意の根へのアフィン合成和・頂点と辺の更新 | [tree_path_affine_sum.hpp](../graph/tree_path_affine_sum.hpp) | `TreePathAffineSum` | [根を毎回選んでパス上の関数合成の総和を求める](graphs.md#example-tree-path-affine-sum) |
 | 木の直径 | [tree_diameter.hpp](../graph/tree_diameter.hpp) | `tree_diameter` | [同じ木で二部彩色・直径・部分木サイズを求める](graphs.md#example-bipartite-coloring) / [ABC361 E](../tests/atcoder/abc361_e.cpp) |
 | 木 DP・全方位木 DP | [tree_dp.hpp](../graph/tree_dp.hpp) | `tree_dp`, `rerooting` | [同じ木で二部彩色・直径・部分木サイズを求める](graphs.md#example-bipartite-coloring) / [ABC160 F](../tests/atcoder/abc160_f.cpp) / [ABC487 F](../tests/atcoder/abc487_f.cpp) / [ABC348 E](../tests/atcoder/abc348_e.cpp) |
+| 固定木で頂点を更新しながら木 DP（Static Top Tree） | [static_top_tree.hpp](../graph/static_top_tree.hpp) | `StaticTopTree` | [頂点更新と木 DP](graphs.md#example-static-top-tree) / [ABC351 G](../tests/atcoder/abc351_g.cpp) |
 | 木の重心分解 | [centroid_decomposition.hpp](../graph/centroid_decomposition.hpp) | `centroid_decomposition` | [木を重心で分割する](graphs.md#example-centroid-decomposition) |
 | 木の距離の度数分布（重心分解・畳み込み） | [frequency_table_of_tree_distance.hpp](../graph/frequency_table_of_tree_distance.hpp) | `frequency_table_of_tree_distance` | [木の頂点対を距離ごとに数える](graphs.md#example-frequency-table-of-tree-distance) |
 | 指定頂点と必要なLCAを結ぶ補助木 | [virtual_tree.hpp](../graph/virtual_tree.hpp) | `virtual_tree` | [指定した頂点を結ぶ補助木を作る](graphs.md#example-virtual-tree) / [ABC359 G](../tests/atcoder/abc359_g.cpp) / [ABC368 D](../tests/atcoder/abc368_d.cpp) |
@@ -221,6 +223,7 @@
 | 静的な区間内の異なる値の個数 | [range_distinct.hpp](../algorithm/range_distinct.hpp) | `range_distinct` | [各区間に含まれる値の種類数](sequences.md#example-range-distinct) / [ABC174 F](../tests/atcoder/abc174_f.cpp) |
 | 代入を挟む区間内の異なる値の個数・更新付き Mo | [range_distinct_with_updates.hpp](../algorithm/range_distinct_with_updates.hpp) | `RangeDistinctEvent` | [点代入を挟む区間の種類数](sequences.md#example-range-distinct-with-updates) |
 | 区間の転倒数・Mo | [range_inversions.hpp](../algorithm/range_inversions.hpp) | `range_inversions` | [各区間の転倒数](sequences.md#example-range-inversions) |
+| 更新のない列の区間クエリを、端の追加・削除でまとめて処理（Mo 法） | [mo.hpp](../algorithm/mo.hpp) | `mo` | [左右端の出し入れ（Mo 法）](sequences.md#example-mo) / [ABC242 G](../tests/atcoder/abc242_g.cpp) |
 | 区間内の部分集合 XOR の最大値・XOR 基底 | [range_max_subset_xor.hpp](../algorithm/range_max_subset_xor.hpp) | `RangeSubsetXorQuery` | [区間内の部分集合で XOR の最大値を求める](sequences.md#example-range-max-subset-xor) |
 | 区間内にない最小の非負整数・mex | [range_mex.hpp](../algorithm/range_mex.hpp) | `range_mex` | [区間に含まれない最小の非負整数（mex）](sequences.md#example-range-mex) / [ABC194 E](../tests/atcoder/abc194_e.cpp) |
 | 区間内の同値要素の最短距離 | [range_min_equal_distance.hpp](../algorithm/range_min_equal_distance.hpp) | `range_min_equal_distance` | [同じ値が現れる最短間隔を区間ごとに求める](sequences.md#example-range-min-equal-distance) / [ABC395 C](../tests/atcoder/abc395_c.cpp) |
