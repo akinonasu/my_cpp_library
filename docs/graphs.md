@@ -17,6 +17,7 @@
 - [最小全域木のコストと採用した辺を求める](#example-minimum-spanning-tree)
 - [指定頂点だけを最小コストで結ぶ](#example-minimum-steiner-tree)
 - [最大流を求めて最小カットを復元する](#example-max-flow)
+- [全点対の最小カットを一つの木にまとめる](#example-gomory-hu-tree)
 - [二部グラフから重複のない組を最大限選ぶ](#example-bipartite-matching)
 - [グラフの同型判定と頂点の対応](#example-graph-isomorphism)
 - [根付き木・根なし木・森の同型判定と部分木の分類](#example-tree-isomorphism)
@@ -266,6 +267,40 @@ int main() {
     assert(first + rest == 11 && f.get_edge(id).flow == 4);
     auto side = f.min_cut(0);
     assert(side[0] && side[1] && !side[2]);
+}
+```
+
+<a name="example-gomory-hu-tree"></a>
+
+## 全点対の最小カットを一つの木にまとめる
+
+[gomory_hu_tree](../graph/gomory_hu_tree.hpp) に非負容量の無向グラフを渡すと、任意の異なる二頂点の最小カット値を、木のパス上の最小辺重みとして取得できます。パス上の最小重みの辺を1本除くと、元のグラフでの最小カットの分割も復元できます。隣接リストには各無向辺を両方向に加えます。構築に最大流を N−1 回使うため、点対が少なければ直接 `MaxFlow` を使う方が手軽です。問い合わせが多いときは木上のパス最小値をダブリングなどで求めます。
+
+```cpp
+#include "graph/gomory_hu_tree.hpp"
+#include <algorithm>
+#include <cassert>
+#include <limits>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<std::pair<int, long>>> g{
+        {{1, 2}, {2, 1}}, {{0, 2}, {2, 4}}, {{0, 1}, {1, 4}}
+    };
+    auto tree = gomory_hu_tree(g);
+    std::vector<long> cut(3, -1);
+    std::vector<int> order{2};
+    cut[2] = std::numeric_limits<long>::max();
+    for (int i = 0; i < int(order.size()); ++i) {
+        int v = order[i];
+        for (auto [u, w] : tree[v]) {
+            if (cut[u] != -1) continue;
+            cut[u] = std::min(cut[v], w);
+            order.push_back(u);
+        }
+    }
+    assert(cut[0] == 3 && cut[1] == 5);
 }
 ```
 

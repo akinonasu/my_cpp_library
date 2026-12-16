@@ -91,6 +91,7 @@
 | 最小直径全域木・MDST | [minimum_diameter_spanning_tree.hpp](../graph/minimum_diameter_spanning_tree.hpp) | `MinimumDiameterSpanningTree`, `minimum_diameter_spanning_tree` | [最小直径全域木の直径と採用辺を求める](graphs.md#example-minimum-diameter-spanning-tree) |
 | 少数の指定頂点を最小コストで結ぶ | [minimum_steiner_tree.hpp](../graph/minimum_steiner_tree.hpp) | `minimum_steiner_tree`, `MinimumSteinerTree` | [指定頂点だけを最小コストで結ぶ](graphs.md#example-minimum-steiner-tree) |
 | 最大流・最小カット | [max_flow.hpp](../graph/max_flow.hpp) | `MaxFlow` | [最大流を求めて最小カットを復元する](graphs.md#example-max-flow) / [ABC205 F](../tests/atcoder/abc205_f.cpp) / [ABC472 G](../tests/atcoder/abc472_g.cpp) |
+| 無向グラフの全点対最小カット | [gomory_hu_tree.hpp](../graph/gomory_hu_tree.hpp) | `gomory_hu_tree` | [全点対の最小カットを一つの木にまとめる](graphs.md#example-gomory-hu-tree) |
 | スター辺の重み更新・全域最小カット | [dynamic_star_min_cut.hpp](../graph/dynamic_star_min_cut.hpp) | `DynamicStarMinCut` | [中心から伸びる辺の重みを変更して全域最小カットを求める](graphs.md#example-dynamic-star-min-cut) |
 | 最小費用流（負費用辺にも対応） | [min_cost_flow.hpp](../graph/min_cost_flow.hpp) | `MinCostFlow` | [指定量を最小費用で流す](graphs.md#example-min-cost-flow) / [ABC486 G](../tests/atcoder/abc486_g.cpp) |
 | 最小費用 b フロー・上下限制約付き最小費用流・負閉路 | [min_cost_b_flow.hpp](../graph/min_cost_b_flow.hpp) | `min_cost_b_flow`, `MinCostBFlowEdge`, `MinCostBFlowResult` | [上下限と需給を指定して総費用を最小化する（最小費用 b フロー）](graphs.md#example-min-cost-b-flow) |
@@ -172,6 +173,7 @@
 | 直線で切った凸多角形の面積 | [convex_cut_area.hpp](../geometry/convex_cut_area.hpp) | `convex_cut_area` | [直線で切った凸多角形の面積を求める](geometry.md#example-convex-cut-area) |
 | 凸多角形で内積最大の頂点 | [convex_support.hpp](../geometry/convex_support.hpp) | `convex_support` | [凸多角形で内積が最大になる頂点を探す](geometry.md#example-convex-support) / [ABC251 G](../tests/atcoder/abc251_g.cpp) |
 | 円と円・円と直線の交点 | [circle_intersections.hpp](../geometry/circle_intersections.hpp) | `circle_intersections, circle_line_intersections` | [円と円・円と直線の交点](geometry.md#example-circle-intersections) / [ABC259 D](../tests/atcoder/abc259_d.cpp) / [ABC460 B](../tests/atcoder/abc460_b.cpp) |
+| 円と多角形の共通部分の面積 | [circle_polygon_intersection_area.hpp](../geometry/circle_polygon_intersection_area.hpp) | `circle_polygon_intersection_area` | [円と多角形が重なる面積を求める](geometry.md#example-circle-polygon-intersection) |
 | マンハッタン距離が上限以下の点対数 | [count_manhattan_pairs.hpp](../geometry/count_manhattan_pairs.hpp) | `count_manhattan_pairs` | [マンハッタン距離が指定値以下の点対数](geometry.md#example-count-manhattan-pairs) |
 
 <a name="section-grid-graph"></a>

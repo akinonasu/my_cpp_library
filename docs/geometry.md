@@ -22,6 +22,7 @@
 - [直線で切った凸多角形の面積を求める](#example-convex-cut-area)
 - [凸多角形で内積が最大になる頂点を探す](#example-convex-support)
 - [円と円・円と直線の交点](#example-circle-intersections)
+- [円と多角形が重なる面積を求める](#example-circle-polygon-intersection)
 - [マンハッタン距離が指定値以下の点対数](#example-count-manhattan-pairs)
 - [凸包を外側から順に剥がす](#example-convex-layers)
 - [三角形の内部の点を繰り返し数える](#example-triangle-point-counter)
@@ -410,3 +411,23 @@ int main() {
 ```
 
 ドロネー三角形分割の辺だけを候補にして Kruskal 法を使います。辺は元の添字で返り、同率ならいずれかの最小全域木になります。辺の選択には整数の距離の二乗を使い、総距離だけを `long double` で近似します。時間 O(n log(n+1))、追加空間 O(n) です。
+
+<a name="example-circle-polygon-intersection"></a>
+
+## 円と多角形が重なる面積を求める
+
+[circle_polygon_intersection_area](../geometry/circle_polygon_intersection_area.hpp) は、周に沿って並べた整数座標の頂点と、円の中心・半径から共通部分の面積を求めます。多角形は凹でもよく、時計回り・反時計回りのどちらも使えます。時間は頂点数に対して O(n)。座標の絶対値と半径は 10⁹ 以下で、返り値は `long double` の近似値です。[AOJ CGL_7_H](https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=CGL_7_H&lang=en) のような、重なった領域の面積を直接求める問題に使えます。
+
+```cpp
+#include "geometry/circle_polygon_intersection_area.hpp"
+#include <cassert>
+#include <cmath>
+#include <numbers>
+#include <vector>
+
+int main() {
+    std::vector<Point> right_half{{0, -3}, {3, -3}, {3, 3}, {0, 3}};
+    long double area = circle_polygon_intersection_area(right_half, {0, 0}, 2);
+    assert(std::abs(area - 2 * std::numbers::pi_v<long double>) < 1e-12L);
+}
+```
