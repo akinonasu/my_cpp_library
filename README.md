@@ -1,6 +1,6 @@
 # 競技プログラミング用 C++23 ライブラリ
 
-**[ヘッダ・機能一覧](docs/library-index.md)** から、やりたいこと・型や関数名・ヘッダ名で探せます。名前が分かっているなら、一覧を開いて Ctrl+F / ⌘F で検索するのが最短です。
+**[用途・API から探す](docs/library-index.md)** · **[AtCoder の問題から探す](tests/atcoder/README.md)**
 
 ## 分野別ガイド
 
@@ -19,14 +19,13 @@
 
 ## よく探す機能
 
-- 区間クエリ：[BIT・セグ木](docs/library-index.md#section-data-structures) / [区間の種類数・mex・転倒数](docs/library-index.md#section-sequences)
-- グラフ：[最短路・連結成分・最大流](docs/library-index.md#section-graphs) / [格子 BFS・格子 Dijkstra](docs/library-index.md#section-grid-graph)
-- 数え上げ：[部分和・LIS・桁 DP](docs/library-index.md#section-sequences) / [組合せ・素数・FPS](docs/library-index.md#section-math)
+- 区間クエリ：[BIT・セグ木](docs/library-index.md#section-data-structures) / [二次元・矩形和](docs/library-index.md#ds-rectangle) / [種類数・mex・転倒数](docs/library-index.md#seq-query)
+- グラフ：[最短路](docs/library-index.md#section-graphs) / [連結成分・SCC](docs/library-index.md#graph-components) / [木のパス](docs/library-index.md#graph-trees) / [最大流](docs/library-index.md#graph-flow) / [格子 BFS・格子 Dijkstra](docs/library-index.md#section-grid-graph)
+- 数え上げ：[部分和・LIS・桁 DP](docs/library-index.md#section-sequences) / [組合せ](docs/library-index.md#section-math) / [素数・約数](docs/library-index.md#math-primes) / [FPS](docs/library-index.md#math-polynomial)
 
 ## 使い方と検証
 
 例を `main.cpp` にコピーし、リポジトリルートで `g++ -std=c++23 -O2 -I. main.cpp -o main` でビルドできます。添字は 0 始まり、区間は半開区間 `[l, r)` です。詳しくは [フォルダ構成と使い方](docs/layout.md) を参照してください。
 
 - [Library Checker の検証結果・提出用ソース](tests/library_checker/README.md)
-- [ABC の問題での使用例](tests/atcoder/README.md)
 - [ライブラリの作成規約](AGENTS.md) / [ライセンス](LICENSE)

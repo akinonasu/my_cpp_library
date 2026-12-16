@@ -1,33 +1,23 @@
 # AtCoder の使用例
 
-各プログラムは公開ヘッダを直接読み込み、問題の標準入出力で動きます。以下のコマンドは独自に作った小ケースで、実際の入出力まで確認します。AtCoder に提出する処理はありません。用途やヘッダ名から探すなら[ヘッダ・機能一覧](../../docs/library-index.md)から直接コードを開けます。
+**操作の説明**から解答コードを、**問題番号**から AtCoder の問題を開けます。問題番号は `ABC442 D` のようにページ内検索できます。型・関数名やヘッダ名からは[ヘッダ・機能一覧](../../docs/library-index.md)へ。
 
-```sh
-bash tests/atcoder/run_examples.sh
-```
+## 分野から探す
+
+[配列・集合](#examples-data-structures) · [グラフ・木](#examples-graphs) · [グリッド](#examples-grids) · [列・DP](#examples-sequences) · [数学](#examples-math) · [文字列](#examples-strings) · [幾何](#examples-geometry)
 
 ## 基本・発展の入り口
 
 - 基本の操作： [一点更新と区間和（ABC442 D）](abc442_d.cpp) · [集合の前後検索（ABC217 D）](abc217_d.cpp) · [最短路（ABC340 D）](abc340_d.cpp)
 - 発展の使い方： [区間ソート（ABC237 G）](abc237_g.cpp) · [動的な木のパス（ABC350 G）](abc350_g.cpp) · [複数パターンの出現を追う DP（ABC419 F）](abc419_f.cpp)
 
-## 分野から探す
-
-[配列・集合](#examples-data-structures) · [グラフ・木](#examples-graphs) · [グリッド](#examples-grids) · [列・DP](#examples-sequences) · [数学](#examples-math) · [文字列](#examples-strings) · [幾何](#examples-geometry)
-
-問題番号が分かる場合は、このページで `ABC442 D` のように検索してください。関数名やヘッダ名から探すときは[ヘッダ・機能一覧](../../docs/library-index.md)が便利です。
-
-## 最近のABC（新しい回から）
-
-[ABC488 D](abc488_d.cpp) · [ABC488 E](abc488_e.cpp) · [ABC488 G](abc488_g.cpp) · [ABC487 E](abc487_e.cpp) · [ABC487 F](abc487_f.cpp) · [ABC486 E](abc486_e.cpp)
-
-基本的な API は操作そのものが分かる素直な問題を、発展的な API はその機能が必要になる問題を選びます。同じくらい自然な候補では、開催済みの新しい回を優先します。
-
 <a name="以前のabc"></a>
+<a name="最近のabc新しい回から"></a>
+<a name="abc-以外の使用例"></a>
 
 ## 分野別の使用例
 
-各分野は新しい回順です。複数分野にまたがる問題は主役の API の分野に1回だけ掲載しています。操作の説明を押すとコード、問題番号を押すと AtCoder の問題が開きます。
+複数の機能を使う問題も、主役となる API の分野にまとめています。
 
 <a name="examples-data-structures"></a>
 
@@ -39,6 +29,7 @@ bash tests/atcoder/run_examples.sh
 - [合計と途中の最小・最大を非可換な集約にし、1手だけ反転したときの座標範囲を求める](abc483_d.cpp)（[ABC483 D](https://atcoder.jp/contests/abc483/tasks/abc483_d)）
 - [隣接交換を Fenwick 木の2回の一点更新にし、区間和を求める](abc442_d.cpp)（[ABC442 D](https://atcoder.jp/contests/abc442/tasks/abc442_d)）
 - [皿の反転と表向きの皿への加算を遅延セグ木で合成し、区間の最大個数を求める](abc441_g.cpp)（[ABC441 G](https://atcoder.jp/contests/abc441/tasks/abc441_g)）
+- [Union-Find の併合に成功したときだけ、左右の成分の黒頂点数を足す](abc420_e.cpp)（[ABC420 E](https://atcoder.jp/contests/abc420/tasks/abc420_e)）
 - [マスを1つずつ反転し、連続する黒い区間の個数を求める](abc411_c.cpp)（[ABC411 C](https://atcoder.jp/contests/abc411/tasks/abc411_c)）
 - [Cartesian 木で区間最大値を担当する位置を決め、等差数列加算で長さ別の最大値の総和を求める](abc407_f.cpp)（[ABC407 F](https://atcoder.jp/contests/abc407/tasks/abc407_f)）
 - [Union-Find の併合が失敗した辺だけを除き、森にするのに必要な削除数を数える](abc399_c.cpp)（[ABC399 C](https://atcoder.jp/contests/abc399/tasks/abc399_c)）
@@ -127,6 +118,7 @@ bash tests/atcoder/run_examples.sh
 - [子ごとの順序を組合せで混ぜ、全方位木 DP で全頂点を根とする場合の数を求める](abc160_f.cpp)（[ABC160 F](https://atcoder.jp/contests/abc160/tasks/abc160_f)）
 - [ゴールに影響する負閉路を Bellman-Ford で調べ、コインの利益に上限があるか判定する](abc137_e.cpp)（[ABC137 E](https://atcoder.jp/contests/abc137/tasks/abc137_e)）
 - [無向グラフの橋を列挙し、1 本取り除くと連結でなくなる辺を数える](abc075_c.cpp)（[ABC075 C](https://atcoder.jp/contests/abc075/tasks/abc075_c)）
+- [各区間の中の点同士を結ぶ辺をまとめて追加し、Dijkstra で最短路を求める](nikkei2019_2_qual_d.cpp)（[日経2019-2 予選 D](https://atcoder.jp/contests/nikkei2019-2-qual/tasks/nikkei2019_2_qual_d)）
 
 <a name="examples-grids"></a>
 
@@ -170,6 +162,7 @@ bash tests/atcoder/run_examples.sh
 - [末尾の値ごとの最大長をセグ木で管理し、隣接する値の差が D 以下の最長部分列を求める](abc339_e.cpp)（[ABC339 E](https://atcoder.jp/contests/abc339/tasks/abc339_e)）
 - [追加・削除できる部分和の数え上げ](abc321_f.cpp)（[ABC321 F](https://atcoder.jp/contests/abc321/tasks/abc321_f)）
 - [行ごとに整列し、行をまたぐ転倒数として順位和の増分をまとめて数える](abc306_f.cpp)（[ABC306 F](https://atcoder.jp/contests/abc306/tasks/abc306_f)）
+- [ランレングス圧縮した2列を展開せず、値が等しい区間の長さを足す](abc294_e.cpp)（[ABC294 E](https://atcoder.jp/contests/abc294/tasks/abc294_e)）
 - [各カードの小さい面を基準にし、差分の部分和から表裏の選び方を復元する](abc271_d.cpp)（[ABC271 D](https://atcoder.jp/contests/abc271/tasks/abc271_d)）
 - [各文字を目標の位置に置き換え、転倒数で最小の隣接交換回数を求める](abc264_d.cpp)（[ABC264 D](https://atcoder.jp/contests/abc264/tasks/abc264_d)）
 - [左端を L、右端を R に置き換えたときの最小和を、空区間を許す接頭辞 DP で求める](abc263_d.cpp)（[ABC263 D](https://atcoder.jp/contests/abc263/tasks/abc263_d)）
@@ -281,11 +274,18 @@ bash tests/atcoder/run_examples.sh
 - [3点が同一直線上にある場合を除き、面積が正の三角形を数える](abc224_c.cpp)（[ABC224 C](https://atcoder.jp/contests/abc224/tasks/abc224_c)）
 - [点を順に追加し、2点間のマンハッタン距離の最大値を求める](abc178_e.cpp)（[ABC178 E](https://atcoder.jp/contests/abc178/tasks/abc178_e)）
 - [点集合を覆う最小の円の半径を求める](abc151_f.cpp)（[ABC151 F](https://atcoder.jp/contests/abc151/tasks/abc151_f)）
-
-## ABC 以外の使用例
-
-- [各区間の中の点同士を結ぶ辺をまとめて追加し、Dijkstra で最短路を求める](nikkei2019_2_qual_d.cpp)（[日経2019-2 予選 D](https://atcoder.jp/contests/nikkei2019-2-qual/tasks/nikkei2019_2_qual_d)）
 - [点から多角形の各辺への距離を計算し、最小値を求める](arc042_b.cpp)（[ARC042 B](https://atcoder.jp/contests/arc042/tasks/arc042_b)）
+
+## 動かし方
+
+各プログラムは公開ヘッダを直接読み込み、問題の標準入出力で動きます。たとえばリポジトリのルートで次を実行し、問題の入力を渡してください。
+
+```sh
+g++ -std=c++23 -O2 -I. tests/atcoder/abc442_d.cpp -o main
+./main
+```
+
+使用例すべての入出力を独自の小ケースで確認するには `bash tests/atcoder/run_examples.sh` を実行します。AtCoder には提出しません。
 
 ## 補足
 
