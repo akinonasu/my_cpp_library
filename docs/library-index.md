@@ -343,6 +343,7 @@
 | 半開区間への重複なし整数割当・最大件数・復元 | [interval_assignment.hpp](../algorithm/interval_assignment.hpp) | `interval_assignment`, `IntervalAssignment` | [区間に別々の整数を割り当てる](sequences.md#example-interval-assignment) / [ABC325 D](../tests/atcoder/abc325_d.cpp) / [ABC214 E](../tests/atcoder/abc214_e.cpp) |
 | 個数を均等に分配 | [fair_distribution.hpp](../algorithm/fair_distribution.hpp) | `FairDistribution` | [ABC208 C](../tests/atcoder/abc208_c.cpp) |
 | 二次元累積和・二次元いもす | [cumulative_sum_2D.hpp](../algorithm/cumulative_sum_2D.hpp) | `CumulativeSum2D`, `Imos2D` | [長方形の一括加算と領域の総和](sequences.md#example-cumulative-sum-2d) / [ABC203 D](../tests/atcoder/abc203_d.cpp) |
+| 任意次元の累積和・直方体や高次元の箱の総和 | [cumulative_sum_nd.hpp](../algorithm/cumulative_sum_nd.hpp) | `CumulativeSumND` | [任意次元の箱の中の合計](sequences.md#example-cumulative-sum-nd) / [ABC366 D](../tests/atcoder/abc366_d.cpp) |
 | 平面走査・点の重みの矩形和・矩形加算 | [plane_sweap.hpp](../algorithm/plane_sweap.hpp) | `RectangleSum`, `PointAddRectangleSum`, `RectangleAddPointGet`, `RectangleIntersectionAreaSum` | [ABC231 F](../tests/atcoder/abc231_f.cpp) |
 | 左で一番近い、自分より大きい要素（単調スタック） | [previous_greater_indices.hpp](../algorithm/previous_greater_indices.hpp) | `previous_greater_indices` | [ABC433 B](../tests/atcoder/abc433_b.cpp) / [ABC359 E](../tests/atcoder/abc359_e.cpp) |
 | 座標圧縮（重複をまとめて順位と復元表を作る） | [coordinate_compress.hpp](../algorithm/coordinate_compress.hpp) | `coordinate_compress` | [順位から元の値を復元する](sequences.md#example-coordinate-compress) / [ABC213 C](../tests/atcoder/abc213_c.cpp) |

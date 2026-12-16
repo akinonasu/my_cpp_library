@@ -161,6 +161,7 @@
 - [開始位置の偶奇ごとに同値ペアを1要素とみなし、異なる値が続く最長区間を尺取りで求める](abc381_d.cpp)（[ABC381 D](https://atcoder.jp/contests/abc381/tasks/abc381_d)）
 - [部署の部分集合ごとの人数を全列挙し、2組のうち多い方の人数を最小化する](abc374_c.cpp)（[ABC374 C](https://atcoder.jp/contests/abc374/tasks/abc374_c)）
 - [コインを行順に並べ、列の最長非減少部分列を復元して最適な移動経路を作る](abc369_f.cpp)（[ABC369 F](https://atcoder.jp/contests/abc369/tasks/abc369_f)）
+- [3次元累積和で、指定された直方体の中の値を合計する](abc366_d.cpp)（[ABC366 D](https://atcoder.jp/contests/abc366/tasks/abc366_d)）
 - [直前の高い位置までの計算結果を使い、水槽が外にあふれる時刻を求める](abc359_e.cpp)（[ABC359 E](https://atcoder.jp/contests/abc359/tasks/abc359_e)）
 - [少なくとも1つの最長増加部分列（LIS）に使える添字を列挙する](abc354_f.cpp)（[ABC354 F](https://atcoder.jp/contests/abc354/tasks/abc354_f)）
 - [末尾の値ごとの最大長をセグ木で管理し、隣接する値の差が D 以下の最長部分列を求める](abc339_e.cpp)（[ABC339 E](https://atcoder.jp/contests/abc339/tasks/abc339_e)）
