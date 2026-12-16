@@ -95,6 +95,7 @@
 | 大きい座標の点集合で矩形和 | [compressed_fenwick_tree_2d.hpp](../data_structure/compressed_fenwick_tree_2d.hpp) | `CompressedFenwickTree2D` | [一点を更新しながら矩形和を求める](data-structures.md#example-fenwick-tree-2d) |
 | 静的な二次元配列の矩形最小値・最大値・GCD | [sparse_table_2d.hpp](../data_structure/sparse_table_2d.hpp) | `SparseMin2D`, `SparseMax2D`, `SparseGcd2D` | [更新のない二次元配列の矩形最小値・最大値・GCD](data-structures.md#example-sparse-table-2d) |
 | 二次元配列の一点代入・矩形最小値・最大値・GCD | [segtree_2d.hpp](../data_structure/segtree/segtree_2d.hpp) | `SegTree2D`, `RangeMin2D`, `RangeMax2D`, `RangeSum2D`, `RangeGcd2D`, `MonoidSegTree2D` | [一点を代入しながら矩形の最小値を求める](data-structures.md#example-segtree-2d) |
+| 指定した添字区間に絞り、値順の累積和がしきい値に届く点を探索 | [compressed_fenwick_tree_2d.hpp](../data_structure/compressed_fenwick_tree_2d.hpp) | `CompressedFenwickTree2D::prefix_search` | [二次元 BIT の境界探索](data-structures.md#example-fenwick-tree-2d-prefix-search) / [ABC467 G](../tests/atcoder/abc467_g.cpp) |
 | 疎な二次元座標の一点代入・矩形最小値・最大値・GCD | [compressed_segtree_2d.hpp](../data_structure/segtree/compressed_segtree_2d.hpp) | `CompressedSegTree2D` | [疎な点集合の矩形最大値](data-structures.md#example-compressed-segtree-2d) / [ABC266 Ex](../tests/atcoder/abc266_h.cpp) |
 | 矩形アフィン変換・矩形和（k-d 木、KD Tree） | [rectangle_affine_sum.hpp](../data_structure/rectangle_affine_sum.hpp) | `RectangleAffineSum` | [矩形内の点をまとめてアフィン変換し、和を求める](data-structures.md#example-rectangle-affine-sum) |
 
@@ -492,6 +493,7 @@
 
 | やりたいこと | ヘッダ | 主な型・関数 | 使用例 |
 |---|---|---|---|
+| 複数の多項式を掛け、総積の係数を求める（法 998244353） | [polynomial_product.hpp](../math/polynomial/polynomial_product.hpp) | `polynomial_product` | [多項式列の総積](math.md#example-polynomial-product) / [ABC462 G](../tests/atcoder/abc462_g.cpp) / [ABC473 G](../tests/atcoder/abc473_g.cpp) |
 | 形式的冪級数（FPS）の逆元・対数・指数・整数べき・平方根 | [formal_power_series.hpp](../math/polynomial/formal_power_series.hpp) | `fps_inv`, `fps_log`, `fps_exp`, `fps_pow`, `fps_sqrt` | [形式的冪級数（FPS）](math.md#example-formal-power-series) |
 | 二変数の形式的冪級数の逆元（2D FPS） | [fps_inv_2d.hpp](../math/polynomial/fps_inv_2d.hpp) | `fps_inv_2d` | [二変数の形式的冪級数の逆元を求める](math.md#example-fps-inv-2d) |
 | 形式的冪級数の合成 f(g(x))（FPS） | [fps_composition.hpp](../math/polynomial/fps_composition.hpp) | `fps_compose` | [形式的冪級数を合成する](math.md#example-fps-composition) |

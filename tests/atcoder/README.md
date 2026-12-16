@@ -27,6 +27,7 @@
 - [負数も含む区間和の上下限を、順序付き多重集合に入れた累積和の順位差で数える](abc484_e.cpp)（[ABC484 E](https://atcoder.jp/contests/abc484/tasks/abc484_e)）
 - [未定・単色・矛盾をモノイドにし、一点更新しながら区間を単色にできるか判定する](abc484_f.cpp)（[ABC484 F](https://atcoder.jp/contests/abc484/tasks/abc484_f)）
 - [合計と途中の最小・最大を非可換な集約にし、1手だけ反転したときの座標範囲を求める](abc483_d.cpp)（[ABC483 D](https://atcoder.jp/contests/abc483/tasks/abc483_d)）
+- [疎な二次元 Fenwick 木で、区間の大きい値から何個足せば指定の和に届くかを求める](abc467_g.cpp)（[ABC467 G](https://atcoder.jp/contests/abc467/tasks/abc467_g)）
 - [隣接交換を Fenwick 木の2回の一点更新にし、区間和を求める](abc442_d.cpp)（[ABC442 D](https://atcoder.jp/contests/abc442/tasks/abc442_d)）
 - [皿の反転と表向きの皿への加算を遅延セグ木で合成し、区間の最大個数を求める](abc441_g.cpp)（[ABC441 G](https://atcoder.jp/contests/abc441/tasks/abc441_g)）
 - [Union-Find の併合に成功したときだけ、左右の成分の黒頂点数を足す](abc420_e.cpp)（[ABC420 E](https://atcoder.jp/contests/abc420/tasks/abc420_e)）
@@ -193,6 +194,8 @@
 - [Stern–Brocot 木で平方根を有理数に近似し、床関数の総和に帰着する](abc488_g.cpp)（[ABC488 G](https://atcoder.jp/contests/abc488/tasks/abc488_g)）
 - [9が並ぶ整数を 10 の累乗 − 1 とみなし、乗法位数で除外する桁数を飛ばす](abc487_e.cpp)（[ABC487 E](https://atcoder.jp/contests/abc487/tasks/abc487_e)）
 - [上位の人が重なる人数で場合分けし、組合せを使って条件付き期待値を合計する](abc483_g.cpp)（[ABC483 G](https://atcoder.jp/contests/abc483/tasks/abc483_g)）
+- [成功・失敗の確率を一次式にし、総積の係数から指定回数で終わる確率を求める](abc473_g.cpp)（[ABC473 G](https://atcoder.jp/contests/abc473/tasks/abc473_g)）
+- [色ごとの一致の組合せを多項式にし、総積から包除原理で一度も一致しない確率を求める](abc462_g.cpp)（[ABC462 G](https://atcoder.jp/contests/abc462/tasks/abc462_g)）
 - [整数 k 乗根と区間篩で素数べきを数え、最小公倍数の種類数を求める](abc412_e.cpp)（[ABC412 E](https://atcoder.jp/contests/abc412/tasks/abc412_e)）
 - [素因数がちょうど2種類の整数を篩で選び、その平方から指定値以下の最大値を探す](abc400_e.cpp)（[ABC400 E](https://atcoder.jp/contests/abc400/tasks/abc400_e)）
 - [倍数ゼータ変換で倍数の個数を数え、各要素を含む K 個の GCD を最大化する](abc393_e.cpp)（[ABC393 E](https://atcoder.jp/contests/abc393/tasks/abc393_e)）
