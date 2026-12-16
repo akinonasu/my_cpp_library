@@ -1485,3 +1485,26 @@ int main() {
 ```
 
 中心を含まない側を X とすると、カットの重みは固定辺のカットと X に属する頂点の中心辺の和です。[最小次数順の最後の 2 頂点](https://www.amp.i.kyoto-u.ac.jp/tecrep/ps_file/2007/2007-006.pdf) を分ける X は、X 内のいずれかの単点カット以上の重みになるので、この 2 頂点を縮約できます。両端の次数の半分以上を占める辺や、次数の大きい順で 2 番目の値以上の重みを持つ辺は、優先して縮約します。縮約木の各頂点を候補にすれば十分なので、更新は葉から根へのパス加算に帰着します。構築 O(n(n+m) log(n+1))、更新 O(log²(n+1))、最小値の取得 O(1)、追加空間 O(n) です。
+
+<a name="example-range-edge-graph"></a>
+
+## 区間どうしに辺を張って最短路を求める
+
+[RangeEdgeGraph](../graph/range_edge_graph.hpp) は、頂点の半開区間 `[l, r)` を指定して、点から区間・区間から点・区間から区間への有向辺をまとめて登録します。元の頂点番号は `[0, n)` のまま。非負のコストは元の一辺と同じく一度だけかかり、補助頂点を含む隣接リストは既存の Dijkstra にそのまま渡せます。
+
+```cpp
+#include "graph/dijkstra.hpp"
+#include "graph/range_edge_graph.hpp"
+#include <cassert>
+
+int main() {
+    RangeEdgeGraph g(7);
+    g.add_point_to_range(0, 1, 3, 4);     // 0 → 1 または 2
+    g.add_range_to_range(1, 3, 3, 5, 2); // 1・2 → 3・4
+    g.add_range_to_point(3, 5, 6, 1);    // 3 または 4 → 6
+    auto dist = dijkstra(g.graph(), 0);
+    assert(dist[6] == 7 && dist[5] == -1);
+}
+```
+
+各追加は O(log(n+2)) で、直接の一点間の辺は償却 O(1) です。最短路の経路を復元する場合は補助頂点が含まれるので、元の頂点だけが必要なら `[0, n)` 以外を除きます。[日経2019-2 予選 D の使用例](../tests/atcoder/nikkei2019_2_qual_d.cpp)は、同じ区間から同じ区間に辺を張って、その区間内の全点対を結びます。

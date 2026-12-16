@@ -196,6 +196,7 @@ bash tests/atcoder/run_examples.sh
 - [各文字の使用回数に上限がある文字列を、逆階乗を係数にした多項式の積で数える](abc358_e.cpp)（[ABC358 E](https://atcoder.jp/contests/abc358/tasks/abc358_e)）
 - [N を N 個連結した整数を等比数列の和で表し、剰余を求める](abc357_d.cpp)（[ABC357 D](https://atcoder.jp/contests/abc357/tasks/abc357_d)）
 - [ビットが立つ条件を剰余の範囲に直し、マスク後のビット数の総和を求める](abc356_d.cpp)（[ABC356 D](https://atcoder.jp/contests/abc356/tasks/abc356_d)）
+- [M の約数だけで、最小公倍数が各約数を割り切る部分列数を集計し、メビウス変換で LCM がちょうど M の個数を求める](abc349_f.cpp)（[ABC349 F](https://atcoder.jp/contests/abc349/tasks/abc349_f)）
 - [初項・末項・公差を指定し、両端を含む等差数列を順に列挙する](abc340_a.cpp)（[ABC340 A](https://atcoder.jp/contests/abc340/tasks/abc340_a)）
 - [面積が1の三角形の頂点を、拡張 GCD で一次不定方程式を解いて求める](abc340_f.cpp)（[ABC340 F](https://atcoder.jp/contests/abc340/tasks/abc340_f)）
 - [閉区間に入る等間隔の木を、負の商にも対応する切り上げ・切り捨てで数える](abc334_b.cpp)（[ABC334 B](https://atcoder.jp/contests/abc334/tasks/abc334_b)）
@@ -269,9 +270,14 @@ bash tests/atcoder/run_examples.sh
 - [凸多角形の面積を外積で更新し、対角線で切り取れる面積を全体の4分の1に近づける](abc250_f.cpp)（[ABC250 F](https://atcoder.jp/contests/abc250/tasks/abc250_f)）
 - [2点を通る直線を正規化し、同じ直線を作る点対の数から K 点以上を通る直線を数える](abc248_e.cpp)（[ABC248 E](https://atcoder.jp/contests/abc248/tasks/abc248_e)）
 - [最遠点対の添字を取得し、距離の二乗の平方根は最後に一度だけ計算する](abc234_b.cpp)（[ABC234 B](https://atcoder.jp/contests/abc234/tasks/abc234_b)）
+- [距離が K 以下の点対を格子で絞り込み、元の添字の組を列挙する](abc234_h.cpp)（[ABC234 Ex](https://atcoder.jp/contests/abc234/tasks/abc234_h)）
 - [3点が同一直線上にある場合を除き、面積が正の三角形を数える](abc224_c.cpp)（[ABC224 C](https://atcoder.jp/contests/abc224/tasks/abc224_c)）
 - [点を順に追加し、2点間のマンハッタン距離の最大値を求める](abc178_e.cpp)（[ABC178 E](https://atcoder.jp/contests/abc178/tasks/abc178_e)）
 - [点集合を覆う最小の円の半径を求める](abc151_f.cpp)（[ABC151 F](https://atcoder.jp/contests/abc151/tasks/abc151_f)）
+
+## ABC 以外の使用例
+
+- [各区間の中の点同士を結ぶ辺をまとめて追加し、Dijkstra で最短路を求める](nikkei2019_2_qual_d.cpp)（[日経2019-2 予選 D](https://atcoder.jp/contests/nikkei2019-2-qual/tasks/nikkei2019_2_qual_d)）
 
 ## 補足
 
