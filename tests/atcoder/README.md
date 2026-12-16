@@ -110,6 +110,7 @@
 - [木の直径の両端を候補にして、頂点から距離 k にある点を復元する](abc267_f.cpp)（[ABC267 F](https://atcoder.jp/contests/abc267/tasks/abc267_f)）
 - [無向グラフの三角形を1回ずつ列挙し、3組の辺が全て存在する頂点の組を数える](abc262_b.cpp)（[ABC262 B](https://atcoder.jp/contests/abc262/tasks/abc262_b)）
 - [強連結成分から閉路を見つけ、各閉路につき最小のコストを払う](abc256_e.cpp)（[ABC256 E](https://atcoder.jp/contests/abc256/tasks/abc256_e)）
+- [自分とは異なる国籍の人気者からの最短距離を、分類付き多始点ダイクストラで求める](abc245_g.cpp)（[ABC245 G](https://atcoder.jp/contests/abc245/tasks/abc245_g)）
 - [ボールを頂点、ひもを辺とみなし、2つのおもちゃが同型か判定する](abc232_c.cpp)（[ABC232 C](https://atcoder.jp/contests/abc232/tasks/abc232_c)）
 - [出現順の条件を有向辺にし、辞書順最小のトポロジカル順を求める](abc223_d.cpp)（[ABC223 D](https://atcoder.jp/contests/abc223/tasks/abc223_d)）
 - [辺を軽い順に併合し、木のパス上の最大辺が各頂点対に何回現れるかを数える](abc214_d.cpp)（[ABC214 D](https://atcoder.jp/contests/abc214/tasks/abc214_d)）
@@ -173,6 +174,7 @@
 - [アメの個数の余りを状態にして、重み付きダブリングで K 回分の増加量を合計する](abc241_e.cpp)（[ABC241 E](https://atcoder.jp/contests/abc241/tasks/abc241_e)）
 - [負の数や0を含む列で、和がちょうど K の空でない連続部分列を数える](abc233_d.cpp)（[ABC233 D](https://atcoder.jp/contests/abc233/tasks/abc233_d)）
 - [2人の評価を座標にし、どちらも相手を羨まないプレゼントの組を矩形和で数える](abc231_f.cpp)（[ABC231 F](https://atcoder.jp/contests/abc231/tasks/abc231_f)）
+- [行と列を別々に座標圧縮し、空の行・列を削除したあとの位置を求める](abc213_c.cpp)（[ABC213 C](https://atcoder.jp/contests/abc213/tasks/abc213_c)）
 - [番号順にお菓子を均等に分配し、各人の個数を入力順に戻す](abc208_c.cpp)（[ABC208 C](https://atcoder.jp/contests/abc208/tasks/abc208_c)）
 - [部分和をビット集合で求め、2台のオーブンの調理時間をなるべく均等に分ける](abc204_d.cpp)（[ABC204 D](https://atcoder.jp/contests/abc204/tasks/abc204_d)）
 - [長さ M の各区間で mex を求め、最小値を取り出す](abc194_e.cpp)（[ABC194 E](https://atcoder.jp/contests/abc194/tasks/abc194_e)）
@@ -213,6 +215,7 @@
 - [一次漸化式を等比数列に帰着し、離散対数で初めて目標に到達する回数を求める](abc270_g.cpp)（[ABC270 G](https://atcoder.jp/contests/abc270/tasks/abc270_g)）
 - [整数の立方根で素数の探索範囲を絞り、p < q かつ p q³ ≤ N の組を数える](abc250_d.cpp)（[ABC250 D](https://atcoder.jp/contests/abc250/tasks/abc250_d)）
 - [整数除算の商が一定の区間ごとに、商と区間の長さの積を足す](abc230_e.cpp)（[ABC230 E](https://atcoder.jp/contests/abc230/tasks/abc230_e)）
+- [二項係数の分子を区間素因数分解し、分母の指数を引いて約数を数える](abc227_g.cpp)（[ABC227 G](https://atcoder.jp/contests/abc227/tasks/abc227_g)）
 - [各位置の上限を半開区間に直し、上下限を満たす広義単調増加列の個数を求める](abc222_d.cpp)（[ABC222 D](https://atcoder.jp/contests/abc222/tasks/abc222_d)）
 - [2 つの周期の区間が初めて重なる時刻を、中国剰余定理（CRT）で求める](abc193_e.cpp)（[ABC193 E](https://atcoder.jp/contests/abc193/tasks/abc193_e)）
 - [円環上の移動を一次合同式にし、最小の移動回数と解なしを求める](abc186_e.cpp)（[ABC186 E](https://atcoder.jp/contests/abc186/tasks/abc186_e)）

@@ -83,6 +83,8 @@
 - [位置ごとに上下限がある広義単調増加列を数える](#example-count-nondecreasing-sequences)
 - [変換長の上限を超える多項式の積](#example-convolution-large)
 
+- [区間内の各整数をまとめて素因数分解する](#example-factorize-range)
+
 </details>
 
 <a name="example-combination"></a>
@@ -1631,3 +1633,25 @@ int main() {
 ```
 
 [ABC349 F の使用例](../tests/atcoder/abc349_f.cpp)では、各約数 d について d の約数である入力値を数え、そこから作れる非空部分列の個数を逆変換すると、LCM がちょうど M の個数が得られます。
+
+<a name="example-factorize-range"></a>
+
+## 区間内の各整数をまとめて素因数分解する
+
+`prime::primes_in_range(l, r)` は区間内の素数だけを列挙します。`prime::factorize_range(l, r, f)` は正整数の半開区間 `[l, r)` に対し、合成数も含めた各 `x` の素因数 `p` ごとに `f(x, p, e)` を呼びます。1 と空区間では何も通知しません。各 `x` の素因数は昇順ですが、異なる `x` の通知は入り交じります。 非空のときは `floor(sqrt(r - 1)) + 1` が `int` に収まることが前提です。
+
+```cpp
+#include "math/prime.hpp"
+#include <cassert>
+
+int main() {
+    int exponent_sum = 0;
+    prime::factorize_range(12, 15, [&](long x, long p, int e) {
+        if (p == 2) exponent_sum += e;  // 12 と 14 の 2 の指数を足す
+        assert(12 <= x && x < 15);
+    });
+    assert(exponent_sum == 3);
+}
+```
+
+実戦例：[ABC227 G のコード](../tests/atcoder/abc227_g.cpp)。二項係数の分子をまとめて分解し、分母の階乗の指数を引きます。

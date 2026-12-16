@@ -127,6 +127,7 @@
 |---|---|---|---|
 | 重みなしの最短路（BFS）・重みが 0/1 の最短路（01-BFS） | [bfs.hpp](../graph/bfs.hpp) | `bfs`, `zero_one_bfs`, `bfs_path`, `zero_one_bfs_path` | [最も近い始点からの距離と経路の復元](graphs.md#example-bfs) / [ABC485 E](../tests/atcoder/abc485_e.cpp) / [ABC424 C](../tests/atcoder/abc424_c.cpp) |
 | 非負重みの最短路・多始点対応（ダイクストラ法） | [dijkstra.hpp](../graph/dijkstra.hpp) | `dijkstra`, `Dijkstra` | [最も近い始点からの距離と経路の復元](graphs.md#example-bfs) / [ABC362 D](../tests/atcoder/abc362_d.cpp) / [ABC340 D](../tests/atcoder/abc340_d.cpp) |
+| 自分と異なる色・分類の始点からの最短路（多始点ダイクストラ） | [different_color_dijkstra.hpp](../graph/different_color_dijkstra.hpp) | `different_color_dijkstra` | [異なる分類の始点からの距離](graphs.md#example-different-color-dijkstra) / [ABC245 G](../tests/atcoder/abc245_g.cpp) |
 | 負辺があるときの最短路・負閉路の影響範囲（ベルマンフォード法） | [bellman_ford.hpp](../graph/bellman_ford.hpp) | `bellman_ford` | [負閉路の影響と到達不能を区別する](graphs.md#example-bellman-ford) / [ABC137 E](../tests/atcoder/abc137_e.cpp) |
 | 全点対最短路・辺の追加（ワーシャルフロイド法） | [warshall_floyd.hpp](../graph/warshall_floyd.hpp) | `DynamicFloydWarshall` | [全点対最短路を辺の追加後に更新する](graphs.md#example-warshall-floyd) / [ABC416 E](../tests/atcoder/abc416_e.cpp) |
 | 出発時刻で変わる最短路・待機込みの最早到着（FIFO） | [time_dependent_dijkstra.hpp](../graph/time_dependent_dijkstra.hpp) | `time_dependent_dijkstra` | [待機込みで最も早く着く時刻](graphs.md#example-time-dependent-dijkstra) / [ABC192 E](../tests/atcoder/abc192_e.cpp) / [ABC204 E](../tests/atcoder/abc204_e.cpp) |
@@ -344,6 +345,7 @@
 | 二次元累積和・二次元いもす | [cumulative_sum_2D.hpp](../algorithm/cumulative_sum_2D.hpp) | `CumulativeSum2D`, `Imos2D` | [長方形の一括加算と領域の総和](sequences.md#example-cumulative-sum-2d) / [ABC203 D](../tests/atcoder/abc203_d.cpp) |
 | 平面走査・点の重みの矩形和・矩形加算 | [plane_sweap.hpp](../algorithm/plane_sweap.hpp) | `RectangleSum`, `PointAddRectangleSum`, `RectangleAddPointGet`, `RectangleIntersectionAreaSum` | [ABC231 F](../tests/atcoder/abc231_f.cpp) |
 | 左で一番近い、自分より大きい要素（単調スタック） | [previous_greater_indices.hpp](../algorithm/previous_greater_indices.hpp) | `previous_greater_indices` | [ABC433 B](../tests/atcoder/abc433_b.cpp) / [ABC359 E](../tests/atcoder/abc359_e.cpp) |
+| 座標圧縮（重複をまとめて順位と復元表を作る） | [coordinate_compress.hpp](../algorithm/coordinate_compress.hpp) | `coordinate_compress` | [順位から元の値を復元する](sequences.md#example-coordinate-compress) / [ABC213 C](../tests/atcoder/abc213_c.cpp) |
 
 <a name="seq-query"></a>
 
@@ -426,7 +428,7 @@
 
 | やりたいこと | ヘッダ | 主な型・関数 | 使用例 |
 |---|---|---|---|
-| 素数判定・素因数分解・約数・数論関数 | [prime.hpp](../math/prime.hpp) | `PrimeSieve`, `prime::is_prime`, `prime::factorize`, `prime::divisors`, `prime::divisor_sum`, `prime::primes_in_range` | [素因数分解・約数・数論関数](math.md#example-prime) / [ABC280 D](../tests/atcoder/abc280_d.cpp) / [ABC400 E](../tests/atcoder/abc400_e.cpp) / [ABC284 D](../tests/atcoder/abc284_d.cpp) |
+| 素数判定・素因数分解（単体・区間）・約数・数論関数 | [prime.hpp](../math/prime.hpp) | `PrimeSieve`, `prime::is_prime`, `prime::factorize`, `prime::divisors`, `prime::divisor_sum`, `prime::primes_in_range`, `prime::factorize_range` | [素因数分解・約数・数論関数](math.md#example-prime) / [ABC280 D](../tests/atcoder/abc280_d.cpp) / [ABC400 E](../tests/atcoder/abc400_e.cpp) / [ABC284 D](../tests/atcoder/abc284_d.cpp) / [区間内の各整数をまとめて素因数分解](math.md#example-factorize-range) / [ABC227 G](../tests/atcoder/abc227_g.cpp) |
 | 半開区間の素数列挙・個数 | [fast_prime_sieve.hpp](../math/fast_prime_sieve.hpp) | `segmented_sieve`, `count_primes` | [ABC250 D](../tests/atcoder/abc250_d.cpp) / [ABC412 E](../tests/atcoder/abc412_e.cpp) |
 | 大きな n 以下の素数の個数 | [fast_prime_count.hpp](../math/fast_prime_count.hpp) | `prime_pi` | — |
 | 大きな M の約数だけでゼータ・メビウス変換 | [divisor_lattice.hpp](../math/divisor_lattice.hpp) | `DivisorLattice` | [M の約数だけで集計する](math.md#example-divisor-lattice) / [ABC349 F](../tests/atcoder/abc349_f.cpp) |

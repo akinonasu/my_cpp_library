@@ -29,6 +29,8 @@
 
 - [ランレングス圧縮した2列を展開せずに比較する](#example-run-length-zip)
 
+- [座標圧縮で各要素の順位と復元表を作る](#example-coordinate-compress)
+
 </details>
 
 <a name="example-two-pointers"></a>
@@ -475,3 +477,23 @@ int main() {
 ```
 
 実戦例：[ABC294 E のコード](../tests/atcoder/abc294_e.cpp)。
+
+<a name="example-coordinate-compress"></a>
+
+## 座標圧縮で各要素の順位と復元表を作る
+
+`coordinate_compress(a)` は、入力と同じ順の 0 始まり順位 `rank` と、重複を除いた昇順の値 `values` を返します。同じ値は同じ順位で、`values[rank[i]]` から元の値に戻せます。元の座標間の距離は保たれません。
+
+```cpp
+#include "algorithm/coordinate_compress.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    auto [rank, values] = coordinate_compress(std::vector<long>{40, -10, 40, 7});
+    assert((rank == std::vector<int>{2, 0, 2, 1}));
+    assert(values[rank[1]] == -10);
+}
+```
+
+実戦例：[ABC213 C のコード](../tests/atcoder/abc213_c.cpp)。

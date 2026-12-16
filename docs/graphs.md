@@ -73,6 +73,8 @@
 - [辺数ではなく重みの総和を最大にする](#example-general-weighted-matching)
 - [中心から伸びる辺の重みを変更して全域最小カットを求める](#example-dynamic-star-min-cut)
 
+- [自分と異なる分類の始点からの距離](#example-different-color-dijkstra)
+
 </details>
 
 <a name="example-bfs"></a>
@@ -1560,3 +1562,27 @@ int main() {
 ```
 
 [ABC477 G の使用例](../tests/atcoder/abc477_g.cpp)では、各値の出現回数を更新しながら、出現回数が指定範囲に入る値の個数を答えます。
+
+<a name="example-different-color-dijkstra"></a>
+
+## 自分と異なる分類の始点からの距離
+
+`different_color_dijkstra(g, starts, color)` は、各頂点 `v` に対し `color[v]` と異なる色の始点から `v` への最短距離を返します。有向辺では始点から到着頂点への向きです。到達不能、または最短距離が `long` に収まらない場合は `-1` です。
+
+```cpp
+#include "graph/different_color_dijkstra.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<std::pair<int, long>>> g{
+        {{2, 2}}, {{2, 5}}, {{3, 1}}, {}
+    };
+    auto d = different_color_dijkstra(g, {0, 1}, {0, 1, 0, 1});
+    assert(d[0] == -1 && d[1] == -1);
+    assert(d[2] == 5 && d[3] == 3);
+}
+```
+
+実戦例：[ABC245 G のコード](../tests/atcoder/abc245_g.cpp)。

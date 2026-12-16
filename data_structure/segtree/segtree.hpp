@@ -117,12 +117,16 @@ struct SegTree {
 
     void dump() const {
 #ifdef LOCAL
-        std::cerr << "SegTree (n=" << n_ << "): [";
-        for (int i = 0; i < n_; ++i) {
-            if (i > 0) std::cerr << ", ";
-            std::cerr << d_[size_ + i];
+        std::cerr << "SegTree (n=" << n_ << ')';
+        if constexpr (requires { std::cerr << d_[size_]; }) {
+            std::cerr << ": [";
+            for (int i = 0; i < n_; ++i) {
+                if (i > 0) std::cerr << ", ";
+                std::cerr << d_[size_ + i];
+            }
+            std::cerr << ']';
         }
-        std::cerr << "]\n";
+        std::cerr << '\n';
 #endif
     }
 
