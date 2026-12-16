@@ -13,9 +13,7 @@ int main() {
     for (long& p : x) std::cin >> p;
 
     // 座標を圧縮せず、村のある位置だけに人口を設定する。他の位置は単位元の 0。
-    auto add = [](long a, long b) { return a + b; };
-    auto zero = [] { return 0L; };
-    SparseSegTree<long, add, zero> population;
+    SparseRangeSum<> population;
     for (long p : x) {
         long people;
         std::cin >> people;

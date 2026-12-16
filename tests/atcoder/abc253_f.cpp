@@ -11,9 +11,7 @@ int main() {
     std::cin >> n >> m >> q;
 
     // 全行共通の列加算を差分配列で持つ。各行には最後の代入値と代入時の版を記録する。
-    constexpr auto op = [](long a, long b) { return a + b; };
-    constexpr auto e = [] { return 0L; };
-    PersistentSegTree<long, op, e> diff(m + 1);
+    PersistentRangeSum<> diff(m + 1);
     int version = 0;
     std::vector<long> base(n);
     std::vector<int> assigned(n);

@@ -4,6 +4,7 @@
 #include <cassert>
 #include <iostream>
 #include <vector>
+#include "monoid.hpp"
 
 // 静的な配列の区間積。op は結合的、e() は単位元。可換性・冪等性は不要。
 // 各演算 O(1) として構築・空間 O(n log(n+1))、get, prod, all_prod は O(1)。空区間は e()。
@@ -56,3 +57,7 @@ struct DisjointSparseTable {
     int n_;
     std::vector<std::vector<S>> table_;
 };
+
+// 例: MonoidDisjointSparseTable<monoid::Xor<>>。自作の M も S, op, e を定義すれば使える。
+template <class M>
+using MonoidDisjointSparseTable = DisjointSparseTable<typename M::S, M::op, M::e>;

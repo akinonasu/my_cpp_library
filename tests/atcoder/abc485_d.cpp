@@ -19,7 +19,7 @@ int main() {
     for (int mask = 0; last > 0 && mask != all;) mask |= bit(--last);
 
     // 中央 [l, r) の文字集合を OR で保つ。左端を削っても右端を戻す必要はない。
-    AggregateDeque<int, [](int x, int y) { return x | y; }, [] { return 0; }> middle;
+    MonoidAggregateDeque<monoid::Or<int>> middle;
     long answer = 0;
     for (int l = first, r = first; l < last; ++l) {
         while (r < last && middle.prod() != all) middle.push_back(bit(r++));

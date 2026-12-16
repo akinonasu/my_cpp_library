@@ -14,9 +14,7 @@ int main() {
     for (long& x : a) std::cin >> x;
 
     // 値への作用も、区間に重なった作用の合成も加算。
-    auto add = [](long x, long y) { return x + y; };
-    auto id = [] { return 0L; };
-    DualSegTree<long, long, add, add, id> boxes(a);
+    DualRangeAdd<> boxes(a);
     while (m--) {
         int p;
         std::cin >> p;

@@ -5,6 +5,8 @@
 #include <limits>
 #include <vector>
 
+#include "../monoid.hpp"
+
 // 永続セグメント木。初期版は 0。set(v, p, x) は版 v を残したまま新しい版番号を返す。
 // (S, op, e) はモノイド。prod(v, l, r) は [l, r) の左からの積。空区間の積は e()。
 // 長さ n、版数、節点数は int に収まること。演算と S のコピーは O(1) とする。
@@ -104,3 +106,11 @@ struct PersistentSegTree {
         return op(query(nodes_[k].left, l, m, a, b), query(nodes_[k].right, m, r, a, b));
     }
 };
+
+// 例: MonoidPersistentSegTree<monoid::Max<>>。自作の M も S, op, e を定義すれば使える。
+template <class M>
+using MonoidPersistentSegTree = PersistentSegTree<typename M::S, M::op, M::e>;
+
+// 永続セグメント木で点代入・区間和。途中の和も T に収まること。
+template <class T = long>
+using PersistentRangeSum = PersistentSegTree<T, monoid::Sum<T>::op, monoid::Sum<T>::e>;

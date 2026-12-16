@@ -1,13 +1,12 @@
 #pragma once
 
-#include <algorithm>
 #include <bit>
 #include <cassert>
 #include <iostream>
 #include <iterator>
-#include <limits>
-#include <numeric>
 #include <vector>
+
+#include "../monoid.hpp"
 
 // セグメント木。添字は 0 始まり、区間は半開区間 [l, r)。
 // 事前条件:
@@ -135,70 +134,28 @@ struct SegTree {
     void update(int k) { d_[k] = op(d_[2 * k], d_[2 * k + 1]); }
 };
 
-namespace internal::seg_ops {
+// 例: MonoidSegTree<monoid::Sum<int>>。自作の M も S, op, e を定義すれば使える。
+template <class M>
+using MonoidSegTree = SegTree<typename M::S, M::op, M::e>;
 
-template <class T>
-struct Min {
-    static constexpr T op(T a, T b) { return std::min(a, b); }
-    static constexpr T e() { return std::numeric_limits<T>::max(); }
-};
-
-template <class T>
-struct Max {
-    static constexpr T op(T a, T b) { return std::max(a, b); }
-    static constexpr T e() { return std::numeric_limits<T>::lowest(); }
-};
-
-template <class T>
-struct Add {
-    static constexpr T op(T a, T b) { return a + b; }
-    static constexpr T e() { return T{0}; }
-};
-
-template <class T>
-struct Gcd {
-    static constexpr T op(T a, T b) { return std::gcd(a, b); }
-    static constexpr T e() { return T{0}; }
-};
-
-template <class T>
-struct BitXor {
-    static constexpr T op(T a, T b) { return a ^ b; }
-    static constexpr T e() { return T{0}; }
-};
-
-template <class T>
-struct BitAnd {
-    static constexpr T op(T a, T b) { return a & b; }
-    static constexpr T e() { return ~T{0}; }
-};
-
-template <class T>
-struct BitOr {
-    static constexpr T op(T a, T b) { return a | b; }
-    static constexpr T e() { return T{0}; }
-};
-
-}  // namespace internal::seg_ops
-
-// 頻出 Segment Tree エイリアス (デフォルト型: long)
+// 頻出の演算（既定は long）。vector<T> から型推論できるよう、先頭の引数は T を直接指定する。
 template <class T = long>
-using RangeMin = SegTree<T, internal::seg_ops::Min<T>::op, internal::seg_ops::Min<T>::e>;
+using RangeMin = SegTree<T, monoid::Min<T>::op, monoid::Min<T>::e>;
 
 template <class T = long>
-using RangeMax = SegTree<T, internal::seg_ops::Max<T>::op, internal::seg_ops::Max<T>::e>;
+using RangeMax = SegTree<T, monoid::Max<T>::op, monoid::Max<T>::e>;
 
 template <class T = long>
-using RangeSum = SegTree<T, internal::seg_ops::Add<T>::op, internal::seg_ops::Add<T>::e>;
+using RangeSum = SegTree<T, monoid::Sum<T>::op, monoid::Sum<T>::e>;
 
 template <class T = long>
-using RangeGcd = SegTree<T, internal::seg_ops::Gcd<T>::op, internal::seg_ops::Gcd<T>::e>;
+using RangeGcd = SegTree<T, monoid::Gcd<T>::op, monoid::Gcd<T>::e>;
 
 template <class T = long>
-using RangeXor = SegTree<T, internal::seg_ops::BitXor<T>::op, internal::seg_ops::BitXor<T>::e>;
+using RangeXor = SegTree<T, monoid::Xor<T>::op, monoid::Xor<T>::e>;
 
 template <class T = long>
-using RangeAnd = SegTree<T, internal::seg_ops::BitAnd<T>::op, internal::seg_ops::BitAnd<T>::e>;
+using RangeAnd = SegTree<T, monoid::And<T>::op, monoid::And<T>::e>;
 
 template <class T = long>
-using RangeOr = SegTree<T, internal::seg_ops::BitOr<T>::op, internal::seg_ops::BitOr<T>::e>;
+using RangeOr = SegTree<T, monoid::Or<T>::op, monoid::Or<T>::e>;
