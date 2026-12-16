@@ -7,6 +7,8 @@
 #include <utility>
 #include <vector>
 
+#include "../monoid.hpp"
+
 // 座標圧縮不要の動的セグメント木。[lo, hi) の各 long 座標の初期値は e()。
 // 既定は long 全域。最大値の 1 つ先も区間端に取れるように端点だけ 128 bit で扱う。
 // (S, op, e) はモノイド。prod(l, r) は座標の昇順の積で、空区間は e()。
@@ -104,3 +106,11 @@ struct SparseSegTree {
         return op(op(query(t.left, l, m, a, b), t.value), query(t.right, m, r, a, b));
     }
 };
+
+// 例: MonoidSparseSegTree<monoid::Max<>>。自作の M も S, op, e を定義すれば使える。
+template <class M>
+using MonoidSparseSegTree = SparseSegTree<typename M::S, M::op, M::e>;
+
+// 動的セグメント木で点代入・区間和。途中の和も T に収まること。
+template <class T = long>
+using SparseRangeSum = SparseSegTree<T, monoid::Sum<T>::op, monoid::Sum<T>::e>;

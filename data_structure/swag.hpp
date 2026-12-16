@@ -4,6 +4,7 @@
 #include <limits>
 #include <utility>
 #include <vector>
+#include "monoid.hpp"
 
 // 両端で追加・削除できる列の総積。op は結合的で e() は単位元。空の prod も e()。
 // 初期化 O(1)、追加・削除は償却 O(1)、参照・総積 O(1)、clear O(n)。空間は最大要素数に比例。
@@ -94,3 +95,7 @@ class AggregateDeque {
         std::vector<Entry>().swap(right_);
     }
 };
+
+// 例: MonoidAggregateDeque<monoid::Gcd<>>。自作の M も S, op, e を定義すれば使える。
+template <class M>
+using MonoidAggregateDeque = AggregateDeque<typename M::S, M::op, M::e>;

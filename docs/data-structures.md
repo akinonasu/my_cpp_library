@@ -7,6 +7,7 @@
 
 - [一点加算と区間和（Fenwick 木）](#example-fenwick-tree)
 - [一点更新と区間最小値（セグメント木）](#example-segtree)
+- [定番モノイドを op や e を書かずに使う](#example-standard-monoids)
 - [区間加算と区間和（遅延セグメント木）](#example-lazy-segtree)
 - [更新のない配列で区間積を求める](#example-sparse-table)
 - [一点を更新しながら矩形和を求める](#example-fenwick-tree-2d)
@@ -78,6 +79,48 @@ int main() {
 }
 ```
 
+<a name="example-standard-monoids"></a>
+
+## 定番モノイドを op や e を書かずに使う
+
+欲しい操作の型名があれば、まずそれを使います。区間和だけなら `RangeSum<>`、区間加算と区間和なら `RangeAddSum<>` です。
+
+| やりたいこと | 型 |
+|---|---|
+| 一点更新・区間和 | `RangeSum<>` |
+| 区間加算・区間和 | `RangeAddSum<>` |
+| 区間加算・一点取得 | `DualRangeAdd<>` |
+| 過去の版を残しながら一点更新・区間和 | `PersistentRangeSum<>` |
+| 広い座標範囲で一点更新・区間和 | `SparseRangeSum<>` |
+| 二次元の一点更新・矩形最小値／最大値／和／GCD | `RangeMin2D<>`, `RangeMax2D<>`, `RangeSum2D<>`, `RangeGcd2D<>` |
+
+同じ集約を別のデータ構造で使いたいときは `monoid::Sum<>` や `monoid::Max<>` を渡せます。演算と空区間の値はセットなので、たとえば最大値の単位元を誤って 0 にする心配がありません。和は通常の Sparse Table ではなく、Disjoint Sparse Table に載せます。二次元セグメント木には可換な演算だけを載せます。
+
+```cpp
+#include "data_structure/monoid.hpp"
+#include "data_structure/segtree/segtree.hpp"
+#include "data_structure/disjoint_sparse_table.hpp"
+#include "data_structure/swag.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<long> a{-7, -2, -5};
+    MonoidSegTree<monoid::Max<>> seg(a);
+    assert(seg.prod(0, 3) == -2);
+
+    MonoidDisjointSparseTable<monoid::Sum<>> fixed(a);
+    assert(fixed.prod(0, 3) == -14 && fixed.prod(2, 2) == 0);
+
+    MonoidAggregateDeque<monoid::Or<int>> window;
+    window.push_back(1);
+    window.push_back(4);
+    assert(window.prod() == 5);
+}
+```
+
+独自の集約が必要なときは従来どおり `SegTree<S, op, e>` を使えます。`MonoidSegTree<M>` の `M` に `S`、`op`、`e` をまとめて渡すこともできます。
+
 <a name="example-lazy-segtree"></a>
 
 ## 区間加算と区間和（遅延セグメント木）
@@ -107,14 +150,13 @@ int main() {
 #include "data_structure/sparse_table.hpp"
 #include "data_structure/disjoint_sparse_table.hpp"
 #include <cassert>
-#include <functional>
 #include <vector>
 
 int main() {
     std::vector<long> a{12, 6, 9, 5};
     SparseMin<> mn(a);
     SparseGcd<> gcd(a);
-    DisjointSparseTable<long, std::plus<long>{}, [] { return 0L; }> sum(a);
+    MonoidDisjointSparseTable<monoid::Sum<>> sum(a);
     assert(mn.prod(1, 4) == 5);
     assert(gcd.prod(0, 3) == 3);
     assert(sum.prod(1, 4) == 20 && sum.prod(2, 2) == 0);
@@ -345,11 +387,10 @@ int main() {
 ```cpp
 #include "data_structure/segtree/persistent_segtree.hpp"
 #include <cassert>
-#include <functional>
 #include <vector>
 
 int main() {
-    PersistentSegTree<long, std::plus<long>{}, [] { return 0L; }> a(std::vector<long>{2, 3, 5});
+    PersistentRangeSum<> a(std::vector<long>{2, 3, 5});
     int v1 = a.set(0, 1, 7);  // [2, 7, 5]
     int v2 = a.set(0, 2, 0);  // [2, 3, 0]
     assert(a.all_prod(0) == 10);
@@ -495,7 +536,7 @@ int main() {
 #include <cassert>
 
 int main() {
-    SparseSegTree<long, [](long a, long b) { return a + b; }, [] { return 0L; }> t;
+    SparseRangeSum<> t;
     t.set(1'000'000'000'000L, 7);
     t.set(-5, 3);
     t.set(-5, t.get(-5) + 1);
@@ -595,16 +636,11 @@ int main() {
 
 ```cpp
 #include "data_structure/segtree/segtree_2d.hpp"
-#include <algorithm>
 #include <cassert>
-#include <limits>
 #include <vector>
 
-int op(int a, int b) { return std::min(a, b); }
-int e() { return std::numeric_limits<int>::max(); }
-
 int main() {
-    SegTree2D<int, op, e> tree(std::vector<std::vector<int>>{{3, 8, 6}, {5, 4, 2}});
+    RangeMin2D<int> tree(std::vector<std::vector<int>>{{3, 8, 6}, {5, 4, 2}});
     assert(tree.prod(0, 1, 2, 3) == 2);
     tree.set(1, 2, 9);
     assert(tree.prod(0, 1, 2, 3) == 4);

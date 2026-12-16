@@ -5,6 +5,8 @@
 #include <iostream>
 #include <vector>
 
+#include "../monoid.hpp"
+
 // 双対セグメント木。区間 [l, r) への作用と一点取得。値 S 同士の演算は不要。
 // F は S 上の写像で id() は恒等写像。mapping(f, x) = f(x)、composition(f, g) = f ∘ g（g が先）。
 // 0 <= n < 2^30。作用・合成は O(1) とする。空区間への作用は何もしない。
@@ -91,3 +93,7 @@ struct DualSegTree {
         lazy_[k] = id();
     }
 };
+
+// 双対セグメント木で区間加算・一点取得。加算量の合成も含め、途中の和も T に収まること。
+template <class T = long>
+using DualRangeAdd = DualSegTree<T, T, monoid::Sum<T>::op, monoid::Sum<T>::op, monoid::Sum<T>::e>;

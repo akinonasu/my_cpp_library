@@ -2,6 +2,7 @@
 #include <cassert>
 #include <iostream>
 #include <vector>
+#include "../monoid.hpp"
 
 // 密な h 行 w 列の一点代入と矩形積。[r1, r2) × [c1, c2) が空なら e()。
 // op は結合的・可換で単位元が e()。冪等性や逆元は不要。各行は同じ長さ、0 <= h, w < 2^30。
@@ -85,3 +86,20 @@ struct SegTree2D {
     void pull_x(int i, int j) { data_[id(i, j)] = op(data_[id(i, 2 * j)], data_[id(i, 2 * j + 1)]); }
     void pull_y(int i, int j) { data_[id(i, j)] = op(data_[id(2 * i, j)], data_[id(2 * i + 1, j)]); }
 };
+
+// 矩形積は可換モノイドに限る。自作の M では static constexpr bool commutative = true; を明示する。
+template <class M>
+    requires M::commutative
+using MonoidSegTree2D = SegTree2D<typename M::S, M::op, M::e>;
+
+template <class T = long>
+using RangeMin2D = SegTree2D<T, monoid::Min<T>::op, monoid::Min<T>::e>;
+
+template <class T = long>
+using RangeMax2D = SegTree2D<T, monoid::Max<T>::op, monoid::Max<T>::e>;
+
+template <class T = long>
+using RangeSum2D = SegTree2D<T, monoid::Sum<T>::op, monoid::Sum<T>::e>;
+
+template <class T = long>
+using RangeGcd2D = SegTree2D<T, monoid::Gcd<T>::op, monoid::Gcd<T>::e>;
