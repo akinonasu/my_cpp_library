@@ -1,12 +1,66 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
-tmp=$(mktemp -d)
-trap 'rm -rf "$tmp"' EXIT
+
+# 引数なしなら全例。名前指定時も同じ名前の入出力はすべて検証する。
+name_pattern='^[a-zA-Z0-9_]+$'
+declare -A selected=() seen=()
+names=()
+list_only=false
+if [[ $# == 1 && $1 == --list ]]; then
+    list_only=true
+else
+    for name in "$@"; do
+        if [[ ! $name =~ $name_pattern ]]; then
+            printf 'Invalid example name: %q\n' "$name" >&2
+            exit 2
+        fi
+        selected[$name]=1
+    done
+fi
+
+# check はファイル末尾まで追加できるよう、未登録名の検出は終了時に行う。
+finish() {
+    local status=$? name source
+    if ! "$list_only"; then rm -rf "$tmp"; fi
+    if (( status != 0 )); then return; fi
+    for name in "${!selected[@]}"; do
+        if [[ ! -v seen[$name] ]]; then
+            printf 'Unknown example: %s\n' "$name" >&2
+            exit 2
+        fi
+    done
+    if (( ${#seen[@]} == 0 )); then
+        echo 'No examples registered' >&2
+        exit 1
+    fi
+    if (( ${#selected[@]} == 0 )); then
+        for source in tests/atcoder/*.cpp; do
+            name=${source##*/}
+            name=${name%.cpp}
+            if [[ ! $name =~ $name_pattern || ! -v seen[$name] ]]; then
+                printf 'Missing check for %s\n' "$source" >&2
+                exit 1
+            fi
+        done
+    fi
+    if "$list_only"; then printf '%s\n' "${names[@]}"; fi
+}
+
+if ! "$list_only"; then tmp=$(mktemp -d); fi
+trap finish EXIT
 cxx=${CXX:-g++}
 
 check() {
     local name=$1
+    if (( ${#selected[@]} )) && [[ ! -v selected[$name] ]]; then return 0; fi
+    if [[ ! $name =~ $name_pattern || ! -f tests/atcoder/$name.cpp ]]; then
+        printf 'Invalid or missing example: %s\n' "$name" >&2
+        exit 1
+    fi
+    if "$list_only" && [[ ! -v seen[$name] ]]; then names+=("$name"); fi
+    seen[$name]=1
+    if "$list_only"; then return 0; fi
     printf '%s\n' "$2" > "$tmp/in"
     printf '%s\n' "$3" > "$tmp/expected"
     "$cxx" -std=c++23 -O2 -Wall -Wextra -Werror -I. "tests/atcoder/$name.cpp" -o "$tmp/run"

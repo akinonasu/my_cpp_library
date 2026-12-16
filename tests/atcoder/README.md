@@ -294,7 +294,13 @@ g++ -std=c++23 -O2 -I. tests/atcoder/abc442_d.cpp -o main
 ./main
 ```
 
-使用例すべての入出力を独自の小ケースで確認するには `bash tests/atcoder/run_examples.sh` を実行します。AtCoder には提出しません。
+自作の小ケースで確認するには、次のコマンドを使います。どのコマンドも AtCoder に提出しません。
+
+```sh
+bash tests/atcoder/run_examples.sh                         # 全例
+bash tests/atcoder/run_examples.sh abc478_e typical90_059   # 指定した例のみ
+bash tests/atcoder/run_examples.sh --list                  # 実行できる名前の一覧
+```
 
 ## 補足
 

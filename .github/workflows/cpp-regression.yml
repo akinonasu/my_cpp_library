@@ -31,6 +31,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
+          fetch-depth: 2
 
       - name: Verify the compiler version
         run: |
@@ -49,5 +50,28 @@ jobs:
             g++ -std=c++23 -Wall -Wextra -I. -fsyntax-only "$source"
           done
 
-      - name: Run AtCoder example drivers
-        run: bash tests/atcoder/run_examples.sh
+      - name: Run AtCoder examples and new PR tests
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          examples=()
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]] &&
+             perl tests/atcoder/select_examples.pl "$BASE_SHA" "$GITHUB_SHA" > "$tmp/plan"; then
+            bash tests/atcoder/run_examples.sh --list > "$tmp/registered"
+            printf 'Registered AtCoder examples: %s\n' "$(wc -l < "$tmp/registered")"
+            mapfile -t plan < "$tmp/plan"
+            for target in "${plan[@]}"; do
+              if [[ "$target" == tests/* ]]; then
+                printf 'Checking %s\n' "$target"
+                g++ -std=c++23 -O2 -Wall -Wextra -I. "$target" -o "$tmp/check"
+                "$tmp/check"
+              else
+                examples+=("$target")
+              fi
+            done
+          else
+            echo 'Manual run or selection unavailable: checking all AtCoder examples'
+          fi
+          bash tests/atcoder/run_examples.sh "${examples[@]}"

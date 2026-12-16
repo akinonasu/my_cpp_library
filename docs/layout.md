@@ -13,7 +13,13 @@
 
 小分類が必要なだけなら、フォルダではなく索引で整理します。既存の解答で古いパスを使っている場合は、[移動したヘッダの対応表](include-paths.md)で新しい `#include` 先を確認できます。
 
-テストは `tests/<大分類>/` にあり、`bash tests/run_added_library_tests.sh` でまとめて実行できます。 [GitHub Actions](https://github.com/akinonasu/my_cpp_library/actions/workflows/cpp-regression.yml) は、main 向けの PR で Markdown 以外のファイルに変更があるとき、GCC 15.2／C++23 で ABC 使用例の入出力だけを自動確認します。マージ後の再実行はありません。Actions タブの「Run workflow」で手動実行すると、使用例に加えて回帰テスト（通常・LOCAL・UBSan）と Library Checker 用ソースのコンパイルも行います。外部ジャッジへの自動提出は行いません。個別に実行する例: `g++ -std=c++23 -O2 -I. tests/math/formal_power_series_test.cpp -o check && ./check`
+テストは `tests/<大分類>/` にあり、`bash tests/run_added_library_tests.sh` でまとめて実行できます。 [GitHub Actions](https://github.com/akinonasu/my_cpp_library/actions/workflows/cpp-regression.yml) は、main 向けの PR で Markdown 以外に変更があるとき、GCC 15.2／C++23 で検証します。
+
+- 使用例のソースの追加・変更、自作ケースの末尾への追記、既存コードから参照されないと確認できたヘッダの新規追加では、該当する使用例と代表6例を実行します。追加した単体テストも個別に実行します。
+- 既存ヘッダ・既存ケース・共通の実行ロジック・CI 設定の変更、ファイルの削除や改名、影響範囲を確認できない変更では、使用例を全件実行します。
+- マージ後の自動再実行はありません。
+
+Actions タブの「Run workflow」で手動実行すると、使用例に加えて回帰テスト（通常・LOCAL・UBSan）と Library Checker 用ソースのコンパイルも行います。外部ジャッジへの自動提出は行いません。個別に実行する例: `g++ -std=c++23 -O2 -I. tests/math/formal_power_series_test.cpp -o check && ./check`
 
 ## 使用例をビルドする
 
