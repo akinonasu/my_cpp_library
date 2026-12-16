@@ -1508,3 +1508,55 @@ int main() {
 ```
 
 各追加は O(log(n+2)) で、直接の一点間の辺は償却 O(1) です。最短路の経路を復元する場合は補助頂点が含まれるので、元の頂点だけが必要なら `[0, n)` 以外を除きます。[日経2019-2 予選 D の使用例](../tests/atcoder/nikkei2019_2_qual_d.cpp)は、同じ区間から同じ区間に辺を張って、その区間内の全点対を結びます。
+
+<a name="example-time-dependent-dijkstra"></a>
+
+## 待機込みで最も早く着く時刻を求める
+
+[time_dependent_dijkstra](../graph/time_dependent_dijkstra.hpp) は、頂点に着いた時刻と辺の情報を受け、待機も含めてその辺を渡った先に着ける最早時刻を計算する関数を渡します。各辺で現在より前には着かず、出発元の時刻が遅くなるほど最早到着時刻が早まらないことが前提です。辺が通れないときは `-1` を返し、無限大として扱います。結果は経過時間ではなく絶対時刻で、到達不能や `long` の上限を超える到着は `-1` です。
+
+```cpp
+#include "graph/time_dependent_dijkstra.hpp"
+#include <cassert>
+#include <cstdint>
+#include <utility>
+#include <vector>
+
+int main() {
+    // 0 → 1 の列車は3刻みで出発し、乗車時間は2。頂点2は到達不能。
+    std::vector<std::vector<std::pair<int, int>>> g(3);
+    g[0].emplace_back(1, 3);
+    auto dist = time_dependent_dijkstra(g, 0, [](long t, int period) -> __int128_t {
+        long wait = (period - t % period) % period;
+        return __int128_t(t) + wait + 2;
+    }, 5);
+    assert(dist[0] == 5 && dist[1] == 8 && dist[2] == -1);
+}
+```
+
+[ABC192 E](../tests/atcoder/abc192_e.cpp) では次の出発時刻まで待ちます。[ABC204 E](../tests/atcoder/abc204_e.cpp) ではすぐ出るのが最善とは限らないため、辺ごとに待機を含めた最早到着を計算して渡します。加算で `long` を超え得るコールバックは、演算前に `__int128_t` に広げます。
+
+<a name="example-tree-path-mo"></a>
+
+## 木のパスを Mo 法でまとめて処理する
+
+[tree_mo](../graph/tree_mo.hpp) は、無向木の静的なパス質問を、両端を含む頂点集合の追加・削除だけで処理します。最初は空の状態にし、`add(v)` と `remove(v)` で現在の集計を更新します。`report(i)` の i は元の質問番号なので、答えはその添字に保存します。頂点を訪ねる順番はパス順とは限らず、順番に依存しない集計に使います。頂点数 n、質問数 q、各コールバック O(1) なら、時間 O(n√q + q log(n+q+1))、追加空間 O(n+q) です。終了時に集計は空へ戻しません。
+
+```cpp
+#include "graph/tree_mo.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{1}, {0, 2}, {1}};
+    std::vector<std::pair<int, int>> queries{{0, 2}, {1, 1}};
+    std::vector<int> ans(queries.size());
+    int sum = 0;
+    tree_mo(g, queries, [&](int v) { sum += v + 1; },
+            [&](int v) { sum -= v + 1; }, [&](int i) { ans[i] = sum; });
+    assert(ans[0] == 6 && ans[1] == 2);
+}
+```
+
+[ABC477 G の使用例](../tests/atcoder/abc477_g.cpp)では、各値の出現回数を更新しながら、出現回数が指定範囲に入る値の個数を答えます。
