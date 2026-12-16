@@ -47,6 +47,7 @@ bash tests/atcoder/run_examples.sh
 - [下のバーから順に、区間最小値で着地する行を求め、バーの幅全体に新しい高さを代入する](abc382_f.cpp)（[ABC382 F](https://atcoder.jp/contests/abc382/tasks/abc382_f)）
 - [同色の連続区間を塗り替え、左右の同じ色の区間を Union-Find で併合する](abc380_e.cpp)（[ABC380 E](https://atcoder.jp/contests/abc380/tasks/abc380_e)）
 - [村の座標を圧縮せず、動的セグ木で指定範囲の人口を合計する](abc371_d.cpp)（[ABC371 D](https://atcoder.jp/contests/abc371/tasks/abc371_d)）
+- [二つの区間を並べ替えて一致するかを区間多重集合ハッシュで判定する](abc367_f.cpp)（[ABC367 F](https://atcoder.jp/contests/abc367/tasks/abc367_f)）
 - [2列への区間加算を別々に処理し、対応する要素の積の区間和を求める](abc357_f.cpp)（[ABC357 F](https://atcoder.jp/contests/abc357/tasks/abc357_f)）
 - [座標集合の更新と近接成分のサイズ](abc356_f.cpp)（[ABC356 F](https://atcoder.jp/contests/abc356/tasks/abc356_f)）
 - [閉区間の右端を1だけ延ばし、端点だけで接する場合も含めて交差する組を数える](abc355_d.cpp)（[ABC355 D](https://atcoder.jp/contests/abc355/tasks/abc355_d)）

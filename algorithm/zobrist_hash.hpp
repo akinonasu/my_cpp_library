@@ -143,7 +143,6 @@ class RangeZobristXor {
         if constexpr (std::ranges::sized_range<R>) {
             pref_.reserve(std::ranges::size(a) + 1);
         }
-        pref_.push_back(0);
         for (const auto& x : a) {
             pref_.push_back(pref_.back() ^ hash_value(x, seed_));
         }
@@ -175,7 +174,6 @@ class RangeZobristMultiset {
         if constexpr (std::ranges::sized_range<R>) {
             pref_.reserve(std::ranges::size(a) + 1);
         }
-        pref_.push_back(0);
         for (const auto& x : a) {
             pref_.push_back(pref_.back() + hash_value(x, seed_));
         }
