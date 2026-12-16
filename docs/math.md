@@ -1605,3 +1605,29 @@ int main() {
     assert((c == std::vector{1, 0, 1, 2}));
 }
 ```
+
+<a name="example-divisor-lattice"></a>
+
+## M の約数だけでゼータ・メビウス変換する
+
+[DivisorLattice](../math/divisor_lattice.hpp) は、正整数 M の約数にだけ配列を割り当て、約数方向・倍数方向のゼータ変換と逆変換を行います。メモリは M ではなく約数の個数 τ(M) に比例し、変換は O(τ(M) ω(M))（ω(M) は相異なる素因数の個数）。`divisors()` の順番は素因数の指数に従うため、昇順とは限りません。`index(d)` で添字を取得でき、約数でない値には `-1` を返します。
+
+```cpp
+#include "math/divisor_lattice.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    DivisorLattice lattice(12);
+    std::vector<long> count(lattice.size());
+    count[lattice.index(2)] = 3;
+    count[lattice.index(3)] = 5;
+    auto original = count;
+    lattice.divisor_zeta_transform(count);
+    assert(count[lattice.index(6)] == 8 && count[lattice.index(4)] == 3);
+    lattice.divisor_zeta_transform(count, true);
+    assert(count == original);
+}
+```
+
+[ABC349 F の使用例](../tests/atcoder/abc349_f.cpp)では、各約数 d について d の約数である入力値を数え、そこから作れる非空部分列の個数を逆変換すると、LCM がちょうど M の個数が得られます。

@@ -74,6 +74,7 @@
 | 重みなし・重み 0/1 の最短路 | [bfs.hpp](../graph/bfs.hpp) | `bfs`, `zero_one_bfs`, `bfs_path`, `zero_one_bfs_path` | [最も近い始点からの距離と経路の復元](graphs.md#example-bfs) / [ABC485 E](../tests/atcoder/abc485_e.cpp) / [ABC424 C](../tests/atcoder/abc424_c.cpp) |
 | 補グラフを作らずに最短距離と親を求める | [complement_graph_bfs.hpp](../graph/complement_graph_bfs.hpp) | `complement_graph_bfs`, `ComplementGraphBfsResult` | [補グラフの最短路](graphs.md#example-complement-graph-bfs) / [ABC319 G](../tests/atcoder/abc319_g.cpp) |
 | 非負重みの最短路 | [dijkstra.hpp](../graph/dijkstra.hpp) | `dijkstra`, `Dijkstra` | [最も近い始点からの距離と経路の復元](graphs.md#example-bfs) / [ABC362 D](../tests/atcoder/abc362_d.cpp) / [ABC340 D](../tests/atcoder/abc340_d.cpp) |
+| 区間をまたぐ辺・区間内の全点対をまとめて追加 | [range_edge_graph.hpp](../graph/range_edge_graph.hpp) | `RangeEdgeGraph` | [区間どうしに辺を張る](graphs.md#example-range-edge-graph) / [日経2019-2 予選 D](../tests/atcoder/nikkei2019_2_qual_d.cpp) |
 | 非負重みの短いウォークを最大 K 本列挙 | [k_shortest_walk.hpp](../graph/k_shortest_walk.hpp) | `k_shortest_walk` | [短いウォークの長さを列挙する](graphs.md#example-k-shortest-walk) |
 | 負辺があるときの最短路・負閉路の影響範囲 | [bellman_ford.hpp](../graph/bellman_ford.hpp) | `bellman_ford` | [負閉路の影響と到達不能を区別する](graphs.md#example-bellman-ford) / [ABC137 E](../tests/atcoder/abc137_e.cpp) |
 | 全点対最短路・辺の追加 | [warshall_floyd.hpp](../graph/warshall_floyd.hpp) | `DynamicFloydWarshall` | [全点対最短路を辺の追加後に更新する](graphs.md#example-warshall-floyd) / [ABC416 E](../tests/atcoder/abc416_e.cpp) |
@@ -161,6 +162,7 @@
 | 三角形の内部の点数・境界を除く | [triangle_point_counter.hpp](../geometry/triangle_point_counter.hpp) | `TrianglePointCounter` | [三角形の内部の点を繰り返し数える](geometry.md#example-triangle-point-counter) |
 | 線分上・多角形の境界・内部の格子点数 | [lattice_points.hpp](../geometry/lattice_points.hpp) | `segment_lattice_points`, `boundary_lattice_points`, `interior_lattice_points` | [凸包を作り、面積と格子点数を求める](geometry.md#example-convex-hull) |
 | 最も近い 2 点 | [closest_pair.hpp](../geometry/closest_pair.hpp) | `closest_pair` | [最近点対と最遠点対を求める](geometry.md#example-closest-pair) |
+| ユークリッド距離が K 以下の点対を列挙 | [enumerate_close_pairs.hpp](../geometry/enumerate_close_pairs.hpp) | `enumerate_close_pairs` | [距離が近い点対だけを列挙する](geometry.md#example-enumerate-close-pairs) / [ABC234 Ex](../tests/atcoder/abc234_h.cpp) |
 | 最も遠い 2 点・凸多角形の直径 | [farthest_pair.hpp](../geometry/farthest_pair.hpp) | `farthest_pair`, `convex_diameter` | [最近点対と最遠点対を求める](geometry.md#example-closest-pair) / [ABC234 B](../tests/atcoder/abc234_b.cpp) |
 | 凸多角形の全頂点の最遠点 | [all_furthest_neighbors.hpp](../geometry/all_furthest_neighbors.hpp) | `all_furthest_neighbors` | [凸多角形の各頂点から最も遠い頂点を探す](geometry.md#example-all-furthest-neighbors) |
 | マンハッタン距離・チェビシェフ距離と座標変換 | [chebyshev_manhattan_dist.hpp](../geometry/chebyshev_manhattan_dist.hpp) | `manhattan_dist`, `chebyshev_dist`, `ManhattanFarthest` | [点を追加しながらマンハッタン距離の最大値を求める](geometry.md#example-chebyshev-manhattan-dist) / [ABC351 E](../tests/atcoder/abc351_e.cpp) / [ABC178 E](../tests/atcoder/abc178_e.cpp) |
@@ -308,6 +310,7 @@
 | 素数法での k 乗根 | [kth_root_mod.hpp](../math/kth_root_mod.hpp) | `kth_root_mod` | [素数を法とする k 乗根を求める](math.md#example-kth-root-mod) |
 | GF(2)上の連立一次方程式・解空間の基底・逆行列 | [solve_gf2.hpp](../math/solve_gf2.hpp) | `solve_gf2`, `solve_gf2_space`, `inverse_gf2` | [XOR の連立方程式を解く](math.md#example-solve-gf2) / [ABC366 G](../tests/atcoder/abc366_g.cpp) |
 | 約数・倍数変換、GCD・LCM畳み込み | [divisor_convolution.hpp](../math/convolution/divisor_convolution.hpp) | `gcd_convolution` | [最大公約数・最小公倍数ごとに積を集計する](math.md#example-divisor-convolution) / [ABC393 E](../tests/atcoder/abc393_e.cpp) |
+| 大きな M の約数だけでゼータ・メビウス変換 | [divisor_lattice.hpp](../math/divisor_lattice.hpp) | `DivisorLattice` | [M の約数だけで集計する](math.md#example-divisor-lattice) / [ABC349 F](../tests/atcoder/abc349_f.cpp) |
 | ディリクレ積の累積和（商列・Dirichlet convolution） | [dirichlet_convolution.hpp](../math/convolution/dirichlet_convolution.hpp) | `dirichlet_convolution_prefix_sums` | [ディリクレ畳み込みの累積和を求める](math.md#example-dirichlet-convolution) |
 | ディリクレ積の逆元・メビウス関数の累積和（Dirichlet inverse） | [dirichlet_inverse.hpp](../math/convolution/dirichlet_inverse.hpp) | `dirichlet_inverse_prefix_sums` | [ディリクレ積の逆元の累積和を求める](math.md#example-dirichlet-inverse) |
 | 多項式 f(x+c) の係数 | [taylor_shift.hpp](../math/polynomial/taylor_shift.hpp) | `taylor_shift` | [多項式の変数を平行移動する](math.md#example-taylor-shift) |

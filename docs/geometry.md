@@ -431,3 +431,25 @@ int main() {
     assert(std::abs(area - 2 * std::numbers::pi_v<long double>) < 1e-12L);
 }
 ```
+
+<a name="example-enumerate-close-pairs"></a>
+
+## 距離が K 以下の点対だけを列挙する
+
+[enumerate_close_pairs](../geometry/enumerate_close_pairs.hpp) は、ユークリッド距離が `k` 以下の点対を `(i, j)`（`0 <= i < j < n`）として辞書順に返します。同じ位置の点も添字が別なら別の点です。`k == 0` は同座標のみ、負の `k` なら空を返します。距離の二乗を整数で比較するので、閾値ぴったりの判定に丸め誤差はありません。
+
+```cpp
+#include "geometry/enumerate_close_pairs.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<Point> points{{-3, -4}, {0, 0}, {5, 0}, {0, 0}};
+    auto pairs = enumerate_close_pairs(points, 5);
+    std::vector<std::pair<int, int>> expected{{0, 1}, {0, 3}, {1, 2}, {1, 3}, {2, 3}};
+    assert(pairs == expected);
+}
+```
+
+格子の近傍だけを調べるため、答えの個数を P とすると、時間 O(n log(n+1) + P)、追加メモリ O(n + P) です。[ABC234 Ex の使用例](../tests/atcoder/abc234_h.cpp)では、距離条件を満たすすべての点対を出力します。
