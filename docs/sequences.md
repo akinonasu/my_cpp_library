@@ -410,3 +410,23 @@ int main() {
     assert((range_lis(a, queries, false) == std::vector<int>{4, 3, 0}));
 }
 ```
+
+<a name="example-subset-sum-by-size"></a>
+
+## 選ぶ個数ごとに閾値未満の部分集合を数える
+
+[subset_sum_by_size.hpp](../algorithm/subset_sum_by_size.hpp) の `subset_sum_less_by_size(a, limit)` は、和が `limit` **未満**の部分集合の個数 `count` と、各部分集合の和を足した値 `sum` を選ぶ個数ごとに返します。同じ値があっても添字が別なら別の選択肢です。負の値にも対応します。半分全列挙なので、値が大きくても使えますが、要素数は 40 個程度が目安です。集計値の `sum` は `__int128_t` です。
+
+```cpp
+#include "algorithm/subset_sum_by_size.hpp"
+#include <cassert>
+
+int main() {
+    auto stats = subset_sum_less_by_size({1, 2, 2, 5}, 5);
+    // 2 要素を選んで和が 5 未満になるのは、和が 3・3・4 の 3 通り。
+    assert(stats[2].count == 3);
+    assert(stats[2].sum == 10);
+}
+```
+
+[ABC464 F の使用例](../tests/atcoder/abc464_f.cpp)では、まだ金庫を開け続ける状態をこの API でまとめ、次に得る金額の期待値を足します。整数の上限を含めたい場合は、`__int128_t(limit) + 1` を閾値にします。

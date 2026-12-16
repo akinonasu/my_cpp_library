@@ -1421,3 +1421,19 @@ Yes
 Yes
 Yes
 No'
+
+check abc266_h '7
+1 0 1 3
+4 1 3 20
+3 1 2 7
+6 2 3 11
+4 0 0 31
+9 2 4 5
+2 3 0 100' '46'
+
+check abc386_f '2
+abacabad
+bacabade' 'Yes'
+
+check abc464_f '3 4
+1 2 5' '499122183'

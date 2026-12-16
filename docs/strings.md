@@ -272,6 +272,22 @@ int main() {
 }
 ```
 
+<a name="example-edit-distance-at-most"></a>
+
+## 文字列全体の編集距離が K 以下か判定する
+
+[edit_distance.hpp](../string/edit_distance.hpp) の `edit_distance_at_most(s, t, k)` は、挿入・削除・置換それぞれを 1 回と数え、文字列全体を `k` 回以下で一致させられるかバイト単位で判定します。負の `k` には `false` を返します。時間は O((min(|s|, |t|)+1)(k+1))、追加メモリは O(k+1) です。距離そのものが必要なら `edit_distance`、短いパターンを文章の一部から探すなら次の近似検索を使います。[ABC386 F の使用例](../tests/atcoder/abc386_f.cpp)では、長い文字列でも編集回数の上限が小さいことを利用します。
+
+```cpp
+#include "string/edit_distance.hpp"
+#include <cassert>
+
+int main() {
+    assert(edit_distance_at_most("kitten", "sitting", 3));
+    assert(!edit_distance_at_most("kitten", "sitting", 2));
+}
+```
+
 <a name="example-approximate-search"></a>
 
 ## 編集距離を指定して短いパターンを近似検索する

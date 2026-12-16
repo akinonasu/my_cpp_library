@@ -64,6 +64,7 @@ bash tests/atcoder/run_examples.sh
 - [客数ごとの売上を直線として登録し、商品価値ごとの最大売上を Li Chao 木で求める](abc289_g.cpp)（[ABC289 G](https://atcoder.jp/contests/abc289/tasks/abc289_g)）
 - [長さを固定した窓を1つずつずらし、小さい方から k 個の和を更新する](abc281_e.cpp)（[ABC281 E](https://atcoder.jp/contests/abc281/tasks/abc281_e)）
 - [固定長の各区間について左端から順に 1, 2, … と重みを付け、重み付き和の最大値を求める](abc267_c.cpp)（[ABC267 C](https://atcoder.jp/contests/abc267/tasks/abc267_c)）
+- [移動できる範囲を座標変換し、疎な二次元セグ木の矩形最大値で DP を進める](abc266_h.cpp)（[ABC266 Ex](https://atcoder.jp/contests/abc266/tasks/abc266_h)）
 - [前回の収穫日が同じ区間を列挙し、経過日数と木の番号の和で収穫数を求める](abc255_h.cpp)（[ABC255 Ex](https://atcoder.jp/contests/abc255/tasks/abc255_h)）
 - [矩形の GCD を左上の値と、縦横の隣接差の区間 GCD に分ける](abc254_f.cpp)（[ABC254 F](https://atcoder.jp/contests/abc254/tasks/abc254_f)）
 - [列への区間加算を差分の永続セグ木で記録し、最後の行代入以降の加算だけを取得する](abc253_f.cpp)（[ABC253 F](https://atcoder.jp/contests/abc253/tasks/abc253_f)）
@@ -151,6 +152,7 @@ bash tests/atcoder/run_examples.sh
 ### 列・DP
 
 - [平均がしきい値未満の区間数を累積和の転倒数で数え、答えを整数二分探索する](abc488_e.cpp)（[ABC488 E](https://atcoder.jp/contests/abc488/tasks/abc488_e)）
+- [選んだ金庫の個数ごとに、閾値未満の部分集合の個数と総和を半分全列挙で求める](abc464_f.cpp)（[ABC464 F](https://atcoder.jp/contests/abc464/tasks/abc464_f)）
 - [容量が20億でも、重さが1〜3に限られることを利用して個数制限付きナップサックを解く](abc442_g.cpp)（[ABC442 G](https://atcoder.jp/contests/abc442/tasks/abc442_g)）
 - [等しい値の最短の添字差から、重複を含む最短区間の長さを求める](abc395_c.cpp)（[ABC395 C](https://atcoder.jp/contests/abc395/tasks/abc395_c)）
 - [先頭の数字を桁 DP の状態に持ち、それ以降の桁がすべて小さい整数を数える](abc387_c.cpp)（[ABC387 C](https://atcoder.jp/contests/abc387/tasks/abc387_c)）
@@ -223,6 +225,7 @@ bash tests/atcoder/run_examples.sh
 - [文字列を2回つなぎ、KMP で最初の一致位置を探して左シフトの最小回数を求める](abc430_e.cpp)（[ABC430 E](https://atcoder.jp/contests/abc430/tasks/abc430_e)）
 - [Aho–Corasick で一度に検出した語を集合に加え、全単語を含む文字列を DP で数える](abc419_f.cpp)（[ABC419 F](https://atcoder.jp/contests/abc419/tasks/abc419_f)）
 - [最長の回文接尾辞を見つけ、末尾に最小限の文字を足して回文を作る](abc398_f.cpp)（[ABC398 F](https://atcoder.jp/contests/abc398/tasks/abc398_f)）
+- [挿入・削除・置換の回数が K 以下か、編集距離の閾値判定で調べる](abc386_f.cpp)（[ABC386 F](https://atcoder.jp/contests/abc386/tasks/abc386_f)）
 - [Trie の各接頭辞に過去の最短の残り長を持ち、末尾の削除・追加の最小回数を求める](abc377_g.cpp)（[ABC377 G](https://atcoder.jp/contests/abc377/tasks/abc377_g)）
 - [接尾辞配列からパターンの出現区間を求め、重なる出現も数える](abc362_g.cpp)（[ABC362 G](https://atcoder.jp/contests/abc362/tasks/abc362_g)）
 - [Trie で同じ接頭辞を持つペアの数を深さごとに足す](abc353_e.cpp)（[ABC353 E](https://atcoder.jp/contests/abc353/tasks/abc353_e)）
