@@ -81,7 +81,7 @@ struct CompressedFenwickTree2D {
     template <class F>
     Boundary prefix_search(__int128_t y1, __int128_t y2, F pred) const {
         assert(y1 <= y2 && pred(T{}));
-        if (y1 == y2) return {};
+        if (y1 == y2) return {false, {}, T{}};
         int p = 0;
         T prefix{};
         for (int step = int(std::bit_floor(unsigned(size()))); step; step >>= 1) {

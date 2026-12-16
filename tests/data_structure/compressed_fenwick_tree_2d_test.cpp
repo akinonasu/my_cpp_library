@@ -14,6 +14,8 @@ using Point = std::pair<long, long>;
 struct Score {
     int count;
     long sum;
+    explicit Score() : count(0), sum(0) {}
+    Score(int c, long s) : count(c), sum(s) {}
     Score& operator+=(Score b) {
         count += b.count;
         sum += b.sum;
@@ -42,7 +44,10 @@ int main() {
     tree.set(2, -1, {1, 8});
     tree.set(2, 3, {1, 8});
     tree.set(2, 5, {1, 8});
-    auto b = tree.prefix_search(0, 6, [](Score s) { return s.sum < 16; });
+    auto small = [](Score s) { return s.sum < 16; };
+    auto blank = tree.prefix_search(0, 0, small);
+    assert(!blank.found && blank.prefix.sum == 0 && blank.prefix.count == 0);
+    auto b = tree.prefix_search(0, 6, small);
     assert(b.found && b.point == Point(2, 5) && b.prefix.sum == 8 && b.prefix.count == 1);
     std::ostringstream out;
     auto old = std::cerr.rdbuf(out.rdbuf());

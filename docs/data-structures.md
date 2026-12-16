@@ -190,7 +190,7 @@ int main() {
 <a name="example-fenwick-tree-2d-prefix-search"></a>
 
 ## 片方の座標を絞って累積和の境界を探す
-`CompressedFenwickTree2D::prefix_search(y1, y2, pred)` は、`y ∈ [y1, y2)` の登録点だけを座標 `(x, y)` の辞書順で見て、累積値が初めて条件を満たさなくなる点を O(log² n) で探します。`pred(T{})` は真で、条件は途中で偽から真に戻らないようにします。見つからなければ `found == false` で、`prefix` は対象の全体和です。
+`CompressedFenwickTree2D::prefix_search(y1, y2, pred)` は、`y ∈ [y1, y2)` の登録点だけを座標 `(x, y)` の辞書順で見て、累積値が初めて条件を満たさなくなる点を O(log² n) で探します。`pred(T{})` は真で、条件は途中で偽から真に戻らないようにします。見つからなければ `found == false` で、`prefix` は対象の全体和です。 端点に `__int128_t` を使えるので、`long` の最大値と同じ y の点も含められます。
 
 ```cpp
 #include "data_structure/compressed_fenwick_tree_2d.hpp"
