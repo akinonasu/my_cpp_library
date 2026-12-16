@@ -430,3 +430,22 @@ int main() {
 ```
 
 [ABC464 F の使用例](../tests/atcoder/abc464_f.cpp)では、まだ金庫を開け続ける状態をこの API でまとめ、次に得る金額の期待値を足します。整数の上限を含めたい場合は、`__int128_t(limit) + 1` を閾値にします。
+
+<a name="example-interval-assignment"></a>
+
+## 区間に別々の整数を割り当てる
+
+[interval_assignment](../algorithm/interval_assignment.hpp) は、半開区間 `[l, r)` ごとに、その範囲内の整数を高々1個ずつ重複なしで割り当てます。できるだけ多く割り当てた件数を `count` に、元の入力順の割当を `assigned` に返します。空区間や割り当てられなかった区間は `{false, 0}` です。区間数 n に対して時間 O(n log(n+1))、追加メモリ O(n) で、区間の幅には依存しません。
+
+```cpp
+#include "algorithm/interval_assignment.hpp"
+#include <cassert>
+
+int main() {
+    auto result = interval_assignment({{1, 3}, {1, 2}, {1, 2}, {8, 9}});
+    assert(result.count == 3);
+    assert(result.assigned[0].first && result.assigned[0].second == 2);
+}
+```
+
+[ABC214 E](../tests/atcoder/abc214_e.cpp) は全区間に割り当てられるか、[ABC325 D](../tests/atcoder/abc325_d.cpp) は処理できる時刻を最大で何件割り当てられるかを求めます。入力が閉区間なら、右端を 1 だけ延ばして半開区間にします。延ばした右端も `long` に収まる必要があります。

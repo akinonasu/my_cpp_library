@@ -453,3 +453,21 @@ int main() {
 ```
 
 格子の近傍だけを調べるため、答えの個数を P とすると、時間 O(n log(n+1) + P)、追加メモリ O(n + P) です。[ABC234 Ex の使用例](../tests/atcoder/abc234_h.cpp)では、距離条件を満たすすべての点対を出力します。
+
+<a name="example-segment-distance"></a>
+
+## 点や線分までの最短距離を求める
+
+[segment_distance.hpp](../geometry/segment_distance.hpp) の `point_segment_distance(p, a, b)` は点 p から線分 ab まで、`segment_distance(a, b, c, d)` は線分 ab と cd の間の最短距離を返します。線分が交わる場合は 0、両端が同じ場合は点として扱います。どちらも時間・追加メモリ O(1) で、戻り値は `long double` です。各軸での入力座標の最大値と最小値の差が `LONG_MAX` 以下であることが前提です。
+
+```cpp
+#include "geometry/segment_distance.hpp"
+#include <cassert>
+
+int main() {
+    assert(point_segment_distance({2, 3}, {0, 0}, {4, 0}) == 3);
+    assert(segment_distance({0, 0}, {4, 0}, {2, -1}, {2, 1}) == 0);
+}
+```
+
+[ARC042 B の使用例](../tests/atcoder/arc042_b.cpp)のように、点から多角形の境界への距離は各辺への距離の最小値です。
