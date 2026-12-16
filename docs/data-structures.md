@@ -726,3 +726,25 @@ int main() {
 ```
 
 矩形の引数は `prod(x1, y1, x2, y2)` で、範囲は `[x1, x2) × [y1, y2)` です。点の座標は `long`、矩形の境界は `__int128_t` なので、`__int128_t(LONG_MAX) + 1` も右端に指定できます。[ABC266 Ex の使用例](../tests/atcoder/abc266_h.cpp)では、到達可能な過去の状態を座標変換で矩形にまとめ、その最大値で DP を進めます。
+
+<a name="example-merge-history-tree"></a>
+
+## Union-Find の併合履歴から木を作る
+
+[MergeHistoryTree](../data_structure/unionfind/merge_history_tree.hpp) は、異なる成分を併合するたびに新しい親を作り、元の2成分をその子にします。元の頂点 `[0, n)` が葉、併合は `n` 以降の頂点です。併合できたときは新しい頂点番号、すでに同じ成分なら `-1` を返します。連結でなければ森になり、`roots()` で各成分の根を取得できます。
+
+```cpp
+#include "data_structure/unionfind/merge_history_tree.hpp"
+#include <cassert>
+
+int main() {
+    MergeHistoryTree tree(4);
+    int first = tree.merge(0, 1, 8);
+    int second = tree.merge(1, 2, 5);
+    assert(tree.parent(first) == second && tree.size(second) == 3);
+    assert(tree.root(3) == 3 && tree.weight(first) == 8);
+    assert(tree.merge(0, 2) == -1);
+}
+```
+
+併合・成分の根の取得は償却 O(α(n))、構築と空間は O(n)。親の番号は子より大きいので、番号を逆順に走査するだけで各根から子に値を渡せます。[ABC314 F の使用例](../tests/atcoder/abc314_f.cpp)は、各併合で得られる勝利数の期待値をこの順で配ります。辺を重み順に渡すと Kruskal 再構築木として使えます。`Tree(tree.parents())` の LCA を取ると、異なる元の頂点が初めて同じ成分になった併合を取得できます。

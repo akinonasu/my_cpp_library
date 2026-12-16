@@ -58,6 +58,7 @@ bash tests/atcoder/run_examples.sh
 - [区間内の1要素をランダムに書き換える操作を、期待値への区間アフィン変換として扱う](abc332_f.cpp)（[ABC332 F](https://atcoder.jp/contests/abc332/tasks/abc332_f)）
 - [出現回数が正の値を区間集合に入れ、一点更新のたびに mex を求める](abc330_e.cpp)（[ABC330 E](https://atcoder.jp/contests/abc330/tasks/abc330_e)）
 - [差分制約を順に追加し、既存の制約と矛盾しないものだけを採用する](abc328_f.cpp)（[ABC328 F](https://atcoder.jp/contests/abc328/tasks/abc328_f)）
+- [印字できる時間帯に別々の時刻を割り当て、処理できる製品の最大数を求める](abc325_d.cpp)（[ABC325 D](https://atcoder.jp/contests/abc325/tasks/abc325_d)）
 - [同じ日に減る錠数を順序付き連想配列にまとめ、合計が K 以下になる最初の日を求める](abc309_c.cpp)（[ABC309 C](https://atcoder.jp/contests/abc309/tasks/abc309_c)）
 - [多重集合の追加・削除に合わせて隣接する値の XOR を管理し、最小を読む](abc308_g.cpp)（[ABC308 G](https://atcoder.jp/contests/abc308/tasks/abc308_g)）
 - [得点を1つずつ更新し、大きい方から K 個の和を求める](abc306_e.cpp)（[ABC306 E](https://atcoder.jp/contests/abc306/tasks/abc306_e)）
@@ -74,6 +75,7 @@ bash tests/atcoder/run_examples.sh
 - [昇順・降順の区間ソートをそのまま実行し、指定の値が最後にある位置を読む](abc237_g.cpp)（[ABC237 G](https://atcoder.jp/contests/abc237/tasks/abc237_g)）
 - [2点の括弧を交換し、任意の区間が正しい括弧列か判定する](abc223_f.cpp)（[ABC223 F](https://atcoder.jp/contests/abc223/tasks/abc223_f)）
 - [切れ目を順序付き集合に追加し、指定位置のすぐ左右の切れ目から長さを求める](abc217_d.cpp)（[ABC217 D](https://atcoder.jp/contests/abc217/tasks/abc217_d)）
+- [整数の空き枠を区間に割り当て、すべてのボールを別々の箱に入れられるか判定する](abc214_e.cpp)（[ABC214 E](https://atcoder.jp/contests/abc214/tasks/abc214_e)）
 - [1 始まりの閉区間を半開区間に直し、静的な区間内の色の種類数をまとめて数える](abc174_f.cpp)（[ABC174 F](https://atcoder.jp/contests/abc174/tasks/abc174_f)）
 
 <a name="examples-graphs"></a>
@@ -107,6 +109,7 @@ bash tests/atcoder/run_examples.sh
 - [異なる値を割り当てたい位置同士を結び、二部彩色で0と1を割り当てられるか判定する](abc327_d.cpp)（[ABC327 D](https://atcoder.jp/contests/abc327/tasks/abc327_d)）
 - [補グラフを作らずに BFS で距離を求め、各層の経路数から通れない辺の寄与を引く](abc319_g.cpp)（[ABC319 G](https://atcoder.jp/contests/abc319/tasks/abc319_g)）
 - [同じ頂点を2回使わずに選べる辺の重みの総和を、一般グラフの最大重みマッチングで求める](abc318_d.cpp)（[ABC318 D](https://atcoder.jp/contests/abc318/tasks/abc318_d)）
+- [併合のたびに親を作り、勝率を木の根から葉へ足して期待勝利数を求める](abc314_f.cpp)（[ABC314 F](https://atcoder.jp/contests/abc314/tasks/abc314_f)）
 - [各頂点から出る辺を登録し、有向閉路を1つ頂点列として復元する](abc311_c.cpp)（[ABC311 C](https://atcoder.jp/contests/abc311/tasks/abc311_c)）
 - [HLD とセグメント木で辺の重みを更新し、経路和を求める](abc294_g.cpp)（[ABC294 G](https://atcoder.jp/contests/abc294/tasks/abc294_g)）
 - [名前変更を依存グラフにし、トポロジカルソートで循環がないか調べる](abc285_d.cpp)（[ABC285 D](https://atcoder.jp/contests/abc285/tasks/abc285_d)）
@@ -278,6 +281,7 @@ bash tests/atcoder/run_examples.sh
 ## ABC 以外の使用例
 
 - [各区間の中の点同士を結ぶ辺をまとめて追加し、Dijkstra で最短路を求める](nikkei2019_2_qual_d.cpp)（[日経2019-2 予選 D](https://atcoder.jp/contests/nikkei2019-2-qual/tasks/nikkei2019_2_qual_d)）
+- [点から多角形の各辺への距離を計算し、最小値を求める](arc042_b.cpp)（[ARC042 B](https://atcoder.jp/contests/arc042/tasks/arc042_b)）
 
 ## 補足
 
