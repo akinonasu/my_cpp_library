@@ -11,6 +11,7 @@
 - [負の値を含む列で総和が指定範囲に入る区間の個数と最短長](#example-zero-sum-ranges)
 - [転倒数と最長増加部分列の復元](#example-inversion-num)
 - [長方形の一括加算と領域の総和](#example-cumulative-sum-2d)
+- [任意次元の箱の中の合計を求める](#example-cumulative-sum-nd)
 - [絶対誤差の合計を最小にして非減少列に直す（Slope Trick）](#example-slope-trick)
 - [各区間に含まれる値の種類数](#example-range-distinct)
 - [各区間の転倒数](#example-range-inversions)
@@ -497,3 +498,27 @@ int main() {
 ```
 
 実戦例：[ABC213 C のコード](../tests/atcoder/abc213_c.cpp)。
+
+<a name="example-cumulative-sum-nd"></a>
+
+## 任意次元の箱の中の合計を求める
+
+`CumulativeSumND<D, T>` は次元数 `D` をコンパイル時に指定する累積和です。各軸を 0 始まりとし、`set` または `add` で値を入れてから `build()` を呼びます。以後は `sum(lo, hi)` で、各軸が半開区間 `[lo[d], hi[d])` の箱の合計を求めます。どれかの軸の幅が 0 なら結果は 0 です。
+
+```cpp
+#include "algorithm/cumulative_sum_nd.hpp"
+#include <cassert>
+
+int main() {
+    CumulativeSumND<3> ps({2, 2, 3});
+    ps.set({0, 0, 0}, -2);
+    ps.add({1, 0, 2}, 7);
+    ps.build();
+    assert(ps.sum({0, 0, 0}, {2, 2, 3}) == 5);
+    assert(ps.sum({1, 0, 0}, {2, 2, 3}) == 7);
+}
+```
+
+各軸に境界を 1 つ加えた格子の要素数を `P` とすると、構築は O(DP)、メモリは O(P + D)、問い合わせは O(2^D) です。3次元なら最大8個の角だけを使います。次元や軸の長さが大きいと急に重くなるので、密な低次元の格子に向いています。既存の二次元専用版もそのまま使えます。
+
+実戦例：[ABC366 D のコード](../tests/atcoder/abc366_d.cpp)。
