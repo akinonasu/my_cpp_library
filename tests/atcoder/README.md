@@ -64,6 +64,7 @@ bash tests/atcoder/run_examples.sh
 - [客数ごとの売上を直線として登録し、商品価値ごとの最大売上を Li Chao 木で求める](abc289_g.cpp)（[ABC289 G](https://atcoder.jp/contests/abc289/tasks/abc289_g)）
 - [長さを固定した窓を1つずつずらし、小さい方から k 個の和を更新する](abc281_e.cpp)（[ABC281 E](https://atcoder.jp/contests/abc281/tasks/abc281_e)）
 - [固定長の各区間について左端から順に 1, 2, … と重みを付け、重み付き和の最大値を求める](abc267_c.cpp)（[ABC267 C](https://atcoder.jp/contests/abc267/tasks/abc267_c)）
+- [前回の収穫日が同じ区間を列挙し、経過日数と木の番号の和で収穫数を求める](abc255_h.cpp)（[ABC255 Ex](https://atcoder.jp/contests/abc255/tasks/abc255_h)）
 - [矩形の GCD を左上の値と、縦横の隣接差の区間 GCD に分ける](abc254_f.cpp)（[ABC254 F](https://atcoder.jp/contests/abc254/tasks/abc254_f)）
 - [列への区間加算を差分の永続セグ木で記録し、最後の行代入以降の加算だけを取得する](abc253_f.cpp)（[ABC253 F](https://atcoder.jp/contests/abc253/tasks/abc253_f)）
 - [指定した区間内で、値が X に等しい要素の個数を Wavelet Matrix の rank で求める](abc248_d.cpp)（[ABC248 D](https://atcoder.jp/contests/abc248/tasks/abc248_d)）
@@ -202,6 +203,7 @@ bash tests/atcoder/run_examples.sh
 - [素因数分解の指数を見て、整数を p²q と表す2つの素数を求める](abc284_d.cpp)（[ABC284 D](https://atcoder.jp/contests/abc284/tasks/abc284_d)）
 - [XOR 基底を使い、部分列の XOR として作れる値を小さい順に指定範囲だけ列挙する](abc283_g.cpp)（[ABC283 G](https://atcoder.jp/contests/abc283/tasks/abc283_g)）
 - [素因数分解し、階乗に必要な各素数の指数がそろう最小の n を求める](abc280_d.cpp)（[ABC280 D](https://atcoder.jp/contests/abc280/tasks/abc280_d)）
+- [魚が範囲に入る時刻と出る時刻を正確な分数で比較し、同時刻の境界を処理する](abc274_f.cpp)（[ABC274 F](https://atcoder.jp/contests/abc274/tasks/abc274_f)）
 - [一次漸化式を等比数列に帰着し、離散対数で初めて目標に到達する回数を求める](abc270_g.cpp)（[ABC270 G](https://atcoder.jp/contests/abc270/tasks/abc270_g)）
 - [整数の立方根で素数の探索範囲を絞り、p < q かつ p q³ ≤ N の組を数える](abc250_d.cpp)（[ABC250 D](https://atcoder.jp/contests/abc250/tasks/abc250_d)）
 - [整数除算の商が一定の区間ごとに、商と区間の長さの積を足す](abc230_e.cpp)（[ABC230 E](https://atcoder.jp/contests/abc230/tasks/abc230_e)）
@@ -227,6 +229,7 @@ bash tests/atcoder/run_examples.sh
 - [空港コードが元の文字列の部分列かを判定し、末尾が X の場合はそれを除いた候補も調べる](abc349_c.cpp)（[ABC349 C](https://atcoder.jp/contests/abc349/tasks/abc349_c)）
 - [接尾辞オートマトンで、空でない部分文字列の種類数を求める](abc347_b.cpp)（[ABC347 B](https://atcoder.jp/contests/abc347/tasks/abc347_b)）
 - [KMP で包含と重なりを調べ、部分集合 DP で全ての単語を含む最短文字列の長さを求める](abc343_g.cpp)（[ABC343 G](https://atcoder.jp/contests/abc343/tasks/abc343_g)）
+- [セグメント木で正順・逆順のハッシュを管理し、一文字ずつ更新しながら回文を判定する](abc331_f.cpp)（[ABC331 F](https://atcoder.jp/contests/abc331/tasks/abc331_f)）
 - [最長の回文となる連続部分文字列の区間を求め、その長さを出力する](abc320_b.cpp)（[ABC320 B](https://atcoder.jp/contests/abc320/tasks/abc320_b)）
 - [Aho–Corasick の禁止状態を除いた遷移を行列累乗し、長さが巨大な文字列を数える](abc305_g.cpp)（[ABC305 G](https://atcoder.jp/contests/abc305/tasks/abc305_g)）
 - [Trie の各頂点を通る単語数から、各単語が他の語と共有する最長の接頭辞長を求める](abc287_e.cpp)（[ABC287 E](https://atcoder.jp/contests/abc287/tasks/abc287_e)）

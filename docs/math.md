@@ -8,6 +8,7 @@
 - [法と組合せの選び方](#example-combination)
 - [合同式を解く](#example-ext-gcd)
 - [切り捨ての和と商が一定の区間](#example-floor-sum)
+- [境界時刻を正確な分数として比較する](#example-rational)
 - [分母の上限を指定して平方根を近似する](#example-stern-brocot-tree)
 - [有理数や実数に近い分数を求める](#example-stern-brocot-tree-2)
 - [独自の比較関数で分数を探索する](#example-stern-brocot-tree-3)
@@ -148,6 +149,12 @@ int main() {
     assert(sum == 27);
 }
 ```
+
+<a name="example-rational"></a>
+
+## 境界時刻を正確な分数として比較する
+
+[Rational](../math/rational.hpp) は分子・分母を既約分数で持ち、計算や比較を丸めずに行います。約分後の分子と正の分母が `long` に収まる範囲で使えます。[ABC274 F のコード](../tests/atcoder/abc274_f.cpp)では、閉区間へ入る時刻と出る時刻を正確に並べ、同時なら入る魚を足してから出る魚を引きます。分母に上限をつけて値を近似したい場合は、下の Stern–Brocot 木を使います。
 
 <a name="example-stern-brocot-tree"></a>
 

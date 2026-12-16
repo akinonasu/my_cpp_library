@@ -36,6 +36,8 @@
 - [区間ソート後の順序で一次関数を合成する](#example-sortable-segtree)
 - [矩形内の点をまとめてアフィン変換し、和を求める](#example-rectangle-affine-sum)
 
+- [代入前の値を区間ごとに列挙する](#example-interval-map)
+
 </details>
 
 <a name="example-fenwick-tree"></a>
@@ -666,3 +668,9 @@ int main() {
 ```
 
 登録点数を n とすると、構築は平均 O(n log(n+1))、一点の代入・取得は O(log(n+1))、矩形の更新・和は O(√n + 1)、空間は O(n) です。矩形の境界は未登録でも構いません。重みと座標の既定型はともに `long` です。
+
+<a name="example-interval-map"></a>
+
+## 代入前の値を区間ごとに列挙する
+
+[IntervalMap](../data_structure/interval_map.hpp) は、値が同じ隣接区間を結合して持ちます。`assign(l, r, value, report)` では代入と同時に、上書きされる古い値を `report(l, r, old_value)` で区間ごとに受け取れます。[ABC255 Ex のコード](../tests/atcoder/abc255_h.cpp)では、木の本数が最大 10¹⁸ でも、前回の収穫日が同じ区間だけを管理します。区間に含まれる座標数ではなく、重なる区間の個数に応じて処理時間が増えます。
