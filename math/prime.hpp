@@ -326,6 +326,36 @@ inline std::vector<std::pair<long, int>> factorize(long n) {
     return res;
 }
 
+// 区間篩で [l, r) の各整数 x を素因数分解し、素因数ごとに f(long x, long p, int e) を 1 回呼ぶ。
+// 同じ x の素因数 p は昇順だが、途中で別の x の呼び出しも入る。空区間と 1 では呼ばない。
+// 1 <= l <= r。非空のとき s = floor(sqrt(r - 1)) として、s + 1 は int に収まること。
+// f が O(1) なら時間 O(s + (r-l) log log(r+2))、追加空間 O(s + r-l)。
+template <class F>
+void factorize_range(long l, long r, F f) {
+    assert(1 <= l && l <= r);
+    if (l == r) return;
+    long limit = detail::isqrt(r - 1);
+    assert(limit < std::numeric_limits<int>::max());
+    PrimeSieve sieve{int(limit)};
+    std::vector<long> rest(r - l);
+    std::iota(rest.begin(), rest.end(), l);
+    for (long p : sieve.primes()) {
+        for (long x = (l + p - 1) / p * p; x < r; x += p) {
+            long& v = rest[x - l];
+            int e = 0;
+            do {
+                v /= p;
+                ++e;
+            } while (v % p == 0);
+            f(x, p, e);
+        }
+    }
+    // 残った 1 より大きい値は、いずれも limit を超える素数。
+    for (long x = l; x < r; ++x) {
+        if (rest[x - l] > 1) f(x, rest[x - l], 1);
+    }
+}
+
 // n >= 1 の全約数（昇順）
 inline std::vector<long> divisors(long n) {
     assert(n >= 1);
