@@ -30,6 +30,7 @@
 - [過去の連結状態から分岐して併合する](#example-persistent-unionfind)
 - [差分制約を追加して巻き戻す](#example-rollback-weighted-unionfind)
 - [更新のない二次元配列の矩形最小値・最大値・GCD](#example-sparse-table-2d)
+- [一点を代入しながら矩形の最小値を求める](#example-segtree-2d)
 - [区間内でしきい値以下の値の和を求める](#example-wavelet-matrix-sum)
 - [過去の版を残して区間更新・区間コピーを行う](#example-persistent-lazy-segtree)
 - [添字の一次式を区間に加えて最小値を求める](#example-range-linear-add-range-min)
@@ -564,6 +565,30 @@ int main() {
     assert(mx.all_prod() == 8);
     assert(gcd.prod(0, 1, 2, 2) == 4);
     assert(gcd.prod(0, 1, 0, 3) == 0);
+}
+```
+
+<a name="example-segtree-2d"></a>
+
+## 一点を代入しながら矩形の最小値を求める
+
+[SegTree2D](../data_structure/segtree/segtree_2d.hpp) は、二次元配列を一点ずつ更新し、半開矩形 `[r1, r2) × [c1, c2)` の最小値・最大値・GCD などを求めます。演算は結合的かつ可換で、単位元が必要です。正の行列サイズ H, W に対し構築・空間は O(HW)、更新と矩形の問い合わせは O(log(H+1) log(W+1))。1000 × 1000 の `int` なら、木の要素は約 15.3 MiB です。足し算だけなら二次元 Fenwick 木、更新がなく最小値の問い合わせを速くしたいなら二次元 Sparse Table も使えます。
+
+```cpp
+#include "data_structure/segtree/segtree_2d.hpp"
+#include <algorithm>
+#include <cassert>
+#include <limits>
+#include <vector>
+
+int op(int a, int b) { return std::min(a, b); }
+int e() { return std::numeric_limits<int>::max(); }
+
+int main() {
+    SegTree2D<int, op, e> tree(std::vector<std::vector<int>>{{3, 8, 6}, {5, 4, 2}});
+    assert(tree.prod(0, 1, 2, 3) == 2);
+    tree.set(1, 2, 9);
+    assert(tree.prod(0, 1, 2, 3) == 4);
 }
 ```
 

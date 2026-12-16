@@ -50,6 +50,7 @@
 - [DAG を最少本数のパスに分ける](#example-dag-path-cover)
 - [辺の追加・削除と頂点加算を含む連結成分の総和](#example-offline-dynamic-component-sum)
 - [辺をつなぎ替えながらパス上の頂点の積を求める（Link-Cut Tree）](#example-link-cut-tree)
+- [辺をつなぎ替えながらパス全体を更新する](#example-lazy-link-cut-tree)
 - [木の距離区間の集計と加算](#example-tree-distance-range)
 - [辺の重みを更新して木の経路和を求める](#example-hld-edge-path-sum)
 - [始点と終点を指定して無向グラフを DAG にする](#example-st-numbering)
@@ -945,6 +946,44 @@ int main() {
     tree.link(0, 2);
     tree.set(2, tree.get(2) + 1);
     assert(tree.prod(0, 2) == 8);
+}
+```
+
+<a name="example-lazy-link-cut-tree"></a>
+
+## 辺をつなぎ替えながらパス全体を更新する
+
+[LazyLinkCutTree](../graph/lazy_link_cut_tree.hpp) は、動的な森で `link`・`cut` に加え、`apply(u, v, f)` で両端を含むパスの各頂点に同じ写像を適用できます。`prod(u, v)` は u から v への順で集約します。写像の引数順は遅延セグ木と同じで、`composition(f, g)` は「g を先、f を後」です。パス操作・辺の操作は償却 O(log n)。木の形が変わらないなら、重軽分解と遅延セグ木でも扱えます。
+
+```cpp
+#include "graph/lazy_link_cut_tree.hpp"
+#include <cassert>
+#include <vector>
+
+struct Sum {
+    long value;
+    int len;
+};
+struct Affine {
+    long a, b;
+};
+Sum op(Sum x, Sum y) { return {x.value + y.value, x.len + y.len}; }
+Sum e() { return {0, 0}; }
+Sum map(Affine f, Sum x) { return {f.a * x.value + f.b * x.len, x.len}; }
+Affine compose(Affine f, Affine g) { return {f.a * g.a, f.a * g.b + f.b}; }
+Affine id() { return {1, 0}; }
+
+int main() {
+    LazyLinkCutTree<Sum, op, e, Affine, map, compose, id> tree(
+        std::vector<Sum>{{2, 1}, {3, 1}, {5, 1}});
+    tree.link(0, 1);
+    tree.link(1, 2);
+    tree.apply(0, 2, {2, 1}); // 5, 7, 11
+    tree.apply(2, 1, {1, 3}); // 5, 10, 14
+    assert(tree.prod(0, 2).value == 29);
+    tree.cut(1, 2);
+    tree.link(0, 2);
+    assert(tree.prod(0, 2).value == 19);
 }
 ```
 
