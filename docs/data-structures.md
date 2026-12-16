@@ -11,6 +11,7 @@
 - [区間加算と区間和（遅延セグメント木）](#example-lazy-segtree)
 - [更新のない配列で区間積を求める](#example-sparse-table)
 - [一点を更新しながら矩形和を求める](#example-fenwick-tree-2d)
+- [片方の座標を絞って累積和の境界を探す](#example-fenwick-tree-2d-prefix-search)
 - [多重集合の小さい方・大きい方から k 個の和を求める](#example-k-smallest-sum)
 - [一直線上の点を近さでグループ分けする](#example-gap-components)
 - [整数の多重集合で XOR を最小化する](#example-binary-trie)
@@ -185,6 +186,29 @@ int main() {
     assert(points.sum(-10, 0, 100, 4) == 8);
 }
 ```
+
+<a name="example-fenwick-tree-2d-prefix-search"></a>
+
+## 片方の座標を絞って累積和の境界を探す
+`CompressedFenwickTree2D::prefix_search(y1, y2, pred)` は、`y ∈ [y1, y2)` の登録点だけを座標 `(x, y)` の辞書順で見て、累積値が初めて条件を満たさなくなる点を O(log² n) で探します。`pred(T{})` は真で、条件は途中で偽から真に戻らないようにします。見つからなければ `found == false` で、`prefix` は対象の全体和です。 端点に `__int128_t` を使えるので、`long` の最大値と同じ y の点も含められます。
+
+```cpp
+#include "data_structure/compressed_fenwick_tree_2d.hpp"
+#include <cassert>
+
+int main() {
+    CompressedFenwickTree2D<> points({{2, 1}, {2, 3}, {5, 0}});
+    points.add(2, 1, 7);
+    points.add(2, 3, 8);
+    points.add(5, 0, 9);
+
+    // y = 0 の点を除き、合計が初めて 10 以上になる点を探す。
+    auto b = points.prefix_search(1, 4, [](long sum) { return sum < 10; });
+    assert(b.found && b.point.first == 2 && b.point.second == 3 && b.prefix == 7);
+}
+```
+
+[ABC467 G](../tests/atcoder/abc467_g.cpp) は `(-値, 添字)` に合計と個数を持たせます。添字区間を固定し、大きい値から足して目標に届く直前の個数に 1 を足せば、必要な最少個数を求められます。
 
 <a name="example-k-smallest-sum"></a>
 

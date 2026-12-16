@@ -18,6 +18,7 @@
 - [線形漸化式の第 n 項を求める](#example-linear-recurrence)
 - [ボスタン–モリ法で遠い項を求める](#example-bostan-mori)
 - [多項式とビット演算の畳み込み](#example-convolution)
+- [多項式列の総積を求める](#example-polynomial-product)
 - [部分集合畳み込み](#example-subset-convolution)
 - [離散対数の最小非負解を求める](#example-discrete-log)
 - [連続する整数での値から多項式を補間する](#example-interpolate-consecutive)
@@ -394,6 +395,24 @@ int main() {
     assert((xor_convolution(a, b) == std::vector<long>{11, 10}));
 }
 ```
+
+<a name="example-polynomial-product"></a>
+
+## 多項式列の総積を求める
+`polynomial_product(fs)` は、係数が低い次数から並んだ多項式をすべて掛け、法 998244353 で係数を返します。空積は `{1}`、空の因子を含む場合は空の列を返します。末尾の係数が 0 でも省略しません。結果は最大 2²³ 項です。
+
+```cpp
+#include "math/polynomial/polynomial_product.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // (1 + x)(1 + 2x)(1 + 3x)。
+    assert((polynomial_product<int>({{1, 1}, {1, 2}, {1, 3}}) == std::vector{1, 6, 11, 6}));
+}
+```
+
+色ごとの包除原理をまとめる [ABC462 G](../tests/atcoder/abc462_g.cpp) と、確率の母関数を掛け合わせる [ABC473 G](../tests/atcoder/abc473_g.cpp) の両方で使えます。
 
 <a name="example-subset-convolution"></a>
 

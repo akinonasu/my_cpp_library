@@ -1,6 +1,8 @@
 #pragma once
 #include <algorithm>
+#include <bit>
 #include <cassert>
+#include <cstdint>
 #include <iostream>
 #include <numeric>
 #include <utility>
@@ -8,7 +10,8 @@
 
 // 座標の大きな点集合の一点加算と矩形和。更新する全座標を構築時に渡す。重複可、初期値は 0。
 // クエリの境界は未登録でもよい。空矩形と未登録点の get は T{}。途中の和・差は T に収まること。
-// 入力点数 n に対し構築・空間 O(n log(n+1))、add, set, sum は O(log²(n+2))、get は O(log(n+2))。
+// T{} を零元とする可換な加算を使う。演算・判定が O(1) のとき、入力点数 n に対し構築・空間 O(1 + n log(n+1))。
+// add, set, sum, prefix_search は O(log²(n+2))、get は O(log(n+2))。
 template <class T = long>
 struct CompressedFenwickTree2D {
     explicit CompressedFenwickTree2D(const std::vector<std::pair<long, long>>& points) : points_(points) {
@@ -55,8 +58,7 @@ struct CompressedFenwickTree2D {
         auto it = std::lower_bound(points_.begin(), points_.end(), x,
                                    [](const auto& p, long v) { return p.first < v; });
         T res{};
-        for (int i = int(it - points_.begin()); i > 0; i &= i - 1)
-            for (int j = lower_y(i - 1, y); j > 0; j &= j - 1) res += bit_[i - 1][j - 1];
+        for (int i = int(it - points_.begin()); i > 0; i &= i - 1) add_prefix_y(res, i - 1, y);
         return res;
     }
 
@@ -67,11 +69,45 @@ struct CompressedFenwickTree2D {
         return sum(x2, y2) - sum(x1, y2) - sum(x2, y1) + sum(x1, y1);
     }
 
+    struct Boundary {
+        bool found;
+        std::pair<long, long> point;
+        T prefix;
+    };
+
+    // y が [y1, y2) の登録点を (x, y) の辞書順に 1 点ずつ足す。重複座標は 1 点。
+    // pred(T{}) は真で、累積和に対する判定は真から偽へ単調に変化すること。
+    // 初めて偽になる点とその直前までの和を返す。最後まで真なら {false, {}, 総和}。
+    template <class F>
+    Boundary prefix_search(__int128_t y1, __int128_t y2, F pred) const {
+        assert(y1 <= y2 && pred(T{}));
+        if (y1 == y2) return {false, {}, T{}};
+        int p = 0;
+        T prefix{};
+        for (int step = int(std::bit_floor(unsigned(size()))); step; step >>= 1) {
+            if (step > size() - p) continue;
+            // 外側の木のこの節点は、次の step 点 [p, p + step) をちょうど覆う。
+            int i = p + step - 1;
+            T lo{}, hi{}, next = prefix;
+            add_prefix_y(lo, i, y1);
+            add_prefix_y(hi, i, y2);
+            next += hi - lo;
+            if (pred(next)) {
+                p += step;
+                prefix = next;
+            }
+        }
+        if (p == size()) return {false, {}, prefix};
+        return {true, points_[p], prefix};
+    }
+
     void dump() const {
 #ifdef LOCAL
         for (int i = 0; i < size(); ++i) {
             auto [x, y] = points_[i];
-            std::cerr << '(' << x << ',' << y << ") " << values_[i] << '\n';
+            std::cerr << '(' << x << ',' << y << ')';
+            if constexpr (requires { std::cerr << values_[i]; }) std::cerr << ' ' << values_[i];
+            std::cerr << '\n';
         }
 #endif
     }
@@ -88,7 +124,13 @@ struct CompressedFenwickTree2D {
         return it == points_.end() || *it != p ? -1 : int(it - points_.begin());
     }
 
-    int lower_y(int i, long y) const {
+    template <class Y>
+    int lower_y(int i, Y y) const {
         return int(std::lower_bound(ys_[i].begin(), ys_[i].end(), y) - ys_[i].begin());
+    }
+
+    template <class Y>
+    void add_prefix_y(T& res, int i, Y y) const {
+        for (int j = lower_y(i, y); j > 0; j &= j - 1) res += bit_[i][j - 1];
     }
 };
