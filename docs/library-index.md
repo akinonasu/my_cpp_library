@@ -150,7 +150,8 @@
 | 橋・関節点・二重辺連結成分 | [lowlink.hpp](../graph/lowlink.hpp) | `lowlink` | [橋と関節点を求める](graphs.md#example-connected-components) / [ABC075 C](../tests/atcoder/abc075_c.cpp) |
 | 二重頂点連結成分とブロックカット森 | [block_cut_forest.hpp](../graph/block_cut_forest.hpp) | `block_cut_forest` | [関節点で分かれるブロックと森を求める](graphs.md#example-block-cut-forest) / [ABC334 G](../tests/atcoder/abc334_g.cpp) |
 | 三辺連結成分（3 辺連結・3-edge-connected） | [three_edge_connected_components.hpp](../graph/three_edge_connected_components.hpp) | `three_edge_connected_components` | [2 辺まで消しても離れない頂点をまとめる（三辺連結成分）](graphs.md#example-three-edge-connected-components) |
-| 強連結成分分解（SCC）・トポロジカル順の成分 ID・縮約 DAG | [scc.hpp](../graph/scc.hpp) | `StronglyConnectedComponents`, `ids`, `build_dag` | [閉路を強連結成分にまとめて処理順を求める](graphs.md#example-scc) / [ABC256 E](../tests/atcoder/abc256_e.cpp) |
+| 強連結成分分解（SCC）・トポロジカル順の成分 ID・縮約 DAG | [scc.hpp](../graph/scc.hpp) | `StronglyConnectedComponents`, `ids`, `build_dag` | [閉路を強連結成分にまとめて処理順を求める](graphs.md#example-scc) / [ABC256 E](../tests/atcoder/abc256_e.cpp) / [ABC478 E](../tests/atcoder/abc478_e.cpp) |
+| 有向グラフの到達可能性をまとめて判定（閉路可・ビット並列） | [batch_reachability.hpp](../graph/batch_reachability.hpp) | `batch_reachability` | [有向グラフの複数の到達判定](graphs.md#example-batch-reachability) / [典型90 059](../tests/atcoder/typical90_059.cpp) |
 | 辺追加時の強連結成分（オフライン Incremental SCC） | [incremental_scc.hpp](../graph/incremental_scc.hpp) | `incremental_scc` | [辺の追加で強連結成分が合流する時刻を求める](graphs.md#example-incremental-scc) |
 | トポロジカルソート・DAG の辞書順最小の処理順 | [topological_sort.hpp](../graph/topological_sort.hpp) | `topological_sort` | [閉路を強連結成分にまとめて処理順を求める](graphs.md#example-scc) / [ABC285 D](../tests/atcoder/abc285_d.cpp) / [ABC223 D](../tests/atcoder/abc223_d.cpp) |
 | トポロジカル順序の個数 | [count_topological_orders.hpp](../graph/count_topological_orders.hpp) | `count_topological_orders` | [トポロジカル順序の個数を数える](graphs.md#example-count-topological-orders) |
