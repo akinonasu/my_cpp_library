@@ -38,11 +38,12 @@ struct ConcatDag {
         long a = length(l), b = length(r);
         Node v{add(a, b), l, r, {}};
 
-        // 長さの最上位ビットが親と同じ子を重い子とする。両方なら左を優先。
-        long unit = long(std::bit_floor(static_cast<unsigned long>(v.len)));
-        if (a >= unit || b >= unit) {
+        // 大きく偏った連結だけを高速化する。長さが親の 7/8 以上の子を重い子とし、
+        // 両方なら左を優先。飽和前に重い子の兄弟へ進めば長さは 1/8 以下になる。
+        long threshold = v.len - v.len / 8;
+        if (a >= threshold || b >= threshold) {
             v.jump.reserve(std::bit_width(unsigned(size())) + 1);
-            Jump j = a >= unit ? Jump{l, 0} : Jump{r, a};
+            Jump j = a >= threshold ? Jump{l, 0} : Jump{r, a};
             for (int k = 0;; ++k) {
                 v.jump.push_back(j);
                 const auto& next = nodes_[j.to].jump;
@@ -73,8 +74,8 @@ struct ConcatDag {
             const auto& v = nodes_[id];
             if (v.left < 0) return values_[v.right];
 
-            // 残る移動では長さの最上位ビットが下がる。両方が同じで右に行く場合だけは
-            // 例外だが、移動後は pos < unit となり同じ桁では二度起こらない。
+            // 残る移動では長さが 7/8 未満になる。例外は両方が条件を満たすときの右移動。
+            // その後は pos < cap / 8 なので、同じ例外は二度起こらない。
             long split = nodes_[v.left].len;
             if (pos < split) {
                 id = v.left;
