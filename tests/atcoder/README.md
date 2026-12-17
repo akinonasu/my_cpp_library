@@ -23,6 +23,8 @@
 
 ### 配列・集合
 
+- [白マスの区間集合から塗った区間を除き、残った長さを求める](abc435_e.cpp)（[ABC435 E](https://atcoder.jp/contests/abc435/tasks/abc435_e)）
+- [値ごとの個数と総和を二つの Fenwick 木に持たせ、上下限で丸めた後の和を求める](abc432_e.cpp)（[ABC432 E](https://atcoder.jp/contests/abc432/tasks/abc432_e)）
 - [値の近い組がない区間を、順序付き集合を出し入れする尺取りで数える](abc444_e.cpp)（[ABC444 E](https://atcoder.jp/contests/abc444/tasks/abc444_e)）
 - [文字の個数差を累積し、その列の転倒数から条件を満たす部分文字列を数える](abc441_e.cpp)（[ABC441 E](https://atcoder.jp/contests/abc441/tasks/abc441_e)）
 - [各値の左右にある小さい値の個数を Fenwick 木で数え、条件を満たす部分列を集計する](abc439_f.cpp)（[ABC439 F](https://atcoder.jp/contests/abc439/tasks/abc439_f)）
@@ -93,6 +95,9 @@
 
 ### グラフ・木
 
+- [頂点番号の小さい順に必要な木のパスを伸ばし、mex が下限以上になる組の数を足す](abc438_f.cpp)（[ABC438 F](https://atcoder.jp/contests/abc438/tasks/abc438_f)）
+- [バケツの移動と途中で加わる水量をダブリングで集約する](abc438_e.cpp)（[ABC438 E](https://atcoder.jp/contests/abc438/tasks/abc438_e)）
+- [高さの負値からカルテジアン木を作り、猫が移動できる距離の最大値を木 DP で求める](abc435_f.cpp)（[ABC435 F](https://atcoder.jp/contests/abc435/tasks/abc435_f)）
 - [木 DP で次数条件を満たす枝を伸ばし、ムカデ形の最大サイズを求める](abc447_f.cpp)（[ABC447 F](https://atcoder.jp/contests/abc447/tasks/abc447_f)）
 - [辺を追加するたびに新しく到達した頂点だけを処理する](abc446_f.cpp)（[ABC446 F](https://atcoder.jp/contests/abc446/tasks/abc446_f)）
 - [余りの状態の逆向きグラフで多始点 BFS を行い、禁止状態に到達する初期値を除く](abc446_e.cpp)（[ABC446 E](https://atcoder.jp/contests/abc446/tasks/abc446_e)）
@@ -175,6 +180,8 @@
 
 ### グリッド
 
+- [鏡を変えるかどうかを 0 / 1 の辺にし、反射経路の最少変更回数を求める](abc431_e.cpp)（[ABC431 E](https://atcoder.jp/contests/abc431/tasks/abc431_e)）
+- [盤面の各列を min-plus 行列にし、マスを切り替えるたびに最短距離を求める](abc429_f.cpp)（[ABC429 F](https://atcoder.jp/contests/abc429/tasks/abc429_f)）
 - [6 桁の ID を 6 次元座標に見立て、各桁の範囲を満たす個数を数える](abc465_f.cpp)（[ABC465 F](https://atcoder.jp/contests/abc465/tasks/abc465_f)）
 - [二次元いもす法と矩形和を組み合わせ、雲を1つ取り除いたときに晴れるマスを数える](abc434_d.cpp)（[ABC434 D](https://atcoder.jp/contests/abc434/tasks/abc434_d)）
 - [黒マスの上下左右を列挙し、隣り合う黒マスが2個または4個か判定する](abc422_b.cpp)（[ABC422 B](https://atcoder.jp/contests/abc422/tasks/abc422_b)）
@@ -203,6 +210,7 @@
 
 ### 列・DP
 
+- [目標個数との差を相殺し、最少のやり取りを復元する](abc432_f.cpp)（[ABC432 F](https://atcoder.jp/contests/abc432/tasks/abc432_f)）
 - [品物を必ず選ぶ場合と外す場合の最大価値を比べ、最適解での採否を分類する](abc441_f.cpp)（[ABC441 F](https://atcoder.jp/contests/abc441/tasks/abc441_f)）
 - [一方を昇順・同値の中はもう一方を降順に並べ、最長増加部分列を求める](abc439_e.cpp)（[ABC439 E](https://atcoder.jp/contests/abc439/tasks/abc439_e)）
 - [到達範囲を状態にした DP を、点更新・区間和・区間乗算で進める](abc450_f.cpp)（[ABC450 F](https://atcoder.jp/contests/abc450/tasks/abc450_f)）
@@ -252,6 +260,7 @@
 
 ### 数学
 
+- [部分列の折り返し位置を固定し、ヴァンデルモンドの恒等式で組合せを数える](abc433_f.cpp)（[ABC433 F](https://atcoder.jp/contests/abc433/tasks/abc433_f)）
 - [繰り返す数字を等比和でまとめ、合成数の法でも割り算せず巨大な数の余りを求める](abc448_e.cpp)（[ABC448 E](https://atcoder.jp/contests/abc448/tasks/abc448_e)）
 - [すき間の選択と重複組合せで、数字の個数が指定された列を数える](abc458_e.cpp)（[ABC458 E](https://atcoder.jp/contests/abc458/tasks/abc458_e)）
 - [人数の条件をいもす法で重ね、成立する各チーム人数での選び方を数える](abc453_e.cpp)（[ABC453 E](https://atcoder.jp/contests/abc453/tasks/abc453_e)）
@@ -347,6 +356,7 @@
 
 ### 幾何
 
+- [座標の置き換えでマンハッタン距離を軸ごとの最大差にし、更新つきで区間の最遠距離を求める](abc437_f.cpp)（[ABC437 F](https://atcoder.jp/contests/abc437/tasks/abc437_f)）
 - [黒マスに重なる窓の左上座標を長方形にし、和集合の面積を引く](abc449_f.cpp)（[ABC449 F](https://atcoder.jp/contests/abc449/tasks/abc449_f)）
 - [頂点列を弦で閉じた部分多角形の面積と重心を求める](abc472_f.cpp)（[ABC472 F](https://atcoder.jp/contests/abc472/tasks/abc472_f)）
 - [偏角順に並べ、180度未満の区間を尺取りで伸ばして片側に入る星の最大数を求める](abc481_e.cpp)（[ABC481 E](https://atcoder.jp/contests/abc481/tasks/abc481_e)）
