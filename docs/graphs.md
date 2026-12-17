@@ -19,6 +19,8 @@
 - [指定頂点にあと1点を加える費用を全頂点分求める](#example-steiner-tree-costs)
 - [指定頂点だけを最小コストで結ぶ](#example-minimum-steiner-tree)
 - [最大流を求めて最小カットを復元する](#example-max-flow)
+- [左右間の容量が積で決まる最大流を求める](#example-rank-one-bipartite-flow)
+- [依存関係のある項目を選んで利益を最大化する](#example-maximum-weight-closure)
 - [全点対の最小カットを一つの木にまとめる](#example-gomory-hu-tree)
 - [二部グラフから重複のない組を最大限選ぶ](#example-bipartite-matching)
 - [二部グラフの最大独立集合と最小頂点被覆を復元する](#example-bipartite-independent-set)
@@ -323,6 +325,44 @@ int main() {
     assert(side[0] && side[1] && !side[2]);
 }
 ```
+
+<a name="example-rank-one-bipartite-flow"></a>
+
+## 左右間の容量が積で決まる最大流を求める
+
+`rank_one_bipartite_flow(a, b, u, v)` は、始点から左への容量を `a[i]`、右から終点への容量を `b[j]`、左 i から右 j への容量を `u[i] * v[j]` として最大流量を返します。容量・係数は非負で、係数が 0 の頂点は流れに寄与しません。辺を並べずに4列を渡し、答えは `__int128_t` で受け取れます。
+
+```cpp
+#include "graph/rank_one_bipartite_flow.hpp"
+#include <cassert>
+
+int main() {
+    assert(rank_one_bipartite_flow({8, 10}, {4, 3, 8}, {1, 2}, {1, 2, 3}) == 14);
+}
+```
+
+左 n 頂点・右 m 頂点で時間 O((n+m) log(n+2))、追加空間 O(n+1) です。[ABC332 G](../tests/atcoder/abc332_g.cpp) では色と箱の番号の積が中間の容量になります。
+
+<a name="example-maximum-weight-closure"></a>
+
+## 依存関係のある項目を選んで利益を最大化する
+
+`maximum_weight_closure(g, weight)` は、辺 u → v を「u を選ぶなら v も選ぶ」とみなし、最大利益と選んだ頂点番号の昇順列を返します。利益を正、費用を負で渡します。循環や多重辺があっても使えます。正の重みの総和は `long` に収めてください。同点なら、最適解すべてに含まれる頂点だけを返します。
+
+```cpp
+#include "graph/maximum_weight_closure.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // 項目 0, 1 はどちらも項目 2 が必要。費用 10 は一度だけ払う。
+    auto [profit, chosen] = maximum_weight_closure({{2}, {2}, {}}, {6, 7, -10});
+    assert(profit == 3);
+    assert((chosen == std::vector<int>{0, 1, 2}));
+}
+```
+
+[ABC326 G](../tests/atcoder/abc326_g.cpp) では報酬を受け取る実績から、それに必要なスキルレベルへ依存関係を張ります。最大流1回で解き、n 頂点 m 辺で時間 O(n²(n+m))、追加空間 O(n+m) です。
 
 <a name="example-gomory-hu-tree"></a>
 
@@ -1285,6 +1325,8 @@ int main() {
 ```
 
 左右の頂点はそれぞれ 0 始まりで、色は入力順に `[0, k)` で返ります。左から右への隣接リストなら `bipartite_edge_coloring(g, right_size)` と呼び、左の頂点番号順・各行の記録順に色を受け取ります。
+
+[ABC317 G](../tests/atcoder/abc317_g.cpp) では行番号と値を結ぶ辺として各マスを表し、割り当てられた色を移動先の列に使います。
 
 <a name="example-tree-minimum-inversions"></a>
 

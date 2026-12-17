@@ -228,6 +228,8 @@ int main() {
 }
 ```
 
+[ABC346 G](../tests/atcoder/abc346_g.cpp) では、ある値が区間内にちょうど1回だけ出る左右端の組を長方形にし、和集合の面積を数えます。
+
 <a name="example-count-orthogonal-intersections"></a>
 
 ## 交わる水平線分と垂直線分の組数を求める

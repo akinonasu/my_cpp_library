@@ -734,6 +734,8 @@ int main() {
 }
 ```
 
+[ABC324 G](../tests/atcoder/abc324_g.cpp) では逆順列に Wavelet Matrix を作ります。もとの位置と値の範囲を個別に持つと、値での分割も、左から指定個数での分割も同じ構造で処理できます。
+
 <a name="example-persistent-lazy-segtree"></a>
 
 ## 過去の版を残して区間更新・区間コピーを行う

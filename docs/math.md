@@ -416,6 +416,8 @@ int main() {
 
 [ABC439 G](../tests/atcoder/abc439_g.cpp) では、出目を表す確率母関数の冪から到達前の確率をまとめて求めます。
 
+[ABC345 G](../tests/atcoder/abc345_g.cpp) では、未到達の確率を全ターンについて求め、隣り合うターンの差から到達時刻の分布を得ます。
+
 <a name="example-convolution"></a>
 
 ## 多項式とビット演算の畳み込み
