@@ -23,6 +23,9 @@
 
 ### 配列・集合
 
+- [加算と下限付きの写像を合成し、更新ごとに最後の返信時刻を求める](abc467_f.cpp)（[ABC467 F](https://atcoder.jp/contests/abc467/tasks/abc467_f)）
+- [加算・下限・上限の操作列を一つの写像にして、すべての入力値に適用する](abc196_e.cpp)（[ABC196 E](https://atcoder.jp/contests/abc196/tasks/abc196_e)）
+- [行・列の最終更新時刻だけを Fenwick 木に残し、黒マス数の増減を数える](abc461_e.cpp)（[ABC461 E](https://atcoder.jp/contests/abc461/tasks/abc461_e)）
 - [区間の最小値・最大値の位置を求め、交換を二つのセグ木に反映する](abc476_e.cpp)（[ABC476 E](https://atcoder.jp/contests/abc476/tasks/abc476_e)）
 - [文字集合の OR をスライド窓で保ち、3区間それぞれが A・B・C を含む分割を数える](abc485_d.cpp)（[ABC485 D](https://atcoder.jp/contests/abc485/tasks/abc485_d)）
 - [負数も含む区間和の上下限を、順序付き多重集合に入れた累積和の順位差で数える](abc484_e.cpp)（[ABC484 E](https://atcoder.jp/contests/abc484/tasks/abc484_e)）
@@ -83,6 +86,7 @@
 
 ### グラフ・木
 
+- [葉から部分木の残数を集め、巨大な候補数から少数を選ぶ組合せを掛ける](abc459_e.cpp)（[ABC459 E](https://atcoder.jp/contests/abc459/tasks/abc459_e)）
 - [FunctionalGraph のジャンプで N 歩後の部屋を求め、同室になる組を数える](abc488_d.cpp)（[ABC488 D](https://atcoder.jp/contests/abc488/tasks/abc488_d)）
 - [木を葉から処理し、子に任せるより安くなる辺をまとめて塗る木 DP](abc487_f.cpp)（[ABC487 F](https://atcoder.jp/contests/abc487/tasks/abc487_f)）
 - [重みごとの処理前後を分け、重みが狭義増加する歩道を DAG の最長路にする](abc486_e.cpp)（[ABC486 E](https://atcoder.jp/contests/abc486/tasks/abc486_e)）
@@ -157,6 +161,7 @@
 
 ### グリッド
 
+- [6 桁の ID を 6 次元座標に見立て、各桁の範囲を満たす個数を数える](abc465_f.cpp)（[ABC465 F](https://atcoder.jp/contests/abc465/tasks/abc465_f)）
 - [二次元いもす法と矩形和を組み合わせ、雲を1つ取り除いたときに晴れるマスを数える](abc434_d.cpp)（[ABC434 D](https://atcoder.jp/contests/abc434/tasks/abc434_d)）
 - [黒マスの上下左右を列挙し、隣り合う黒マスが2個または4個か判定する](abc422_b.cpp)（[ABC422 B](https://atcoder.jp/contests/abc422/tasks/abc422_b)）
 - [全非常口から多始点 BFS を行い、各マスの矢印を距離が1小さい隣へ向ける](abc405_d.cpp)（[ABC405 D](https://atcoder.jp/contests/abc405/tasks/abc405_d)）
@@ -184,6 +189,8 @@
 
 ### 列・DP
 
+- [要素を右隣へ移す最少回数を、非減少列への平坦化に帰着する](abc459_f.cpp)（[ABC459 F](https://atcoder.jp/contests/abc459/tasks/abc459_f)）
+- [表から裏へ変えたときの差を並べ、高々 K 個の重ならない区間の最大和を求める](abc466_e.cpp)（[ABC466 E](https://atcoder.jp/contests/abc466/tasks/abc466_e)）
 - [平均がしきい値未満の区間数を累積和の転倒数で数え、答えを整数二分探索する](abc488_e.cpp)（[ABC488 E](https://atcoder.jp/contests/abc488/tasks/abc488_e)）
 - [選んだ金庫の個数ごとに、閾値未満の部分集合の個数と総和を半分全列挙で求める](abc464_f.cpp)（[ABC464 F](https://atcoder.jp/contests/abc464/tasks/abc464_f)）
 - [容量が20億でも、重さが1〜3に限られることを利用して個数制限付きナップサックを解く](abc442_g.cpp)（[ABC442 G](https://atcoder.jp/contests/abc442/tasks/abc442_g)）
@@ -227,6 +234,7 @@
 
 ### 数学
 
+- [使った数字の集合と 3 で割った余りを桁 DP の状態に載せる](abc465_e.cpp)（[ABC465 E](https://atcoder.jp/contests/abc465/tasks/abc465_e)）
 - [Stern–Brocot 木で平方根を有理数に近似し、床関数の総和に帰着する](abc488_g.cpp)（[ABC488 G](https://atcoder.jp/contests/abc488/tasks/abc488_g)）
 - [9が並ぶ整数を 10 の累乗 − 1 とみなし、乗法位数で除外する桁数を飛ばす](abc487_e.cpp)（[ABC487 E](https://atcoder.jp/contests/abc487/tasks/abc487_e)）
 - [上位の人が重なる人数で場合分けし、組合せを使って条件付き期待値を合計する](abc483_g.cpp)（[ABC483 G](https://atcoder.jp/contests/abc483/tasks/abc483_g)）
