@@ -33,7 +33,7 @@ struct DistinctTopK {
         Entry x{key, value};
         int i = 0;
         while (i < size_ && data_[i].first != key) ++i;
-        if (i == K) --i; // 満杯で新しいキーなら最下位と比較する。
+        if (i >= K) i = K - 1; // 満杯で新しいキーなら最下位と比較する。
         if (i < size_ && !better(x, data_[i])) return;
         if (i == size_) ++size_;
         while (i > 0 && better(x, data_[i - 1])) {
@@ -68,7 +68,7 @@ struct DistinctTopK {
 
    private:
     int size_ = 0;
-    std::array<Entry, K> data_{};
+    std::array<Entry, K> data_;
 
     static bool better(const Entry& a, const Entry& b) {
         return a.second == b.second ? a.first < b.first : b.second < a.second;

@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cassert>
 #include <climits>
+#include <compare>
 #include <iostream>
 #include <map>
 #include <random>
@@ -49,7 +50,9 @@ void check(std::mt19937& rng) {
 }
 
 struct Hidden {
-    int x;
+    int x = 0;
+    explicit Hidden() = default;
+    Hidden(int value) : x(value) {}
     auto operator<=>(const Hidden&) const = default;
 };
 
