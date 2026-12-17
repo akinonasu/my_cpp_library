@@ -28,6 +28,7 @@
 - [未定・単色・矛盾をモノイドにし、一点更新しながら区間を単色にできるか判定する](abc484_f.cpp)（[ABC484 F](https://atcoder.jp/contests/abc484/tasks/abc484_f)）
 - [合計と途中の最小・最大を非可換な集約にし、1手だけ反転したときの座標範囲を求める](abc483_d.cpp)（[ABC483 D](https://atcoder.jp/contests/abc483/tasks/abc483_d)）
 - [疎な二次元 Fenwick 木で、区間の大きい値から何個足せば指定の和に届くかを求める](abc467_g.cpp)（[ABC467 G](https://atcoder.jp/contests/abc467/tasks/abc467_g)）
+- [ジャンルごとに最良の1件を残し、除外するジャンルがあるときの上位候補を選ぶ](abc447_g.cpp)（[ABC447 G](https://atcoder.jp/contests/abc447/tasks/abc447_g)）
 - [隣接交換を Fenwick 木の2回の一点更新にし、区間和を求める](abc442_d.cpp)（[ABC442 D](https://atcoder.jp/contests/abc442/tasks/abc442_d)）
 - [皿の反転と表向きの皿への加算を遅延セグ木で合成し、区間の最大個数を求める](abc441_g.cpp)（[ABC441 G](https://atcoder.jp/contests/abc441/tasks/abc441_g)）
 - [Union-Find の併合に成功したときだけ、左右の成分の黒頂点数を足す](abc420_e.cpp)（[ABC420 E](https://atcoder.jp/contests/abc420/tasks/abc420_e)）
@@ -84,6 +85,7 @@
 - [不等式を有向辺にし、強連結成分とその順序で条件を満たす値を作る](abc478_e.cpp)（[ABC478 E](https://atcoder.jp/contests/abc478/tasks/abc478_e)）
 - [木のパスを Mo 法で切り替え、指定範囲の頻度をもつ値の個数を数える](abc477_g.cpp)（[ABC477 G](https://atcoder.jp/contests/abc477/tasks/abc477_g)）
 - [マスを消すと別のマスも消える依存関係を辺にし、最小カットで最適な選択を求める](abc472_g.cpp)（[ABC472 G](https://atcoder.jp/contests/abc472/tasks/abc472_g)）
+- [同時にコマを置けないマスを二部グラフにし、最大独立集合から配置を復元する](abc445_g.cpp)（[ABC445 G](https://atcoder.jp/contests/abc445/tasks/abc445_g)）
 - [最初に習得できるスキルをすべて始点にし、多始点 BFS で習得可能なスキルを数える](abc424_c.cpp)（[ABC424 C](https://atcoder.jp/contests/abc424/tasks/abc424_c)）
 - [空港を共通のハブにつなぎ、道路や空港の追加後に全都市間の最短距離を更新する](abc416_e.cpp)（[ABC416 E](https://atcoder.jp/contests/abc416/tasks/abc416_e)）
 - [次数がすべて2でも、無向グラフ全体が1つの閉路かを判定する](abc404_c.cpp)（[ABC404 C](https://atcoder.jp/contests/abc404/tasks/abc404_c)）
@@ -167,6 +169,7 @@
 - [3次元累積和で、指定された直方体の中の値を合計する](abc366_d.cpp)（[ABC366 D](https://atcoder.jp/contests/abc366/tasks/abc366_d)）
 - [直前の高い位置までの計算結果を使い、水槽が外にあふれる時刻を求める](abc359_e.cpp)（[ABC359 E](https://atcoder.jp/contests/abc359/tasks/abc359_e)）
 - [少なくとも1つの最長増加部分列（LIS）に使える添字を列挙する](abc354_f.cpp)（[ABC354 F](https://atcoder.jp/contests/abc354/tasks/abc354_f)）
+- [色別の上位2件を持つ DP で、直前と異色の候補だけを遷移に使う](abc345_e.cpp)（[ABC345 E](https://atcoder.jp/contests/abc345/tasks/abc345_e)）
 - [末尾の値ごとの最大長をセグ木で管理し、隣接する値の差が D 以下の最長部分列を求める](abc339_e.cpp)（[ABC339 E](https://atcoder.jp/contests/abc339/tasks/abc339_e)）
 - [追加・削除できる部分和の数え上げ](abc321_f.cpp)（[ABC321 F](https://atcoder.jp/contests/abc321/tasks/abc321_f)）
 - [行ごとに整列し、行をまたぐ転倒数として順位和の増分をまとめて数える](abc306_f.cpp)（[ABC306 F](https://atcoder.jp/contests/abc306/tasks/abc306_f)）

@@ -20,6 +20,7 @@
 - [最大流を求めて最小カットを復元する](#example-max-flow)
 - [全点対の最小カットを一つの木にまとめる](#example-gomory-hu-tree)
 - [二部グラフから重複のない組を最大限選ぶ](#example-bipartite-matching)
+- [二部グラフの最大独立集合と最小頂点被覆を復元する](#example-bipartite-independent-set)
 - [グラフの同型判定と頂点の対応](#example-graph-isomorphism)
 - [根付き木・根なし木・森の同型判定と部分木の分類](#example-tree-isomorphism)
 - [同じ木で二部彩色・直径・部分木サイズを求める](#example-bipartite-coloring)
@@ -350,6 +351,27 @@ int main() {
     assert(pairs.size() == 3 && pairs[0].second == 1);
 }
 ```
+
+<a name="example-bipartite-independent-set"></a>
+
+## 二部グラフの最大独立集合と最小頂点被覆を復元する
+`bipartite_independent_set(g, right_size)` で、互いに辺で結ばれていない頂点をできるだけ多く選びます。`bipartite_vertex_cover(g, right_size)` では、各辺の少なくとも一方の端点を含む最小の集合を選びます。どちらも最大マッチングを求めてから復元し、左・右の頂点番号の列をそれぞれ昇順で返します。左右の頂点番号は別々に 0 から始まります。
+
+```cpp
+#include "graph/bipartite_independent_set.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<int>> g{{0, 1, 2}};
+    auto [l, r] = bipartite_independent_set(g, 3);
+    assert(l.empty() && r.size() == 3);
+    auto [cl, cr] = bipartite_vertex_cover(g, 3);
+    assert(cl.size() == 1 && cl[0] == 0 && cr.empty());
+}
+```
+
+[ABC445 G](../tests/atcoder/abc445_g.cpp) では、同時に選べないマスを辺で結んで二部グラフにし、最大独立集合を盤面の配置に戻します。
 
 <a name="example-graph-isomorphism"></a>
 
