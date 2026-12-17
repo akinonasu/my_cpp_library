@@ -23,6 +23,10 @@
 
 ### 配列・集合
 
+- [布を左端順に並べ、右端の前駆値と重複数から区間を覆えるか判定する](abc457_e.cpp)（[ABC457 E](https://atcoder.jp/contests/abc457/tasks/abc457_e)）
+- [値を出現頻度の順に並べ、増えていく候補集合から辞書順の k 番目を取り出す](abc449_e.cpp)（[ABC449 E](https://atcoder.jp/contests/abc449/tasks/abc449_e)）
+- [尺取りの窓の転倒数を Fenwick 木で更新し、転倒数がちょうど K の区間を数える](abc452_f.cpp)（[ABC452 F](https://atcoder.jp/contests/abc452/tasks/abc452_f)）
+- [内積木に同じ列を二つ持たせ、区間加算しながら二乗和を求める](abc455_f.cpp)（[ABC455 F](https://atcoder.jp/contests/abc455/tasks/abc455_f)）
 - [加算と下限付きの写像を合成し、更新ごとに最後の返信時刻を求める](abc467_f.cpp)（[ABC467 F](https://atcoder.jp/contests/abc467/tasks/abc467_f)）
 - [加算・下限・上限の操作列を一つの写像にして、すべての入力値に適用する](abc196_e.cpp)（[ABC196 E](https://atcoder.jp/contests/abc196/tasks/abc196_e)）
 - [行・列の最終更新時刻だけを Fenwick 木に残し、黒マス数の増減を数える](abc461_e.cpp)（[ABC461 E](https://atcoder.jp/contests/abc461/tasks/abc461_e)）
@@ -86,6 +90,9 @@
 
 ### グラフ・木
 
+- [距離行列から木の候補を復元し、全頂点からの距離が一致するか確かめる](abc451_e.cpp)（[ABC451 E](https://atcoder.jp/contests/abc451/tasks/abc451_e)）
+- [都市と曜日を組にして状態を作り、休日を続けられる有向閉路を探す](abc456_e.cpp)（[ABC456 E](https://atcoder.jp/contests/abc456/tasks/abc456_e)）
+- [辺を追加するたびに二部性と各連結成分の色の個数を管理する](abc451_f.cpp)（[ABC451 F](https://atcoder.jp/contests/abc451/tasks/abc451_f)）
 - [葉から部分木の残数を集め、巨大な候補数から少数を選ぶ組合せを掛ける](abc459_e.cpp)（[ABC459 E](https://atcoder.jp/contests/abc459/tasks/abc459_e)）
 - [FunctionalGraph のジャンプで N 歩後の部屋を求め、同室になる組を数える](abc488_d.cpp)（[ABC488 D](https://atcoder.jp/contests/abc488/tasks/abc488_d)）
 - [木を葉から処理し、子に任せるより安くなる辺をまとめて塗る木 DP](abc487_f.cpp)（[ABC487 F](https://atcoder.jp/contests/abc487/tasks/abc487_f)）
@@ -189,6 +196,8 @@
 
 ### 列・DP
 
+- [到達範囲を状態にした DP を、点更新・区間和・区間乗算で進める](abc450_f.cpp)（[ABC450 F](https://atcoder.jp/contests/abc450/tasks/abc450_f)）
+- [休日の DP 遷移を min-plus 行列で表し、スライド窓で合成する](abc456_f.cpp)（[ABC456 F](https://atcoder.jp/contests/abc456/tasks/abc456_f)）
 - [要素を右隣へ移す最少回数を、非減少列への平坦化に帰着する](abc459_f.cpp)（[ABC459 F](https://atcoder.jp/contests/abc459/tasks/abc459_f)）
 - [表から裏へ変えたときの差を並べ、高々 K 個の重ならない区間の最大和を求める](abc466_e.cpp)（[ABC466 E](https://atcoder.jp/contests/abc466/tasks/abc466_e)）
 - [平均がしきい値未満の区間数を累積和の転倒数で数え、答えを整数二分探索する](abc488_e.cpp)（[ABC488 E](https://atcoder.jp/contests/abc488/tasks/abc488_e)）
@@ -234,6 +243,8 @@
 
 ### 数学
 
+- [すき間の選択と重複組合せで、数字の個数が指定された列を数える](abc458_e.cpp)（[ABC458 E](https://atcoder.jp/contests/abc458/tasks/abc458_e)）
+- [人数の条件をいもす法で重ね、成立する各チーム人数での選び方を数える](abc453_e.cpp)（[ABC453 E](https://atcoder.jp/contests/abc453/tasks/abc453_e)）
 - [使った数字の集合と 3 で割った余りを桁 DP の状態に載せる](abc465_e.cpp)（[ABC465 E](https://atcoder.jp/contests/abc465/tasks/abc465_e)）
 - [Stern–Brocot 木で平方根を有理数に近似し、床関数の総和に帰着する](abc488_g.cpp)（[ABC488 G](https://atcoder.jp/contests/abc488/tasks/abc488_g)）
 - [9が並ぶ整数を 10 の累乗 − 1 とみなし、乗法位数で除外する桁数を飛ばす](abc487_e.cpp)（[ABC487 E](https://atcoder.jp/contests/abc487/tasks/abc487_e)）
@@ -326,6 +337,7 @@
 
 ### 幾何
 
+- [黒マスに重なる窓の左上座標を長方形にし、和集合の面積を引く](abc449_f.cpp)（[ABC449 F](https://atcoder.jp/contests/abc449/tasks/abc449_f)）
 - [頂点列を弦で閉じた部分多角形の面積と重心を求める](abc472_f.cpp)（[ABC472 F](https://atcoder.jp/contests/abc472/tasks/abc472_f)）
 - [偏角順に並べ、180度未満の区間を尺取りで伸ばして片側に入る星の最大数を求める](abc481_e.cpp)（[ABC481 E](https://atcoder.jp/contests/abc481/tasks/abc481_e)）
 - [黒マスの連続区間を細長い矩形とみなし、窓との交差面積の和を求める](abc477_f.cpp)（[ABC477 F](https://atcoder.jp/contests/abc477/tasks/abc477_f)）
