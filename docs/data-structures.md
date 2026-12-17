@@ -12,6 +12,7 @@
 - [更新のない配列で区間積を求める](#example-sparse-table)
 - [一点を更新しながら矩形和を求める](#example-fenwick-tree-2d)
 - [片方の座標を絞って累積和の境界を探す](#example-fenwick-tree-2d-prefix-search)
+- [色や種類が異なる上位 K 件を持つ](#example-distinct-top-k)
 - [多重集合の小さい方・大きい方から k 個の和を求める](#example-k-smallest-sum)
 - [一直線上の点を近さでグループ分けする](#example-gap-components)
 - [整数の多重集合で XOR を最小化する](#example-binary-trie)
@@ -209,6 +210,29 @@ int main() {
 ```
 
 [ABC467 G](../tests/atcoder/abc467_g.cpp) は `(-値, 添字)` に合計と個数を持たせます。添字区間を固定し、大きい値から足して目標に届く直前の個数に 1 を足せば、必要な最少個数を求められます。
+
+<a name="example-distinct-top-k"></a>
+
+## 色や種類が異なる上位 K 件を持つ
+`monoid::DistinctTopK<K>` は、キーごとに最大のスコアを 1 件だけ残し、その中の上位 K 件を固定長配列で持ちます。得点が同じならキーの昇順です。空を単位元として区間集約にも使えます。 候補の追加は O(K)、2 つの集約の結合は O(K²) です。
+
+```cpp
+#include "data_structure/distinct_top_k.hpp"
+#include <cassert>
+
+int main() {
+    using Top = monoid::DistinctTopK<2>;
+    Top a, b;
+    a.add(1, 30);
+    a.add(2, 10);
+    b.add(1, 20);
+    b.add(3, 15);
+    auto best = Top::op(a, b);
+    assert(best.size() == 2 && best[0].first == 1 && best[1].first == 3);
+}
+```
+
+候補から F 種類を除外して上位 R 件が欲しい場合は、全体で上位 F + R 種類を残せば足ります。[ABC447 G](../tests/atcoder/abc447_g.cpp) は 2 種類を除いて上位 2 件、[ABC345 E](../tests/atcoder/abc345_e.cpp) は直前と異なる色の最大値を求める例です。
 
 <a name="example-k-smallest-sum"></a>
 

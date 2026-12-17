@@ -58,6 +58,7 @@
 | 区間の厳密な過半数要素 | [range_majority.hpp](../data_structure/range_majority.hpp) | `RangeMajority` | [区間の過半数を占める値](data-structures.md#example-range-majority) |
 | 一点更新・区間の厳密な過半数要素（Majority Voting） | [dynamic_range_majority.hpp](../data_structure/dynamic_range_majority.hpp) | `DynamicRangeMajority` | [一点更新しながら区間の過半数を占める値を求める](data-structures.md#example-dynamic-range-majority) |
 | 順位を取得できる集合・多重集合 | [ordered_set.hpp](../data_structure/ordered_set.hpp) | `OrderedSet`, `OrderedMultiset` | [ABC241 D](../tests/atcoder/abc241_d.cpp) / [ABC484 E](../tests/atcoder/abc484_e.cpp) / [ABC217 D](../tests/atcoder/abc217_d.cpp) |
+| キーごとの最高点から異なる種類の上位 K 件を選ぶ | [distinct_top_k.hpp](../data_structure/distinct_top_k.hpp) | `monoid::DistinctTopK` | [色や種類が異なる上位 K 件](data-structures.md#example-distinct-top-k) / [ABC447 G](../tests/atcoder/abc447_g.cpp) / [ABC345 E](../tests/atcoder/abc345_e.cpp) |
 | 小さい方・大きい方から k 個の和 | [k_smallest_sum.hpp](../data_structure/k_smallest_sum.hpp) | `KSmallestSum`, `KLargestSum` | [多重集合の小さい方・大きい方から k 個の和を求める](data-structures.md#example-k-smallest-sum) / [ABC281 E](../tests/atcoder/abc281_e.cpp) / [ABC306 E](../tests/atcoder/abc306_e.cpp) |
 | 整数の多重集合・一括 XOR・最小 XOR | [binary_trie.hpp](../data_structure/binary_trie.hpp) | `BinaryTrie` | [整数の多重集合で XOR を最小化する](data-structures.md#example-binary-trie) |
 | 永続多重集合と版の差のXOR最小・最大 | [persistent_binary_trie.hpp](../data_structure/persistent_binary_trie.hpp) | `PersistentBinaryTrie` | [配列の区間内で XOR の最小値・最大値を求める（永続 Binary Trie）](data-structures.md#example-persistent-binary-trie) |
@@ -219,6 +220,7 @@
 | 最小費用流（負費用辺にも対応） | [min_cost_flow.hpp](../graph/min_cost_flow.hpp) | `MinCostFlow` | [指定量を最小費用で流す](graphs.md#example-min-cost-flow) / [ABC486 G](../tests/atcoder/abc486_g.cpp) |
 | 最小費用 b フロー・上下限制約付き最小費用流・負閉路 | [min_cost_b_flow.hpp](../graph/min_cost_b_flow.hpp) | `min_cost_b_flow`, `MinCostBFlowEdge`, `MinCostBFlowResult` | [上下限と需給を指定して総費用を最小化する（最小費用 b フロー）](graphs.md#example-min-cost-b-flow) |
 | 二部グラフの最大マッチング | [bipartite_matching.hpp](../graph/bipartite_matching.hpp) | `bipartite_matching` | [二部グラフから重複のない組を最大限選ぶ](graphs.md#example-bipartite-matching) |
+| 二部グラフの最大独立集合・最小頂点被覆の復元 | [bipartite_independent_set.hpp](../graph/bipartite_independent_set.hpp) | `bipartite_independent_set`, `bipartite_vertex_cover` | [頂点の選び方を復元する](graphs.md#example-bipartite-independent-set) / [ABC445 G](../tests/atcoder/abc445_g.cpp) |
 | 一般グラフの最大マッチング | [general_matching.hpp](../graph/general_matching.hpp) | `general_matching` | [奇閉路のあるグラフで最大マッチングを求める](graphs.md#example-general-matching) |
 | 一般グラフの最大重みマッチング（重み付き花算法） | [general_weighted_matching.hpp](../graph/general_weighted_matching.hpp) | `general_weighted_matching` | [辺数ではなく重みの総和を最大にする](graphs.md#example-general-weighted-matching) / [ABC318 D](../tests/atcoder/abc318_d.cpp) |
 | 長方形の割当問題の最小費用と復元 | [hungarian.hpp](../graph/hungarian.hpp) | `hungarian` | [費用が最小の割り当てを復元する](graphs.md#example-hungarian) |
