@@ -28,6 +28,7 @@
 - [未定・単色・矛盾をモノイドにし、一点更新しながら区間を単色にできるか判定する](abc484_f.cpp)（[ABC484 F](https://atcoder.jp/contests/abc484/tasks/abc484_f)）
 - [合計と途中の最小・最大を非可換な集約にし、1手だけ反転したときの座標範囲を求める](abc483_d.cpp)（[ABC483 D](https://atcoder.jp/contests/abc483/tasks/abc483_d)）
 - [疎な二次元 Fenwick 木で、区間の大きい値から何個足せば指定の和に届くかを求める](abc467_g.cpp)（[ABC467 G](https://atcoder.jp/contests/abc467/tasks/abc467_g)）
+- [永続セグ木の版番号をコピーし、別名の配列を O(1) で複製してから独立に更新する](abc453_g.cpp)（[ABC453 G](https://atcoder.jp/contests/abc453/tasks/abc453_g)）
 - [ジャンルごとに最良の1件を残し、除外するジャンルがあるときの上位候補を選ぶ](abc447_g.cpp)（[ABC447 G](https://atcoder.jp/contests/abc447/tasks/abc447_g)）
 - [隣接交換を Fenwick 木の2回の一点更新にし、区間和を求める](abc442_d.cpp)（[ABC442 D](https://atcoder.jp/contests/abc442/tasks/abc442_d)）
 - [皿の反転と表向きの皿への加算を遅延セグ木で合成し、区間の最大個数を求める](abc441_g.cpp)（[ABC441 G](https://atcoder.jp/contests/abc441/tasks/abc441_g)）
@@ -161,6 +162,7 @@
 - [選んだ金庫の個数ごとに、閾値未満の部分集合の個数と総和を半分全列挙で求める](abc464_f.cpp)（[ABC464 F](https://atcoder.jp/contests/abc464/tasks/abc464_f)）
 - [容量が20億でも、重さが1〜3に限られることを利用して個数制限付きナップサックを解く](abc442_g.cpp)（[ABC442 G](https://atcoder.jp/contests/abc442/tasks/abc442_g)）
 - [単調スタックで左側の最も近い、自分より高い要素を見つける](abc433_b.cpp)（[ABC433 B](https://atcoder.jp/contests/abc433/tasks/abc433_b)）
+- [左右のナップサック DP を使い回し、区間ごとの容量に対する最大価値を一括で求める](abc426_g.cpp)（[ABC426 G](https://atcoder.jp/contests/abc426/tasks/abc426_g)）
 - [等しい値の最短の添字差から、重複を含む最短区間の長さを求める](abc395_c.cpp)（[ABC395 C](https://atcoder.jp/contests/abc395/tasks/abc395_c)）
 - [先頭の数字を桁 DP の状態に持ち、それ以降の桁がすべて小さい整数を数える](abc387_c.cpp)（[ABC387 C](https://atcoder.jp/contests/abc387/tasks/abc387_c)）
 - [開始位置の偶奇ごとに同値ペアを1要素とみなし、異なる値が続く最長区間を尺取りで求める](abc381_d.cpp)（[ABC381 D](https://atcoder.jp/contests/abc381/tasks/abc381_d)）
@@ -199,6 +201,9 @@
 - [上位の人が重なる人数で場合分けし、組合せを使って条件付き期待値を合計する](abc483_g.cpp)（[ABC483 G](https://atcoder.jp/contests/abc483/tasks/abc483_g)）
 - [成功・失敗の確率を一次式にし、総積の係数から指定回数で終わる確率を求める](abc473_g.cpp)（[ABC473 G](https://atcoder.jp/contests/abc473/tasks/abc473_g)）
 - [色ごとの一致の組合せを多項式にし、総積から包除原理で一度も一致しない確率を求める](abc462_g.cpp)（[ABC462 G](https://atcoder.jp/contests/abc462/tasks/abc462_g)）
+- [剰余と添字の大小比較を床関数2つの差に直し、調べる範囲全体を一括で数える](abc443_g.cpp)（[ABC443 G](https://atcoder.jp/contests/abc443/tasks/abc443_g)）
+- [確率母関数の冪から到達前の確率を一括で求め、それぞれの勝率を計算する](abc439_g.cpp)（[ABC439 G](https://atcoder.jp/contests/abc439/tasks/abc439_g)）
+- [条件を満たす整数列の生成関数を作り、Bostan–Mori 法で遠くの係数だけを取る](abc436_g.cpp)（[ABC436 G](https://atcoder.jp/contests/abc436/tasks/abc436_g)）
 - [整数 k 乗根と区間篩で素数べきを数え、最小公倍数の種類数を求める](abc412_e.cpp)（[ABC412 E](https://atcoder.jp/contests/abc412/tasks/abc412_e)）
 - [素因数がちょうど2種類の整数を篩で選び、その平方から指定値以下の最大値を探す](abc400_e.cpp)（[ABC400 E](https://atcoder.jp/contests/abc400/tasks/abc400_e)）
 - [倍数ゼータ変換で倍数の個数を数え、各要素を含む K 個の GCD を最大化する](abc393_e.cpp)（[ABC393 E](https://atcoder.jp/contests/abc393/tasks/abc393_e)）

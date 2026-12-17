@@ -17,6 +17,7 @@
 - [行列累乗・逆行列と連立一次方程式](#example-matrix)
 - [線形漸化式の第 n 項を求める](#example-linear-recurrence)
 - [ボスタン–モリ法で遠い項を求める](#example-bostan-mori)
+- [冪ごとに同じ次数の係数を一括で求める](#example-fps-power-projection)
 - [多項式とビット演算の畳み込み](#example-convolution)
 - [多項式列の総積を求める](#example-polynomial-product)
 - [部分集合畳み込み](#example-subset-convolution)
@@ -375,6 +376,24 @@ int main() {
     assert(bostan_mori({0, 1}, {1, -1, -1}, 10) == 55);
 }
 ```
+
+<a name="example-fps-power-projection"></a>
+
+## 冪ごとに同じ次数の係数を一括で求める
+`fps_power_projection(f, g, n)` は、`i = 0, ..., n` について `g(x) f(x)^i` の `x^n` の係数を、法 998244353 でまとめて返します。係数は昇べき順で、足りない高次の係数は 0 とみなします。通常の形式的冪級数向けで、集合冪級数の演算とは異なります。 時間 O((n+1) log²(n+2))、追加空間 O(n+1) です。
+
+```cpp
+#include "math/polynomial/fps_power_projection.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // (1+x)^(i+1) の x^2 の係数を i = 0, 1, 2 で求める。
+    assert((fps_power_projection({1, 1}, {1, 1}, 2) == std::vector<int>{0, 1, 3}));
+}
+```
+
+[ABC439 G](../tests/atcoder/abc439_g.cpp) では、出目を表す確率母関数の冪から到達前の確率をまとめて求めます。
 
 <a name="example-convolution"></a>
 

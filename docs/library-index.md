@@ -36,7 +36,7 @@
 | 区間更新・一点取得（双対セグ木） | [dual_segtree.hpp](../data_structure/segtree/dual_segtree.hpp) | `DualSegTree`, `DualRangeAdd` | [区間に写像を作用させて一点の値を読む（双対セグメント木）](data-structures.md#example-dual-segtree) / [ABC340 E](../tests/atcoder/abc340_e.cpp) |
 | 区間 chmin・chmax と加算・総和（セグ木 Beats） | [segtree_beats.hpp](../data_structure/segtree/segtree_beats.hpp) | `SegTreeBeats` | [区間の上限・下限を変更しながら和を求める（Segment Tree Beats）](data-structures.md#example-segtree-beats) |
 | 大きな座標範囲での一点更新・区間積（動的セグ木） | [sparse_segtree.hpp](../data_structure/segtree/sparse_segtree.hpp) | `SparseSegTree`, `SparseRangeSum`, `MonoidSparseSegTree` | [未知の座標に点を追加しながら区間積を求める（動的セグメント木）](data-structures.md#example-sparse-segtree) / [ABC371 D](../tests/atcoder/abc371_d.cpp) |
-| 過去の版を残す一点更新・区間積（永続セグ木） | [persistent_segtree.hpp](../data_structure/segtree/persistent_segtree.hpp) | `PersistentSegTree`, `PersistentRangeSum`, `MonoidPersistentSegTree` | [過去の版を残して一点更新・区間積を求める](data-structures.md#example-persistent-segtree) / [ABC253 F](../tests/atcoder/abc253_f.cpp) |
+| 過去の版を残す一点更新・区間積（永続セグ木） | [persistent_segtree.hpp](../data_structure/segtree/persistent_segtree.hpp) | `PersistentSegTree`, `PersistentRangeSum`, `MonoidPersistentSegTree` | [過去の版を残して一点更新・区間積を求める](data-structures.md#example-persistent-segtree) / [ABC253 F](../tests/atcoder/abc253_f.cpp) / [ABC453 G](../tests/atcoder/abc453_g.cpp) |
 | 過去の版を残す区間更新・コピー・区間積（永続遅延セグ木） | [persistent_lazy_segtree.hpp](../data_structure/segtree/persistent_lazy_segtree.hpp) | `PersistentLazySegTree` | [過去の版を残して区間更新・区間コピーを行う](data-structures.md#example-persistent-lazy-segtree) |
 | 区間 chmax/chmin・個別取り消し・一点取得 | [retroactive_range_extreme.hpp](../data_structure/segtree/retroactive_range_extreme.hpp) | `RetroactiveRangeExtreme` | [区間の最大・最小値更新を任意の順で取り消す](data-structures.md#example-retroactive-range-extreme) / [ABC342 G](../tests/atcoder/abc342_g.cpp) |
 | 区間ソート・一点更新・非可換な区間積 | [sortable_segtree.hpp](../data_structure/segtree/sortable_segtree.hpp) | `SortableSegTree` | [区間ソート後の順序で一次関数を合成する](data-structures.md#example-sortable-segtree) / [ABC237 G](../tests/atcoder/abc237_g.cpp) |
@@ -327,6 +327,7 @@
 | 動的部分和・追加と削除・部分集合数 | [dynamic_subset_sum.hpp](../algorithm/dynamic_subset_sum.hpp) | `DynamicSubsetSum` | [正整数を出し入れしながら部分和を数える](sequences.md#example-dynamic-subset-sum) / [ABC321 F](../tests/atcoder/abc321_f.cpp) |
 | 個数別・閾値未満の部分集合和の個数と総和・半分全列挙 | [subset_sum_by_size.hpp](../algorithm/subset_sum_by_size.hpp) | `SubsetSumStats`, `subset_sum_less_by_size` | [選ぶ個数ごとに部分集合を数える](sequences.md#example-subset-sum-by-size) / [ABC464 F](../tests/atcoder/abc464_f.cpp) |
 | 部分集合和の列挙・和が 0 の部分列への分割・授受の復元 | [zero_sum_partision.hpp](../algorithm/zero_sum_partision.hpp) | `subset_sums`, `zero_sum_partition_count`, `greedy_transport`, `min_balance_transfers` | [ABC374 C](../tests/atcoder/abc374_c.cpp) |
+| 指定区間の品物で容量以下の最大価値を一括計算 | [range_knapsack.hpp](../algorithm/range_knapsack.hpp) | `RangeKnapsackQuery`, `range_knapsack` | [区間ごとの 0-1 ナップサック](sequences.md#example-range-knapsack) / [ABC426 G](../tests/atcoder/abc426_g.cpp) |
 | ナップサック・個数制限つき／無制限 | [knapsack.hpp](../algorithm/knapsack.hpp) | `KnapsackItem`, `knapsack_bounded`, `knapsack_bounded_small_weight`, `knapsack_unbounded`, `knapsack_01_meet_in_the_middle` | [ABC032 D](../tests/atcoder/abc032_d.cpp) / [ABC442 G](../tests/atcoder/abc442_g.cpp) |
 | 隣接する要素を同時に選ばない最大部分和 | [non_adjacent_sum.hpp](../algorithm/non_adjacent_sum.hpp) | `max_nonadjacent_sum` | [ABC162 F](../tests/atcoder/abc162_f.cpp) |
 | 接頭辞の最良値 | [best_prefix.hpp](../algorithm/best_prefix.hpp) | `BestPrefix`, `BestMaxPrefix`, `BestMinPrefix` | [ABC263 D](../tests/atcoder/abc263_d.cpp) |
@@ -416,7 +417,7 @@
 | 素数法での k 乗根 | [kth_root_mod.hpp](../math/kth_root_mod.hpp) | `kth_root_mod` | [素数を法とする k 乗根を求める](math.md#example-kth-root-mod) |
 | テトレーション・累乗塔の剰余 | [tetration_mod.hpp](../math/tetration_mod.hpp) | `tetration_mod` | [テトレーションの余りを求める](math.md#example-tetration-mod) |
 | 長方形内の一次不定方程式の整数解数 | [count_diophantine.hpp](../math/count_diophantine.hpp) | `count_diophantine` | [長方形内の一次不定方程式の解の個数](math.md#example-count-diophantine) / [ABC315 G](../tests/atcoder/abc315_g.cpp) |
-| 一次式を割って切り捨てた値の和 | [floor_sum.hpp](../math/floor_sum.hpp) | `floor_sum` | [切り捨ての和と商が一定の区間](math.md#example-floor-sum) / [ABC488 G](../tests/atcoder/abc488_g.cpp) |
+| 一次式を割って切り捨てた値の和 | [floor_sum.hpp](../math/floor_sum.hpp) | `floor_sum` | [切り捨ての和と商が一定の区間](math.md#example-floor-sum) / [ABC488 G](../tests/atcoder/abc488_g.cpp) / [ABC443 G](../tests/atcoder/abc443_g.cpp) |
 | 整数除算の商が一定の区間 | [quotient_ranges.hpp](../math/quotient_ranges.hpp) | `for_each_quotient` | [切り捨ての和と商が一定の区間](math.md#example-floor-sum) / [ABC172 D](../tests/atcoder/abc172_d.cpp) / [ABC230 E](../tests/atcoder/abc230_e.cpp) |
 | 多倍長整数の除算・商と余り（10 進・16 進） | [big_integer_division.hpp](../math/big_integer_division.hpp) | `big_integer_divmod` | [多倍長整数を割る](math.md#example-big-integer-division) |
 | 整数の k 乗根・累乗数判定 | [kth_root_integer.hpp](../math/kth_root_integer.hpp), [perfect_power.hpp](../math/perfect_power.hpp) | `kth_root_integer`, `is_perfect_power` | [ABC250 D](../tests/atcoder/abc250_d.cpp) / [ABC412 E](../tests/atcoder/abc412_e.cpp) / [ABC389 D](../tests/atcoder/abc389_d.cpp) |
@@ -463,7 +464,7 @@
 | 合成数を含む任意の法での行列式 | [matrix_det_arbitrary_mod.hpp](../math/matrix_det_arbitrary_mod.hpp) | `matrix_det_arbitrary_mod` | [合成数を含む任意の法での行列式](math.md#example-matrix-det-arbitrary-mod) |
 | 疎行列の行列式（Wiedemann 法） | [sparse_matrix_det.hpp](../math/sparse_matrix_det.hpp) | `try_sparse_matrix_det` | [疎行列の行列式](math.md#example-sparse-matrix-det) |
 | 線形漸化式の第 n 項・係数復元（Berlekamp–Massey 法） | [linear_recurrence.hpp](../math/polynomial/linear_recurrence.hpp) | `linear_recurrence`, `berlekamp_massey` | [線形漸化式の第 n 項を求める](math.md#example-linear-recurrence) |
-| 線形漸化式の高速な第 n 項・先頭列からの外挿（Bostan–Mori 法） | [bostan_mori.hpp](../math/polynomial/bostan_mori.hpp) | `bostan_mori`, `linear_recurrence_nth`, `infer_linear_recurrence_nth` | [ボスタン–モリ法で遠い項を求める](math.md#example-bostan-mori) |
+| 線形漸化式の高速な第 n 項・先頭列からの外挿（Bostan–Mori 法） | [bostan_mori.hpp](../math/polynomial/bostan_mori.hpp) | `bostan_mori`, `linear_recurrence_nth`, `infer_linear_recurrence_nth` | [ボスタン–モリ法で遠い項を求める](math.md#example-bostan-mori) / [ABC436 G](../tests/atcoder/abc436_g.cpp) |
 | 線形漸化式の連続項・区間取得 | [linear_recurrence_range.hpp](../math/polynomial/linear_recurrence_range.hpp) | `linear_recurrence_range` | [線形漸化式の遠くの連続項を求める](math.md#example-linear-recurrence-range) |
 
 <a name="math-convolution"></a>
@@ -495,7 +496,8 @@
 
 | やりたいこと | ヘッダ | 主な型・関数 | 使用例 |
 |---|---|---|---|
-| 複数の多項式を掛け、総積の係数を求める（法 998244353） | [polynomial_product.hpp](../math/polynomial/polynomial_product.hpp) | `polynomial_product` | [多項式列の総積](math.md#example-polynomial-product) / [ABC462 G](../tests/atcoder/abc462_g.cpp) / [ABC473 G](../tests/atcoder/abc473_g.cpp) |
+| 複数の多項式を掛け、総積の係数を求める（法 998244353） | [polynomial_product.hpp](../math/polynomial/polynomial_product.hpp) | `polynomial_product` | [多項式列の総積](math.md#example-polynomial-product) / [ABC462 G](../tests/atcoder/abc462_g.cpp) / [ABC473 G](../tests/atcoder/abc473_g.cpp) / [ABC436 G](../tests/atcoder/abc436_g.cpp) |
+| 冪ごとに通常FPSの指定次数の係数を一括取得 | [fps_power_projection.hpp](../math/polynomial/fps_power_projection.hpp) | `fps_power_projection` | [冪ごとの係数を一括で求める](math.md#example-fps-power-projection) / [ABC439 G](../tests/atcoder/abc439_g.cpp) |
 | 形式的冪級数（FPS）の逆元・対数・指数・整数べき・平方根 | [formal_power_series.hpp](../math/polynomial/formal_power_series.hpp) | `fps_inv`, `fps_log`, `fps_exp`, `fps_pow`, `fps_sqrt` | [形式的冪級数（FPS）](math.md#example-formal-power-series) |
 | 二変数の形式的冪級数の逆元（2D FPS） | [fps_inv_2d.hpp](../math/polynomial/fps_inv_2d.hpp) | `fps_inv_2d` | [二変数の形式的冪級数の逆元を求める](math.md#example-fps-inv-2d) |
 | 形式的冪級数の合成 f(g(x))（FPS） | [fps_composition.hpp](../math/polynomial/fps_composition.hpp) | `fps_compose` | [形式的冪級数を合成する](math.md#example-fps-composition) |

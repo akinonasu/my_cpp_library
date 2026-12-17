@@ -5,6 +5,7 @@
 <details>
 <summary>このページの使用例</summary>
 
+- [区間ごとの 0-1 ナップサックをまとめて解く](#example-range-knapsack)
 - [異なる値が 2 種類以下の最長区間（尺取り法）](#example-two-pointers)
 - [非負の列で総和が 7 以上の最短区間を探す](#example-two-pointers-2)
 - [非負の列で総和が 10 以下の区間を数える](#example-two-pointers-3)
@@ -33,6 +34,24 @@
 - [座標圧縮で各要素の順位と復元表を作る](#example-coordinate-compress)
 
 </details>
+
+<a name="example-range-knapsack"></a>
+
+## 区間ごとの 0-1 ナップサックをまとめて解く
+品物は `{重さ, 価値}`、質問は `{l, r, 容量}` です。各質問で半開区間 `[l, r)` の品物を高々 1 回ずつ選び、容量以下での最大価値を求めます。全部の質問を一度に渡し、答えは元の順番で返ります。何も選ばない場合の価値は 0 です。
+
+```cpp
+#include "algorithm/range_knapsack.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    auto ans = range_knapsack({{2, 4}, {1, 3}, {3, 7}}, {{0, 2, 2}, {1, 3, 4}, {1, 1, 5}});
+    assert((ans == std::vector<long>{4, 10, 0}));
+}
+```
+
+区間が分割点をまたぐときだけ左右の DP を合わせます。各分割点で使う表を再利用するため、全分割点の表を保存する必要はありません。 最大容量を K、品物数を N、質問数を Q とすると、時間 O((K+1)(N log(N+1)+Q))、追加空間 O(N(K+1)+Q) です。[ABC426 G](../tests/atcoder/abc426_g.cpp) が使い方の例です。
 
 <a name="example-two-pointers"></a>
 
