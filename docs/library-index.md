@@ -54,7 +54,7 @@
 
 | やりたいこと | ヘッダ | 主な型・関数 | 使用例 |
 |---|---|---|---|
-| 区間内の k 番目に小さい値・順位・頻度・重み和（ウェーブレット行列） | [wavelet_matrix.hpp](../data_structure/wavelet_matrix.hpp) | `WaveletMatrix`, `WaveletMatrix::rank`, `kth_smallest`, `kth_largest`, `range_freq`, `range_sum` | [しきい値以下の和](data-structures.md#example-wavelet-matrix-sum) / [ABC339 G](../tests/atcoder/abc339_g.cpp) / [ABC248 D](../tests/atcoder/abc248_d.cpp) / [ABC324 G](../tests/atcoder/abc324_g.cpp) |
+| 区間内の k 番目に小さい値・順位・頻度・重み和（ウェーブレット行列） | [wavelet_matrix.hpp](../data_structure/wavelet_matrix.hpp) | `WaveletMatrix`, `WaveletMatrix::rank`, `kth_smallest`, `kth_largest`, `range_freq`, `range_sum` | [しきい値以下の和](data-structures.md#example-wavelet-matrix-sum) / [ABC339 G](../tests/atcoder/abc339_g.cpp) / [ABC248 D](../tests/atcoder/abc248_d.cpp) / [ABC324 G](../tests/atcoder/abc324_g.cpp) / [ABC337 G](../tests/atcoder/abc337_g.cpp) |
 | 区間の厳密な過半数要素 | [range_majority.hpp](../data_structure/range_majority.hpp) | `RangeMajority` | [区間の過半数を占める値](data-structures.md#example-range-majority) |
 | 一点更新・区間の厳密な過半数要素（Majority Voting） | [dynamic_range_majority.hpp](../data_structure/dynamic_range_majority.hpp) | `DynamicRangeMajority` | [一点更新しながら区間の過半数を占める値を求める](data-structures.md#example-dynamic-range-majority) |
 | 順位を取得できる集合・多重集合 | [ordered_set.hpp](../data_structure/ordered_set.hpp) | `OrderedSet`, `OrderedMultiset` | [ABC241 D](../tests/atcoder/abc241_d.cpp) / [ABC484 E](../tests/atcoder/abc484_e.cpp) / [ABC217 D](../tests/atcoder/abc217_d.cpp) |
@@ -80,6 +80,7 @@
 | やりたいこと | ヘッダ | 主な型・関数 | 使用例 |
 |---|---|---|---|
 | 集合の併合・連結判定（DSU）・差分制約・巻き戻し・併合時に成分の情報も集計 | [unionfind.hpp](../data_structure/unionfind/unionfind.hpp) | `UnionFind`, `WeightedUnionFind`, `UndoUnionFind`, `PartiallyPersistentUnionFind`, `UnionFind::merge_with` | [連結判定（Union-Find）](data-structures.md#example-unionfind) / [ABC328 F](../tests/atcoder/abc328_f.cpp) / [ABC214 D](../tests/atcoder/abc214_d.cpp) / [ABC399 C](../tests/atcoder/abc399_c.cpp) / [ABC394 G](../tests/atcoder/abc394_g.cpp) / [ABC373 D](../tests/atcoder/abc373_d.cpp) / [ABC380 E](../tests/atcoder/abc380_e.cpp) / [ABC420 E](../tests/atcoder/abc420_e.cpp) |
+| 同じ長さの区間どうしで対応する位置を一括併合 | [range_parallel_unionfind.hpp](../data_structure/unionfind/range_parallel_unionfind.hpp) | `RangeParallelUnionFind` | [使い方](data-structures.md#example-range-parallel-unionfind) / [ABC349 G](../tests/atcoder/abc349_g.cpp) |
 | Union-Find の併合履歴木・Kruskal 再構築木 | [merge_history_tree.hpp](../data_structure/unionfind/merge_history_tree.hpp) | `MergeHistoryTree` | [併合の履歴から木を作る](data-structures.md#example-merge-history-tree) / [ABC314 F](../tests/atcoder/abc314_f.cpp) |
 | 非可換群のポテンシャル付き Union-Find（置換・行列） | [group_unionfind.hpp](../data_structure/unionfind/group_unionfind.hpp) | `GroupUnionFind` | [置換や行列の積の制約を追加する](data-structures.md#example-group-unionfind) |
 | 過去の連結状態から分岐して併合 | [persistent_unionfind.hpp](../data_structure/unionfind/persistent_unionfind.hpp) | `PersistentUnionFind` | [過去の連結状態から分岐して併合する](data-structures.md#example-persistent-unionfind) |
@@ -166,6 +167,7 @@
 | 有向グラフの直接支配点 | [dominator_tree.hpp](../graph/dominator_tree.hpp) | `dominator_tree` | [始点から必ず通る頂点を調べる（支配木）](graphs.md#example-dominator-tree) |
 | 閉路の復元 | [cycle_detection.hpp](../graph/cycle_detection.hpp) | `CycleDetector` | [ABC311 C](../tests/atcoder/abc311_c.cpp) |
 | 全ての辺を一度ずつ通る道（オイラー路） | [eulerian_trail.hpp](../graph/eulerian_trail.hpp) | `eulerian_trail` | [全辺を 1 回ずつ通るオイラー路を復元する](graphs.md#example-eulerian-trail) / [ABC286 G](../tests/atcoder/abc286_g.cpp) |
+| 有向オイラー路・閉路の個数（始点と終点を指定） | [count_directed_euler_trails.hpp](../graph/count_directed_euler_trails.hpp) | `count_directed_euler_trails` | [使い方](graphs.md#example-count-directed-euler-trails) / [ABC336 G](../tests/atcoder/abc336_g.cpp) |
 | 各頂点の出辺が 1 本のグラフの閉路・到達可能数（関数グラフ） | [functional_graph.hpp](../graph/functional_graph.hpp) | `FunctionalGraph`, `jump` | [ABC357 E](../tests/atcoder/abc357_e.cpp) / [ABC488 D](../tests/atcoder/abc488_d.cpp) / [ABC367 E](../tests/atcoder/abc367_e.cpp) |
 | 関数グラフで重みを送り、各到着先について全時刻の量を合計 | [functional_graph_push_sum.hpp](../graph/functional_graph_push_sum.hpp) | `functional_graph_push_sum` | [使い方](graphs.md#example-functional-graph-push-sum) / [ABC310 G](../tests/atcoder/abc310_g.cpp) |
 | ダブリング・遷移と重みの集約 | [doubling.hpp](../algorithm/doubling.hpp) | `Doubling`, `DoublingMonoid` | [大きな回数だけ遷移する（ダブリング）](graphs.md#example-doubling) / [ABC241 E](../tests/atcoder/abc241_e.cpp) |
@@ -194,7 +196,7 @@
 | 木の重心分解 | [centroid_decomposition.hpp](../graph/centroid_decomposition.hpp) | `centroid_decomposition` | [木を重心で分割する](graphs.md#example-centroid-decomposition) |
 | 木の距離の度数分布（重心分解・畳み込み） | [frequency_table_of_tree_distance.hpp](../graph/frequency_table_of_tree_distance.hpp) | `frequency_table_of_tree_distance` | [木の頂点対を距離ごとに数える](graphs.md#example-frequency-table-of-tree-distance) |
 | 木の距離区間の重み和・距離区間加算 | [tree_distance_range.hpp](../graph/tree_distance_range.hpp) | `TreeDistanceRangeSum`, `TreeDistanceRangeAdd` | [木の距離区間の集計と加算](graphs.md#example-tree-distance-range) |
-| 指定頂点と必要な LCA を結ぶ補助木（Virtual Tree） | [virtual_tree.hpp](../graph/virtual_tree.hpp) | `virtual_tree` | [指定した頂点を結ぶ補助木を作る](graphs.md#example-virtual-tree) / [ABC359 G](../tests/atcoder/abc359_g.cpp) / [ABC368 D](../tests/atcoder/abc368_d.cpp) |
+| 指定頂点と必要な LCA を結ぶ補助木（Virtual Tree） | [virtual_tree.hpp](../graph/virtual_tree.hpp) | `virtual_tree` | [指定した頂点を結ぶ補助木を作る](graphs.md#example-virtual-tree) / [ABC359 G](../tests/atcoder/abc359_g.cpp) / [ABC368 D](../tests/atcoder/abc368_d.cpp) / [ABC340 G](../tests/atcoder/abc340_g.cpp) |
 | 根付き木の最適トポロジカル順序・重み付き転倒数 | [tree_minimum_inversions.hpp](../graph/tree_minimum_inversions.hpp) | `tree_minimum_inversions` | [根付き木の重み付き転倒数を最小化する](graphs.md#example-tree-minimum-inversions) / [ABC376 G](../tests/atcoder/abc376_g.cpp) |
 | 木・森の同型判定 | [tree_isomorphism.hpp](../graph/tree_isomorphism.hpp) | `tree_isomorphism`, `forest_isomorphism` | [根付き木・根なし木・森の同型判定と部分木の分類](graphs.md#example-tree-isomorphism) |
 | 配列のカルテジアン木 | [cartesian_tree.hpp](../graph/cartesian_tree.hpp) | `cartesian_tree` | [区間の最小要素で再帰的に分割する（Cartesian 木）](graphs.md#example-cartesian-tree) / [ABC407 F](../tests/atcoder/abc407_f.cpp) |
@@ -223,6 +225,7 @@
 | 最大流・最小カット | [max_flow.hpp](../graph/max_flow.hpp) | `MaxFlow` | [最大流を求めて最小カットを復元する](graphs.md#example-max-flow) / [ABC205 F](../tests/atcoder/abc205_f.cpp) / [ABC472 G](../tests/atcoder/abc472_g.cpp) |
 | 左右間の容量が積で決まる完全二部グラフの最大流 | [rank_one_bipartite_flow.hpp](../graph/rank_one_bipartite_flow.hpp) | `rank_one_bipartite_flow` | [積型容量の最大流](graphs.md#example-rank-one-bipartite-flow) / [ABC332 G](../tests/atcoder/abc332_g.cpp) |
 | 依存関係付きの利益最大化（最大重み閉包・燃やす埋める） | [maximum_weight_closure.hpp](../graph/maximum_weight_closure.hpp) | `maximum_weight_closure` | [依存関係を満たす選択と利益の復元](graphs.md#example-maximum-weight-closure) / [ABC326 G](../tests/atcoder/abc326_g.cpp) |
+| 順序付きラベルの最適化・固定ラベル・Monge な二項費用 | [ordered_label_cut.hpp](../graph/ordered_label_cut.hpp) | `OrderedLabelCut` | [使い方](graphs.md#example-ordered-label-cut) / [ABC347 G](../tests/atcoder/abc347_g.cpp) |
 | 無向グラフの全点対最小カット | [gomory_hu_tree.hpp](../graph/gomory_hu_tree.hpp) | `gomory_hu_tree` | [全点対の最小カットを一つの木にまとめる](graphs.md#example-gomory-hu-tree) |
 | スター辺の重み更新・全域最小カット | [dynamic_star_min_cut.hpp](../graph/dynamic_star_min_cut.hpp) | `DynamicStarMinCut` | [中心から伸びる辺の重みを変更して全域最小カットを求める](graphs.md#example-dynamic-star-min-cut) |
 | 最小費用流（負費用辺にも対応） | [min_cost_flow.hpp](../graph/min_cost_flow.hpp) | `MinCostFlow` | [指定量を最小費用で流す](graphs.md#example-min-cost-flow) / [ABC486 G](../tests/atcoder/abc486_g.cpp) |
@@ -447,6 +450,7 @@
 | やりたいこと | ヘッダ | 主な型・関数 | 使用例 |
 |---|---|---|---|
 | 素数判定・素因数分解（単体・区間）・約数・数論関数 | [prime.hpp](../math/prime.hpp) | `PrimeSieve`, `prime::is_prime`, `prime::factorize`, `prime::divisors`, `prime::divisor_sum`, `prime::primes_in_range`, `prime::factorize_range` | [素因数分解・約数・数論関数](math.md#example-prime) / [ABC280 D](../tests/atcoder/abc280_d.cpp) / [ABC400 E](../tests/atcoder/abc400_e.cpp) / [ABC284 D](../tests/atcoder/abc284_d.cpp) / [区間内の各整数をまとめて素因数分解](math.md#example-factorize-range) / [ABC227 G](../tests/atcoder/abc227_g.cpp) |
+| 素因数がすべて指定値以下の整数（平滑数）の個数 | [count_smooth_numbers.hpp](../math/count_smooth_numbers.hpp) | `count_smooth_numbers` | [使い方](math.md#example-count-smooth-numbers) / [ABC300 G](../tests/atcoder/abc300_g.cpp) |
 | 半開区間の素数列挙・個数 | [fast_prime_sieve.hpp](../math/fast_prime_sieve.hpp) | `segmented_sieve`, `count_primes` | [ABC250 D](../tests/atcoder/abc250_d.cpp) / [ABC412 E](../tests/atcoder/abc412_e.cpp) |
 | 大きな n 以下の素数の個数 | [fast_prime_count.hpp](../math/fast_prime_count.hpp) | `prime_pi` | — |
 | 大きな M の約数だけでゼータ・メビウス変換 | [divisor_lattice.hpp](../math/divisor_lattice.hpp) | `DivisorLattice` | [M の約数だけで集計する](math.md#example-divisor-lattice) / [ABC349 F](../tests/atcoder/abc349_f.cpp) |
@@ -472,6 +476,7 @@
 | 交代行列のパフィアン（Pfaffian） | [pfaffian.hpp](../math/pfaffian.hpp) | `pfaffian` | [交代行列のパフィアンを求める](math.md#example-pfaffian) |
 | 対称行列のハフニアン（Hafnian）・完全マッチング数 | [hafnian.hpp](../math/hafnian.hpp) | `hafnian` | [完全マッチングの重みの総和を求める（ハフニアン）](math.md#example-hafnian) |
 | 特性多項式（Hessenberg 行列） | [characteristic_polynomial.hpp](../math/characteristic_polynomial.hpp) | `characteristic_polynomial` | [行列の特性多項式を求める](math.md#example-characteristic-polynomial) |
+| 一次式を成分に持つ行列の行列式 det(A+xB) の全係数 | [determinant_linear.hpp](../math/determinant_linear.hpp) | `determinant_linear` | [使い方](math.md#example-determinant-linear) / [ABC323 G](../tests/atcoder/abc323_g.cpp) |
 | 合成数を含む任意の法での行列式 | [matrix_det_arbitrary_mod.hpp](../math/matrix_det_arbitrary_mod.hpp) | `matrix_det_arbitrary_mod` | [合成数を含む任意の法での行列式](math.md#example-matrix-det-arbitrary-mod) |
 | 疎行列の行列式（Wiedemann 法） | [sparse_matrix_det.hpp](../math/sparse_matrix_det.hpp) | `try_sparse_matrix_det` | [疎行列の行列式](math.md#example-sparse-matrix-det) |
 | 線形漸化式の第 n 項・係数復元（Berlekamp–Massey 法） | [linear_recurrence.hpp](../math/polynomial/linear_recurrence.hpp) | `linear_recurrence`, `berlekamp_massey` | [線形漸化式の第 n 項を求める](math.md#example-linear-recurrence) |
@@ -493,7 +498,7 @@
 | 多変数多項式の積・打ち切り多次元畳み込み | [multivariate_convolution.hpp](../math/convolution/multivariate_convolution.hpp) | `multivariate_convolution` | [各変数の次数を制限して多項式を掛ける](math.md#example-multivariate-convolution) |
 | 多変数多項式の積・多次元巡回畳み込み | [multivariate_convolution_cyclic.hpp](../math/convolution/multivariate_convolution_cyclic.hpp) | `multivariate_convolution_cyclic` | [各軸の端を折り返して多次元配列を畳み込む](math.md#example-multivariate-convolution-cyclic) |
 | 2 冪を法とする乗法モノイド上の畳み込み | [mul_mod2n_convolution.hpp](../math/convolution/mul_mod2n_convolution.hpp) | `mul_mod2n_convolution` | [添字の積を 2 冪で割った余りごとに集計する](math.md#example-mul-mod2n-convolution) |
-| 凸・凹な列の min-plus 畳み込み | [min_plus_convolution.hpp](../math/convolution/min_plus_convolution.hpp) | `min_plus_convolution_convex_arbitrary / convex_convex / concave_arbitrary` | [凸列・凹列の min-plus 畳み込み](math.md#example-min-plus-convolution) |
+| 凸・凹な列の min-plus 畳み込み | [min_plus_convolution.hpp](../math/convolution/min_plus_convolution.hpp) | `min_plus_convolution_convex_arbitrary / convex_convex / concave_arbitrary` | [凸列・凹列の min-plus 畳み込み](math.md#example-min-plus-convolution) / [ABC348 G](../tests/atcoder/abc348_g.cpp) |
 | 約数・倍数変換、GCD・LCM 畳み込み | [divisor_convolution.hpp](../math/convolution/divisor_convolution.hpp) | `divisor_zeta_transform`, `multiple_zeta_transform`, `gcd_convolution`, `lcm_convolution` | [最大公約数・最小公倍数ごとに積を集計する](math.md#example-divisor-convolution) / [ABC393 E](../tests/atcoder/abc393_e.cpp) |
 | OR・AND・XOR 畳み込み、XOR の順変換・逆変換 | [bitwise_convolution.hpp](../math/convolution/bitwise_convolution.hpp) | `or_convolution`, `and_convolution`, `xor_convolution`, `xor_transform` | [多項式とビット演算の畳み込み](math.md#example-convolution) / [XOR 変換](math.md#example-xor-transform) / [ABC367 G](../tests/atcoder/abc367_g.cpp) |
 | 巡回シフトした列と固定列の内積を全シフトで計算 | [cyclic_correlation.hpp](../math/convolution/cyclic_correlation.hpp) | `cyclic_correlation` | [使い方](math.md#example-cyclic-correlation) / [ABC291 G](../tests/atcoder/abc291_g.cpp) |
