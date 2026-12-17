@@ -88,6 +88,10 @@
 
 - [関数グラフの各到着先で各時刻の量を合計する](#example-functional-graph-push-sum)
 
+- [順序付きラベルを最小費用で割り当てる](#example-ordered-label-cut)
+
+- [始点・終点を指定して有向オイラー路の個数を数える](#example-count-directed-euler-trails)
+
 </details>
 
 <a name="example-bfs"></a>
@@ -402,6 +406,28 @@ int main() {
 ```
 
 [ABC326 G](../tests/atcoder/abc326_g.cpp) では報酬を受け取る実績から、それに必要なスキルレベルへ依存関係を張ります。最大流1回で解き、n 頂点 m 辺で時間 O(n²(n+m))、追加空間 O(n+m) です。
+
+<a name="example-ordered-label-cut"></a>
+
+## 順序付きラベルを最小費用で割り当てる
+`OrderedLabelCut(n, k)` は各頂点に 0 以上 k 未満のラベルを付けます。`add_unary` で頂点の費用、`add_pair` で二頂点の費用表、`fix` で固定ラベルを登録し、`solve()` は最小費用とラベル列を返します。二項費用表では、隣接するどの 2×2 でも左上と右下の和が右上と左下の和以下である必要があります（Monge 条件）。各表の最大値と最小値の差を R とすると、単項の R の総和と二項の R の総和の 2 倍を足して `LONG_MAX` 未満なら、容量の範囲に収まります。最小費用は `__int128_t` で返ります。
+
+```cpp
+#include "graph/ordered_label_cut.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    OrderedLabelCut cut(2, 2);
+    cut.add_unary(0, {0, 3});
+    cut.add_unary(1, {4, 0});
+    cut.add_pair(0, 1, {{0, 5}, {5, 0}});
+    auto [cost, labels] = cut.solve();
+    assert(cost == 3 && (labels == std::vector<int>{1, 1}));
+}
+```
+
+[ABC347 G](../tests/atcoder/abc347_g.cpp) では、隣接マスの値の差の二乗を二項費用にし、盤面の割り当ても復元します。
 
 <a name="example-gomory-hu-tree"></a>
 
@@ -746,6 +772,8 @@ int main() {
 
 隣接リストから 1 回だけ作る場合は n 頂点・k 個の指定に対して時間 O(n+k)、追加空間 O(n) です。何度も作る場合は既存の `Tree` を再利用すると、各回の時間は O(k log(k+1) + k log(n+1))、追加空間は O(k) です。`Tree` に森を渡した場合は木ごとに処理されます。
 
+[ABC340 G](../tests/atcoder/abc340_g.cpp) では色ごとに、印を付けた元の頂点と補助頂点を区別しながら部分木を数えます。
+
 <a name="example-block-cut-forest"></a>
 
 ## 関節点で分かれるブロックと森を求める
@@ -789,6 +817,23 @@ int main() {
 ```
 
 [ABC286 G](../tests/atcoder/abc286_g.cpp) では自由に通れる辺を縮約し、指定された辺だけのオイラー路を判定します。
+
+<a name="example-count-directed-euler-trails"></a>
+
+## 始点・終点を指定して有向オイラー路の個数を数える
+`count_directed_euler_trails(g, start, goal)` は、各辺をちょうど1度通る有向路を数えます。平行辺も辺ごとに区別し、閉路の回転も同一視しません。辺が空なら、始点と終点が同じ場合だけ 1 です。既定の法は 998244353 です。
+
+```cpp
+#include "graph/count_directed_euler_trails.hpp"
+#include <cassert>
+
+int main() {
+    // 自己ループ2本の順番は自由。終点への辺は最後に通る。
+    assert(count_directed_euler_trails({{0, 0, 1}, {}}, 0, 1) == 2);
+}
+```
+
+[ABC336 G](../tests/atcoder/abc336_g.cpp) は同じ種類の辺を区別しないので、種類ごとの本数の階乗で割ります。
 
 <a name="example-general-matching"></a>
 

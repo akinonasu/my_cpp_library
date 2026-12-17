@@ -94,6 +94,10 @@
 
 - [巡回シフトごとの内積をまとめて求める](#example-cyclic-correlation)
 
+- [素因数が小さい整数の個数を数える](#example-count-smooth-numbers)
+
+- [一次式の行列の行列式を多項式として求める](#example-determinant-linear)
+
 </details>
 
 <a name="example-combination"></a>
@@ -316,6 +320,22 @@ int main() {
     assert((tree.value() == std::pair{9L, 4L}));
 }
 ```
+
+<a name="example-count-smooth-numbers"></a>
+
+## 素因数が小さい整数の個数を数える
+`count_smooth_numbers(n, p)` は `[1,n]` にある、素因数がすべて p 以下の整数の個数を返します。n は非負の `long`、p は 0 以上 100 以下です。n が 1 以上なら、素因数を持たない 1 も数えます。素数を2組に分け、各組だけを使った積を列挙して組み合わせるため、積の候補が多い入力では時間とメモリが増えます。
+
+```cpp
+#include "math/count_smooth_numbers.hpp"
+#include <cassert>
+
+int main() {
+    assert(count_smooth_numbers(36, 3) == 14);
+}
+```
+
+[ABC300 G](../tests/atcoder/abc300_g.cpp) が使い方の例です。
 
 <a name="example-prime"></a>
 
@@ -818,6 +838,8 @@ int main() {
 }
 ```
 
+[ABC348 G](../tests/atcoder/abc348_g.cpp) では、値の大きい方から選ぶ累積和を符号反転すると凸列になり、反対側の任意列と畳み込めます。
+
 <a name="example-multipoint-evaluation"></a>
 
 ## 任意の点での多点評価と多項式補間
@@ -1006,6 +1028,25 @@ int main() {
     assert(p == std::vector<mint>({-2, -5, 1}));
 }
 ```
+
+<a name="example-determinant-linear"></a>
+
+## 一次式の行列の行列式を多項式として求める
+`determinant_linear(a, b)` は同じ大きさの正方行列 A, B に対して `det(A+xB)` の係数を定数項から返します。n 次の行列なら結果は末尾の 0 も含め n+1 項です。A や B が特異でも扱えます。正確に除算できる体の上で使い、時間 O(n³)、追加空間 O(n²) です。
+
+```cpp
+#include "math/determinant_linear.hpp"
+#include "math/modint.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    Matrix<mint> a{{1, 2}, {3, 4}}, b{{1, 0}, {0, 0}};
+    assert((determinant_linear(a, b) == std::vector<mint>{-2, 4, 0}));
+}
+```
+
+[ABC323 G](../tests/atcoder/abc323_g.cpp) では、転倒する辺に x を掛けたグラフのラプラシアンから、転倒数ごとの全域木数を求めます。
 
 <a name="example-prefix-sum-of-polynomial"></a>
 

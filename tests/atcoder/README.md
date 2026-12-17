@@ -114,7 +114,10 @@
 - [動的に辺が増える森を Link-Cut Tree で管理し、長さ2の経路の真ん中の頂点を求める](abc350_g.cpp)（[ABC350 G](https://atcoder.jp/contests/abc350/tasks/abc350_g)）
 - [全方位木 DP で各頂点からの重み付き距離和を求め、その最小値を出力する](abc348_e.cpp)（[ABC348 E](https://atcoder.jp/contests/abc348/tasks/abc348_e)）
 - [既存の主要都市に候補都市を1つ足す費用を、シュタイナー木の DP 1回で列挙する](abc364_g.cpp)（[ABC364 G](https://atcoder.jp/contests/abc364/tasks/abc364_g)）
+- [固定値のある盤面を、隣り合う値の差の二乗和が最小になるように埋める](abc347_g.cpp)（[ABC347 G](https://atcoder.jp/contests/abc347/tasks/abc347_g)）
+- [色ごとに補助木を作り、葉が同じ色になる部分木の数をDPで求める](abc340_g.cpp)（[ABC340 G](https://atcoder.jp/contests/abc340/tasks/abc340_g)）
 - [各ステージの二通りの行動を有向辺にし、Dijkstra で最短時間を求める](abc340_d.cpp)（[ABC340 D](https://atcoder.jp/contests/abc340/tasks/abc340_d)）
+- [部分木内の小さい頂点番号を数え、根を移したときの転倒数の増減をまとめる](abc337_g.cpp)（[ABC337 G](https://atcoder.jp/contests/abc337/tasks/abc337_g)）
 - [盤面をブロックカット森に変換し、各マスを取り除いたあとの連結成分数を求める](abc334_g.cpp)（[ABC334 G](https://atcoder.jp/contests/abc334/tasks/abc334_g)）
 - [色と箱の番号の積で容量が決まる最大流を、全ての辺を作らずに求める](abc332_g.cpp)（[ABC332 G](https://atcoder.jp/contests/abc332/tasks/abc332_g)）
 - [異なる値を割り当てたい位置同士を結び、二部彩色で0と1を割り当てられるか判定する](abc327_d.cpp)（[ABC327 D](https://atcoder.jp/contests/abc327/tasks/abc327_d)）
@@ -190,6 +193,7 @@
 - [3次元累積和で、指定された直方体の中の値を合計する](abc366_d.cpp)（[ABC366 D](https://atcoder.jp/contests/abc366/tasks/abc366_d)）
 - [直前の高い位置までの計算結果を使い、水槽が外にあふれる時刻を求める](abc359_e.cpp)（[ABC359 E](https://atcoder.jp/contests/abc359/tasks/abc359_e)）
 - [少なくとも1つの最長増加部分列（LIS）に使える添字を列挙する](abc354_f.cpp)（[ABC354 F](https://atcoder.jp/contests/abc354/tasks/abc354_f)）
+- [左右の選択を凸列と任意列の min-plus 畳み込みで合成し、個数別の最適値を求める](abc348_g.cpp)（[ABC348 G](https://atcoder.jp/contests/abc348/tasks/abc348_g)）
 - [色別の上位2件を持つ DP で、直前と異色の候補だけを遷移に使う](abc345_e.cpp)（[ABC345 E](https://atcoder.jp/contests/abc345/tasks/abc345_e)）
 - [末尾の値ごとの最大長をセグ木で管理し、隣接する値の差が D 以下の最長部分列を求める](abc339_e.cpp)（[ABC339 E](https://atcoder.jp/contests/abc339/tasks/abc339_e)）
 - [逆順列を Wavelet Matrix で管理し、残す個数または値を境に列を分割する](abc324_g.cpp)（[ABC324 G](https://atcoder.jp/contests/abc324/tasks/abc324_g)）
@@ -244,11 +248,14 @@
 - [出目分布のFPSから、各ターンで初めてゴールする確率を求める](abc345_g.cpp)（[ABC345 G](https://atcoder.jp/contests/abc345/tasks/abc345_g)）
 - [初項・末項・公差を指定し、両端を含む等差数列を順に列挙する](abc340_a.cpp)（[ABC340 A](https://atcoder.jp/contests/abc340/tasks/abc340_a)）
 - [面積が1の三角形の頂点を、拡張 GCD で一次不定方程式を解いて求める](abc340_f.cpp)（[ABC340 F](https://atcoder.jp/contests/abc340/tasks/abc340_f)）
+- [4ビットの並びを有向辺で表し、オイラー路の数から元の列を数える](abc336_g.cpp)（[ABC336 G](https://atcoder.jp/contests/abc336/tasks/abc336_g)）
 - [閉区間に入る等間隔の木を、負の商にも対応する切り上げ・切り捨てで数える](abc334_b.cpp)（[ABC334 B](https://atcoder.jp/contests/abc334/tasks/abc334_b)）
 - [十進小数を分母の上限内で上下から近似し、同じ誤差なら小さい方の分数を選ぶ](abc333_g.cpp)（[ABC333 G](https://atcoder.jp/contests/abc333/tasks/abc333_g)）
 - [変数を1つ固定し、残る2変数の一次不定方程式の解を長方形内で数える](abc315_g.cpp)（[ABC315 G](https://atcoder.jp/contests/abc315/tasks/abc315_g)）
 - [積の係数から次の項を決める漸化式をオンライン畳み込みで計算する](abc315_h.cpp)（[ABC315 Ex](https://atcoder.jp/contests/abc315/tasks/abc315_h)）
 - [巡回相互相関で位置のずらし方ごとのビット OR の総和を求める](abc291_g.cpp)（[ABC291 G](https://atcoder.jp/contests/abc291/tasks/abc291_g)）
+- [辺に変数の重みを付け、行列式の係数から全域木を転倒数別に数える](abc323_g.cpp)（[ABC323 G](https://atcoder.jp/contests/abc323/tasks/abc323_g)）
+- [小さな素数だけを素因数に持つ数を、2グループの積に分けて数える](abc300_g.cpp)（[ABC300 G](https://atcoder.jp/contests/abc300/tasks/abc300_g)）
 - [等比数列の和を行列累乗で求め、合成数の法でも逆元なしで計算する](abc293_e.cpp)（[ABC293 E](https://atcoder.jp/contests/abc293/tasks/abc293_e)）
 - [素因数分解の指数を見て、整数を p²q と表す2つの素数を求める](abc284_d.cpp)（[ABC284 D](https://atcoder.jp/contests/abc284/tasks/abc284_d)）
 - [XOR 基底を使い、部分列の XOR として作れる値を小さい順に指定範囲だけ列挙する](abc283_g.cpp)（[ABC283 G](https://atcoder.jp/contests/abc283/tasks/abc283_g)）
@@ -279,6 +286,7 @@
 - [Trie の各接頭辞に過去の最短の残り長を持ち、末尾の削除・追加の最小回数を求める](abc377_g.cpp)（[ABC377 G](https://atcoder.jp/contests/abc377/tasks/abc377_g)）
 - [接尾辞配列からパターンの出現区間を求め、重なる出現も数える](abc362_g.cpp)（[ABC362 G](https://atcoder.jp/contests/abc362/tasks/abc362_g)）
 - [Trie で同じ接頭辞を持つペアの数を深さごとに足す](abc353_e.cpp)（[ABC353 E](https://atcoder.jp/contests/abc353/tasks/abc353_e)）
+- [回文の両側に対応する位置を一括併合し、最長半径を満たす辞書順最小の列を作る](abc349_g.cpp)（[ABC349 G](https://atcoder.jp/contests/abc349/tasks/abc349_g)）
 - [空港コードが元の文字列の部分列かを判定し、末尾が X の場合はそれを除いた候補も調べる](abc349_c.cpp)（[ABC349 C](https://atcoder.jp/contests/abc349/tasks/abc349_c)）
 - [接尾辞オートマトンで、空でない部分文字列の種類数を求める](abc347_b.cpp)（[ABC347 B](https://atcoder.jp/contests/abc347/tasks/abc347_b)）
 - [KMP で包含と重なりを調べ、部分集合 DP で全ての単語を含む最短文字列の長さを求める](abc343_g.cpp)（[ABC343 G](https://atcoder.jp/contests/abc343/tasks/abc343_g)）

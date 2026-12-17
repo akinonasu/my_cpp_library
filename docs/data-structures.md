@@ -45,6 +45,8 @@
 
 - [同じ値をまとめて増減し順位や順位和を求める](#example-compressed-multiset)
 
+- [同じ長さの区間を位置ごとにまとめて併合する](#example-range-parallel-unionfind)
+
 </details>
 
 <a name="example-fenwick-tree"></a>
@@ -363,6 +365,23 @@ int main() {
     assert(lines.query(3).second == 7);
 }
 ```
+
+<a name="example-range-parallel-unionfind"></a>
+
+## 同じ長さの区間を位置ごとにまとめて併合する
+`RangeParallelUnionFind(n)` の `merge(a, b, len)` は `[a, a+len)` と `[b, b+len)` の同じオフセットにある要素をすべて併合し、減った成分数を返します。重なる区間や長さ 0 も扱えます。`merge_with` では個々の併合成功時に、残った根・吸収された根の順でコールバックを呼びます。構築・空間は O(n log(n+1))、q 回の区間併合は通知を除いて合計 O((n log(n+1)+q) α(n)) です。
+
+```cpp
+#include "data_structure/unionfind/range_parallel_unionfind.hpp"
+#include <cassert>
+
+int main() {
+    RangeParallelUnionFind uf(6);
+    assert(uf.merge(0, 3, 3) == 3 && uf.same(1, 4));
+}
+```
+
+[ABC349 G](../tests/atcoder/abc349_g.cpp) は、逆順のコピーを用意して回文の左右を同じ向きの区間に直します。
 
 <a name="example-unionfind"></a>
 
@@ -758,6 +777,8 @@ int main() {
 ```
 
 [ABC324 G](../tests/atcoder/abc324_g.cpp) では逆順列に Wavelet Matrix を作ります。もとの位置と値の範囲を個別に持つと、値での分割も、左から指定個数での分割も同じ構造で処理できます。
+
+[ABC337 G](../tests/atcoder/abc337_g.cpp) では重軽分解で部分木を連続区間にし、頂点番号が指定値未満の頂点数を求めます。
 
 <a name="example-persistent-lazy-segtree"></a>
 
