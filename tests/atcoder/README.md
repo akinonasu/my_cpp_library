@@ -59,8 +59,10 @@
 - [印字できる時間帯に別々の時刻を割り当て、処理できる製品の最大数を求める](abc325_d.cpp)（[ABC325 D](https://atcoder.jp/contests/abc325/tasks/abc325_d)）
 - [同じ日に減る錠数を順序付き連想配列にまとめ、合計が K 以下になる最初の日を求める](abc309_c.cpp)（[ABC309 C](https://atcoder.jp/contests/abc309/tasks/abc309_c)）
 - [多重集合の追加・削除に合わせて隣接する値の XOR を管理し、最小を読む](abc308_g.cpp)（[ABC308 G](https://atcoder.jp/contests/abc308/tasks/abc308_g)）
+- [無効化する攻撃の種類数を必要なときだけ増やし、各個数で何体倒せるかを求める](abc314_g.cpp)（[ABC314 G](https://atcoder.jp/contests/abc314/tasks/abc314_g)）
 - [得点を1つずつ更新し、大きい方から K 個の和を求める](abc306_e.cpp)（[ABC306 E](https://atcoder.jp/contests/abc306/tasks/abc306_e)）
 - [客数ごとの売上を直線として登録し、商品価値ごとの最大売上を Li Chao 木で求める](abc289_g.cpp)（[ABC289 G](https://atcoder.jp/contests/abc289/tasks/abc289_g)）
+- [個数をまとめて更新し、点数の高い方から指定枚数を取った合計を求める](abc287_g.cpp)（[ABC287 G](https://atcoder.jp/contests/abc287/tasks/abc287_g)）
 - [長さを固定した窓を1つずつずらし、小さい方から k 個の和を更新する](abc281_e.cpp)（[ABC281 E](https://atcoder.jp/contests/abc281/tasks/abc281_e)）
 - [固定長の各区間について左端から順に 1, 2, … と重みを付け、重み付き和の最大値を求める](abc267_c.cpp)（[ABC267 C](https://atcoder.jp/contests/abc267/tasks/abc267_c)）
 - [移動できる範囲を座標変換し、疎な二次元セグ木の矩形最大値で DP を進める](abc266_h.cpp)（[ABC266 Ex](https://atcoder.jp/contests/abc266/tasks/abc266_h)）
@@ -122,7 +124,10 @@
 - [各マスを行と値の組として辺彩色し、色を移動先の列に使う](abc317_g.cpp)（[ABC317 G](https://atcoder.jp/contests/abc317/tasks/abc317_g)）
 - [併合のたびに親を作り、勝率を木の根から葉へ足して期待勝利数を求める](abc314_f.cpp)（[ABC314 F](https://atcoder.jp/contests/abc314/tasks/abc314_f)）
 - [各頂点から出る辺を登録し、有向閉路を1つ頂点列として復元する](abc311_c.cpp)（[ABC311 C](https://atcoder.jp/contests/abc311/tasks/abc311_c)）
+- [関数グラフでボールを渡し、全時刻・全到着先の個数をまとめて集計する](abc310_g.cpp)（[ABC310 G](https://atcoder.jp/contests/abc310/tasks/abc310_g)）
+- [強連結成分の周期から、10の累乗の長さで出発点に戻れるかを判定する](abc306_g.cpp)（[ABC306 G](https://atcoder.jp/contests/abc306/tasks/abc306_g)）
 - [HLD とセグメント木で辺の重みを更新し、経路和を求める](abc294_g.cpp)（[ABC294 G](https://atcoder.jp/contests/abc294/tasks/abc294_g)）
+- [何度でも通れる辺を縮約し、指定された辺を一度ずつ通る道を判定する](abc286_g.cpp)（[ABC286 G](https://atcoder.jp/contests/abc286/tasks/abc286_g)）
 - [名前変更を依存グラフにし、トポロジカルソートで循環がないか調べる](abc285_d.cpp)（[ABC285 D](https://atcoder.jp/contests/abc285/tasks/abc285_d)）
 - [木の直径の両端を候補にして、頂点から距離 k にある点を復元する](abc267_f.cpp)（[ABC267 F](https://atcoder.jp/contests/abc267/tasks/abc267_f)）
 - [無向グラフの三角形を1回ずつ列挙し、3組の辺が全て存在する頂点の組を数える](abc262_b.cpp)（[ABC262 B](https://atcoder.jp/contests/abc262/tasks/abc262_b)）
@@ -189,8 +194,10 @@
 - [末尾の値ごとの最大長をセグ木で管理し、隣接する値の差が D 以下の最長部分列を求める](abc339_e.cpp)（[ABC339 E](https://atcoder.jp/contests/abc339/tasks/abc339_e)）
 - [逆順列を Wavelet Matrix で管理し、残す個数または値を境に列を分割する](abc324_g.cpp)（[ABC324 G](https://atcoder.jp/contests/abc324/tasks/abc324_g)）
 - [追加・削除できる部分和の数え上げ](abc321_f.cpp)（[ABC321 F](https://atcoder.jp/contests/abc321/tasks/abc321_f)）
+- [Slope Trick で区間の端をまたぐ移動量を最小化し、値を均等にする](abc307_g.cpp)（[ABC307 G](https://atcoder.jp/contests/abc307/tasks/abc307_g)）
 - [行ごとに整列し、行をまたぐ転倒数として順位和の増分をまとめて数える](abc306_f.cpp)（[ABC306 F](https://atcoder.jp/contests/abc306/tasks/abc306_f)）
 - [ランレングス圧縮した2列を展開せず、値が等しい区間の長さを足す](abc294_e.cpp)（[ABC294 E](https://atcoder.jp/contests/abc294/tasks/abc294_e)）
+- [Mo 法で区間の両端を動かし、値が等しい三つ組を数える](abc293_g.cpp)（[ABC293 G](https://atcoder.jp/contests/abc293/tasks/abc293_g)）
 - [各カードの小さい面を基準にし、差分の部分和から表裏の選び方を復元する](abc271_d.cpp)（[ABC271 D](https://atcoder.jp/contests/abc271/tasks/abc271_d)）
 - [各文字を目標の位置に置き換え、転倒数で最小の隣接交換回数を求める](abc264_d.cpp)（[ABC264 D](https://atcoder.jp/contests/abc264/tasks/abc264_d)）
 - [左端を L、右端を R に置き換えたときの最小和を、空区間を許す接頭辞 DP で求める](abc263_d.cpp)（[ABC263 D](https://atcoder.jp/contests/abc263/tasks/abc263_d)）
@@ -241,6 +248,7 @@
 - [十進小数を分母の上限内で上下から近似し、同じ誤差なら小さい方の分数を選ぶ](abc333_g.cpp)（[ABC333 G](https://atcoder.jp/contests/abc333/tasks/abc333_g)）
 - [変数を1つ固定し、残る2変数の一次不定方程式の解を長方形内で数える](abc315_g.cpp)（[ABC315 G](https://atcoder.jp/contests/abc315/tasks/abc315_g)）
 - [積の係数から次の項を決める漸化式をオンライン畳み込みで計算する](abc315_h.cpp)（[ABC315 Ex](https://atcoder.jp/contests/abc315/tasks/abc315_h)）
+- [巡回相互相関で位置のずらし方ごとのビット OR の総和を求める](abc291_g.cpp)（[ABC291 G](https://atcoder.jp/contests/abc291/tasks/abc291_g)）
 - [等比数列の和を行列累乗で求め、合成数の法でも逆元なしで計算する](abc293_e.cpp)（[ABC293 E](https://atcoder.jp/contests/abc293/tasks/abc293_e)）
 - [素因数分解の指数を見て、整数を p²q と表す2つの素数を求める](abc284_d.cpp)（[ABC284 D](https://atcoder.jp/contests/abc284/tasks/abc284_d)）
 - [XOR 基底を使い、部分列の XOR として作れる値を小さい順に指定範囲だけ列挙する](abc283_g.cpp)（[ABC283 G](https://atcoder.jp/contests/abc283/tasks/abc283_g)）

@@ -84,6 +84,10 @@
 
 - [DAG で互いに到達できない頂点を選ぶ](#example-maximum-weight-antichain)
 
+- [有向グラフの各頂点から戻れる長さの周期を求める](#example-directed-cycle-periods)
+
+- [関数グラフの各到着先で各時刻の量を合計する](#example-functional-graph-push-sum)
+
 </details>
 
 <a name="example-bfs"></a>
@@ -217,6 +221,41 @@ int main() {
 ```
 
 [ABC478 E のコード](../tests/atcoder/abc478_e.cpp)では、不等式を小さい側から大きい側への辺にします。同じ強連結成分の中に厳密な `<` があれば矛盾です。矛盾しない場合は、トポロジカル順の成分 ID に 1 を足すだけで条件を満たす値を作れます。
+
+<a name="example-directed-cycle-periods"></a>
+
+## 有向グラフの各頂点から戻れる長さの周期を求める
+`directed_cycle_periods(g)` は各頂点について、そこから出発して戻る正の長さの歩道の長さの最大公約数を返します。戻れない頂点は 0、自己ループがある頂点は 1 です。同じ強連結成分の頂点は同じ値になります。
+
+```cpp
+#include "graph/directed_cycle_periods.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    assert((directed_cycle_periods({{1}, {0}, {}}) == std::vector<int>{2, 2, 0}));
+}
+```
+
+[ABC306 G](../tests/atcoder/abc306_g.cpp) では、頂点 0 の周期で 10 の累乗が割り切れるかを調べます。
+
+<a name="example-functional-graph-push-sum"></a>
+
+## 関数グラフの各到着先で各時刻の量を合計する
+`functional_graph_push_sum(to, initial, k)` は、毎回すべての頂点 v の量を `to[v]` に送るとき、時刻 `[0, k)` の各頂点の量の合計を返します。同じ頂点に届いた量は足します。`k=0` ならすべて 0 です。加算の途中の値も要素型に収まる必要があります。
+
+```cpp
+#include "graph/functional_graph_push_sum.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    auto sum = functional_graph_push_sum<long>({1, 1, 0}, {5, 1, 2}, 3);
+    assert((sum == std::vector<long>{7, 15, 2}));
+}
+```
+
+時間 O(n log(k+2))、追加空間 O(n)。[ABC310 G](../tests/atcoder/abc310_g.cpp) は、初期値を一度送ってから呼び出すことで時刻 1 から k までの平均を求めます。
 
 <a name="example-batch-reachability"></a>
 
@@ -748,6 +787,8 @@ int main() {
     assert(!eulerian_trail(3, edges, true, 2).ok);  // 2 からは出発できない
 }
 ```
+
+[ABC286 G](../tests/atcoder/abc286_g.cpp) では自由に通れる辺を縮約し、指定された辺だけのオイラー路を判定します。
 
 <a name="example-general-matching"></a>
 
