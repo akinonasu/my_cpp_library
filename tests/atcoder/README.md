@@ -23,6 +23,9 @@
 
 ### 配列・集合
 
+- [値の近い組がない区間を、順序付き集合を出し入れする尺取りで数える](abc444_e.cpp)（[ABC444 E](https://atcoder.jp/contests/abc444/tasks/abc444_e)）
+- [文字の個数差を累積し、その列の転倒数から条件を満たす部分文字列を数える](abc441_e.cpp)（[ABC441 E](https://atcoder.jp/contests/abc441/tasks/abc441_e)）
+- [各値の左右にある小さい値の個数を Fenwick 木で数え、条件を満たす部分列を集計する](abc439_f.cpp)（[ABC439 F](https://atcoder.jp/contests/abc439/tasks/abc439_f)）
 - [布を左端順に並べ、右端の前駆値と重複数から区間を覆えるか判定する](abc457_e.cpp)（[ABC457 E](https://atcoder.jp/contests/abc457/tasks/abc457_e)）
 - [値を出現頻度の順に並べ、増えていく候補集合から辞書順の k 番目を取り出す](abc449_e.cpp)（[ABC449 E](https://atcoder.jp/contests/abc449/tasks/abc449_e)）
 - [尺取りの窓の転倒数を Fenwick 木で更新し、転倒数がちょうど K の区間を数える](abc452_f.cpp)（[ABC452 F](https://atcoder.jp/contests/abc452/tasks/abc452_f)）
@@ -90,6 +93,10 @@
 
 ### グラフ・木
 
+- [木 DP で次数条件を満たす枝を伸ばし、ムカデ形の最大サイズを求める](abc447_f.cpp)（[ABC447 F](https://atcoder.jp/contests/abc447/tasks/abc447_f)）
+- [辺を追加するたびに新しく到達した頂点だけを処理する](abc446_f.cpp)（[ABC446 F](https://atcoder.jp/contests/abc446/tasks/abc446_f)）
+- [余りの状態の逆向きグラフで多始点 BFS を行い、禁止状態に到達する初期値を除く](abc446_e.cpp)（[ABC446 E](https://atcoder.jp/contests/abc446/tasks/abc446_e)）
+- [min-plus 行列を累乗し、ちょうど K 歩で出発点に戻る最小コストを求める](abc445_f.cpp)（[ABC445 F](https://atcoder.jp/contests/abc445/tasks/abc445_f)）
 - [距離行列から木の候補を復元し、全頂点からの距離が一致するか確かめる](abc451_e.cpp)（[ABC451 E](https://atcoder.jp/contests/abc451/tasks/abc451_e)）
 - [都市と曜日を組にして状態を作り、休日を続けられる有向閉路を探す](abc456_e.cpp)（[ABC456 E](https://atcoder.jp/contests/abc456/tasks/abc456_e)）
 - [辺を追加するたびに二部性と各連結成分の色の個数を管理する](abc451_f.cpp)（[ABC451 F](https://atcoder.jp/contests/abc451/tasks/abc451_f)）
@@ -196,6 +203,8 @@
 
 ### 列・DP
 
+- [品物を必ず選ぶ場合と外す場合の最大価値を比べ、最適解での採否を分類する](abc441_f.cpp)（[ABC441 F](https://atcoder.jp/contests/abc441/tasks/abc441_f)）
+- [一方を昇順・同値の中はもう一方を降順に並べ、最長増加部分列を求める](abc439_e.cpp)（[ABC439 E](https://atcoder.jp/contests/abc439/tasks/abc439_e)）
 - [到達範囲を状態にした DP を、点更新・区間和・区間乗算で進める](abc450_f.cpp)（[ABC450 F](https://atcoder.jp/contests/abc450/tasks/abc450_f)）
 - [休日の DP 遷移を min-plus 行列で表し、スライド窓で合成する](abc456_f.cpp)（[ABC456 F](https://atcoder.jp/contests/abc456/tasks/abc456_f)）
 - [要素を右隣へ移す最少回数を、非減少列への平坦化に帰着する](abc459_f.cpp)（[ABC459 F](https://atcoder.jp/contests/abc459/tasks/abc459_f)）
@@ -243,6 +252,7 @@
 
 ### 数学
 
+- [繰り返す数字を等比和でまとめ、合成数の法でも割り算せず巨大な数の余りを求める](abc448_e.cpp)（[ABC448 E](https://atcoder.jp/contests/abc448/tasks/abc448_e)）
 - [すき間の選択と重複組合せで、数字の個数が指定された列を数える](abc458_e.cpp)（[ABC458 E](https://atcoder.jp/contests/abc458/tasks/abc458_e)）
 - [人数の条件をいもす法で重ね、成立する各チーム人数での選び方を数える](abc453_e.cpp)（[ABC453 E](https://atcoder.jp/contests/abc453/tasks/abc453_e)）
 - [使った数字の集合と 3 で割った余りを桁 DP の状態に載せる](abc465_e.cpp)（[ABC465 E](https://atcoder.jp/contests/abc465/tasks/abc465_e)）
