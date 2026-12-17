@@ -114,9 +114,12 @@
 - [既存の主要都市に候補都市を1つ足す費用を、シュタイナー木の DP 1回で列挙する](abc364_g.cpp)（[ABC364 G](https://atcoder.jp/contests/abc364/tasks/abc364_g)）
 - [各ステージの二通りの行動を有向辺にし、Dijkstra で最短時間を求める](abc340_d.cpp)（[ABC340 D](https://atcoder.jp/contests/abc340/tasks/abc340_d)）
 - [盤面をブロックカット森に変換し、各マスを取り除いたあとの連結成分数を求める](abc334_g.cpp)（[ABC334 G](https://atcoder.jp/contests/abc334/tasks/abc334_g)）
+- [色と箱の番号の積で容量が決まる最大流を、全ての辺を作らずに求める](abc332_g.cpp)（[ABC332 G](https://atcoder.jp/contests/abc332/tasks/abc332_g)）
 - [異なる値を割り当てたい位置同士を結び、二部彩色で0と1を割り当てられるか判定する](abc327_d.cpp)（[ABC327 D](https://atcoder.jp/contests/abc327/tasks/abc327_d)）
+- [実績と必要なスキルを依存関係にし、報酬から習得費用を引いた利益を最大化する](abc326_g.cpp)（[ABC326 G](https://atcoder.jp/contests/abc326/tasks/abc326_g)）
 - [補グラフを作らずに BFS で距離を求め、各層の経路数から通れない辺の寄与を引く](abc319_g.cpp)（[ABC319 G](https://atcoder.jp/contests/abc319/tasks/abc319_g)）
 - [同じ頂点を2回使わずに選べる辺の重みの総和を、一般グラフの最大重みマッチングで求める](abc318_d.cpp)（[ABC318 D](https://atcoder.jp/contests/abc318/tasks/abc318_d)）
+- [各マスを行と値の組として辺彩色し、色を移動先の列に使う](abc317_g.cpp)（[ABC317 G](https://atcoder.jp/contests/abc317/tasks/abc317_g)）
 - [併合のたびに親を作り、勝率を木の根から葉へ足して期待勝利数を求める](abc314_f.cpp)（[ABC314 F](https://atcoder.jp/contests/abc314/tasks/abc314_f)）
 - [各頂点から出る辺を登録し、有向閉路を1つ頂点列として復元する](abc311_c.cpp)（[ABC311 C](https://atcoder.jp/contests/abc311/tasks/abc311_c)）
 - [HLD とセグメント木で辺の重みを更新し、経路和を求める](abc294_g.cpp)（[ABC294 G](https://atcoder.jp/contests/abc294/tasks/abc294_g)）
@@ -184,6 +187,7 @@
 - [少なくとも1つの最長増加部分列（LIS）に使える添字を列挙する](abc354_f.cpp)（[ABC354 F](https://atcoder.jp/contests/abc354/tasks/abc354_f)）
 - [色別の上位2件を持つ DP で、直前と異色の候補だけを遷移に使う](abc345_e.cpp)（[ABC345 E](https://atcoder.jp/contests/abc345/tasks/abc345_e)）
 - [末尾の値ごとの最大長をセグ木で管理し、隣接する値の差が D 以下の最長部分列を求める](abc339_e.cpp)（[ABC339 E](https://atcoder.jp/contests/abc339/tasks/abc339_e)）
+- [逆順列を Wavelet Matrix で管理し、残す個数または値を境に列を分割する](abc324_g.cpp)（[ABC324 G](https://atcoder.jp/contests/abc324/tasks/abc324_g)）
 - [追加・削除できる部分和の数え上げ](abc321_f.cpp)（[ABC321 F](https://atcoder.jp/contests/abc321/tasks/abc321_f)）
 - [行ごとに整列し、行をまたぐ転倒数として順位和の増分をまとめて数える](abc306_f.cpp)（[ABC306 F](https://atcoder.jp/contests/abc306/tasks/abc306_f)）
 - [ランレングス圧縮した2列を展開せず、値が等しい区間の長さを足す](abc294_e.cpp)（[ABC294 E](https://atcoder.jp/contests/abc294/tasks/abc294_e)）
@@ -230,6 +234,7 @@
 - [N を N 個連結した整数を等比数列の和で表し、剰余を求める](abc357_d.cpp)（[ABC357 D](https://atcoder.jp/contests/abc357/tasks/abc357_d)）
 - [ビットが立つ条件を剰余の範囲に直し、マスク後のビット数の総和を求める](abc356_d.cpp)（[ABC356 D](https://atcoder.jp/contests/abc356/tasks/abc356_d)）
 - [M の約数だけで、最小公倍数が各約数を割り切る部分列数を集計し、メビウス変換で LCM がちょうど M の個数を求める](abc349_f.cpp)（[ABC349 F](https://atcoder.jp/contests/abc349/tasks/abc349_f)）
+- [出目分布のFPSから、各ターンで初めてゴールする確率を求める](abc345_g.cpp)（[ABC345 G](https://atcoder.jp/contests/abc345/tasks/abc345_g)）
 - [初項・末項・公差を指定し、両端を含む等差数列を順に列挙する](abc340_a.cpp)（[ABC340 A](https://atcoder.jp/contests/abc340/tasks/abc340_a)）
 - [面積が1の三角形の頂点を、拡張 GCD で一次不定方程式を解いて求める](abc340_f.cpp)（[ABC340 F](https://atcoder.jp/contests/abc340/tasks/abc340_f)）
 - [閉区間に入る等間隔の木を、負の商にも対応する切り上げ・切り捨てで数える](abc334_b.cpp)（[ABC334 B](https://atcoder.jp/contests/abc334/tasks/abc334_b)）
@@ -297,6 +302,7 @@
 - [各頂点から出る2辺の内積で、直角三角形かを判定する](abc362_b.cpp)（[ABC362 B](https://atcoder.jp/contests/abc362/tasks/abc362_b)）
 - [斜め移動の距離を座標変換でマンハッタン距離に直し、偶奇別に点対の総和を求める](abc351_e.cpp)（[ABC351 E](https://atcoder.jp/contests/abc351/tasks/abc351_e)）
 - [各点からの距離の二乗を比較し、最も遠い点のうち番号が最小のものを求める](abc348_b.cpp)（[ABC348 B](https://atcoder.jp/contests/abc348/tasks/abc348_b)）
+- [ある値がちょうど1回出る区間の両端を長方形にし、和集合の面積で数える](abc346_g.cpp)（[ABC346 G](https://atcoder.jp/contests/abc346/tasks/abc346_g)）
 - [1枚以上の長方形に覆われる面積を、重なりを二重に数えずに求める](abc318_b.cpp)（[ABC318 B](https://atcoder.jp/contests/abc318/tasks/abc318_b)）
 - [凸多角形の内側・辺上・外側を、点ごとに二分探索で判定する](abc296_g.cpp)（[ABC296 G](https://atcoder.jp/contests/abc296/tasks/abc296_g)）
 - [辺のベクトルを90度回して残りの2頂点を求め、ポーンが作る正方形を数える](abc275_c.cpp)（[ABC275 C](https://atcoder.jp/contests/abc275/tasks/abc275_c)）
