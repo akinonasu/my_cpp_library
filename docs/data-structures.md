@@ -43,6 +43,8 @@
 
 - [代入前の値を区間ごとに列挙する](#example-interval-map)
 
+- [同じ値をまとめて増減し順位や順位和を求める](#example-compressed-multiset)
+
 </details>
 
 <a name="example-fenwick-tree"></a>
@@ -255,6 +257,25 @@ int main() {
 
 [ABC417 G](../tests/atcoder/abc417_g.cpp) では、最大 10^18 の位置を読むだけなので、その位置より後ろの要素を実際に作る必要はありません。
 
+<a name="example-compressed-multiset"></a>
+
+## 同じ値をまとめて増減し順位や順位和を求める
+`CompressedMultiset` には使う値の候補を先に渡します。初期状態は空で、`add(x, delta)` で登録済みの値の個数をまとめて増減できます。各値の個数は非負、総個数は `long` の範囲です。`kth(k)` は小さい方から 0 始まり、`sum_largest(k)` と `sum_smallest(k)` はちょうど k 個の和を `__int128_t` で返します。
+
+```cpp
+#include "data_structure/compressed_multiset.hpp"
+#include <cassert>
+
+int main() {
+    CompressedMultiset values({1, 5});
+    values.add(5, 2000000000);
+    values.add(1, 3);
+    assert(values.kth(3) == 5 && values.sum_largest(4) == 20);
+}
+```
+
+更新・順位検索・順位和は、異なる候補値の数を U として O(log(U+2)) です。候補値を先に登録できない場合は `KSmallestSum` を使えます。[ABC287 G](../tests/atcoder/abc287_g.cpp) ではカードを1枚ずつ持たずに種類ごとの枚数を更新します。
+
 <a name="example-k-smallest-sum"></a>
 
 ## 多重集合の小さい方・大きい方から k 個の和を求める
@@ -279,6 +300,8 @@ int main() {
     assert(small.sum() == 1);
 }
 ```
+
+[ABC314 G](../tests/atcoder/abc314_g.cpp) では無効化する攻撃の種類数を必要なときだけ増やし、`set_k` を使います。
 
 <a name="example-gap-components"></a>
 

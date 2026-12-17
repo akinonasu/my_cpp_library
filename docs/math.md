@@ -92,6 +92,8 @@
 
 - [XOR 畳み込みの変換だけを使う](#example-xor-transform)
 
+- [巡回シフトごとの内積をまとめて求める](#example-cyclic-correlation)
+
 </details>
 
 <a name="example-combination"></a>
@@ -437,6 +439,23 @@ int main() {
     assert((xor_convolution(a, b) == std::vector<long>{11, 10}));
 }
 ```
+
+<a name="example-cyclic-correlation"></a>
+
+## 巡回シフトごとの内積をまとめて求める
+`cyclic_correlation(a, b)` は同じ長さ n の列を受け取り、`c[s] = Σ a[(i+s)%n] * b[i]` を法 998244353 で返します。長さは 2 の冪でなくてもよく、上限は 2²² です。両方が空なら空を返します。
+
+```cpp
+#include "math/convolution/cyclic_correlation.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    assert((cyclic_correlation({1, 3, 0}, {2, 1, 3}) == std::vector<int>{5, 9, 10}));
+}
+```
+
+片方を反転して線形畳み込みを一度だけ行い、端を折り返します。時間 O(n log(n+1))、追加空間 O(n) です。[ABC291 G](../tests/atcoder/abc291_g.cpp) では両方のビットが 0 になる組をシフトごとに数えます。
 
 <a name="example-xor-transform"></a>
 
