@@ -10,6 +10,7 @@
 - [重なりを含む出現位置と周期を求める](#example-kmp)
 - [複数のパターンを一度に検索する](#example-aho-corasick)
 - [区間が回文か判定する](#example-manacher)
+- [LCS の途中状態を保存し、1文字ずつ進める](#example-lcs-transition-64)
 - [部分列の判定・数え上げ・最長共通部分列の復元](#example-lcs)
 - [接尾辞を辞書順に並べて検索する](#example-suffix-array)
 - [回転や文字の置換で一致する文字列を分類する](#example-minimum-rotation)
@@ -89,6 +90,25 @@ int main() {
     assert(p.count() == 7);  // 1 文字が 5 個と bb, abba
 }
 ```
+
+<a name="example-lcs-transition-64"></a>
+
+## LCS の途中状態を保存し、1文字ずつ進める
+`LcsTransition64` は 64 バイト以下の固定文字列に対して、読み込んだ接頭辞の LCS の状態を 64 ビットで表します。初期状態は 0、次の文字を読むたびに `next` で状態を更新し、`length` で LCS の長さを求められます。どちらも O(1) で、状態を保存して複数の候補に分岐することもできます。
+
+```cpp
+#include "string/lcs_transition_64.hpp"
+#include <cassert>
+
+int main() {
+    LcsTransition64 lcs("abc");
+    auto state = lcs.next(0, 'b');
+    assert(lcs.length(lcs.next(state, 'a')) == 1);
+    assert(lcs.length(lcs.next(state, 'c')) == 2);
+}
+```
+
+[ABC391 G](../tests/atcoder/abc391_g.cpp) では、この途中状態を DP のキーにして、LCS の長さごとに文字列の個数を数えます。
 
 <a name="example-lcs"></a>
 

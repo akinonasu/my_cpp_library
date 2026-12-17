@@ -13,6 +13,7 @@
 - [一点を更新しながら矩形和を求める](#example-fenwick-tree-2d)
 - [片方の座標を絞って累積和の境界を探す](#example-fenwick-tree-2d-prefix-search)
 - [色や種類が異なる上位 K 件を持つ](#example-distinct-top-k)
+- [連結した列を展開せずに指定位置を読む](#example-concat-dag)
 - [多重集合の小さい方・大きい方から k 個の和を求める](#example-k-smallest-sum)
 - [一直線上の点を近さでグループ分けする](#example-gap-components)
 - [整数の多重集合で XOR を最小化する](#example-binary-trie)
@@ -233,6 +234,26 @@ int main() {
 ```
 
 候補から F 種類を除外して上位 R 件が欲しい場合は、全体で上位 F + R 種類を残せば足ります。[ABC447 G](../tests/atcoder/abc447_g.cpp) は 2 種類を除いて上位 2 件、[ABC345 E](../tests/atcoder/abc345_e.cpp) は直前と異なる色の最大値を求める例です。
+
+<a name="example-concat-dag"></a>
+
+## 連結した列を展開せずに指定位置を読む
+`ConcatDag<T>` は、1要素の列と既存の列どうしの連結を ID で管理します。連結後も元の列は残ります。設定した上限で長さを打ち切り、`get(id, pos)` はその範囲内の 0 始まりの位置を読みます。
+
+```cpp
+#include "data_structure/concat_dag.hpp"
+#include <cassert>
+
+int main() {
+    ConcatDag<int> dag(100);
+    int a = dag.singleton(3), b = dag.singleton(7);
+    int ab = dag.concat(a, b);
+    int abab = dag.concat(ab, ab);
+    assert(dag.length(abab) == 4 && dag.get(abab, 3) == 7);
+}
+```
+
+[ABC417 G](../tests/atcoder/abc417_g.cpp) では、最大 10^18 の位置を読むだけなので、その位置より後ろの要素を実際に作る必要はありません。
 
 <a name="example-k-smallest-sum"></a>
 

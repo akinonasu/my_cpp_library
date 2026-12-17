@@ -35,7 +35,7 @@
 | 区間更新（加算・代入）と区間和・区間最小・区間最大（遅延セグ木） | [lazy_segtree.hpp](../data_structure/segtree/lazy_segtree.hpp) | `LazySegTree`, `RangeAddSum`, `RangeAddMin`, `RangeAddMax`, `RangeUpdateSum`, `RangeUpdateMin`, `RangeUpdateMax`, `RangeAffineSum` | [区間加算と区間和（遅延セグメント木）](data-structures.md#example-lazy-segtree) / [ABC389 F](../tests/atcoder/abc389_f.cpp) / [ABC441 G](../tests/atcoder/abc441_g.cpp) / [ABC382 F](../tests/atcoder/abc382_f.cpp) / [ABC332 F](../tests/atcoder/abc332_f.cpp) |
 | 区間更新・一点取得（双対セグ木） | [dual_segtree.hpp](../data_structure/segtree/dual_segtree.hpp) | `DualSegTree`, `DualRangeAdd` | [区間に写像を作用させて一点の値を読む（双対セグメント木）](data-structures.md#example-dual-segtree) / [ABC340 E](../tests/atcoder/abc340_e.cpp) |
 | 区間 chmin・chmax と加算・総和（セグ木 Beats） | [segtree_beats.hpp](../data_structure/segtree/segtree_beats.hpp) | `SegTreeBeats` | [区間の上限・下限を変更しながら和を求める（Segment Tree Beats）](data-structures.md#example-segtree-beats) |
-| 大きな座標範囲での一点更新・区間積（動的セグ木） | [sparse_segtree.hpp](../data_structure/segtree/sparse_segtree.hpp) | `SparseSegTree`, `SparseRangeSum`, `MonoidSparseSegTree` | [未知の座標に点を追加しながら区間積を求める（動的セグメント木）](data-structures.md#example-sparse-segtree) / [ABC371 D](../tests/atcoder/abc371_d.cpp) |
+| 大きな座標範囲での一点更新・区間積（動的セグ木） | [sparse_segtree.hpp](../data_structure/segtree/sparse_segtree.hpp) | `SparseSegTree`, `SparseRangeSum`, `MonoidSparseSegTree` | [未知の座標に点を追加しながら区間積を求める（動的セグメント木）](data-structures.md#example-sparse-segtree) / [ABC371 D](../tests/atcoder/abc371_d.cpp) / [ABC403 G](../tests/atcoder/abc403_g.cpp) |
 | 過去の版を残す一点更新・区間積（永続セグ木） | [persistent_segtree.hpp](../data_structure/segtree/persistent_segtree.hpp) | `PersistentSegTree`, `PersistentRangeSum`, `MonoidPersistentSegTree` | [過去の版を残して一点更新・区間積を求める](data-structures.md#example-persistent-segtree) / [ABC253 F](../tests/atcoder/abc253_f.cpp) / [ABC453 G](../tests/atcoder/abc453_g.cpp) |
 | 過去の版を残す区間更新・コピー・区間積（永続遅延セグ木） | [persistent_lazy_segtree.hpp](../data_structure/segtree/persistent_lazy_segtree.hpp) | `PersistentLazySegTree` | [過去の版を残して区間更新・区間コピーを行う](data-structures.md#example-persistent-lazy-segtree) |
 | 区間 chmax/chmin・個別取り消し・一点取得 | [retroactive_range_extreme.hpp](../data_structure/segtree/retroactive_range_extreme.hpp) | `RetroactiveRangeExtreme` | [区間の最大・最小値更新を任意の順で取り消す](data-structures.md#example-retroactive-range-extreme) / [ABC342 G](../tests/atcoder/abc342_g.cpp) |
@@ -59,6 +59,7 @@
 | 一点更新・区間の厳密な過半数要素（Majority Voting） | [dynamic_range_majority.hpp](../data_structure/dynamic_range_majority.hpp) | `DynamicRangeMajority` | [一点更新しながら区間の過半数を占める値を求める](data-structures.md#example-dynamic-range-majority) |
 | 順位を取得できる集合・多重集合 | [ordered_set.hpp](../data_structure/ordered_set.hpp) | `OrderedSet`, `OrderedMultiset` | [ABC241 D](../tests/atcoder/abc241_d.cpp) / [ABC484 E](../tests/atcoder/abc484_e.cpp) / [ABC217 D](../tests/atcoder/abc217_d.cpp) |
 | キーごとの最高点から異なる種類の上位 K 件を選ぶ | [distinct_top_k.hpp](../data_structure/distinct_top_k.hpp) | `monoid::DistinctTopK` | [色や種類が異なる上位 K 件](data-structures.md#example-distinct-top-k) / [ABC447 G](../tests/atcoder/abc447_g.cpp) / [ABC345 E](../tests/atcoder/abc345_e.cpp) |
+| 複数の巨大な列を共有して連結し、指定位置を読む | [concat_dag.hpp](../data_structure/concat_dag.hpp) | `ConcatDag` | [連結した列を展開せずに読む](data-structures.md#example-concat-dag) / [ABC417 G](../tests/atcoder/abc417_g.cpp) |
 | 小さい方・大きい方から k 個の和 | [k_smallest_sum.hpp](../data_structure/k_smallest_sum.hpp) | `KSmallestSum`, `KLargestSum` | [多重集合の小さい方・大きい方から k 個の和を求める](data-structures.md#example-k-smallest-sum) / [ABC281 E](../tests/atcoder/abc281_e.cpp) / [ABC306 E](../tests/atcoder/abc306_e.cpp) |
 | 整数の多重集合・一括 XOR・最小 XOR | [binary_trie.hpp](../data_structure/binary_trie.hpp) | `BinaryTrie` | [整数の多重集合で XOR を最小化する](data-structures.md#example-binary-trie) |
 | 永続多重集合と版の差のXOR最小・最大 | [persistent_binary_trie.hpp](../data_structure/persistent_binary_trie.hpp) | `PersistentBinaryTrie` | [配列の区間内で XOR の最小値・最大値を求める（永続 Binary Trie）](data-structures.md#example-persistent-binary-trie) |
@@ -206,6 +207,7 @@
 | 最小直径全域木・MDST | [minimum_diameter_spanning_tree.hpp](../graph/minimum_diameter_spanning_tree.hpp) | `MinimumDiameterSpanningTree`, `minimum_diameter_spanning_tree` | [最小直径全域木の直径と採用辺を求める](graphs.md#example-minimum-diameter-spanning-tree) |
 | 有向最小全域木の費用 | [minimum_arborescence.hpp](../graph/minimum_arborescence.hpp) | `minimum_arborescence` | [根から全頂点へ届く有向木のコストを最小化する](graphs.md#example-minimum-arborescence) |
 | 有向最小全域木の復元 | [directed_mst.hpp](../graph/directed_mst.hpp) | `DirectedMst`, `directed_mst` | [有向最小全域木の親と採用辺を復元する](graphs.md#example-directed-mst) |
+| 固定した指定頂点に1点を加える最小費用を全頂点分求める | [steiner_tree_costs.hpp](../graph/steiner_tree_costs.hpp) | `steiner_tree_costs` | [指定頂点にあと1点を加える](graphs.md#example-steiner-tree-costs) / [ABC364 G](../tests/atcoder/abc364_g.cpp) / [ABC395 G](../tests/atcoder/abc395_g.cpp) |
 | 少数の指定頂点を最小コストで結ぶ | [minimum_steiner_tree.hpp](../graph/minimum_steiner_tree.hpp) | `minimum_steiner_tree`, `MinimumSteinerTree` | [指定頂点だけを最小コストで結ぶ](graphs.md#example-minimum-steiner-tree) |
 
 <a name="graph-flow"></a>
@@ -222,7 +224,7 @@
 | 二部グラフの最大マッチング | [bipartite_matching.hpp](../graph/bipartite_matching.hpp) | `bipartite_matching` | [二部グラフから重複のない組を最大限選ぶ](graphs.md#example-bipartite-matching) |
 | 二部グラフの最大独立集合・最小頂点被覆の復元 | [bipartite_independent_set.hpp](../graph/bipartite_independent_set.hpp) | `bipartite_independent_set`, `bipartite_vertex_cover` | [頂点の選び方を復元する](graphs.md#example-bipartite-independent-set) / [ABC445 G](../tests/atcoder/abc445_g.cpp) |
 | 一般グラフの最大マッチング | [general_matching.hpp](../graph/general_matching.hpp) | `general_matching` | [奇閉路のあるグラフで最大マッチングを求める](graphs.md#example-general-matching) |
-| 一般グラフの最大重みマッチング（重み付き花算法） | [general_weighted_matching.hpp](../graph/general_weighted_matching.hpp) | `general_weighted_matching` | [辺数ではなく重みの総和を最大にする](graphs.md#example-general-weighted-matching) / [ABC318 D](../tests/atcoder/abc318_d.cpp) |
+| 一般グラフの最大重みマッチング（重み付き花算法） | [general_weighted_matching.hpp](../graph/general_weighted_matching.hpp) | `general_weighted_matching` | [辺数ではなく重みの総和を最大にする](graphs.md#example-general-weighted-matching) / [ABC318 D](../tests/atcoder/abc318_d.cpp) / [ABC412 G](../tests/atcoder/abc412_g.cpp) |
 | 長方形の割当問題の最小費用と復元 | [hungarian.hpp](../graph/hungarian.hpp) | `hungarian` | [費用が最小の割り当てを復元する](graphs.md#example-hungarian) |
 | 希望順から左側に最適な安定マッチング | [stable_matching.hpp](../graph/stable_matching.hpp) | `stable_matching` | [双方の希望順から安定な組み合わせを求める](graphs.md#example-stable-matching) |
 
@@ -417,6 +419,7 @@
 | 素数法での k 乗根 | [kth_root_mod.hpp](../math/kth_root_mod.hpp) | `kth_root_mod` | [素数を法とする k 乗根を求める](math.md#example-kth-root-mod) |
 | テトレーション・累乗塔の剰余 | [tetration_mod.hpp](../math/tetration_mod.hpp) | `tetration_mod` | [テトレーションの余りを求める](math.md#example-tetration-mod) |
 | 長方形内の一次不定方程式の整数解数 | [count_diophantine.hpp](../math/count_diophantine.hpp) | `count_diophantine` | [長方形内の一次不定方程式の解の個数](math.md#example-count-diophantine) / [ABC315 G](../tests/atcoder/abc315_g.cpp) |
+| 一次式の床関数の和・添字との積の和・二乗和 | [floor_sum_moments.hpp](../math/floor_sum_moments.hpp) | `FloorSumMoments`, `floor_sum_moments` | [床関数の二次集計](math.md#example-floor-sum-moments) / [ABC402 G](../tests/atcoder/abc402_g.cpp) |
 | 一次式を割って切り捨てた値の和 | [floor_sum.hpp](../math/floor_sum.hpp) | `floor_sum` | [切り捨ての和と商が一定の区間](math.md#example-floor-sum) / [ABC488 G](../tests/atcoder/abc488_g.cpp) / [ABC443 G](../tests/atcoder/abc443_g.cpp) |
 | 整数除算の商が一定の区間 | [quotient_ranges.hpp](../math/quotient_ranges.hpp) | `for_each_quotient` | [切り捨ての和と商が一定の区間](math.md#example-floor-sum) / [ABC172 D](../tests/atcoder/abc172_d.cpp) / [ABC230 E](../tests/atcoder/abc230_e.cpp) |
 | 多倍長整数の除算・商と余り（10 進・16 進） | [big_integer_division.hpp](../math/big_integer_division.hpp) | `big_integer_divmod` | [多倍長整数を割る](math.md#example-big-integer-division) |
@@ -496,7 +499,7 @@
 
 | やりたいこと | ヘッダ | 主な型・関数 | 使用例 |
 |---|---|---|---|
-| 複数の多項式を掛け、総積の係数を求める（法 998244353） | [polynomial_product.hpp](../math/polynomial/polynomial_product.hpp) | `polynomial_product` | [多項式列の総積](math.md#example-polynomial-product) / [ABC462 G](../tests/atcoder/abc462_g.cpp) / [ABC473 G](../tests/atcoder/abc473_g.cpp) / [ABC436 G](../tests/atcoder/abc436_g.cpp) |
+| 複数の多項式を掛け、総積の係数を求める（法 998244353） | [polynomial_product.hpp](../math/polynomial/polynomial_product.hpp) | `polynomial_product` | [多項式列の総積](math.md#example-polynomial-product) / [ABC462 G](../tests/atcoder/abc462_g.cpp) / [ABC473 G](../tests/atcoder/abc473_g.cpp) / [ABC436 G](../tests/atcoder/abc436_g.cpp) / [ABC422 G](../tests/atcoder/abc422_g.cpp) |
 | 冪ごとに通常FPSの指定次数の係数を一括取得 | [fps_power_projection.hpp](../math/polynomial/fps_power_projection.hpp) | `fps_power_projection` | [冪ごとの係数を一括で求める](math.md#example-fps-power-projection) / [ABC439 G](../tests/atcoder/abc439_g.cpp) |
 | 形式的冪級数（FPS）の逆元・対数・指数・整数べき・平方根 | [formal_power_series.hpp](../math/polynomial/formal_power_series.hpp) | `fps_inv`, `fps_log`, `fps_exp`, `fps_pow`, `fps_sqrt` | [形式的冪級数（FPS）](math.md#example-formal-power-series) |
 | 二変数の形式的冪級数の逆元（2D FPS） | [fps_inv_2d.hpp](../math/polynomial/fps_inv_2d.hpp) | `fps_inv_2d` | [二変数の形式的冪級数の逆元を求める](math.md#example-fps-inv-2d) |
@@ -566,6 +569,7 @@
 |---|---|---|---|
 | 部分列判定・種類数（文字列・数列） | [subsequence.hpp](../string/subsequence.hpp) | `is_subsequence`, `SubsequenceIndex`, `count_distinct_subsequences`, `count_substrings_containing_subsequence` | [部分列の判定・数え上げ・最長共通部分列の復元](strings.md#example-lcs) / [ABC138 E](../tests/atcoder/abc138_e.cpp) / [ABC349 C](../tests/atcoder/abc349_c.cpp) / [ABC452 D](../tests/atcoder/abc452_d.cpp) |
 | 最長共通部分列（LCS）の長さ・復元 | [lcs.hpp](../string/lcs.hpp) | `lcs_length`, `longest_common_subsequence` | [部分列の判定・数え上げ・最長共通部分列の復元](strings.md#example-lcs) |
+| 固定した 64 バイト以下の列との LCS を1文字ずつ更新 | [lcs_transition_64.hpp](../string/lcs_transition_64.hpp) | `LcsTransition64` | [LCS の状態遷移](strings.md#example-lcs-transition-64) / [ABC391 G](../tests/atcoder/abc391_g.cpp) |
 | 接頭辞と部分文字列の LCS（半局所 LCS） | [prefix_substring_lcs.hpp](../string/prefix_substring_lcs.hpp) | `prefix_substring_lcs` | [接頭辞と部分文字列の最長共通部分列をまとめて求める](strings.md#example-prefix-substring-lcs) |
 | 最短の存在しない部分列 | [shortest_absent_subsequence.hpp](../string/shortest_absent_subsequence.hpp) | `shortest_absent_subsequence` | [部分列として現れない最短の文字列を求める](strings.md#example-shortest-absent-subsequence) |
 | 最長回文部分列の添字を復元 | [longest_palindromic_subsequence.hpp](../string/longest_palindromic_subsequence.hpp) | `longest_palindromic_subsequence` | [連続とは限らない最長回文部分列の復元](strings.md#example-longest-palindromic-subsequence) |

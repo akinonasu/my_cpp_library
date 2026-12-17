@@ -16,6 +16,7 @@
 - [閉路を強連結成分にまとめて処理順を求める](#example-scc)
 - [有向グラフで複数の到達判定をまとめる](#example-batch-reachability)
 - [最小全域木のコストと採用した辺を求める](#example-minimum-spanning-tree)
+- [指定頂点にあと1点を加える費用を全頂点分求める](#example-steiner-tree-costs)
 - [指定頂点だけを最小コストで結ぶ](#example-minimum-steiner-tree)
 - [最大流を求めて最小カットを復元する](#example-max-flow)
 - [全点対の最小カットを一つの木にまとめる](#example-gomory-hu-tree)
@@ -257,6 +258,26 @@ int main() {
     assert(forest.components == 2 && forest.cost == 1 && forest.edges.size() == 2);
 }
 ```
+
+<a name="example-steiner-tree-costs"></a>
+
+## 指定頂点にあと1点を加える費用を全頂点分求める
+`steiner_tree_costs(g, terminals)[v]` は、固定した指定頂点すべてと `v` を結ぶ最小費用です。グラフは重みが非負の無向グラフで、隣接リストの要素は `{行き先, 重み}` です。未到達は -1、指定頂点が空ならすべて 0 です。
+
+```cpp
+#include "graph/steiner_tree_costs.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<std::vector<std::pair<int, long>>> g{{{1, 2}}, {{0, 2}, {2, 3}}, {{1, 3}}, {}};
+    auto costs = steiner_tree_costs(g, {0, 1});
+    assert((costs == std::vector<long>{2, 2, 5, -1}));
+}
+```
+
+[ABC364 G](../tests/atcoder/abc364_g.cpp) は 1 回の呼び出しで全候補の答えが出ます。[ABC395 G](../tests/atcoder/abc395_g.cpp) では片側の頂点を固定して、もう片側の候補を一括処理します。
 
 <a name="example-minimum-steiner-tree"></a>
 
