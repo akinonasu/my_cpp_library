@@ -7,6 +7,7 @@
 
 - [法と組合せの選び方](#example-combination)
 - [合同式を解く](#example-ext-gcd)
+- [床関数の和・添字を掛けた和・二乗和](#example-floor-sum-moments)
 - [切り捨ての和と商が一定の区間](#example-floor-sum)
 - [境界時刻を正確な分数として比較する](#example-rational)
 - [分母の上限を指定して平方根を近似する](#example-stern-brocot-tree)
@@ -135,6 +136,24 @@ int main() {
     assert(crt({0, 1}, {2, 4}).first == -1);
 }
 ```
+
+<a name="example-floor-sum-moments"></a>
+
+## 床関数の和・添字を掛けた和・二乗和
+`floor_sum_moments(n, m, a, b)` は、`0 ≤ i < n`、`y = floor((a*i+b)/m)` に対する `Σy`、`Σi*y`、`Σy²` を一度に求めます。分母 `m > 0`、`a, b` は負でもかまいません。各結果は符号付き 128 ビットに収まる必要があります。
+
+```cpp
+#include "math/floor_sum_moments.hpp"
+#include <cassert>
+
+int main() {
+    auto [sum, weighted_sum, square_sum] = floor_sum_moments(5, 3, 2, -1);
+    // 床関数の値は -1, 0, 1, 1, 2。
+    assert(sum == 3 && weighted_sum == 13 && square_sum == 7);
+}
+```
+
+[ABC402 G](../tests/atcoder/abc402_g.cpp) は、2つの剰余の積を展開し、床関数の差が 0 か 1 であることを使って二乗和に帰着させる例です。
 
 <a name="example-floor-sum"></a>
 
