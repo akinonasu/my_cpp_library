@@ -131,6 +131,7 @@
 | やりたいこと | ヘッダ | 主な型・関数 | 使用例 |
 |---|---|---|---|
 | 重みなしの最短路（BFS）・重みが 0/1 の最短路（01-BFS） | [bfs.hpp](../graph/bfs.hpp) | `bfs`, `zero_one_bfs`, `bfs_path`, `zero_one_bfs_path` | [最も近い始点からの距離と経路の復元](graphs.md#example-bfs) / [ABC485 E](../tests/atcoder/abc485_e.cpp) / [ABC424 C](../tests/atcoder/abc424_c.cpp) |
+| 最少辺数の経路の中から辺ラベル列が辞書順最小の経路を復元 | [lexicographic_bfs.hpp](../graph/lexicographic_bfs.hpp) | `lexicographic_bfs`, `LexicographicBfsResult` | [ABC481 F](../tests/atcoder/abc481_f.cpp) |
 | 非負重みの最短路・多始点対応（ダイクストラ法） | [dijkstra.hpp](../graph/dijkstra.hpp) | `dijkstra`, `Dijkstra` | [最も近い始点からの距離と経路の復元](graphs.md#example-bfs) / [ABC362 D](../tests/atcoder/abc362_d.cpp) / [ABC340 D](../tests/atcoder/abc340_d.cpp) |
 | 自分と異なる色・分類の始点からの最短路（多始点ダイクストラ） | [different_color_dijkstra.hpp](../graph/different_color_dijkstra.hpp) | `different_color_dijkstra` | [異なる分類の始点からの距離](graphs.md#example-different-color-dijkstra) / [ABC245 G](../tests/atcoder/abc245_g.cpp) |
 | 負辺があるときの最短路・負閉路の影響範囲（ベルマンフォード法） | [bellman_ford.hpp](../graph/bellman_ford.hpp) | `bellman_ford` | [負閉路の影響と到達不能を区別する](graphs.md#example-bellman-ford) / [ABC137 E](../tests/atcoder/abc137_e.cpp) |
@@ -191,7 +192,8 @@
 | 根へのパスのアフィン合成和・頂点と辺の更新 | [root_path_affine_sum.hpp](../graph/root_path_affine_sum.hpp) | `RootPathAffineSum` | [固定根への関数合成の総和を更新する](graphs.md#example-root-path-affine-sum) |
 | 任意の根へのアフィン合成和・頂点と辺の更新 | [tree_path_affine_sum.hpp](../graph/tree_path_affine_sum.hpp) | `TreePathAffineSum` | [根を毎回選んでパス上の関数合成の総和を求める](graphs.md#example-tree-path-affine-sum) |
 | 木の直径・端点間の経路・木の中心 | [tree_diameter.hpp](../graph/tree_diameter.hpp) | `tree_diameter`, `tree_centers`, `tree_distances`, `tree_eccentricities` | [同じ木で二部彩色・直径・部分木サイズを求める](graphs.md#example-bipartite-coloring) / [ABC361 E](../tests/atcoder/abc361_e.cpp) / [ABC482 E](../tests/atcoder/abc482_e.cpp) |
-| 木 DP・全方位木 DP | [tree_dp.hpp](../graph/tree_dp.hpp) | `tree_dp`, `rerooting` | [同じ木で二部彩色・直径・部分木サイズを求める](graphs.md#example-bipartite-coloring) / [ABC160 F](../tests/atcoder/abc160_f.cpp) / [ABC487 F](../tests/atcoder/abc487_f.cpp) / [ABC348 E](../tests/atcoder/abc348_e.cpp) |
+| 選択した頂点集合の直径・最遠対を頂点の追加・削除ごとに更新 | [active_tree_diameter.hpp](../graph/active_tree_diameter.hpp) | `ActiveTreeDiameter` | [ABC460 F](../tests/atcoder/abc460_f.cpp) |
+| 木の走査順・木 DP・全方位木 DP | [tree_dp.hpp](../graph/tree_dp.hpp) | `tree_order`, `tree_dp`, `rerooting` | [同じ木で二部彩色・直径・部分木サイズを求める](graphs.md#example-bipartite-coloring) / [ABC160 F](../tests/atcoder/abc160_f.cpp) / [ABC487 F](../tests/atcoder/abc487_f.cpp) / [ABC479 E](../tests/atcoder/abc479_e.cpp) / [ABC348 E](../tests/atcoder/abc348_e.cpp) |
 | 固定木で頂点を更新しながら木 DP（Static Top Tree） | [static_top_tree.hpp](../graph/static_top_tree.hpp) | `StaticTopTree` | [頂点更新と木 DP](graphs.md#example-static-top-tree) / [ABC351 G](../tests/atcoder/abc351_g.cpp) |
 | 木の重心分解 | [centroid_decomposition.hpp](../graph/centroid_decomposition.hpp) | `centroid_decomposition` | [木を重心で分割する](graphs.md#example-centroid-decomposition) |
 | 木の距離の度数分布（重心分解・畳み込み） | [frequency_table_of_tree_distance.hpp](../graph/frequency_table_of_tree_distance.hpp) | `frequency_table_of_tree_distance` | [木の頂点対を距離ごとに数える](graphs.md#example-frequency-table-of-tree-distance) |
@@ -551,7 +553,7 @@
 | 先頭との一致長（Z アルゴリズム） | [z_algorithm.hpp](../string/z_algorithm.hpp) | `z_algorithm` | [重なりを含む出現位置と周期を求める](strings.md#example-kmp) / [ABC150 F](../tests/atcoder/abc150_f.cpp) / [ABC141 E](../tests/atcoder/abc141_e.cpp) |
 | 複数パターンを一括検索（Aho–Corasick 法） | [aho_corasick.hpp](../string/aho_corasick.hpp) | `AhoCorasick` | [複数のパターンを一度に検索する](strings.md#example-aho-corasick) / [ABC305 G](../tests/atcoder/abc305_g.cpp) / [ABC419 F](../tests/atcoder/abc419_f.cpp) |
 | ワイルドカード付きの完全一致 | [wildcard_search.hpp](../string/wildcard_search.hpp) | `wildcard_search` | [ワイルドカードを含むパターンの一致位置](strings.md#example-wildcard-search) |
-| 単語の追加・削除、接頭辞の個数・最長共通接頭辞（LCP）の総和 | [trie.hpp](../string/trie.hpp) | `Trie` | [ABC353 E](../tests/atcoder/abc353_e.cpp) / [ABC268 G](../tests/atcoder/abc268_g.cpp) / [ABC377 G](../tests/atcoder/abc377_g.cpp) / [ABC287 E](../tests/atcoder/abc287_e.cpp) |
+| 単語の追加・削除、辞書順で k 番目、接頭辞の個数・最長共通接頭辞（LCP）の総和 | [trie.hpp](../string/trie.hpp) | `Trie`, `erase`, `kth_element` | [ABC475 E](../tests/atcoder/abc475_e.cpp) / [ABC353 E](../tests/atcoder/abc353_e.cpp) / [ABC268 G](../tests/atcoder/abc268_g.cpp) / [ABC377 G](../tests/atcoder/abc377_g.cpp) / [ABC287 E](../tests/atcoder/abc287_e.cpp) |
 | 部分文字列のハッシュ比較・連結（ローリングハッシュ） | [rolling_hash.hpp](../string/rolling_hash.hpp) | `RollingHash` | [部分文字列の比較と連結](strings.md#example-rolling-hash) / [ABC284 F](../tests/atcoder/abc284_f.cpp) / [ABC331 F](../tests/atcoder/abc331_f.cpp) |
 | 文字の一対一の置換で一致するか | [string_isomorphism.hpp](../string/string_isomorphism.hpp) | `is_string_isomorphic`, `string_pattern` | [回転や文字の置換で一致する文字列を分類する](strings.md#example-minimum-rotation) / [ABC110 C](../tests/atcoder/abc110_c.cpp) |
 | 辞書順最小の巡回シフト | [minimum_rotation.hpp](../string/minimum_rotation.hpp) | `minimum_rotation_index`, `minimum_rotation` | [回転や文字の置換で一致する文字列を分類する](strings.md#example-minimum-rotation) / [ABC223 B](../tests/atcoder/abc223_b.cpp) |

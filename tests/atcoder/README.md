@@ -88,9 +88,12 @@
 - [BFS で全頂点への到達を確かめ、入出次数の余りを最小費用流で埋めて再通過を減らす](abc486_g.cpp)（[ABC486 G](https://atcoder.jp/contests/abc486/tasks/abc486_g)）
 - [異色の道路へ進む遷移を圧縮し、0-1 BFS で通る道路の最小本数を求める](abc485_e.cpp)（[ABC485 E](https://atcoder.jp/contests/abc485/tasks/abc485_e)）
 - [木の中心から枝を分け、同じ色で距離が直径に等しい頂点の組を数える](abc482_e.cpp)（[ABC482 E](https://atcoder.jp/contests/abc482/tasks/abc482_e)）
+- [辺数最小の経路に絞り、辺ラベル列が辞書順最小の経路を復元する](abc481_f.cpp)（[ABC481 F](https://atcoder.jp/contests/abc481/tasks/abc481_f)）
+- [木の走査順を逆にたどって部分木サイズを数え、順方向に加算を伝える](abc479_e.cpp)（[ABC479 E](https://atcoder.jp/contests/abc479/tasks/abc479_e)）
 - [不等式を有向辺にし、強連結成分とその順序で条件を満たす値を作る](abc478_e.cpp)（[ABC478 E](https://atcoder.jp/contests/abc478/tasks/abc478_e)）
 - [木のパスを Mo 法で切り替え、指定範囲の頻度をもつ値の個数を数える](abc477_g.cpp)（[ABC477 G](https://atcoder.jp/contests/abc477/tasks/abc477_g)）
 - [マスを消すと別のマスも消える依存関係を辺にし、最小カットで最適な選択を求める](abc472_g.cpp)（[ABC472 G](https://atcoder.jp/contests/abc472/tasks/abc472_g)）
+- [黒い頂点を切り替えるたび、選択中の頂点集合の直径を求める](abc460_f.cpp)（[ABC460 F](https://atcoder.jp/contests/abc460/tasks/abc460_f)）
 - [同時にコマを置けないマスを二部グラフにし、最大独立集合から配置を復元する](abc445_g.cpp)（[ABC445 G](https://atcoder.jp/contests/abc445/tasks/abc445_g)）
 - [最初に習得できるスキルをすべて始点にし、多始点 BFS で習得可能なスキルを数える](abc424_c.cpp)（[ABC424 C](https://atcoder.jp/contests/abc424/tasks/abc424_c)）
 - [固定端点に問い合わせの片端を足し、もう片端を結ぶ費用を全頂点分まとめて求める](abc395_g.cpp)（[ABC395 G](https://atcoder.jp/contests/abc395/tasks/abc395_g)）
@@ -277,6 +280,7 @@
 
 - [最長共通接頭辞で一致範囲を飛ばし、ちょうど1か所だけ異なる隣接区間の組を数える](abc485_g.cpp)（[ABC485 G](https://atcoder.jp/contests/abc485/tasks/abc485_g)）
 - [2文字ずつ伏せて近い文字列を集計し、同じ組の重複を補正する](abc483_e.cpp)（[ABC483 E](https://atcoder.jp/contests/abc483/tasks/abc483_e)）
+- [Trie で正誤列を削除・再挿入し、辞書順の通過ラインで同点も含めて判定する](abc475_e.cpp)（[ABC475 E](https://atcoder.jp/contests/abc475/tasks/abc475_e)）
 - [全区間から T を部分列として含む区間を引き、含まない部分文字列を数える](abc452_d.cpp)（[ABC452 D](https://atcoder.jp/contests/abc452/tasks/abc452_d)）
 - [文字列を2回つなぎ、KMP で最初の一致位置を探して左シフトの最小回数を求める](abc430_e.cpp)（[ABC430 E](https://atcoder.jp/contests/abc430/tasks/abc430_e)）
 - [Aho–Corasick で一度に検出した語を集合に加え、全単語を含む文字列を DP で数える](abc419_f.cpp)（[ABC419 F](https://atcoder.jp/contests/abc419/tasks/abc419_f)）
