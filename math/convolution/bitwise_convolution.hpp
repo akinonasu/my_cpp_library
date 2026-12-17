@@ -36,6 +36,27 @@ void superset_zeta_transform(std::vector<T>& a, bool inverse = false) {
     });
 }
 
+// XOR 用の Walsh–Hadamard 変換。a[i] を Σ_j (-1)^popcount(i & j) a[j] に置き換える。
+// 長さ n は 0 または 2 冪。空なら何もしない。inverse が真なら変換後に n で割る。
+// 符号付き整数では途中の値も T に収まり、逆変換時の除算はすべて割り切れること。
+// ModInt での逆変換には n の逆元が必要。時間 O(n log(n+1))、追加空間 O(1)。
+template <class T>
+void xor_transform(std::vector<T>& a, bool inverse = false) {
+    internal::bitwise_butterfly(a, [](T& x, T& y) {
+        T diff = x - y;
+        x += y;
+        y = diff;
+    });
+    if (!inverse || a.empty()) return;
+    int n = int(a.size());
+    if constexpr (requires { T(n).inv(); }) {
+        T inv = T(n).inv();
+        for (T& v : a) v *= inv;
+    } else {
+        for (T& v : a) v /= n;
+    }
+}
+
 // c[k] = Σ a[i] * b[j]（i | j = k）。長さ n は等しく 0 または 2 冪。空なら空配列。
 // 以下の畳み込みは時間 O(n log(n+1))、追加空間 O(n)。変換途中の値も T に収まること。
 template <class T>
@@ -65,23 +86,10 @@ std::vector<T> and_convolution(const std::vector<T>& a, const std::vector<T>& b)
 template <class T>
 std::vector<T> xor_convolution(const std::vector<T>& a, const std::vector<T>& b) {
     assert(a.size() == b.size());
-    int n = int(a.size());
-    if (n == 0) return {};
-    auto hadamard = [](T& x, T& y) {
-        T diff = x - y;
-        x += y;
-        y = diff;
-    };
     auto x = a, y = b;
-    internal::bitwise_butterfly(x, hadamard);
-    internal::bitwise_butterfly(y, hadamard);
-    for (int i = 0; i < n; ++i) x[i] *= y[i];
-    internal::bitwise_butterfly(x, hadamard);
-    if constexpr (requires { T(n).inv(); }) {
-        T inv = T(n).inv();
-        for (T& v : x) v *= inv;
-    } else {
-        for (T& v : x) v /= n;
-    }
+    xor_transform(x);
+    xor_transform(y);
+    for (int i = 0; i < int(x.size()); ++i) x[i] *= y[i];
+    xor_transform(x, true);
     return x;
 }

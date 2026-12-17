@@ -33,7 +33,28 @@
 
 - [座標圧縮で各要素の順位と復元表を作る](#example-coordinate-compress)
 
+- [一定間隔を空けて選ぶ個数ごとの最大和を求める](#example-max-spaced-sum-by-size)
+
 </details>
+
+<a name="example-max-spaced-sum-by-size"></a>
+
+## 一定間隔を空けて選ぶ個数ごとの最大和を求める
+
+`max_spaced_sum_by_size(weights, gap)` は、選ぶどの二つの添字も `gap` 以上離すとき、**ちょうど** `k` 個を選ぶ最大和を `ans[k]` に返します。負の重みも使えます。`gap` は 1 以上で、選択可能な各集合の和の絶対値は `long` に収まる必要があります。何も選ばない場合の値は 0 です。
+
+```cpp
+#include "algorithm/max_spaced_sum_by_size.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // 1 個なら 7、2 個なら添字 0 と 3 の 5 + 6。
+    assert((max_spaced_sum_by_size({5, 7, -3, 6}, 3) == std::vector<long>{0, 7, 11}));
+}
+```
+
+[ABC383 G](../tests/atcoder/abc383_g.cpp) では、長さ K の区間和をバーの重みにし、始点どうしを K 以上離します。
 
 <a name="example-range-knapsack"></a>
 
