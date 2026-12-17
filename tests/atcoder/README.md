@@ -23,6 +23,7 @@
 
 ### 配列・集合
 
+- [区間の最小値・最大値の位置を求め、交換を二つのセグ木に反映する](abc476_e.cpp)（[ABC476 E](https://atcoder.jp/contests/abc476/tasks/abc476_e)）
 - [文字集合の OR をスライド窓で保ち、3区間それぞれが A・B・C を含む分割を数える](abc485_d.cpp)（[ABC485 D](https://atcoder.jp/contests/abc485/tasks/abc485_d)）
 - [負数も含む区間和の上下限を、順序付き多重集合に入れた累積和の順位差で数える](abc484_e.cpp)（[ABC484 E](https://atcoder.jp/contests/abc484/tasks/abc484_e)）
 - [未定・単色・矛盾をモノイドにし、一点更新しながら区間を単色にできるか判定する](abc484_f.cpp)（[ABC484 F](https://atcoder.jp/contests/abc484/tasks/abc484_f)）
@@ -92,6 +93,7 @@
 - [木の走査順を逆にたどって部分木サイズを数え、順方向に加算を伝える](abc479_e.cpp)（[ABC479 E](https://atcoder.jp/contests/abc479/tasks/abc479_e)）
 - [不等式を有向辺にし、強連結成分とその順序で条件を満たす値を作る](abc478_e.cpp)（[ABC478 E](https://atcoder.jp/contests/abc478/tasks/abc478_e)）
 - [木のパスを Mo 法で切り替え、指定範囲の頻度をもつ値の個数を数える](abc477_g.cpp)（[ABC477 G](https://atcoder.jp/contests/abc477/tasks/abc477_g)）
+- [奇閉路を復元して二部グラフでない証拠を頂点列で示す](abc472_e.cpp)（[ABC472 E](https://atcoder.jp/contests/abc472/tasks/abc472_e)）
 - [マスを消すと別のマスも消える依存関係を辺にし、最小カットで最適な選択を求める](abc472_g.cpp)（[ABC472 G](https://atcoder.jp/contests/abc472/tasks/abc472_g)）
 - [黒い頂点を切り替えるたび、選択中の頂点集合の直径を求める](abc460_f.cpp)（[ABC460 F](https://atcoder.jp/contests/abc460/tasks/abc460_f)）
 - [同時にコマを置けないマスを二部グラフにし、最大独立集合から配置を復元する](abc445_g.cpp)（[ABC445 G](https://atcoder.jp/contests/abc445/tasks/abc445_g)）
@@ -228,6 +230,7 @@
 - [Stern–Brocot 木で平方根を有理数に近似し、床関数の総和に帰着する](abc488_g.cpp)（[ABC488 G](https://atcoder.jp/contests/abc488/tasks/abc488_g)）
 - [9が並ぶ整数を 10 の累乗 − 1 とみなし、乗法位数で除外する桁数を飛ばす](abc487_e.cpp)（[ABC487 E](https://atcoder.jp/contests/abc487/tasks/abc487_e)）
 - [上位の人が重なる人数で場合分けし、組合せを使って条件付き期待値を合計する](abc483_g.cpp)（[ABC483 G](https://atcoder.jp/contests/abc483/tasks/abc483_g)）
+- [倍数ゼータの逆変換で、目標値から各操作の回数を逆算する](abc474_f.cpp)（[ABC474 F](https://atcoder.jp/contests/abc474/tasks/abc474_f)）
 - [成功・失敗の確率を一次式にし、総積の係数から指定回数で終わる確率を求める](abc473_g.cpp)（[ABC473 G](https://atcoder.jp/contests/abc473/tasks/abc473_g)）
 - [色ごとの一致の組合せを多項式にし、総積から包除原理で一度も一致しない確率を求める](abc462_g.cpp)（[ABC462 G](https://atcoder.jp/contests/abc462/tasks/abc462_g)）
 - [剰余と添字の大小比較を床関数2つの差に直し、調べる範囲全体を一括で数える](abc443_g.cpp)（[ABC443 G](https://atcoder.jp/contests/abc443/tasks/abc443_g)）
@@ -315,7 +318,11 @@
 
 ### 幾何
 
+- [頂点列を弦で閉じた部分多角形の面積と重心を求める](abc472_f.cpp)（[ABC472 F](https://atcoder.jp/contests/abc472/tasks/abc472_f)）
 - [偏角順に並べ、180度未満の区間を尺取りで伸ばして片側に入る星の最大数を求める](abc481_e.cpp)（[ABC481 E](https://atcoder.jp/contests/abc481/tasks/abc481_e)）
+- [黒マスの連続区間を細長い矩形とみなし、窓との交差面積の和を求める](abc477_f.cpp)（[ABC477 F](https://atcoder.jp/contests/abc477/tasks/abc477_f)）
+- [斜めの二方向に人数を集め、絶対距離和から全セルのチェビシェフ距離和を求める](abc476_f.cpp)（[ABC476 F](https://atcoder.jp/contests/abc476/tasks/abc476_f)）
+- [マンハッタン距離を縦横に分け、各座標からの絶対距離和で条件を満たす格子点を数える](abc366_e.cpp)（[ABC366 E](https://atcoder.jp/contests/abc366/tasks/abc366_e)）
 - [添字の区間を左右に分け、ミンコフスキー和で内分点の凸包を求めて面積を既約分数で出力する](abc478_g.cpp)（[ABC478 G](https://atcoder.jp/contests/abc478/tasks/abc478_g)）
 - [2円の円周に共有点があるかを判定する（接する場合と一致する場合も含む）](abc460_b.cpp)（[ABC460 B](https://atcoder.jp/contests/abc460/tasks/abc460_b)）
 - [偏角順に同じ向きの点をまとめ、時計回りの区間に含まれる点を数える](abc442_e.cpp)（[ABC442 E](https://atcoder.jp/contests/abc442/tasks/abc442_e)）
