@@ -42,6 +42,7 @@
 - [単調な配列を遅延セグ木で持ち、値域の両端を `max_right` で探して区間加算する](abc389_f.cpp)（[ABC389 F](https://atcoder.jp/contests/abc389/tasks/abc389_f)）
 - [下のバーから順に、区間最小値で着地する行を求め、バーの幅全体に新しい高さを代入する](abc382_f.cpp)（[ABC382 F](https://atcoder.jp/contests/abc382/tasks/abc382_f)）
 - [同色の連続区間を塗り替え、左右の同じ色の区間を Union-Find で併合する](abc380_e.cpp)（[ABC380 E](https://atcoder.jp/contests/abc380/tasks/abc380_e)）
+- [加算だけの区間を区間和で飛ばし、乗算の候補だけをセグ木の境界探索で拾う](abc368_g.cpp)（[ABC368 G](https://atcoder.jp/contests/abc368/tasks/abc368_g)）
 - [村の座標を圧縮せず、動的セグ木で指定範囲の人口を合計する](abc371_d.cpp)（[ABC371 D](https://atcoder.jp/contests/abc371/tasks/abc371_d)）
 - [二つの区間を並べ替えて一致するかを区間多重集合ハッシュで判定する](abc367_f.cpp)（[ABC367 F](https://atcoder.jp/contests/abc367/tasks/abc367_f)）
 - [2列への区間加算を別々に処理し、対応する要素の積の区間和を求める](abc357_f.cpp)（[ABC357 F](https://atcoder.jp/contests/abc357/tasks/abc357_f)）
@@ -95,6 +96,8 @@
 - [必要次数の分だけ頂点を複製し、辺数を優先する重み付きマッチングで最小費用を求める](abc412_g.cpp)（[ABC412 G](https://atcoder.jp/contests/abc412/tasks/abc412_g)）
 - [次数がすべて2でも、無向グラフ全体が1つの閉路かを判定する](abc404_c.cpp)（[ABC404 C](https://atcoder.jp/contests/abc404/tasks/abc404_c)）
 - [階数でビルを有効化して Union-Find でつなぎ、渡れる最高階を並列二分探索する](abc394_g.cpp)（[ABC394 G](https://atcoder.jp/contests/abc394/tasks/abc394_g)）
+- [親を先に処理する制約の下で、重み付き転倒数を最小にする順序から期待値を求める](abc376_g.cpp)（[ABC376 G](https://atcoder.jp/contests/abc376/tasks/abc376_g)）
+- [文字ペアのグラフを強連結成分にまとめ、到達可能な成分同士をつないで最小パス被覆を求める](abc374_g.cpp)（[ABC374 G](https://atcoder.jp/contests/abc374/tasks/abc374_g)）
 - [重み付き Union-Find で差分制約をまとめ、各成分の根を0として頂点の値を復元する](abc373_d.cpp)（[ABC373 D](https://atcoder.jp/contests/abc373/tasks/abc373_d)）
 - [補助木の各辺の長さを合計し、指定頂点を全て含む最小の部分木の頂点数を求める](abc368_d.cpp)（[ABC368 D](https://atcoder.jp/contests/abc368/tasks/abc368_d)）
 - [配列の参照先を辺にし、各位置から K 回たどった先の値を求める](abc367_e.cpp)（[ABC367 E](https://atcoder.jp/contests/abc367/tasks/abc367_e)）
@@ -102,6 +105,7 @@
 - [全辺を往復する距離から木の直径を引き、全ての街を訪れる最短距離を求める](abc361_e.cpp)（[ABC361 E](https://atcoder.jp/contests/abc361/tasks/abc361_e)）
 - [同じ値の頂点を補助木にまとめ、各辺を通るペアの数から距離和を求める](abc359_g.cpp)（[ABC359 G](https://atcoder.jp/contests/abc359/tasks/abc359_g)）
 - [各頂点から到達できる頂点数を、閉路までの距離と閉路長に分ける](abc357_e.cpp)（[ABC357 E](https://atcoder.jp/contests/abc357/tasks/abc357_e)）
+- [部分文字列関係を DAG にし、互いに到達できない文字列の重みの総和を最大にする](abc354_g.cpp)（[ABC354 G](https://atcoder.jp/contests/abc354/tasks/abc354_g)）
 - [同じ重みのクリークを星形に置き換え、最小全域木の重みを求める](abc352_e.cpp)（[ABC352 E](https://atcoder.jp/contests/abc352/tasks/abc352_e)）
 - [子の値の積を集約し、重い子から親への遷移を一次関数として合成する](abc351_g.cpp)（[ABC351 G](https://atcoder.jp/contests/abc351/tasks/abc351_g)）
 - [連結成分ごとに全員が友達になるまでに追加できる友達関係の数を求める](abc350_d.cpp)（[ABC350 D](https://atcoder.jp/contests/abc350/tasks/abc350_d)）
@@ -146,6 +150,7 @@
 - [移動文字を上下左右の差分に変換し、訪れた家を重複なく数える](abc385_b.cpp)（[ABC385 B](https://atcoder.jp/contests/abc385/tasks/abc385_b)）
 - [格子のすべての加湿器を始点に BFS し、距離 D 以下のマスを数える](abc383_c.cpp)（[ABC383 C](https://atcoder.jp/contests/abc383/tasks/abc383_c)）
 - [行・列ごとに消えた壁を `IntervalSet` で管理](abc370_d.cpp)（[ABC370 D](https://atcoder.jp/contests/abc370/tasks/abc370_d)）
+- [石のある行と空いた行を帯にまとめ、盤面の外側につながらないマスを数える](abc361_g.cpp)（[ABC361 G](https://atcoder.jp/contests/abc361/tasks/abc361_g)）
 - [自由に動ける連結成分と、磁石に隣り合う終点を分けて数える](abc351_d.cpp)（[ABC351 D](https://atcoder.jp/contests/abc351/tasks/abc351_d)）
 - [格子 BFS で各薬から届く場所を探し、薬同士の有向グラフに直して到達可能性を判定する](abc348_d.cpp)（[ABC348 D](https://atcoder.jp/contests/abc348/tasks/abc348_d)）
 - [使う長方形の集合を選び、回転を許して盤面をちょうど敷き詰められるか判定する](abc345_d.cpp)（[ABC345 D](https://atcoder.jp/contests/abc345/tasks/abc345_d)）
@@ -170,6 +175,7 @@
 - [左右のナップサック DP を使い回し、区間ごとの容量に対する最大価値を一括で求める](abc426_g.cpp)（[ABC426 G](https://atcoder.jp/contests/abc426/tasks/abc426_g)）
 - [等しい値の最短の添字差から、重複を含む最短区間の長さを求める](abc395_c.cpp)（[ABC395 C](https://atcoder.jp/contests/abc395/tasks/abc395_c)）
 - [先頭の数字を桁 DP の状態に持ち、それ以降の桁がすべて小さい整数を数える](abc387_c.cpp)（[ABC387 C](https://atcoder.jp/contests/abc387/tasks/abc387_c)）
+- [バーの始点間に必要な間隔を空け、選ぶバーの個数ごとの最大被覆和を求める](abc383_g.cpp)（[ABC383 G](https://atcoder.jp/contests/abc383/tasks/abc383_g)）
 - [開始位置の偶奇ごとに同値ペアを1要素とみなし、異なる値が続く最長区間を尺取りで求める](abc381_d.cpp)（[ABC381 D](https://atcoder.jp/contests/abc381/tasks/abc381_d)）
 - [部署の部分集合ごとの人数を全列挙し、2組のうち多い方の人数を最小化する](abc374_c.cpp)（[ABC374 C](https://atcoder.jp/contests/abc374/tasks/abc374_c)）
 - [コインを行順に並べ、列の最長非減少部分列を復元して最適な移動経路を作る](abc369_f.cpp)（[ABC369 F](https://atcoder.jp/contests/abc369/tasks/abc369_f)）
@@ -216,6 +222,7 @@
 - [倍数ゼータ変換で倍数の個数を数え、各要素を含む K 個の GCD を最大化する](abc393_e.cpp)（[ABC393 E](https://atcoder.jp/contests/abc393/tasks/abc393_e)）
 - [集合を表す多項式を自己畳み込みし、等差数列になる三つ組の両端を数える](abc392_g.cpp)（[ABC392 G](https://atcoder.jp/contests/abc392/tasks/abc392_g)）
 - [円の中に収まる正方形の個数を、各列の上端を整数平方根で求めて数える](abc389_d.cpp)（[ABC389 D](https://atcoder.jp/contests/abc389/tasks/abc389_d)）
+- [XOR 変換で部分列の集計を変換先ごとの独立な計算に分ける](abc367_g.cpp)（[ABC367 G](https://atcoder.jp/contests/abc367/tasks/abc367_g)）
 - [GF(2) の解空間の基底を各ビットに割り当て、隣接頂点の XOR が0になる正整数を構成する](abc366_g.cpp)（[ABC366 G](https://atcoder.jp/contests/abc366/tasks/abc366_g)）
 - [同じ完全累乗数を重複なく数え、別扱いの 1 を加える](abc361_f.cpp)（[ABC361 F](https://atcoder.jp/contests/abc361/tasks/abc361_f)）
 - [黒いボールが先頭かどうかの2状態にまとめ、遷移行列の K 乗で位置の期待値を求める](abc360_e.cpp)（[ABC360 E](https://atcoder.jp/contests/abc360/tasks/abc360_e)）

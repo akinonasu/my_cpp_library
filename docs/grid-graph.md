@@ -16,6 +16,8 @@
 - [壁を壊す回数や移動費用を最小化する](#example-bfs-3)
 - [隣接リストに変換してワープ辺を足す](#example-to-graph)
 
+- [壁だけを与えて広いグリッドの連結成分を数える](#example-sparse-grid-components)
+
 </details>
 
 <a name="example-bfs"></a>
@@ -67,6 +69,24 @@ int main() {
     assert(islands.count() == 3);
 }
 ```
+
+<a name="example-sparse-grid-components"></a>
+
+## 壁だけを与えて広いグリッドの連結成分を数える
+`sparse_grid_components(h, w, walls)` は、盤面を作らず、壁でない各連結成分の面積と、盤面の端に接するかどうかを返します。壁は 0 始まりの行・列の組です。既定は上下左右の 4 近傍で、`<8>` は斜めもつなぎます。面積は `__int128_t` です。壁の入力が B 個のとき、時間 O((B+1) log(B+2))、追加空間 O(B+1) です。
+
+```cpp
+#include "grid_graph/sparse_grid_components.hpp"
+#include <cassert>
+
+int main() {
+    auto components = sparse_grid_components(3, 3, {{1, 0}, {0, 1}, {1, 2}, {2, 1}});
+    assert(components.size() == 5);
+    assert(components[2].area == 1 && !components[2].touches_boundary);
+}
+```
+
+[ABC361 G](../tests/atcoder/abc361_g.cpp) では石を囲う長方形に1マスの余白を取り、端に接しない成分だけの面積を合計します。
 
 <a name="example-bfs-3"></a>
 

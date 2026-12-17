@@ -80,6 +80,8 @@
 
 - [各部分木の最頻色を求める（DSU on Tree）](#example-dsu-on-tree)
 
+- [DAG で互いに到達できない頂点を選ぶ](#example-maximum-weight-antichain)
+
 </details>
 
 <a name="example-bfs"></a>
@@ -1005,6 +1007,29 @@ int main() {
     assert((paths[1] == std::vector<int>{1, 3}));
 }
 ```
+
+[ABC374 G](../tests/atcoder/abc374_g.cpp) では元の頂点を複数の経路で使えます。強連結成分を縮約した後、間の成分を飛ばしても元のグラフで移動できるよう、到達可能な組を辺にしてから最小パス被覆を求めます。
+
+<a name="example-maximum-weight-antichain"></a>
+
+## DAG で互いに到達できない頂点を選ぶ
+`maximum_weight_antichain(g, weight)` は、選んだどの異なる2頂点間にも有向パスがないように選び、最大の重み和と頂点番号の昇順リストを返します。重みは非負で総和は `long` に収まる必要があります。推移閉包は不要です。
+
+```cpp
+#include "graph/maximum_weight_antichain.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    // 0 → 1 → 2。0 と 2 は直接の辺がなくても同時に選べない。
+    std::vector<std::vector<int>> g{{1}, {2}, {}, {}};
+    auto [value, vertices] = maximum_weight_antichain(g, {5, 2, 4, 3});
+    assert(value == 8);
+    assert((vertices == std::vector<int>{0, 3}));
+}
+```
+
+[ABC354 G](../tests/atcoder/abc354_g.cpp) では、部分文字列の関係を辺にして、両立する文字列の重みの総和を最大化します。
 
 <a name="example-offline-dynamic-component-sum"></a>
 

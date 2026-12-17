@@ -90,6 +90,8 @@
 
 - [積の係数から次の項を決める（オンライン畳み込み）](#example-online-convolution)
 
+- [XOR 畳み込みの変換だけを使う](#example-xor-transform)
+
 </details>
 
 <a name="example-combination"></a>
@@ -433,6 +435,27 @@ int main() {
     assert((xor_convolution(a, b) == std::vector<long>{11, 10}));
 }
 ```
+
+<a name="example-xor-transform"></a>
+
+## XOR 畳み込みの変換だけを使う
+`xor_transform(a)` は長さが 2 の冪の配列をその場で Walsh–Hadamard 変換し、`xor_transform(a, true)` で逆変換します。途中の加減算が要素型に収まり、逆変換では配列長で正確に割れるか、法の下で配列長の逆元がある必要があります。時間は O(n log n)、追加空間は O(1) です。
+
+```cpp
+#include "math/convolution/bitwise_convolution.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<long> a{1, 2, 3, 4};
+    xor_transform(a);
+    assert((a == std::vector<long>{10, -2, -4, 0}));
+    xor_transform(a, true);
+    assert((a == std::vector<long>{1, 2, 3, 4}));
+}
+```
+
+[ABC367 G](../tests/atcoder/abc367_g.cpp) では整数の出現回数を順変換し、変換先ごとに法の下で答えを計算してから逆変換します。
 
 <a name="example-polynomial-product"></a>
 
