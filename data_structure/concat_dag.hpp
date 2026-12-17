@@ -2,9 +2,9 @@
 
 #include <bit>
 #include <cassert>
+#include <cstddef>
 #include <iostream>
 #include <limits>
-#include <utility>
 #include <vector>
 
 // 列を展開せず、連結元を共有して任意の位置の要素を取り出す。
@@ -29,59 +29,77 @@ struct ConcatDag {
     int singleton(const T& x) {
         assert(size() < std::numeric_limits<int>::max());
         values_.push_back(x);
-        nodes_.push_back({1, -1, int(values_.size()) - 1, {}});
+        nodes_.push_back({1, 0, 0, -1, int(values_.size()) - 1, 0});
         return size() - 1;
     }
 
     int concat(int l, int r) {
         assert(size() < std::numeric_limits<int>::max());
         long a = length(l), b = length(r);
-        Node v{add(a, b), l, r, {}};
+        Node v{add(a, b), a, jumps_.size(), l, r, 0};
 
-        // 大きく偏った連結だけを高速化する。長さが親の 7/8 以上の子を重い子とし、
-        // 両方なら左を優先。飽和前に重い子の兄弟へ進めば長さは 1/8 以下になる。
-        long threshold = v.len - v.len / 8;
-        if (a >= threshold || b >= threshold) {
-            v.jump.reserve(std::bit_width(unsigned(size())) + 1);
-            Jump j = a >= threshold ? Jump{l, 0} : Jump{r, a};
+        // 長さの最上位ビットが親と同じ子を重い子とする。両方なら左を優先。
+        long unit = long(std::bit_floor(static_cast<unsigned long>(v.len)));
+        if (a >= unit || b >= unit) {
+            int heavy = a >= unit ? l : r;
+            long offset = heavy == l ? 0 : a;
+            Jump j = make_jump(heavy, offset);
+            const auto& h = nodes_[heavy];
             for (int k = 0;; ++k) {
-                v.jump.push_back(j);
-                const auto& next = nodes_[j.to].jump;
-                if (next.empty()) break;
+                jumps_.push_back(j);
+                ++v.levels;
+                const auto& next = nodes_[j.to];
+                if (!next.levels) break;
                 // 2^k 辺に満たなければ重い辺の終端まで飛ぶ。末尾は常に終端を指す。
-                auto tail = k < int(next.size()) ? next[k] : next.back();
-                j = {tail.to, add(j.offset, tail.offset)};
+                auto tail = jumps_[next.first + (k < next.levels ? k : next.levels - 1)];
+                j = make_jump(tail.to, add(j.offset, tail.offset));
+            }
+            // 終端の直前で分岐する位置も、列の全長にかかわらず一度で判定できる。
+            if (h.levels) {
+                auto pred = jumps_[h.first + h.levels];
+                jumps_.push_back(make_jump(pred.to, add(offset, pred.offset)));
+            } else {
+                jumps_.push_back(make_jump(size(), 0, v.len));
             }
         }
-        nodes_.push_back(std::move(v));
+        nodes_.push_back(v);
         return size() - 1;
     }
 
     T get(int id, long pos) const {
         assert(0 <= pos && pos < length(id));
         while (true) {
-            // pos を含む限り、重い子へ 2^k 回まとめて降りる。
-            for (int k = int(nodes_[id].jump.size()) - 1; k >= 0; --k) {
-                const auto& jump = nodes_[id].jump;
-                if (k >= int(jump.size())) continue;
-                auto [to, offset] = jump[k];
-                if (pos >= offset && pos - offset < nodes_[to].len) {
-                    id = to;
-                    pos -= offset;
-                    if (nodes_[to].jump.empty()) break;
+            const Node* v = &nodes_[id];
+            if (v->levels) {
+                const Jump* row = jumps_.data() + v->first;
+                auto jump = [&](const Jump& j) {
+                    if (j.offset <= pos && pos < j.end) {
+                        pos -= j.offset;
+                        v = &nodes_[j.to];
+                        return true;
+                    }
+                    return false;
+                };
+                int k = v->levels - 1;
+                if (!jump(row[k]) && !jump(row[k + 1])) {
+                    // pos を含む限り、重い子へ 2^k 回まとめて降りる。
+                    while (--k >= 0) {
+                        if (jump(row[k])) {
+                            row = jumps_.data() + v->first;
+                            if (k > v->levels) k = v->levels;
+                        }
+                    }
                 }
             }
-            const auto& v = nodes_[id];
-            if (v.left < 0) return values_[v.right];
+            if (v->left < 0) return values_[v->right];
 
-            // 残る移動では長さが 7/8 未満になる。例外は両方が条件を満たすときの右移動。
-            // その後は pos < cap / 8 なので、同じ例外は二度起こらない。
-            long split = nodes_[v.left].len;
-            if (pos < split) {
-                id = v.left;
+            // 残る移動では長さの最上位ビットが下がる。両方が同じで右に行く場合だけは
+            // 例外だが、移動後は pos < unit となり同じ桁では二度起こらない。
+            if (pos < v->split) {
+                id = v->left;
             } else {
-                id = v.right;
-                pos -= split;
+                id = v->right;
+                pos -= v->split;
             }
         }
     }
@@ -108,19 +126,29 @@ struct ConcatDag {
 
    private:
     struct Jump {
+        long offset, end;
         int to;
-        long offset;
     };
     struct Node {
-        long len;
+        long len, split;
+        std::size_t first;
         int left, right;  // 葉では left = -1、right は values_ の添字。
-        std::vector<Jump> jump;
+        int levels;
     };
 
     long cap_;
     std::vector<Node> nodes_;
+    std::vector<Jump> jumps_;
     std::vector<T> values_;
 
     // 長さだけでなく、何段も右に進むときの開始位置の和も飽和させる。
     long add(long a, long b) const { return a > cap_ - b ? cap_ : a + b; }
+
+    Jump make_jump(int to, long offset, long len) const {
+        return {offset, add(offset, len), to};
+    }
+
+    Jump make_jump(int to, long offset) const {
+        return make_jump(to, offset, nodes_[to].len);
+    }
 };
