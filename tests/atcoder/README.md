@@ -242,6 +242,7 @@
 - [Mo 法で区間の両端を動かし、値が等しい三つ組を数える](abc293_g.cpp)（[ABC293 G](https://atcoder.jp/contests/abc293/tasks/abc293_g)）
 - [各カードの小さい面を基準にし、差分の部分和から表裏の選び方を復元する](abc271_d.cpp)（[ABC271 D](https://atcoder.jp/contests/abc271/tasks/abc271_d)）
 - [各文字を目標の位置に置き換え、転倒数で最小の隣接交換回数を求める](abc264_d.cpp)（[ABC264 D](https://atcoder.jp/contests/abc264/tasks/abc264_d)）
+- [値に添字を足し、重複のある二つの列を一致させる最小の隣接交換回数を求める](arc120_c.cpp)（[ARC120 C](https://atcoder.jp/contests/arc120/tasks/arc120_c)）
 - [左端を L、右端を R に置き換えたときの最小和を、空区間を許す接頭辞 DP で求める](abc263_d.cpp)（[ABC263 D](https://atcoder.jp/contests/abc263/tasks/abc263_d)）
 - [重なる区間や端点が接する区間をまとめ、和集合を最小個数の半開区間で表す](abc256_d.cpp)（[ABC256 D](https://atcoder.jp/contests/abc256/tasks/abc256_d)）
 - [アメの個数の余りを状態にして、重み付きダブリングで K 回分の増加量を合計する](abc241_e.cpp)（[ABC241 E](https://atcoder.jp/contests/abc241/tasks/abc241_e)）
