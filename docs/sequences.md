@@ -11,6 +11,7 @@
 - [非負の列で総和が 10 以下の区間を数える](#example-two-pointers-3)
 - [負の値を含む列で総和が指定範囲に入る区間の個数と最短長](#example-zero-sum-ranges)
 - [転倒数と最長増加部分列の復元](#example-inversion-num)
+- [二つの列の最小隣接交換回数](#example-adjacent-swap-distance)
 - [長方形の一括加算と領域の総和](#example-cumulative-sum-2d)
 - [任意次元の箱の中の合計を求める](#example-cumulative-sum-nd)
 - [絶対誤差の合計を最小にして非減少列に直す（Slope Trick）](#example-slope-trick)
@@ -160,6 +161,16 @@ int main() {
     assert((indices == std::vector<int>{1, 2, 3}));  // 値は 1, 2, 4
 }
 ```
+
+<a name="example-adjacent-swap-distance"></a>
+
+## 二つの列の最小隣接交換回数
+`adjacent_swap_distance(a, b)` は、隣り合う要素の交換だけで `a` を `b` に一致させる最小回数を返します。値が重複していても使えます。長さや値ごとの個数が違うときは `-1`、空列どうしは `0` です。時間 O(n log(n+1))、追加空間 O(n) です。
+
+- 昇順にするための隣接交換回数だけなら `inversion_number(a)`。
+- 任意の二点を交換して安定ソートする回数なら `min_swaps_to_sort(a)`。
+
+[ARC120 C の使用例](../tests/atcoder/arc120_c.cpp)では、各項に添字を足すと、交換後に値を増減する操作が普通の隣接交換になります。
 
 <a name="example-cumulative-sum-2d"></a>
 

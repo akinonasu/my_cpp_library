@@ -392,7 +392,9 @@
 | 区間の最頻値・頻度・Mo | [range_mode.hpp](../algorithm/range_mode.hpp) | `range_mode`, `RangeMode` | [区間の最頻値とその出現回数を求める](sequences.md#example-range-mode) |
 | 区間内にない最小の非負整数・mex | [range_mex.hpp](../algorithm/range_mex.hpp) | `range_mex` | [区間に含まれない最小の非負整数（mex）](sequences.md#example-range-mex) / [ABC194 E](../tests/atcoder/abc194_e.cpp) |
 | 区間内の同値要素の最短距離 | [range_min_equal_distance.hpp](../algorithm/range_min_equal_distance.hpp) | `range_min_equal_distance` | [同じ値が現れる最短間隔を区間ごとに求める](sequences.md#example-range-min-equal-distance) / [ABC395 C](../tests/atcoder/abc395_c.cpp) |
-| 配列全体の転倒数・最小隣接交換回数 | [inversion_num.hpp](../algorithm/inversion_num.hpp) | `inversion_number`, `min_swaps_to_sort` | [転倒数と最長増加部分列の復元](sequences.md#example-inversion-num) / [ABC306 F](../tests/atcoder/abc306_f.cpp) / [ABC488 E](../tests/atcoder/abc488_e.cpp) / [ABC264 D](../tests/atcoder/abc264_d.cpp) / [ABC441 E](../tests/atcoder/abc441_e.cpp) |
+| 配列全体の転倒数（昇順までの隣接交換回数） | [inversion_num.hpp](../algorithm/inversion_num.hpp) | `inversion_number` | [転倒数と最長増加部分列の復元](sequences.md#example-inversion-num) / [ABC306 F](../tests/atcoder/abc306_f.cpp) / [ABC488 E](../tests/atcoder/abc488_e.cpp) / [ABC264 D](../tests/atcoder/abc264_d.cpp) / [ABC441 E](../tests/atcoder/abc441_e.cpp) |
+| 二つの列を一致させる最小隣接交換回数（重複可） | [adjacent_swap_distance.hpp](../algorithm/adjacent_swap_distance.hpp) | `adjacent_swap_distance` | [二つの列の最小隣接交換回数](sequences.md#example-adjacent-swap-distance) / [ARC120 C](../tests/atcoder/arc120_c.cpp) |
+| 任意の二点を交換して安定ソートする最小回数 | [inversion_num.hpp](../algorithm/inversion_num.hpp) | `min_swaps_to_sort` | [隣接交換との違い](sequences.md#example-adjacent-swap-distance) |
 | 区間の転倒数・Mo | [range_inversions.hpp](../algorithm/range_inversions.hpp) | `range_inversions` | [各区間の転倒数](sequences.md#example-range-inversions) |
 | 区間内の部分集合 XOR の最大値・XOR 基底 | [range_max_subset_xor.hpp](../algorithm/range_max_subset_xor.hpp) | `RangeSubsetXorQuery` | [区間内の部分集合で XOR の最大値を求める](sequences.md#example-range-max-subset-xor) |
 | 区間 LIS・最長増加／非減少部分列の長さ | [range_lis.hpp](../algorithm/range_lis.hpp) | `range_lis` | [各区間の最長増加部分列の長さ](sequences.md#example-range-lis) |
