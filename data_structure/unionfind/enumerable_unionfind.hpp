@@ -38,7 +38,11 @@ struct EnumerableUnionFind {
         return result;
     }
 
-    void dump() const { uf_.dump(); }
+    void dump() const {
+#ifdef LOCAL
+        uf_.dump();
+#endif
+    }
 
    private:
     UnionFind uf_;
