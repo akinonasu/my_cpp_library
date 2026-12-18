@@ -43,6 +43,9 @@ struct PrefixSum2D {
 
     // 1点加算（build() 前に呼ぶ）
     void add(int r, int c, const T& val) {
+#ifdef LOCAL
+        assert(!built_ && "update before build()");
+#endif
         assert(in_grid(r, c, h_, w_));
         data_[(r + 1) * (w_ + 1) + (c + 1)] += val;
     }
@@ -50,6 +53,9 @@ struct PrefixSum2D {
     // 2次元いもす法用: 半開区間 [r1, r2) x [c1, c2) に val を一括加算（build() 前に呼ぶ）
     // 事前条件: 0 <= r1 <= r2 <= h_ && 0 <= c1 <= c2 <= w_
     void add_rect(int r1, int c1, int r2, int c2, const T& val) {
+#ifdef LOCAL
+        assert(!built_ && "update before build()");
+#endif
         assert(0 <= r1 && r1 <= r2 && r2 <= h_);
         assert(0 <= c1 && c1 <= c2 && c2 <= w_);
         if (r1 == r2 || c1 == c2) return;
@@ -60,17 +66,26 @@ struct PrefixSum2D {
     }
 
     void build() {
+#ifdef LOCAL
+        assert(!built_ && "build() already called");
+#endif
         for (int r = 1; r <= h_; ++r) {
             for (int c = 1; c <= w_; ++c) {
                 data_[r * (w_ + 1) + c] +=
                     data_[(r - 1) * (w_ + 1) + c] + data_[r * (w_ + 1) + (c - 1)] - data_[(r - 1) * (w_ + 1) + (c - 1)];
             }
         }
+#ifdef LOCAL
+        built_ = true;
+#endif
     }
 
     // 累積和用: build() 後に半開区間 [r1, r2) x [c1, c2) の総和を取得
     // 事前条件: 0 <= r1 <= r2 <= h_ && 0 <= c1 <= c2 <= w_
     T sum(int r1, int c1, int r2, int c2) const {
+#ifdef LOCAL
+        assert(built_ && "query after build()");
+#endif
         assert(0 <= r1 && r1 <= r2 && r2 <= h_);
         assert(0 <= c1 && c1 <= c2 && c2 <= w_);
         return data_[r2 * (w_ + 1) + c2] - data_[r1 * (w_ + 1) + c2] - data_[r2 * (w_ + 1) + c1] + data_[r1 * (w_ + 1) + c1];
@@ -78,6 +93,9 @@ struct PrefixSum2D {
 
     // いもす法用（または [0, r+1) x [0, c+1) の累積和）: build() 後のマス (r, c) の値を取得
     T get(int r, int c) const {
+#ifdef LOCAL
+        assert(built_ && "query after build()");
+#endif
         assert(in_grid(r, c, h_, w_));
         return data_[(r + 1) * (w_ + 1) + (c + 1)];
     }
@@ -98,4 +116,7 @@ struct PrefixSum2D {
    private:
     int h_, w_;
     std::vector<T> data_;
+#ifdef LOCAL
+    bool built_ = false;
+#endif
 };
