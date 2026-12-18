@@ -2,7 +2,7 @@
 
 [トップ](../README.md) · [ヘッダ・機能一覧](library-index.md#section-graphs)
 
-頂点番号は `int`、辺の重みは `long` です。重みなしの隣接リストには行き先を、重み付きには `{行き先, 重み}` を入れます。無向辺は両方向に記録します。[utility/input.hpp](../utility/input.hpp) の `read_graph(n, m)` と `read_weighted_graph(n, m)` は 1 始まりの入力をこの形式に変換します。有向グラフなら第 3 引数を `true` にします。
+頂点番号は `int`、辺の重みは `long`。隣接リストには行き先（重み付きなら `{行き先, 重み}`）を入れ、無向辺は両方向に記録します。[utility/input.hpp](../utility/input.hpp) の `read_graph` / `read_weighted_graph` は 1 始まりの入力用です（有向なら第 3 引数を `true`）。先読みが別なので、`read` 系と `std::cin` は混ぜません（例：`read(n, m); auto g = read_graph(n, m);`）。
 
 <details>
 <summary>このページの使用例</summary>
@@ -97,7 +97,7 @@
 <a name="example-bfs"></a>
 
 ## 最も近い始点からの距離と経路の復元
-`bfs`, `zero_one_bfs`, `dijkstra` には始点を 1 つでも複数でも渡せます。到達不能の距離は `-1`、経路は空です。整数の Dijkstra では型の最大値を既定の `inf` として予約するため、有限の最短距離はそれ未満にします。旧 `DIJKSTRA_INF` を参照していた箇所では `Dijkstra<>::default_inf()` を使います。
+`bfs`, `zero_one_bfs`, `dijkstra` は単一・複数始点に対応し、到達不能なら距離は `-1`、経路は空です。クラス版の未到達値は `d.get_dist(v)` が既定で `-1`、`d[v]` は `inf`。到達判定は `d.reachable(v)` を使います。整数版は型の最大値を既定の `inf` とし、有限距離はそれ未満にします。旧 `DIJKSTRA_INF` の代わりは `Dijkstra<>::default_inf()` です。
 
 ```cpp
 #include "graph/bfs.hpp"
