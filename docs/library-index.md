@@ -82,6 +82,7 @@
 | やりたいこと | ヘッダ | 主な型・関数 | 使用例 |
 |---|---|---|---|
 | 集合の併合・連結判定（DSU）・差分制約・巻き戻し・併合時に成分の情報も集計 | [unionfind.hpp](../data_structure/unionfind/unionfind.hpp) | `UnionFind`, `WeightedUnionFind`, `UndoUnionFind`, `PartiallyPersistentUnionFind`, `UnionFind::merge_with` | [連結判定（Union-Find）](data-structures.md#example-unionfind) / [ABC328 F](../tests/atcoder/abc328_f.cpp) / [ABC214 D](../tests/atcoder/abc214_d.cpp) / [ABC399 C](../tests/atcoder/abc399_c.cpp) / [ABC394 G](../tests/atcoder/abc394_g.cpp) / [ABC373 D](../tests/atcoder/abc373_d.cpp) / [ABC380 E](../tests/atcoder/abc380_e.cpp) / [ABC420 E](../tests/atcoder/abc420_e.cpp) |
+| 指定した頂点の連結成分だけ全頂点を列挙 | [enumerable_unionfind.hpp](../data_structure/unionfind/enumerable_unionfind.hpp) | `EnumerableUnionFind::members` | [併合中の連結成分の列挙](data-structures.md#example-enumerable-unionfind) / [第10回PAST H](../tests/atcoder/past202203_h.cpp) |
 | 同じ長さの区間どうしで対応する位置を一括併合 | [range_parallel_unionfind.hpp](../data_structure/unionfind/range_parallel_unionfind.hpp) | `RangeParallelUnionFind` | [使い方](data-structures.md#example-range-parallel-unionfind) / [ABC349 G](../tests/atcoder/abc349_g.cpp) |
 | Union-Find の併合履歴木・Kruskal 再構築木 | [merge_history_tree.hpp](../data_structure/unionfind/merge_history_tree.hpp) | `MergeHistoryTree` | [併合の履歴から木を作る](data-structures.md#example-merge-history-tree) / [ABC314 F](../tests/atcoder/abc314_f.cpp) |
 | 非可換群のポテンシャル付き Union-Find（置換・行列） | [group_unionfind.hpp](../data_structure/unionfind/group_unionfind.hpp) | `GroupUnionFind` | [置換や行列の積の制約を追加する](data-structures.md#example-group-unionfind) |

@@ -45,6 +45,7 @@
 - [ジャンルごとに最良の1件を残し、除外するジャンルがあるときの上位候補を選ぶ](abc447_g.cpp)（[ABC447 G](https://atcoder.jp/contests/abc447/tasks/abc447_g)）
 - [隣接交換を Fenwick 木の2回の一点更新にし、区間和を求める](abc442_d.cpp)（[ABC442 D](https://atcoder.jp/contests/abc442/tasks/abc442_d)）
 - [皿の反転と表向きの皿への加算を遅延セグ木で合成し、区間の最大個数を求める](abc441_g.cpp)（[ABC441 G](https://atcoder.jp/contests/abc441/tasks/abc441_g)）
+- [辺の追加の途中で、指定した頂点の連結成分だけを列挙する](past202203_h.cpp)（[第10回PAST H](https://atcoder.jp/contests/past202203-open/tasks/past202203_h)）
 - [Union-Find の併合に成功したときだけ、左右の成分の黒頂点数を足す](abc420_e.cpp)（[ABC420 E](https://atcoder.jp/contests/abc420/tasks/abc420_e)）
 - [過去の文字列を共有して連結し、展開せずに指定位置の文字を読む](abc417_g.cpp)（[ABC417 G](https://atcoder.jp/contests/abc417/tasks/abc417_g)）
 - [マスを1つずつ反転し、連続する黒い区間の個数を求める](abc411_c.cpp)（[ABC411 C](https://atcoder.jp/contests/abc411/tasks/abc411_c)）

@@ -18,6 +18,7 @@
 - [一直線上の点を近さでグループ分けする](#example-gap-components)
 - [整数の多重集合で XOR を最小化する](#example-binary-trie)
 - [直線・線分を追加して指定した x で最小値を求める](#example-li-chao-tree)
+- [指定した連結成分の頂点だけを列挙する](#example-enumerable-unionfind)
 - [連結判定（Union-Find）](#example-unionfind)
 - [置換や行列の積の制約を追加する（非可換群）](#example-group-unionfind)
 - [区間に写像を作用させて一点の値を読む（双対セグメント木）](#example-dual-segtree)
@@ -418,6 +419,13 @@ int main() {
 ```
 
 実戦例：[ABC420 E のコード](../tests/atcoder/abc420_e.cpp)。
+
+<a name="example-enumerable-unionfind"></a>
+
+## 指定した連結成分の頂点だけを列挙する
+`EnumerableUnionFind(n)` は通常の Union-Find と同じように頂点を併合でき、`members(v)` で頂点 `v` を含む成分の全頂点を取得できます。列挙は成分の大きさを k として O(k) です。順序は保証せず、返した配列は次の併合でも変わりません。
+
+[第10回PAST H の使用例](../tests/atcoder/past202203_h.cpp)では、辺が追加されるたびに併合し、問い合わせのたびに指定された成分だけを列挙して昇順に並べます。最後に全成分をまとめて取り出すなら `UnionFind::groups()`、成分に属する頂点の個数や値の和だけなら `size(v)` や `merge_with` で足ります。
 
 <a name="example-group-unionfind"></a>
 
