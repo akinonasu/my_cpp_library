@@ -22,7 +22,9 @@
 
 ### 区間和・最小値・セグ木
 
-一点加算と区間和には `FenwickTree`。区間最小値は更新なしなら `SparseMin`、一点更新なら `RangeMin`、区間加算なら `RangeAddMin` を使います。
+- **一点に足して区間の合計を読む** → `FenwickTree`（[ABC442 D](../tests/atcoder/abc442_d.cpp)）。**左から k 番目の空き位置**も、空き＝1・使用済み＝0 として `lower_bound(k)` で探せます（[ABC392 F](../tests/atcoder/abc392_f.cpp)）。
+- **区間の最小値を読む** → 更新なしなら `SparseMin`、一点代入なら `RangeMin`、区間全体に加算するなら [`RangeAddMin` の使用例](../tests/library_checker/range_add_range_min.cpp)。
+- **区間に足した後で値を読む** → 一点だけなら `DualRangeAdd`（[ABC340 E](../tests/atcoder/abc340_e.cpp)）、区間の合計なら [`RangeAddSum` の使用例](data-structures.md#example-lazy-segtree)。
 
 | やりたいこと | ヘッダ | 主な型・関数 | 使用例 |
 |---|---|---|---|
@@ -56,7 +58,7 @@
 
 | やりたいこと | ヘッダ | 主な型・関数 | 使用例 |
 |---|---|---|---|
-| 区間内の k 番目に小さい値・順位・頻度・重み和（ウェーブレット行列） | [wavelet_matrix.hpp](../data_structure/wavelet_matrix.hpp) | `WaveletMatrix`, `WaveletMatrix::rank`, `kth_smallest`, `kth_largest`, `range_freq`, `range_sum` | [しきい値以下の和](data-structures.md#example-wavelet-matrix-sum) / [ABC339 G](../tests/atcoder/abc339_g.cpp) / [ABC248 D](../tests/atcoder/abc248_d.cpp) / [ABC324 G](../tests/atcoder/abc324_g.cpp) / [ABC337 G](../tests/atcoder/abc337_g.cpp) / [ABC449 E](../tests/atcoder/abc449_e.cpp) / [ABC457 E](../tests/atcoder/abc457_e.cpp) |
+| 静的な区間内の k 番目に小さい値・順位・頻度・しきい値未満の値の和・重み和（ウェーブレット行列） | [wavelet_matrix.hpp](../data_structure/wavelet_matrix.hpp) | `WaveletMatrix`, `WaveletMatrix::rank`, `kth_smallest`, `kth_largest`, `range_freq`, `sum_less`, `range_sum` | [しきい値以下の和](data-structures.md#example-wavelet-matrix-sum) / [ABC339 G](../tests/atcoder/abc339_g.cpp) / [ABC248 D](../tests/atcoder/abc248_d.cpp) / [ABC324 G](../tests/atcoder/abc324_g.cpp) / [ABC337 G](../tests/atcoder/abc337_g.cpp) / [ABC449 E](../tests/atcoder/abc449_e.cpp) / [ABC457 E](../tests/atcoder/abc457_e.cpp) |
 | 区間の厳密な過半数要素 | [range_majority.hpp](../data_structure/range_majority.hpp) | `RangeMajority` | [区間の過半数を占める値](data-structures.md#example-range-majority) |
 | 一点更新・区間の厳密な過半数要素（Majority Voting） | [dynamic_range_majority.hpp](../data_structure/dynamic_range_majority.hpp) | `DynamicRangeMajority` | [一点更新しながら区間の過半数を占める値を求める](data-structures.md#example-dynamic-range-majority) |
 | 順位を取得できる集合・多重集合 | [ordered_set.hpp](../data_structure/ordered_set.hpp) | `OrderedSet`, `OrderedMultiset` | [ABC241 D](../tests/atcoder/abc241_d.cpp) / [ABC484 E](../tests/atcoder/abc484_e.cpp) / [ABC217 D](../tests/atcoder/abc217_d.cpp) |
@@ -79,6 +81,10 @@
 
 ### Union-Find・連結判定
 
+- **人数だけ知りたい** → [`UnionFind::size(v)`](../data_structure/unionfind/unionfind.hpp)。**全成分をまとめて列挙したい** → 同じ型の `groups()`。
+- **併合の途中で、指定した頂点と同じ組の全員（1成分）だけ列挙したい** → `EnumerableUnionFind::members(v)`（[第10回PAST H](../tests/atcoder/past202203_h.cpp)）。
+- **併合を逆順に取り消したい（ロールバック）** → `UndoUnionFind`。XOR 制約の矛盾判定も戻すなら [`RollbackParityUnionFind` の使用例](data-structures.md#example-rollback-parity-unionfind)。
+
 | やりたいこと | ヘッダ | 主な型・関数 | 使用例 |
 |---|---|---|---|
 | 集合の併合・連結判定（DSU）・差分制約・巻き戻し・併合時に成分の情報も集計 | [unionfind.hpp](../data_structure/unionfind/unionfind.hpp) | `UnionFind`, `WeightedUnionFind`, `UndoUnionFind`, `PartiallyPersistentUnionFind`, `UnionFind::merge_with` | [連結判定（Union-Find）](data-structures.md#example-unionfind) / [ABC328 F](../tests/atcoder/abc328_f.cpp) / [ABC214 D](../tests/atcoder/abc214_d.cpp) / [ABC399 C](../tests/atcoder/abc399_c.cpp) / [ABC394 G](../tests/atcoder/abc394_g.cpp) / [ABC373 D](../tests/atcoder/abc373_d.cpp) / [ABC380 E](../tests/atcoder/abc380_e.cpp) / [ABC420 E](../tests/atcoder/abc420_e.cpp) |
@@ -94,7 +100,9 @@
 
 ### 二次元配列・矩形
 
-更新なしの矩形和には[二次元累積和](#seq-interval)。一点更新がある場合は、和なら二次元 BIT、最小値なら二次元セグ木を使います。
+- **盤面の矩形和を読む** → 更新なしなら [`CumulativeSum2D`](sequences.md#example-cumulative-sum-2d)、一点ずつ加算するなら [`FenwickTree2D` の使用例](data-structures.md#example-fenwick-tree-2d)。
+- **大きな座標で更新する点が事前に分かる** → 点加算と矩形和は `CompressedFenwickTree2D`、点代入と矩形最大値は `CompressedSegTree2D`（[ABC266 Ex](../tests/atcoder/abc266_h.cpp)）。
+- **矩形内の点をまとめて更新し、矩形和を読む** → [`RectangleAffineSum` の使用例](data-structures.md#example-rectangle-affine-sum)。更新するのは登録した座標のうち、すでに値を置いた点だけです。盤面の全マスを対象に矩形加算と矩形和を交互に行う専用型ではありません。
 
 | やりたいこと | ヘッダ | 主な型・関数 | 使用例 |
 |---|---|---|---|
@@ -104,7 +112,7 @@
 | 二次元配列の一点代入・矩形最小値・最大値・GCD | [segtree_2d.hpp](../data_structure/segtree/segtree_2d.hpp) | `SegTree2D`, `RangeMin2D`, `RangeMax2D`, `RangeSum2D`, `RangeGcd2D`, `MonoidSegTree2D` | [一点を代入しながら矩形の最小値を求める](data-structures.md#example-segtree-2d) |
 | 指定した添字区間に絞り、値順の累積和がしきい値に届く点を探索 | [compressed_fenwick_tree_2d.hpp](../data_structure/compressed_fenwick_tree_2d.hpp) | `CompressedFenwickTree2D::prefix_search` | [二次元 BIT の境界探索](data-structures.md#example-fenwick-tree-2d-prefix-search) / [ABC467 G](../tests/atcoder/abc467_g.cpp) |
 | 疎な二次元座標の一点代入・矩形最小値・最大値・GCD | [compressed_segtree_2d.hpp](../data_structure/segtree/compressed_segtree_2d.hpp) | `CompressedSegTree2D` | [疎な点集合の矩形最大値](data-structures.md#example-compressed-segtree-2d) / [ABC266 Ex](../tests/atcoder/abc266_h.cpp) |
-| 矩形アフィン変換・矩形和（k-d 木、KD Tree） | [rectangle_affine_sum.hpp](../data_structure/rectangle_affine_sum.hpp) | `RectangleAffineSum` | [矩形内の点をまとめてアフィン変換し、和を求める](data-structures.md#example-rectangle-affine-sum) |
+| 追加済みの点の矩形アフィン変換・矩形和（k-d 木、KD Tree） | [rectangle_affine_sum.hpp](../data_structure/rectangle_affine_sum.hpp) | `RectangleAffineSum` | [矩形内の点をまとめてアフィン変換し、和を求める](data-structures.md#example-rectangle-affine-sum) |
 
 <a name="ds-line"></a>
 

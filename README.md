@@ -1,6 +1,13 @@
 # 競技プログラミング用 C++23 ライブラリ
 
-**[用途・API から探す](docs/library-index.md)** · **[AtCoder の問題から探す](tests/atcoder/README.md)**
+## よく探す機能
+
+**操作から選ぶ**
+- 配列・盤面：[区間の和・最小値・更新](docs/library-index.md#ds-range) / [矩形の中を集計](docs/library-index.md#ds-rectangle) / [種類数・mex・転倒数](docs/library-index.md#seq-query)
+- グラフ：[同じ組の頂点を調べる（Union-Find）](docs/library-index.md#ds-unionfind) / [最短路](docs/library-index.md#graph-distance) / [強連結成分](docs/library-index.md#graph-components) / [木のパス](docs/library-index.md#graph-trees) / [最大流](docs/library-index.md#graph-flow) / [格子の最短路](docs/library-index.md#section-grid-graph)
+- 数え上げ：[部分和・LIS・桁 DP](docs/library-index.md#section-sequences) / [組合せ](docs/library-index.md#math-count) / [素数・約数](docs/library-index.md#math-primes) / [FPS](docs/library-index.md#math-polynomial)
+
+**[型・関数名から探す（全索引）](docs/library-index.md)** · **[問題番号から解答コードを探す（AtCoder）](tests/atcoder/README.md)**
 
 ## 分野別ガイド
 
@@ -16,12 +23,6 @@
 | [文字列](docs/strings.md) | KMP、Z、Aho–Corasick、接尾辞配列、回文、LCS、編集距離 |
 | [ユーティリティ](docs/library-index.md#section-utilities) | 入出力、乱数、デバッグ、テンプレート |
 | [ヒューリスティック（AHC）](heuristic/manual.md) | 焼きなまし、ビームサーチ、[拡張機能](heuristic/ahc_superset.md) |
-
-## よく探す機能
-
-- 区間クエリ：[BIT・セグ木](docs/library-index.md#section-data-structures) / [二次元・矩形和](docs/library-index.md#ds-rectangle) / [種類数・mex・転倒数](docs/library-index.md#seq-query)
-- グラフ：[最短路](docs/library-index.md#section-graphs) / [連結成分・SCC](docs/library-index.md#graph-components) / [木のパス](docs/library-index.md#graph-trees) / [最大流](docs/library-index.md#graph-flow) / [格子 BFS・格子 Dijkstra](docs/library-index.md#section-grid-graph)
-- 数え上げ：[部分和・LIS・桁 DP](docs/library-index.md#section-sequences) / [組合せ](docs/library-index.md#section-math) / [素数・約数](docs/library-index.md#math-primes) / [FPS](docs/library-index.md#math-polynomial)
 
 ## 使い方と検証
 
