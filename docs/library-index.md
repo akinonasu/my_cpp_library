@@ -87,9 +87,9 @@
 
 | やりたいこと | ヘッダ | 主な型・関数 | 使用例 |
 |---|---|---|---|
-| 集合の併合・連結判定（DSU）・差分制約・巻き戻し・併合時に成分の情報も集計 | [unionfind.hpp](../data_structure/unionfind/unionfind.hpp) | `UnionFind`, `WeightedUnionFind`, `UndoUnionFind`, `PartiallyPersistentUnionFind`, `UnionFind::merge_with` | [連結判定（Union-Find）](data-structures.md#example-unionfind) / [ABC328 F](../tests/atcoder/abc328_f.cpp) / [ABC214 D](../tests/atcoder/abc214_d.cpp) / [ABC399 C](../tests/atcoder/abc399_c.cpp) / [ABC394 G](../tests/atcoder/abc394_g.cpp) / [ABC373 D](../tests/atcoder/abc373_d.cpp) / [ABC380 E](../tests/atcoder/abc380_e.cpp) / [ABC420 E](../tests/atcoder/abc420_e.cpp) |
+| 集合の併合・連結判定（DSU）・差分制約・巻き戻し・併合時に成分の情報も集計 | [unionfind.hpp](../data_structure/unionfind/unionfind.hpp) | `UnionFind`, `WeightedUnionFind`, `UndoUnionFind`, `PartiallyPersistentUnionFind`, `UnionFind::merge_with` | [連結判定（Union-Find）](data-structures.md#example-unionfind) / [ABC328 F](../tests/atcoder/abc328_f.cpp) / [ABC214 D](../tests/atcoder/abc214_d.cpp) / [ABC399 C](../tests/atcoder/abc399_c.cpp) / [ABC394 G](../tests/atcoder/abc394_g.cpp) / [ABC373 D](../tests/atcoder/abc373_d.cpp) / [ABC380 E](../tests/atcoder/abc380_e.cpp) / [ABC420 E](../tests/atcoder/abc420_e.cpp) / [CF 2060E](../tests/codeforces/cf2060e.cpp) |
 | 指定した頂点の連結成分だけ全頂点を列挙 | [enumerable_unionfind.hpp](../data_structure/unionfind/enumerable_unionfind.hpp) | `EnumerableUnionFind::members` | [併合中の連結成分の列挙](data-structures.md#example-enumerable-unionfind) / [第10回PAST H](../tests/atcoder/past202203_h.cpp) |
-| 同じ長さの区間どうしで対応する位置を一括併合 | [range_parallel_unionfind.hpp](../data_structure/unionfind/range_parallel_unionfind.hpp) | `RangeParallelUnionFind` | [使い方](data-structures.md#example-range-parallel-unionfind) / [ABC349 G](../tests/atcoder/abc349_g.cpp) |
+| 同じ長さの区間どうしで対応する位置を一括併合 | [range_parallel_unionfind.hpp](../data_structure/unionfind/range_parallel_unionfind.hpp) | `RangeParallelUnionFind` | [使い方](data-structures.md#example-range-parallel-unionfind) / [ABC349 G](../tests/atcoder/abc349_g.cpp) / [CF 566D](../tests/codeforces/cf566d.cpp) |
 | Union-Find の併合履歴木・Kruskal 再構築木 | [merge_history_tree.hpp](../data_structure/unionfind/merge_history_tree.hpp) | `MergeHistoryTree` | [併合の履歴から木を作る](data-structures.md#example-merge-history-tree) / [ABC314 F](../tests/atcoder/abc314_f.cpp) |
 | 非可換群のポテンシャル付き Union-Find（置換・行列） | [group_unionfind.hpp](../data_structure/unionfind/group_unionfind.hpp) | `GroupUnionFind` | [置換や行列の積の制約を追加する](data-structures.md#example-group-unionfind) |
 | 過去の連結状態から分岐して併合 | [persistent_unionfind.hpp](../data_structure/unionfind/persistent_unionfind.hpp) | `PersistentUnionFind` | [過去の連結状態から分岐して併合する](data-structures.md#example-persistent-unionfind) |
@@ -121,7 +121,7 @@
 | やりたいこと | ヘッダ | 主な型・関数 | 使用例 |
 |---|---|---|---|
 | 直線・線分の追加と最小値 | [li_chao_tree.hpp](../data_structure/li_chao_tree.hpp) | `LiChaoTree` | [直線・線分を追加して指定した x で最小値を求める](data-structures.md#example-li-chao-tree) / [ABC289 G](../tests/atcoder/abc289_g.cpp) |
-| 傾きと質問が単調な直線の最小値（Convex Hull Trick） | [monotone_cht.hpp](../data_structure/monotone_cht.hpp) | `MonotoneCHT` | [傾きと問い合わせ位置が単調な直線の最小値](data-structures.md#example-monotone-cht) |
+| 傾きと質問が単調な直線の最小値（Convex Hull Trick） | [monotone_cht.hpp](../data_structure/monotone_cht.hpp) | `MonotoneCHT` | [傾きと問い合わせ位置が単調な直線の最小値](data-structures.md#example-monotone-cht) / [CF 1083E](../tests/codeforces/cf1083e.cpp) |
 | 版ごとの直線・線分追加と最小値 | [persistent_li_chao_tree.hpp](../data_structure/persistent_li_chao_tree.hpp) | `PersistentLiChaoTree` | [直線・線分の集合を分岐させて最小値を求める](data-structures.md#example-persistent-li-chao-tree) |
 | 区間への一次式加算・区間最小値 | [range_linear_add_range_min.hpp](../data_structure/range_linear_add_range_min.hpp) | `RangeLinearAddRangeMin` | [添字の一次式を区間に加えて最小値を求める](data-structures.md#example-range-linear-add-range-min) |
 
@@ -223,7 +223,7 @@
 | やりたいこと | ヘッダ | 主な型・関数 | 使用例 |
 |---|---|---|---|
 | 最小全域木（MST）・最小全域森（MSF） | [minimum_spanning_tree.hpp](../graph/minimum_spanning_tree.hpp) | `minimum_spanning_tree`, `minimum_spanning_forest` | [最小全域木のコストと採用した辺を求める](graphs.md#example-minimum-spanning-tree) / [ABC352 E](../tests/atcoder/abc352_e.cpp) |
-| 最小全域森への各辺の採用可否・必須性 | [classify_msf_edges.hpp](../graph/classify_msf_edges.hpp) | `classify_msf_edges` | [最小全域森に必ず使う辺と選択できる辺を区別する](graphs.md#example-classify-msf-edges) |
+| 最小全域森への各辺の採用可否・必須性 | [classify_msf_edges.hpp](../graph/classify_msf_edges.hpp) | `classify_msf_edges` | [最小全域森に必ず使う辺と選択できる辺を区別する](graphs.md#example-classify-msf-edges) / [CF 160D](../tests/codeforces/cf160d.cpp) |
 | 最小直径全域木・MDST | [minimum_diameter_spanning_tree.hpp](../graph/minimum_diameter_spanning_tree.hpp) | `MinimumDiameterSpanningTree`, `minimum_diameter_spanning_tree` | [最小直径全域木の直径と採用辺を求める](graphs.md#example-minimum-diameter-spanning-tree) |
 | 有向最小全域木の費用 | [minimum_arborescence.hpp](../graph/minimum_arborescence.hpp) | `minimum_arborescence` | [根から全頂点へ届く有向木のコストを最小化する](graphs.md#example-minimum-arborescence) |
 | 有向最小全域木の復元 | [directed_mst.hpp](../graph/directed_mst.hpp) | `DirectedMst`, `directed_mst` | [有向最小全域木の親と採用辺を復元する](graphs.md#example-directed-mst) |
@@ -281,7 +281,7 @@
 | やりたいこと | ヘッダ | 主な型・関数 | 使用例 |
 |---|---|---|---|
 | 点・直線・内積・外積・線分交差 | [geometry.hpp](../geometry/geometry.hpp) | `Point`, `Line`, `dot`, `orientation`, `ccw`, `intersect`, `squared_distance` | [点の向きと線分の交差を判定する](geometry.md#example-geometry) / [ABC248 E](../tests/atcoder/abc248_e.cpp) / [ABC442 E](../tests/atcoder/abc442_e.cpp) / [ABC362 B](../tests/atcoder/abc362_b.cpp) / [ABC224 C](../tests/atcoder/abc224_c.cpp) / [ABC250 F](../tests/atcoder/abc250_f.cpp) / [ABC275 C](../tests/atcoder/abc275_c.cpp) / [ABC348 B](../tests/atcoder/abc348_b.cpp) |
-| 点と線分・線分同士の最短距離 | [segment_distance.hpp](../geometry/segment_distance.hpp) | `point_segment_distance`, `segment_distance` | [点や線分までの最短距離](geometry.md#example-segment-distance) / [ARC042 B](../tests/atcoder/arc042_b.cpp) |
+| 点と線分・線分同士の最短距離 | [segment_distance.hpp](../geometry/segment_distance.hpp) | `point_segment_distance`, `segment_distance` | [点や線分までの最短距離](geometry.md#example-segment-distance) / [ARC042 B](../tests/atcoder/arc042_b.cpp) / [CF 613A](../tests/codeforces/cf613a.cpp) |
 | 点を偏角順に並べる | [arg_sort.hpp](../geometry/arg_sort.hpp) | `ArgLess`, `arg_sort`, `arg_sort_indices` | [原点の周りで偏角順に並べる](geometry.md#example-arg-sort) / [ABC481 E](../tests/atcoder/abc481_e.cpp) / [ABC442 E](../tests/atcoder/abc442_e.cpp) |
 | 凸包の頂点や元の添字を得る | [convex_hull.hpp](../geometry/convex_hull.hpp) | `convex_hull`, `convex_hull_indices` | [凸包を作り、面積と格子点数を求める](geometry.md#example-convex-hull) / [ABC251 G](../tests/atcoder/abc251_g.cpp) / [ABC478 G](../tests/atcoder/abc478_g.cpp) |
 | 凸包の層分解（Onion Decomposition） | [convex_layers.hpp](../geometry/convex_layers.hpp) | `convex_layers` | [凸包を外側から順に剥がす](geometry.md#example-convex-layers) |
