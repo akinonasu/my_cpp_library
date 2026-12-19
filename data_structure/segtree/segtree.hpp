@@ -1,9 +1,12 @@
 #pragma once
 
+#include <algorithm>
 #include <bit>
 #include <cassert>
 #include <iostream>
 #include <iterator>
+#include <type_traits>
+#include <utility>
 #include <vector>
 
 #include "../monoid.hpp"
@@ -15,10 +18,21 @@
 //   - max_right / min_left では f(e()) == true かつ f に単調性があること
 // 計算量:
 //   - 構築: 時間 O(N), 空間 O(N)
-//   - set, prod, max_right, min_left: 時間 O(log N)
+//   - set, prod, max_right, min_left, first_at_least: 時間 O(log N)
 //   - get, all_prod: 時間 O(1)
 template <class S, auto op, auto e>
 struct SegTree {
+   private:
+    // std::cmp_less で比較できる標準の符号付き・符号なし整数型。
+    template <class T>
+    static constexpr bool search_integer_ =
+        std::is_same_v<T, signed char> || std::is_same_v<T, unsigned char> ||
+        std::is_same_v<T, short> || std::is_same_v<T, unsigned short> ||
+        std::is_same_v<T, int> || std::is_same_v<T, unsigned int> ||
+        std::is_same_v<T, long> || std::is_same_v<T, unsigned long> ||
+        std::is_same_v<T, long long> || std::is_same_v<T, unsigned long long>;
+
+   public:
     SegTree() : SegTree(0) {}
 
     explicit SegTree(int n) : n_(n) {
@@ -87,6 +101,16 @@ struct SegTree {
             ++l;
         } while ((l & -l) != l);
         return n_;
+    }
+
+    // 整数の RangeMax 用。[l, r) で値が x 以上の最初の添字。なければ r。
+    template <class T>
+        requires (search_integer_<S> && search_integer_<T> &&
+                  std::is_same_v<SegTree, SegTree<S, monoid::Max<S>::op, monoid::Max<S>::e>>)
+    int first_at_least(int l, int r, T x) const {
+        assert(0 <= l && l <= r && r <= n_);
+        if (l == r || !std::cmp_less(e(), x)) return l;
+        return std::min(r, max_right(l, [x](S value) { return std::cmp_less(value, x); }));
     }
 
     template <class F>

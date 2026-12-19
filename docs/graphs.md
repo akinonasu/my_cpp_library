@@ -780,13 +780,15 @@ int main() {
     // 指定頂点を全て結ぶために必要な元の辺数
     assert(std::accumulate(a.length.begin(), a.length.end(), 0) == 3);
 
-    Tree tree({-1, 0, 0, 1});
+    auto tree = Tree::from_graph(g);
     auto b = virtual_tree(tree, {1, 3});
     assert(b.vertex[0] == 1 && b.parent[1] == 0 && b.length[1] == 1);
 }
 ```
 
-隣接リストから 1 回だけ作る場合は n 頂点・k 個の指定に対して時間 O(n+k)、追加空間 O(n) です。何度も作る場合は既存の `Tree` を再利用すると、各回の時間は O(k log(k+1) + k log(n+1))、追加空間は O(k) です。`Tree` に森を渡した場合は木ごとに処理されます。
+空でない連結な重みなし木の隣接リスト（各辺を両向きに 1 回ずつ登録）なら、`Tree::from_graph(g, root)` で親配列を用意せずに構築できます。根を省略すると 0 です。親配列や森には従来どおり `Tree(parent)` を使います。
+
+補助木を隣接リストから 1 回だけ作る場合は n 頂点・k 個の指定に対して時間 O(n+k)、追加空間 O(n) です。何度も作る場合は既存の `Tree` を再利用すると、各回の時間は O(k log(k+1) + k log(n+1))、追加空間は O(k) です。`Tree` に森を渡した場合は木ごとに処理されます。
 
 [ABC340 G](../tests/atcoder/abc340_g.cpp) では色ごとに、印を付けた元の頂点と補助頂点を区別しながら部分木を数えます。
 

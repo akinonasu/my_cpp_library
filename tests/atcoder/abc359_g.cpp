@@ -1,5 +1,4 @@
 #include "graph/parent_tree.hpp"
-#include "graph/tree_dp.hpp"
 #include "graph/virtual_tree.hpp"
 
 #include <iostream>
@@ -27,8 +26,8 @@ int main() {
         groups[a - 1].push_back(v);
     }
 
-    // 親配列から一度だけ木を構築し、値ごとに必要な頂点と分岐点だけを残す。
-    Tree tree(tree_order(g).second);
+    // 木を一度だけ構築し、値ごとに必要な頂点と分岐点だけを残す。
+    auto tree = Tree::from_graph(g);
     long ans = 0;
     for (const auto& vertices : groups) {
         int k = int(vertices.size());

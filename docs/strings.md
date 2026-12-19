@@ -36,7 +36,9 @@
 <a name="example-kmp"></a>
 
 ## 重なりを含む出現位置と周期を求める
-KMP は本文とパターンの合計長に対して線形時間です。空パターンは末尾も含む全境界に一致します。最小周期は末尾の繰り返しが途中で終わってもよく、空でない文字列を同じブロックに分けられるかは長さが周期で割り切れるかで判定できます。
+`kmp_search(text, pattern)` は文字列のほか、要素を `==` で比較できる同じ型の `std::vector<T>` 同士にも使えます。本文とパターンの合計長に対して線形時間で、重なりを含む開始位置を昇順に返します。空パターンなら本文長を n として 0 から n までの n+1 個です。
+
+最小周期は末尾の繰り返しが途中で終わってもよく、空でない文字列を同じブロックに分けられるかは長さが周期で割り切れるかで判定できます。
 
 ```cpp
 #include "string/kmp.hpp"
@@ -46,6 +48,7 @@ KMP は本文とパターンの合計長に対して線形時間です。空パ�
 
 int main() {
     assert((kmp_search("ababa", "aba") == std::vector{0, 2}));
+    assert((kmp_search(std::vector{3, 3, 3}, std::vector{3, 3}) == std::vector{0, 1}));
     assert(minimum_period("ababa") == 2);
     auto z = z_algorithm("ababa");
     assert(z[0] == 5 && z[2] == 3 && z[4] == 1);

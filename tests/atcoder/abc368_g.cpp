@@ -36,7 +36,7 @@ int main() {
         long v = sum.get(l - 1);  // 残りは 0 始まりの [l, r)。
         while (l < r) {
             // B[i] = 1 の続く部分をまとめて加算し、次の 1 点だけで両方の候補を比べる。
-            int i = std::min(r, mx.max_right(l, [](int x) { return x <= 1; }));
+            int i = mx.first_at_least(l, r, 2);
             v += sum.prod(l, i);
             if (i == r) break;
             // どちらを選んでも以後は減らないため、積も和も最終解の上限 10^18 以下。

@@ -4,7 +4,6 @@
 
 #include "graph/centroid_decomposition.hpp"
 #include "graph/parent_tree.hpp"
-#include "graph/tree_dp.hpp"
 
 // Codeforces 342E: https://codeforces.com/problemset/problem/342/E
 int main() {
@@ -23,7 +22,7 @@ int main() {
         g[v].push_back(u);
     }
 
-    const Tree tree(tree_order(g).second);
+    const auto tree = Tree::from_graph(g);
     const auto cd = centroid_decomposition(g);
     std::vector<int> best(n, n);
     auto paint_red = [&](int v) {
