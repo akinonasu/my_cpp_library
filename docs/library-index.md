@@ -66,7 +66,7 @@
 | 複数の巨大な列を共有して連結し、指定位置を読む | [concat_dag.hpp](../data_structure/concat_dag.hpp) | `ConcatDag` | [連結した列を展開せずに読む](data-structures.md#example-concat-dag) / [ABC417 G](../tests/atcoder/abc417_g.cpp) |
 | 小さい方・大きい方から k 個の和 | [k_smallest_sum.hpp](../data_structure/k_smallest_sum.hpp) | `KSmallestSum`, `KLargestSum` | [多重集合の小さい方・大きい方から k 個の和を求める](data-structures.md#example-k-smallest-sum) / [ABC281 E](../tests/atcoder/abc281_e.cpp) / [ABC306 E](../tests/atcoder/abc306_e.cpp) / [ABC314 G](../tests/atcoder/abc314_g.cpp) |
 | 座標圧縮・同じ値の個数を一括更新・順位と順位和 | [compressed_multiset.hpp](../data_structure/compressed_multiset.hpp) | `CompressedMultiset` | [使い方](data-structures.md#example-compressed-multiset) / [ABC287 G](../tests/atcoder/abc287_g.cpp) |
-| 整数の多重集合・一括 XOR・最小 XOR | [binary_trie.hpp](../data_structure/binary_trie.hpp) | `BinaryTrie` | [整数の多重集合で XOR を最小化する](data-structures.md#example-binary-trie) |
+| 整数の多重集合・一括 XOR・最小／最大 XOR | [binary_trie.hpp](../data_structure/binary_trie.hpp) | `BinaryTrie` | [整数の多重集合で XOR を最小化する](data-structures.md#example-binary-trie) / [CF 706D](../tests/codeforces/cf706d.cpp) |
 | 永続多重集合と版の差のXOR最小・最大 | [persistent_binary_trie.hpp](../data_structure/persistent_binary_trie.hpp) | `PersistentBinaryTrie` | [配列の区間内で XOR の最小値・最大値を求める（永続 Binary Trie）](data-structures.md#example-persistent-binary-trie) |
 | 隣接要素の寄与（差・XOR など）を管理する集合 | [neighbor_contribution_set.hpp](../algorithm/neighbor_contribution_set.hpp) | `NeighborContributionSet`, `NearestNeighborDist`, `AdjacentDiffSq` | [ABC308 G](../tests/atcoder/abc308_g.cpp) |
 | 座標の追加・削除と近接成分 | [gap_components.hpp](../data_structure/gap_components.hpp) | `GapComponents` | [一直線上の点を近さでグループ分けする](data-structures.md#example-gap-components) / [ABC356 F](../tests/atcoder/abc356_f.cpp) |
@@ -236,7 +236,7 @@
 
 | やりたいこと | ヘッダ | 主な型・関数 | 使用例 |
 |---|---|---|---|
-| 最大流・最小カット | [max_flow.hpp](../graph/max_flow.hpp) | `MaxFlow` | [最大流を求めて最小カットを復元する](graphs.md#example-max-flow) / [ABC205 F](../tests/atcoder/abc205_f.cpp) / [ABC472 G](../tests/atcoder/abc472_g.cpp) |
+| 最大流・最小カット | [max_flow.hpp](../graph/max_flow.hpp) | `MaxFlow` | [最大流を求めて最小カットを復元する](graphs.md#example-max-flow) / [ABC205 F](../tests/atcoder/abc205_f.cpp) / [ABC472 G](../tests/atcoder/abc472_g.cpp) / [CF 546E](../tests/codeforces/cf546e.cpp) |
 | 左右間の容量が積で決まる完全二部グラフの最大流 | [rank_one_bipartite_flow.hpp](../graph/rank_one_bipartite_flow.hpp) | `rank_one_bipartite_flow` | [積型容量の最大流](graphs.md#example-rank-one-bipartite-flow) / [ABC332 G](../tests/atcoder/abc332_g.cpp) |
 | 依存関係付きの利益最大化（最大重み閉包・燃やす埋める） | [maximum_weight_closure.hpp](../graph/maximum_weight_closure.hpp) | `maximum_weight_closure` | [依存関係を満たす選択と利益の復元](graphs.md#example-maximum-weight-closure) / [ABC326 G](../tests/atcoder/abc326_g.cpp) |
 | 順序付きラベルの最適化・固定ラベル・Monge な二項費用 | [ordered_label_cut.hpp](../graph/ordered_label_cut.hpp) | `OrderedLabelCut` | [使い方](graphs.md#example-ordered-label-cut) / [ABC347 G](../tests/atcoder/abc347_g.cpp) |
@@ -289,7 +289,7 @@
 | 頂点列の一部を弦で閉じた多角形の符号付き面積・重心 | [polygon_moments.hpp](../geometry/polygon_moments.hpp) | `PolygonMoments` | [ABC472 F](../tests/atcoder/abc472_f.cpp) |
 | 三角形の内部の点数・境界を除く | [triangle_point_counter.hpp](../geometry/triangle_point_counter.hpp) | `TrianglePointCounter` | [三角形の内部の点を繰り返し数える](geometry.md#example-triangle-point-counter) |
 | 線分上・多角形の境界・内部の格子点数 | [lattice_points.hpp](../geometry/lattice_points.hpp) | `segment_lattice_points`, `boundary_lattice_points`, `interior_lattice_points` | [凸包を作り、面積と格子点数を求める](geometry.md#example-convex-hull) |
-| 最も近い 2 点 | [closest_pair.hpp](../geometry/closest_pair.hpp) | `closest_pair` | [最近点対と最遠点対を求める](geometry.md#example-closest-pair) |
+| 最も近い 2 点 | [closest_pair.hpp](../geometry/closest_pair.hpp) | `closest_pair` | [最近点対と最遠点対を求める](geometry.md#example-closest-pair) / [CF 429D](../tests/codeforces/cf429d.cpp) |
 | ユークリッド距離が K 以下の点対を列挙 | [enumerate_close_pairs.hpp](../geometry/enumerate_close_pairs.hpp) | `enumerate_close_pairs` | [距離が近い点対だけを列挙する](geometry.md#example-enumerate-close-pairs) / [ABC234 Ex](../tests/atcoder/abc234_h.cpp) |
 | 最も遠い 2 点・凸多角形の直径 | [farthest_pair.hpp](../geometry/farthest_pair.hpp) | `farthest_pair`, `convex_diameter` | [最近点対と最遠点対を求める](geometry.md#example-closest-pair) / [ABC234 B](../tests/atcoder/abc234_b.cpp) |
 | 凸多角形の全頂点の最遠点 | [all_furthest_neighbors.hpp](../geometry/all_furthest_neighbors.hpp) | `all_furthest_neighbors` | [凸多角形の各頂点から最も遠い頂点を探す](geometry.md#example-all-furthest-neighbors) |
@@ -364,7 +364,7 @@
 | 高々 K 個の重ならない部分配列の最大総和 | [max_disjoint_subarray_sum.hpp](../algorithm/max_disjoint_subarray_sum.hpp) | `max_disjoint_subarray_sum` | [ABC466 E](../tests/atcoder/abc466_e.cpp) |
 | 隣への右移動だけで非減少列にする最少回数と復元 | [nondecreasing_right_transfers.hpp](../algorithm/nondecreasing_right_transfers.hpp) | `nondecreasing_right_transfers` | [ABC459 F](../tests/atcoder/abc459_f.cpp) |
 | 接頭辞の最良値 | [best_prefix.hpp](../algorithm/best_prefix.hpp) | `BestPrefix`, `BestMaxPrefix`, `BestMinPrefix` | [ABC263 D](../tests/atcoder/abc263_d.cpp) |
-| 桁 DP・最終状態ごとの数え上げ | [digit_dp.hpp](../algorithm/digit_dp.hpp) | `digit_dp`, `digit_dp_range` | [ABC387 C](../tests/atcoder/abc387_c.cpp) / [ABC154 E](../tests/atcoder/abc154_e.cpp) / [ABC465 E](../tests/atcoder/abc465_e.cpp) |
+| 桁 DP・桁位置による制約・最終状態ごとの数え上げ | [digit_dp.hpp](../algorithm/digit_dp.hpp) | `digit_dp`, `digit_dp_range`, `digit_dp_fold` | [ABC387 C](../tests/atcoder/abc387_c.cpp) / [ABC154 E](../tests/atcoder/abc154_e.cpp) / [ABC465 E](../tests/atcoder/abc465_e.cpp) / [CF 628D](../tests/codeforces/cf628d.cpp) |
 | 増加部分列の個数 | [count_increasing_subsequences.hpp](../algorithm/count_increasing_subsequences.hpp) | `count_increasing_subsequences` | [長さを指定して増加部分列を数える](sequences.md#example-count-increasing-subsequences) |
 | 最長増加部分列（LIS）・いずれかの LIS に使える添字 | [lis.hpp](../algorithm/lis.hpp) | `lis_length`, `lis_restore`, `lis_in_any` | [転倒数と最長増加部分列の復元](sequences.md#example-inversion-num) / [ABC354 F](../tests/atcoder/abc354_f.cpp) / [ABC369 F](../tests/atcoder/abc369_f.cpp) / [ABC439 E](../tests/atcoder/abc439_e.cpp) |
 | Slope Trick・凸区分線形関数の最小値 | [slope_trick.hpp](../algorithm/slope_trick.hpp) | `SlopeTrick` | [絶対誤差の合計を最小にして非減少列に直す（Slope Trick）](sequences.md#example-slope-trick) / [ABC307 G](../tests/atcoder/abc307_g.cpp) |
@@ -538,7 +538,7 @@
 |---|---|---|---|
 | 複数の多項式を掛け、総積の係数を求める（法 998244353） | [polynomial_product.hpp](../math/polynomial/polynomial_product.hpp) | `polynomial_product` | [多項式列の総積](math.md#example-polynomial-product) / [ABC462 G](../tests/atcoder/abc462_g.cpp) / [ABC473 G](../tests/atcoder/abc473_g.cpp) / [ABC436 G](../tests/atcoder/abc436_g.cpp) / [ABC422 G](../tests/atcoder/abc422_g.cpp) |
 | 冪ごとに通常FPSの指定次数の係数を一括取得 | [fps_power_projection.hpp](../math/polynomial/fps_power_projection.hpp) | `fps_power_projection` | [冪ごとの係数を一括で求める](math.md#example-fps-power-projection) / [ABC439 G](../tests/atcoder/abc439_g.cpp) / [ABC345 G](../tests/atcoder/abc345_g.cpp) |
-| 形式的冪級数（FPS）の逆元・対数・指数・整数べき・平方根 | [formal_power_series.hpp](../math/polynomial/formal_power_series.hpp) | `fps_inv`, `fps_log`, `fps_exp`, `fps_pow`, `fps_sqrt` | [形式的冪級数（FPS）](math.md#example-formal-power-series) |
+| 形式的冪級数（FPS）の逆元・対数・指数・整数べき・平方根 | [formal_power_series.hpp](../math/polynomial/formal_power_series.hpp) | `fps_inv`, `fps_log`, `fps_exp`, `fps_pow`, `fps_sqrt` | [形式的冪級数（FPS）](math.md#example-formal-power-series) / [CF 438E](../tests/codeforces/cf438e.cpp) |
 | 二変数の形式的冪級数の逆元（2D FPS） | [fps_inv_2d.hpp](../math/polynomial/fps_inv_2d.hpp) | `fps_inv_2d` | [二変数の形式的冪級数の逆元を求める](math.md#example-fps-inv-2d) |
 | 形式的冪級数の合成 f(g(x))（FPS） | [fps_composition.hpp](../math/polynomial/fps_composition.hpp) | `fps_compose` | [形式的冪級数を合成する](math.md#example-fps-composition) |
 | 形式的冪級数の合成逆元・逆関数（FPS） | [fps_compositional_inverse.hpp](../math/polynomial/fps_compositional_inverse.hpp) | `fps_compositional_inverse` | [形式的冪級数の合成逆元を求める](math.md#example-fps-compositional-inverse) |
@@ -611,7 +611,7 @@
 | 最短の存在しない部分列 | [shortest_absent_subsequence.hpp](../string/shortest_absent_subsequence.hpp) | `shortest_absent_subsequence` | [部分列として現れない最短の文字列を求める](strings.md#example-shortest-absent-subsequence) / [CF 1925C](../tests/codeforces/cf1925c.cpp) |
 | 最長回文部分列の添字を復元 | [longest_palindromic_subsequence.hpp](../string/longest_palindromic_subsequence.hpp) | `longest_palindromic_subsequence` | [連続とは限らない最長回文部分列の復元](strings.md#example-longest-palindromic-subsequence) |
 | 区間の回文判定・最長回文・回文の個数・回文接尾辞 | [manacher.hpp](../string/manacher.hpp) | `Manacher`, `manacher` | [区間が回文か判定する](strings.md#example-manacher) / [ABC398 F](../tests/atcoder/abc398_f.cpp) / [ABC320 B](../tests/atcoder/abc320_b.cpp) |
-| 異なる回文部分文字列・出現回数 | [palindromic_tree.hpp](../string/palindromic_tree.hpp) | `PalindromicTree` | [異なる回文部分文字列と出現回数](strings.md#example-palindromic-tree) |
+| 異なる回文部分文字列・出現回数 | [palindromic_tree.hpp](../string/palindromic_tree.hpp) | `PalindromicTree` | [異なる回文部分文字列と出現回数](strings.md#example-palindromic-tree) / [CF 835D](../tests/codeforces/cf835d.cpp) |
 | 両端の追加・削除に対応する回文木（両端 Eertree） | [palindromic_deque.hpp](../string/palindromic_deque.hpp) | `PalindromicDeque` | [両端を更新しながら回文の種類数と最長回文長を求める](strings.md#example-palindromic-deque) |
 | 回文への最小分割と区間復元 | [minimum_palindrome_partition.hpp](../string/minimum_palindrome_partition.hpp) | `minimum_palindrome_partition` | [最少個の回文に分ける](strings.md#example-minimum-palindrome-partition) |
 
