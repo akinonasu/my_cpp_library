@@ -46,7 +46,7 @@
 | 等差数列の加算 | [arithmetic.hpp](../data_structure/segtree/arithmetic.hpp) | `RangeArithmetic` | [ABC407 F](../tests/atcoder/abc407_f.cpp) |
 | 添字で重み付けした区間和 | [index_sum.hpp](../data_structure/segtree/index_sum.hpp) | `RangeIndexSum`, `RangeIndexSum::prod_relative_weighted_sum` | [ABC267 C](../tests/atcoder/abc267_c.cpp) |
 | 2 列の区間内積 | [inner_product.hpp](../data_structure/segtree/inner_product.hpp) | `RangeInnerProduct` | [ABC357 F](../tests/atcoder/abc357_f.cpp) / [ABC455 F](../tests/atcoder/abc455_f.cpp) |
-| 挿入・削除・区間反転・区間積 | [lazy_reversible_treap.hpp](../data_structure/lazy_reversible_treap.hpp) | `LazyReversibleTreap` | — |
+| 挿入・削除・区間反転・回転・切り貼り・区間積 | [lazy_reversible_treap.hpp](../data_structure/lazy_reversible_treap.hpp) | `LazyReversibleTreap`, `rotate`, `move` | [CSES 2072：区間を切って末尾に貼る](../tests/cses/README.md#2072-cut-and-paste) |
 | スライド窓・両端の追加と削除・全体の積（SWAG） | [swag.hpp](../data_structure/swag.hpp) | `AggregateDeque`, `MonoidAggregateDeque` | [Deque の合成例](../tests/library_checker/deque_operate_all_composite.cpp) / [ABC483 D](../tests/atcoder/abc483_d.cpp) / [ABC485 D](../tests/atcoder/abc485_d.cpp) / [ABC456 F](../tests/atcoder/abc456_f.cpp) |
 | 最短費用 DP の固定次元 min-plus 行列・遷移の区間合成 | [min_plus_matrix.hpp](../data_structure/min_plus_matrix.hpp) | `monoid::MinPlusMatrix` | [ABC456 F](../tests/atcoder/abc456_f.cpp) / [ABC445 F](../tests/atcoder/abc445_f.cpp) / [ABC429 F](../tests/atcoder/abc429_f.cpp) |
 
