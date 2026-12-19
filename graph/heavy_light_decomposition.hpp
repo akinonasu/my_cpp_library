@@ -12,6 +12,15 @@ class HeavyLightDecomposition {
     std::vector<std::vector<int>> g;
     std::vector<int> parent_, depth_, sz_, heavy_, head_, in_, out_, rev_;
 
+#ifdef LOCAL
+    bool built_ = false;
+#endif
+    void assert_built() const {
+#ifdef LOCAL
+        assert(built_ && "HeavyLightDecomposition: call build() before querying");
+#endif
+    }
+
    public:
     explicit HeavyLightDecomposition(int n)
         : n(n), g(n), parent_(n, -1), depth_(n, 0), sz_(n, 0), heavy_(n, -1), head_(n, 0), in_(n, 0), out_(n, 0), rev_(n, 0) {}
@@ -21,6 +30,9 @@ class HeavyLightDecomposition {
         assert(0 <= u && u < n && 0 <= v && v < n);
         g[u].push_back(v);
         g[v].push_back(u);
+#ifdef LOCAL
+        built_ = false;
+#endif
     }
 
     // 根を変えて再構築すると、各頂点のインデックスも変わり得る。
@@ -77,6 +89,9 @@ class HeavyLightDecomposition {
             }
         }
         for (int u = 0; u < n; ++u) rev_[in_[u]] = u;
+#ifdef LOCAL
+        built_ = true;
+#endif
     }
 
     // -------------------------------------------------------------
@@ -84,25 +99,46 @@ class HeavyLightDecomposition {
     // -------------------------------------------------------------
 
     // 頂点 u の親
-    [[nodiscard]] int parent(int u) const { return parent_[u]; }
+    [[nodiscard]] int parent(int u) const {
+        assert_built();
+        return parent_[u];
+    }
 
     // 頂点 u の深さ (根は 0)
-    [[nodiscard]] int depth(int u) const { return depth_[u]; }
+    [[nodiscard]] int depth(int u) const {
+        assert_built();
+        return depth_[u];
+    }
 
     // 部分木 u のサイズ
-    [[nodiscard]] int subtree_size(int u) const { return sz_[u]; }
+    [[nodiscard]] int subtree_size(int u) const {
+        assert_built();
+        return sz_[u];
+    }
 
     // 頂点 u に対応する配列上のインデックス (get_pos と同じ)
-    [[nodiscard]] int index(int u) const { return in_[u]; }
-    [[nodiscard]] int get_pos(int u) const { return in_[u]; }
+    [[nodiscard]] int index(int u) const {
+        assert_built();
+        return in_[u];
+    }
+    [[nodiscard]] int get_pos(int u) const { return index(u); }
 
     // 部分木 u に対応する半開区間 [subtree_l, subtree_r)
-    [[nodiscard]] int subtree_l(int u) const { return in_[u]; }
-    [[nodiscard]] int subtree_r(int u) const { return out_[u]; }
-    [[nodiscard]] std::pair<int, int> subtree_range(int u) const { return {in_[u], out_[u]}; }
+    [[nodiscard]] int subtree_l(int u) const { return index(u); }
+    [[nodiscard]] int subtree_r(int u) const {
+        assert_built();
+        return out_[u];
+    }
+    [[nodiscard]] std::pair<int, int> subtree_range(int u) const {
+        assert_built();
+        return {in_[u], out_[u]};
+    }
 
     // 辺 (u, v) のうち、子側（根から遠い方）の頂点を返す
-    [[nodiscard]] int edge_to_child(int u, int v) const { return depth_[u] > depth_[v] ? u : v; }
+    [[nodiscard]] int edge_to_child(int u, int v) const {
+        assert_built();
+        return depth_[u] > depth_[v] ? u : v;
+    }
 
     // -------------------------------------------------------------
     // 木の基本クエリ
@@ -110,6 +146,7 @@ class HeavyLightDecomposition {
 
     // LCA (最小共通祖先)
     [[nodiscard]] int lca(int u, int v) const {
+        assert_built();
         while (head_[u] != head_[v]) {
             if (depth_[head_[u]] > depth_[head_[v]]) std::swap(u, v);
             v = parent_[head_[v]];
@@ -118,10 +155,14 @@ class HeavyLightDecomposition {
     }
 
     // 頂点間の距離 (辺の数)
-    [[nodiscard]] int dist(int u, int v) const { return depth_[u] + depth_[v] - 2 * depth_[lca(u, v)]; }
+    [[nodiscard]] int dist(int u, int v) const {
+        int w = lca(u, v);
+        return depth_[u] + depth_[v] - 2 * depth_[w];
+    }
 
     // 頂点 u から根方向に k 個さかのぼった祖先 (存在しない場合は -1)
     [[nodiscard]] int kth_ancestor(int u, int k) const {
+        assert_built();
         if (k < 0 || depth_[u] < k) return -1;
         while (u != -1) {
             int d = depth_[u] - depth_[head_[u]];
@@ -151,6 +192,7 @@ class HeavyLightDecomposition {
     // edge = true  : 辺クエリ (LCA が除外される)
     template <class F>
     void path_query(int u, int v, bool edge, F&& f) const {
+        assert_built();
         while (head_[u] != head_[v]) {
             if (depth_[head_[u]] > depth_[head_[v]]) std::swap(u, v);
             f(in_[head_[v]], in_[v] + 1);
@@ -201,6 +243,7 @@ class HeavyLightDecomposition {
     // edge = true  : 辺クエリ (根 u に入る辺が除外される)
     template <class F>
     void subtree_query(int u, bool edge, F&& f) const {
+        assert_built();
         int l = in_[u] + (edge ? 1 : 0);
         int r = out_[u];
         if (l < r) {

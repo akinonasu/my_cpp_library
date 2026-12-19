@@ -18,6 +18,7 @@
 // 初期化 O(n+m)、辺追加は償却 O(1)。始点数 k として二分ヒープの build は O(k+(n+m) log(n+m+2))。
 // 整数で RadixHeap が使える場合はキーのビット数を B として O(k+(n+m)B)。空間 O(n+m)。
 // 距離・到達判定 O(1)、全距離取得 O(n)、経路復元は経路長に比例。到達不能なら復元結果は空。
+// dist / prev_vertex / prev_edge を直接読む場合も、最後の辺追加後に build が必要。
 template <class T = long>
 struct Dijkstra {
     struct Edge {
@@ -60,6 +61,9 @@ struct Dijkstra {
         assert(0 <= to && to < n);
         assert(cost >= 0);
         g[from].push_back(Edge{to, cost, id});
+#ifdef LOCAL
+        built_ = false;
+#endif
     }
 
     void add_directed_edge(int from, int to, T cost, int id = -1) { add_edge(from, to, cost, id); }
@@ -112,16 +116,25 @@ struct Dijkstra {
                 }
             }
         }
+#ifdef LOCAL
+        built_ = true;
+#endif
     }
 
     // 距離の取得（直接アクセス）
     T operator[](int v) const {
+#ifdef LOCAL
+        assert(built_ && "Dijkstra: call build() after adding edges and before querying");
+#endif
         assert(0 <= v && v < n);
         return dist[v];
     }
 
     // 到達判定
     bool reachable(int v) const {
+#ifdef LOCAL
+        assert(built_ && "Dijkstra: call build() after adding edges and before querying");
+#endif
         assert(0 <= v && v < n);
         return dist[v] != inf;
     }
@@ -134,6 +147,9 @@ struct Dijkstra {
 
     // 全頂点の距離ベクトルを取得（到達不能を -1 に置換する旧互換用）
     std::vector<T> get_distances(T unreachable_val = -1) const {
+#ifdef LOCAL
+        assert(built_ && "Dijkstra: call build() after adding edges and before querying");
+#endif
         std::vector<T> res = dist;
         for (auto& val : res) {
             if (val == inf) val = unreachable_val;
@@ -170,12 +186,17 @@ struct Dijkstra {
         std::cerr << '[';
         for (int v = 0; v < n; ++v) {
             if (v) std::cerr << ' ';
-            if (reachable(v)) std::cerr << dist[v];
+            if (dist[v] != inf) std::cerr << dist[v];
             else std::cerr << "INF";
         }
         std::cerr << "]\n";
 #endif
     }
+
+#ifdef LOCAL
+private:
+    bool built_ = false;
+#endif
 };
 
 // 非負重みの最短距離。到達不能は -1。計算量は Dijkstra の構築と build の合計。
