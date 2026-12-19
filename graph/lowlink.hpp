@@ -12,6 +12,20 @@ struct LowLinkResult {
     std::vector<std::pair<int, int>> bridges;  // 各辺は {小さい頂点, 大きい頂点}
     std::vector<int> articulation_points;      // 昇順
     std::vector<int> component;                // 二重辺連結成分の ID（0 始まり）
+
+    // 各成分を 1 頂点、各橋を 1 辺とする無向森。孤立成分も残す。
+    // 元の頂点数 n・橋数 b に対し時間 O(n+b)、返り値の空間 O(成分数+b)。
+    std::vector<std::vector<int>> bridge_forest() const {
+        if (component.empty()) return {};
+        int k = *std::max_element(component.begin(), component.end()) + 1;
+        std::vector<std::vector<int>> forest(k);
+        for (auto [u, v] : bridges) {
+            int a = component[u], b = component[v];
+            forest[a].push_back(b);
+            forest[b].push_back(a);
+        }
+        return forest;
+    }
 };
 
 inline LowLinkResult lowlink(const std::vector<std::vector<int>>& g) {

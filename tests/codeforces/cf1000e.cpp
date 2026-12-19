@@ -24,14 +24,7 @@ int main() {
     }
 
     // 橋で分かれない頂点を縮約すると、橋だけを辺に持つ木になる。
-    auto res = lowlink(g);
-    int k = *std::max_element(res.component.begin(), res.component.end()) + 1;
-    std::vector<std::vector<int>> tree(k);
-    for (auto [u, v] : res.bridges) {
-        int a = res.component[u], b = res.component[v];
-        tree[a].push_back(b);
-        tree[b].push_back(a);
-    }
+    auto tree = lowlink(g).bridge_forest();
 
     // s-t のどの経路にも必要な辺の数は、縮約木上の距離に等しい。
     auto farthest = [&](int start) {

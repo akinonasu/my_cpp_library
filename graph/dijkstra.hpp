@@ -6,6 +6,7 @@
 #include <iostream>
 #include <limits>
 #include <queue>
+#include <span>
 #include <type_traits>
 #include <utility>
 #include <vector>
@@ -199,22 +200,87 @@ private:
 #endif
 };
 
-// 非負重みの最短距離。到達不能は -1。計算量は Dijkstra の構築と build の合計。
+namespace internal {
+template <class T>
+std::vector<T> dijkstra_distances(const std::vector<std::vector<std::pair<int, T>>>& g, std::span<const int> starts, T inf) {
+    assert(std::in_range<int>(g.size()));
+    int n = int(g.size());
+    assert(inf > 0);
+    std::vector<T> dist(n, inf);
+    std::vector<int> heap, pos(n, -1);
+
+    // 4 分ヒープに各頂点を高々 1 回だけ保持する。距離が縮むときは既存の位置から上げる。
+    auto decrease = [&](int v, T cost) {
+        dist[v] = cost;
+        int i = pos[v];
+        if (i < 0) {
+            i = int(heap.size());
+            heap.push_back(v);
+        }
+        while (i > 0) {
+            int parent = (i - 1) / 4;
+            if (!(cost < dist[heap[parent]])) break;
+            heap[i] = heap[parent];
+            pos[heap[i]] = i;
+            i = parent;
+        }
+        heap[i] = v;
+        pos[v] = i;
+    };
+    for (int s : starts) {
+        assert(0 <= s && s < n);
+        if (dist[s] != 0) decrease(s, 0);
+    }
+    while (!heap.empty()) {
+        int v = heap.front(), tail = heap.back();
+        heap.pop_back();
+        pos[v] = -1;
+        int size = int(heap.size());
+        if (size > 0) {
+            int i = 0;
+            while (4LL * i + 1 < size) {
+                int first = 4 * i + 1, best = first;
+                int end = first + std::min(4, size - first);
+                for (int j = first + 1; j < end; ++j) {
+                    if (dist[heap[j]] < dist[heap[best]]) best = j;
+                }
+                if (!(dist[heap[best]] < dist[tail])) break;
+                heap[i] = heap[best];
+                pos[heap[i]] = i;
+                i = best;
+            }
+            heap[i] = tail;
+            pos[tail] = i;
+        }
+
+        T cost = dist[v];
+        for (const auto& [to, w] : g[v]) {
+            assert(0 <= to && to < n && w >= 0);
+            if (w >= inf - cost) continue;
+            T next = cost + w;
+            if (next < dist[to]) decrease(to, next);
+        }
+    }
+    std::replace(dist.begin(), dist.end(), inf, T(-1));
+    return dist;
+}
+}  // namespace internal
+
+// 非負重みの最短距離だけを返す。到達不能は -1、有限距離は inf 未満。
+// 隣接リストはコピーしない。始点数 k として O(k + (n+m) log(n+2)) 時間、追加空間 O(n)。
 template <class T>
 std::vector<T> dijkstra(const std::vector<std::vector<std::pair<int, T>>>& g, const std::vector<int>& starts,
                         T inf = Dijkstra<T>::default_inf()) {
-    Dijkstra<T> dij(g, inf);
-    dij.build(starts);
-    return dij.get_distances(-1);
+    return internal::dijkstra_distances(g, starts, inf);
 }
 
 template <class T>
 std::vector<T> dijkstra(const std::vector<std::vector<std::pair<int, T>>>& g, int st, T inf = Dijkstra<T>::default_inf()) {
-    return dijkstra(g, std::vector<int>{st}, inf);
+    return internal::dijkstra_distances(g, std::span<const int>(&st, 1), inf);
 }
 
 template <class T>
 std::vector<T> dijkstra(const std::vector<std::vector<std::pair<int, T>>>& g, std::initializer_list<int> starts,
                         T inf = Dijkstra<T>::default_inf()) {
-    return dijkstra(g, std::vector<int>(starts), inf);
+    return internal::dijkstra_distances(g, starts, inf);
 }

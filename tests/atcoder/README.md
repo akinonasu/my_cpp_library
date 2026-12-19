@@ -194,6 +194,7 @@
 - [格子のすべての加湿器を始点に BFS し、距離 D 以下のマスを数える](abc383_c.cpp)（[ABC383 C](https://atcoder.jp/contests/abc383/tasks/abc383_c)）
 - [行・列ごとに消えた壁を `IntervalSet` で管理](abc370_d.cpp)（[ABC370 D](https://atcoder.jp/contests/abc370/tasks/abc370_d)）
 - [石のある行と空いた行を帯にまとめ、盤面の外側につながらないマスを数える](abc361_g.cpp)（[ABC361 G](https://atcoder.jp/contests/abc361/tasks/abc361_g)）
+- [単位マスの黒い面積を重みにして、負座標を含む壁紙の矩形和を求める](abc354_d.cpp)（[ABC354 D](https://atcoder.jp/contests/abc354/tasks/abc354_d)）
 - [自由に動ける連結成分と、磁石に隣り合う終点を分けて数える](abc351_d.cpp)（[ABC351 D](https://atcoder.jp/contests/abc351/tasks/abc351_d)）
 - [格子 BFS で各薬から届く場所を探し、薬同士の有向グラフに直して到達可能性を判定する](abc348_d.cpp)（[ABC348 D](https://atcoder.jp/contests/abc348/tasks/abc348_d)）
 - [使う長方形の集合を選び、回転を許して盤面をちょうど敷き詰められるか判定する](abc345_d.cpp)（[ABC345 D](https://atcoder.jp/contests/abc345/tasks/abc345_d)）
