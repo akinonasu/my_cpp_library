@@ -101,6 +101,7 @@
 ### 二次元配列・矩形
 
 - **盤面の矩形和を読む** → 更新なしなら [`CumulativeSum2D`](sequences.md#example-cumulative-sum-2d)、一点ずつ加算するなら [`FenwickTree2D` の使用例](data-structures.md#example-fenwick-tree-2d)。
+- **同じタイルを縦横に繰り返した盤面の矩形和** → 1 枚分で [`PrefixSum2D::periodic_sum`](../tests/atcoder/abc331_d.cpp)。[負の座標](../tests/atcoder/abc354_d.cpp)もそのまま指定できます。
 - **大きな座標で更新する点が事前に分かる** → 点加算と矩形和は `CompressedFenwickTree2D`、点代入と矩形最大値は `CompressedSegTree2D`（[ABC266 Ex](../tests/atcoder/abc266_h.cpp)）。
 - **矩形内の点をまとめて更新し、矩形和を読む** → [`RectangleAffineSum` の使用例](data-structures.md#example-rectangle-affine-sum)。更新するのは登録した座標のうち、すでに値を置いた点だけです。盤面の全マスを対象に矩形加算と矩形和を交互に行う専用型ではありません。
 
@@ -164,7 +165,7 @@
 | 無向グラフの連結成分 | [connected_components.hpp](../graph/connected_components.hpp) | `connected_components`, `connected_component_ids` | [橋と関節点を求める](graphs.md#example-connected-components) / [ABC350 D](../tests/atcoder/abc350_d.cpp) |
 | 辺の追加・削除を含む連結性の一括処理 | [offline_dynamic_connectivity.hpp](../graph/offline_dynamic_connectivity.hpp) | `OfflineDynamicConnectivity` | [辺の追加・削除を挟む連結性の問い合わせ](graphs.md#example-offline-dynamic-connectivity) |
 | 辺の追加・削除と頂点加算を含む連結成分の総和 | [offline_dynamic_component_sum.hpp](../graph/offline_dynamic_component_sum.hpp) | `OfflineDynamicComponentSum` | [辺の追加・削除と頂点加算を含む連結成分の総和](graphs.md#example-offline-dynamic-component-sum) |
-| 橋・関節点・二重辺連結成分 | [lowlink.hpp](../graph/lowlink.hpp) | `lowlink` | [橋と関節点を求める](graphs.md#example-connected-components) / [ABC075 C](../tests/atcoder/abc075_c.cpp) / [CF 1000E](../tests/codeforces/cf1000e.cpp) |
+| 橋・関節点・二重辺連結成分の縮約（橋の森） | [lowlink.hpp](../graph/lowlink.hpp) | `lowlink` / `bridge_forest()` | [橋と関節点を求める](graphs.md#example-connected-components) / [ABC075 C](../tests/atcoder/abc075_c.cpp) / [CF 1000E](../tests/codeforces/cf1000e.cpp) |
 | 二重頂点連結成分とブロックカット森 | [block_cut_forest.hpp](../graph/block_cut_forest.hpp) | `block_cut_forest` | [関節点で分かれるブロックと森を求める](graphs.md#example-block-cut-forest) / [ABC334 G](../tests/atcoder/abc334_g.cpp) |
 | 三辺連結成分（3 辺連結・3-edge-connected） | [three_edge_connected_components.hpp](../graph/three_edge_connected_components.hpp) | `three_edge_connected_components` | [2 辺まで消しても離れない頂点をまとめる（三辺連結成分）](graphs.md#example-three-edge-connected-components) |
 | 強連結成分分解（SCC）・トポロジカル順の成分 ID・縮約 DAG | [scc.hpp](../graph/scc.hpp) | `StronglyConnectedComponents`, `ids`, `build_dag` | [閉路を強連結成分にまとめて処理順を求める](graphs.md#example-scc) / [ABC256 E](../tests/atcoder/abc256_e.cpp) / [ABC478 E](../tests/atcoder/abc478_e.cpp) / [ABC374 G](../tests/atcoder/abc374_g.cpp) |
@@ -325,7 +326,7 @@
 | 島や部屋の個数・大きさ | [connected_components.hpp](../grid_graph/connected_components.hpp) | `grid_components`, `GridComponents`, `GridComponents::id` | [複数の始点からの距離と連結成分](grid-graph.md#example-bfs-2) / [ABC351 D](../tests/atcoder/abc351_d.cpp) / [ABC325 C](../tests/atcoder/abc325_c.cpp) / [ABC334 E](../tests/atcoder/abc334_e.cpp) |
 | 巨大なグリッドの疎な壁・連結成分の面積と端への接触 | [sparse_grid_components.hpp](../grid_graph/sparse_grid_components.hpp) | `sparse_grid_components`, `SparseGridComponent` | [壁だけで連結成分を数える](grid-graph.md#example-sparse-grid-components) / [ABC361 G](../tests/atcoder/abc361_g.cpp) |
 | 通常のグラフに変換 | [to_graph.hpp](../grid_graph/to_graph.hpp) | `grid_to_graph`, `grid_to_weighted_graph` | [隣接リストに変換してワープ辺を足す](grid-graph.md#example-to-graph) / [ABC334 G](../tests/atcoder/abc334_g.cpp) |
-| 2 次元累積和・いもす法 | [prefix_sum_2d.hpp](../grid_graph/prefix_sum_2d.hpp) | `PrefixSum2D`, `add` → `build` → `sum` または `add_rect` → `build` → `get` | [ABC331 D](../tests/atcoder/abc331_d.cpp) / [ABC434 D](../tests/atcoder/abc434_d.cpp) |
+| 2 次元累積和・いもす法 | [prefix_sum_2d.hpp](../grid_graph/prefix_sum_2d.hpp) | `PrefixSum2D`, `add` → `build` → `sum` または `add_rect` → `build` → `get`、周期盤面は `periodic_sum` | [ABC331 D](../tests/atcoder/abc331_d.cpp) / [ABC354 D](../tests/atcoder/abc354_d.cpp) / [ABC434 D](../tests/atcoder/abc434_d.cpp) |
 | 格子グラフ関連ヘッダのまとめ読み込み | [grid.hpp](../grid_graph/grid.hpp) | `Grid`, `GridPos`, `grid_bfs`, `grid_dijkstra` | — |
 
 <a name="section-grid-tiling"></a>

@@ -98,7 +98,7 @@
 <a name="example-bfs"></a>
 
 ## 最も近い始点からの距離と経路の復元
-`bfs`, `zero_one_bfs`, `dijkstra` は単一・複数始点に対応し、到達不能なら距離は `-1`、経路は空です。クラス版の未到達値は `d.get_dist(v)` が既定で `-1`、`d[v]` は `inf`。到達判定は `d.reachable(v)` を使います。整数版は型の最大値を既定の `inf` とし、有限距離はそれ未満にします。旧 `DIJKSTRA_INF` の代わりは `Dijkstra<>::default_inf()` です。
+`bfs`, `zero_one_bfs`, `dijkstra` は単一・複数始点に対応し、到達不能なら距離は `-1`、経路は空です。距離だけなら `dijkstra(g, s)` は辺をコピーせず追加空間 O(n)、経路も復元するなら `Dijkstra` を使います。クラス版の未到達値は `d.get_dist(v)` が既定で `-1`、`d[v]` は `inf`。到達判定は `d.reachable(v)` を使います。整数版は型の最大値を既定の `inf` とし、有限距離はそれ未満にします。旧 `DIJKSTRA_INF` の代わりは `Dijkstra<>::default_inf()` です。
 
 ```cpp
 #include "graph/bfs.hpp"
@@ -201,8 +201,13 @@ int main() {
     assert(a.bridges.size() == 1);  // 1 と 2 の間だけが橋
     assert(a.articulation_points == std::vector{1});
     assert(a.component[0] == a.component[1] && a.component[1] != a.component[2]);
+    auto forest = a.bridge_forest();
+    assert(forest[a.component[1]] == std::vector{a.component[2]});
+    assert(forest[a.component[3]].empty());  // 孤立成分も 1 頂点
 }
 ```
+
+`bridge_forest()` は `component[v]` をそのまま頂点番号に使う無向隣接リストを返します。空グラフなら空です。[CF 1000E](../tests/codeforces/cf1000e.cpp) では縮約木の直径を求めます。[CF 555E（問題）](https://codeforces.com/problemset/problem/555/E) では、異なる木にまたがる到達要求は実現できず、同じ木では経路上の橋に必要な向きが矛盾しないかを調べます。
 
 <a name="example-scc"></a>
 

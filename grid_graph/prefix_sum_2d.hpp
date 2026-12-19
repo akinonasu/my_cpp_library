@@ -1,5 +1,9 @@
 #pragma once
+#include <algorithm>
+#include <array>
 #include <cassert>
+#include <concepts>
+#include <cstdint>
 #include <iostream>
 #include <limits>
 #include <vector>
@@ -89,6 +93,46 @@ struct PrefixSum2D {
         assert(0 <= r1 && r1 <= r2 && r2 <= h_);
         assert(0 <= c1 && c1 <= c2 && c2 <= w_);
         return data_[r2 * (w_ + 1) + c2] - data_[r1 * (w_ + 1) + c2] - data_[r2 * (w_ + 1) + c1] + data_[r1 * (w_ + 1) + c1];
+    }
+
+    // 盤面を上下左右に繰り返したときの [r1,r2) × [c1,c2) の和。負座標も可、空なら 0。
+    // 点加算の build 後、H,W > 0、面積は unsigned long、答えは long に収まること。時間・追加空間 O(1)。
+    long periodic_sum(long r1, long c1, long r2, long c2) const
+        requires(std::signed_integral<T> && sizeof(T) <= sizeof(long))
+    {
+#ifdef LOCAL
+        assert(built_ && "query after build()");
+#endif
+        assert(h_ > 0 && w_ > 0 && r1 <= r2 && c1 <= c2);
+        auto height = static_cast<unsigned long>(__int128_t(r2) - r1);
+        auto width = static_cast<unsigned long>(__int128_t(c2) - c1);
+        assert(__uint128_t(height) * width <= std::numeric_limits<unsigned long>::max());
+        if (height == 0 || width == 0) return 0;
+
+        // 各軸を全周期と、開始位置から周期端をまたぐことのある端数に分ける。
+        struct Part {
+            int l, r;
+            unsigned long copies;
+        };
+        auto split = [](long start, unsigned long length, int period) {
+            int l = int(start % period);
+            if (l < 0) l += period;
+            int rem = int(length % period), first = std::min(rem, period - l);
+            return std::array<Part, 3>{{{0, period, length / period}, {l, l + first, 1}, {0, rem - first, 1}}};
+        };
+        auto rows = split(r1, height, h_), cols = split(c1, width, w_);
+        auto prefix = [&](int r, int c) -> __int128_t { return data_[r * (w_ + 1) + c]; };
+        __int128_t ans = 0;
+        for (auto [a, b, nr] : rows) {
+            if (a == b || nr == 0) continue;
+            for (auto [x, y, nc] : cols) {
+                if (x == y || nc == 0) continue;
+                auto sum = prefix(b, y) - prefix(a, y) - prefix(b, x) + prefix(a, x);
+                ans += sum * nr * nc;
+            }
+        }
+        assert(std::numeric_limits<long>::min() <= ans && ans <= std::numeric_limits<long>::max());
+        return static_cast<long>(ans);
     }
 
     // いもす法用（または [0, r+1) x [0, c+1) の累積和）: build() 後のマス (r, c) の値を取得

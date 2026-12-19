@@ -11,7 +11,7 @@
 | [2060E](cf2060e.cpp) | [Graph Composition](https://codeforces.com/problemset/problem/2060/E) | `UnionFind`：辺集合ではなく連結成分をそろえる。 |
 | [786B](cf786b.cpp) | [Legacy](https://codeforces.com/problemset/problem/786/B) | `RangeEdgeGraph`：点・区間の間にまとめて辺を張り、補助頂点込みで最短路を求める。 |
 | [1925C](cf1925c.cpp) | [Did We Get Everything Covered?](https://codeforces.com/problemset/problem/1925/C) | `shortest_absent_subsequence`：最短の欠けた部分列から、指定長で欠けた文字列を作る。 |
-| [1000E](cf1000e.cpp) | [We Need More Bosses](https://codeforces.com/problemset/problem/1000/E) | `lowlink`・`bfs`：橋を残して連結成分を縮約し、できた木の直径を求める。 |
+| [1000E](cf1000e.cpp) | [We Need More Bosses](https://codeforces.com/problemset/problem/1000/E) | `bridge_forest()`・`bfs`：二重辺連結成分を縮約し、橋だけからなる木の直径を求める。 |
 | [380C](cf380c.cpp) | [Sereja and Brackets](https://codeforces.com/problemset/problem/380/C) | `RangeBracket`：区間内で対応が付く括弧の組数から、最長正括弧部分列の長さを求める。 |
 | [471D](cf471d.cpp) | [MUH and Cube Walls](https://codeforces.com/problemset/problem/471/D) | `kmp_search`：隣り合う塔の高さの差を照合し、上下にずらして重なる区間を数える。 |
 | [427D](cf427d.cpp) | [Match & Catch](https://codeforces.com/problemset/problem/427/D) | `shortest_unique_substring`：両方の文字列にちょうど1回ずつ現れる最短部分文字列を探す。 |

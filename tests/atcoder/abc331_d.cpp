@@ -17,19 +17,10 @@ int main() {
     }
     black.build();
 
-    // [0, h) × [0, w) を、タイル全体・下端・右端・右下の端数に分ける。
-    auto prefix = [&](int h, int w) {
-        long count = black.sum(0, 0, n, n) * (h / n) * (w / n);
-        count += black.sum(0, 0, h % n, n) * (w / n);
-        count += black.sum(0, 0, n, w % n) * (h / n);
-        return count + black.sum(0, 0, h % n, w % n);
-    };
     while (q--) {
         int a, b, c, d;
         std::cin >> a >> b >> c >> d;
         // 入力は 0 始まりの閉区間なので、右下だけ 1 増やす。
-        ++c;
-        ++d;
-        std::cout << prefix(c, d) - prefix(a, d) - prefix(c, b) + prefix(a, b) << '\n';
+        std::cout << black.periodic_sum(a, b, c + 1, d + 1) << '\n';
     }
 }

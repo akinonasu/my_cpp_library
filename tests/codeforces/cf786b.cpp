@@ -1,9 +1,6 @@
 #include <iostream>
-#include <limits>
-#include <set>
-#include <utility>
-#include <vector>
 
+#include "graph/dijkstra.hpp"
 #include "graph/range_edge_graph.hpp"
 
 // Codeforces 786B: https://codeforces.com/problemset/problem/786/B
@@ -34,25 +31,7 @@ int main() {
         }
     }
 
-    // 辺をコピーせず、距離更新時は古い候補を消してキューを頂点数以下に抑える。
-    const auto& g = route.graph();
-    const long inf = std::numeric_limits<long>::max();
-    std::vector<long> dist(g.size(), inf);
-    std::set<std::pair<long, int>> pending;
-    dist[start - 1] = 0;
-    pending.emplace(0, start - 1);
-    while (!pending.empty()) {
-        auto [cost, v] = *pending.begin();
-        pending.erase(pending.begin());
-        for (auto [u, w] : g[v]) {
-            long next = cost + w;
-            if (next >= dist[u]) continue;
-            if (dist[u] != inf) pending.erase({dist[u], u});
-            dist[u] = next;
-            pending.emplace(next, u);
-        }
-    }
-
-    // 補助頂点の距離は出力しない。
-    for (int v = 0; v < n; ++v) std::cout << (dist[v] == inf ? -1 : dist[v]) << (v + 1 == n ? '\n' : ' ');
+    // 補助頂点も経由して最短路を求め、元の頂点だけを出力する。
+    auto dist = dijkstra(route.graph(), start - 1);
+    for (int v = 0; v < n; ++v) std::cout << dist[v] << (v + 1 == n ? '\n' : ' ');
 }
