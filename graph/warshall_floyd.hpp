@@ -32,12 +32,18 @@ struct DynamicFloydWarshall {
 
     // 既定は無向辺。directed が真なら from から to への有向辺。
     void add_edge(int from, int to, T cost, bool directed = false) {
+#ifdef LOCAL
+        assert(!built_ && "DynamicFloydWarshall: use update() after build()");
+#endif
         assert(valid_edge(from, to, cost));
         relax(from, to, cost, to);
         if (!directed) relax(to, from, cost, from);
     }
 
     void build() {
+#ifdef LOCAL
+        assert(!built_ && "DynamicFloydWarshall: build() already called");
+#endif
         for (int k = 0; k < n_; ++k) {
             for (int i = 0; i < n_; ++i) {
                 if (d_[i][k] == INF) continue;
@@ -47,10 +53,16 @@ struct DynamicFloydWarshall {
                 }
             }
         }
+#ifdef LOCAL
+        built_ = true;
+#endif
     }
 
     // 既定は無向辺。いずれかの距離が短くなったかを返す。
     bool update(int from, int to, T cost, bool directed = false) {
+#ifdef LOCAL
+        assert(built_ && "DynamicFloydWarshall: call build() before update()");
+#endif
         assert(valid_edge(from, to, cost));
         bool changed = update_directed(from, to, cost);
         if (!directed) changed |= update_directed(to, from, cost);
@@ -59,6 +71,9 @@ struct DynamicFloydWarshall {
 
     // 到達不能なら INF。fw[from, to] でも取得できる。
     T dist(int from, int to) const {
+#ifdef LOCAL
+        assert(built_ && "DynamicFloydWarshall: call build() before querying");
+#endif
         assert(0 <= from && from < n_ && 0 <= to && to < n_);
         return d_[from][to];
     }
@@ -68,6 +83,9 @@ struct DynamicFloydWarshall {
     bool is_reachable(int from, int to) const { return dist(from, to) != INF; }
 
     bool has_negative_cycle() const {
+#ifdef LOCAL
+        assert(built_ && "DynamicFloydWarshall: call build() before querying");
+#endif
         for (int i = 0; i < n_; ++i) {
             if (d_[i][i] < 0) return true;
         }
@@ -102,6 +120,9 @@ struct DynamicFloydWarshall {
 
 private:
     int n_;
+#ifdef LOCAL
+    bool built_ = false;
+#endif
     std::vector<std::vector<T>> d_;
     std::vector<std::vector<int>> next_;
 

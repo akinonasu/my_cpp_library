@@ -13,7 +13,7 @@ struct FunctionalGraph {
     std::vector<int> to;
     std::vector<int> in_deg;
 
-    // 分解後の情報
+    // 以下の分解結果・ダブリングテーブルを直接参照できるのは build() 後だけ。
     // cycle_id: 所属する連結成分のサイクル番号
     // pos_in_cycle: サイクル内の位置 (0-indexed, サイクル外は -1)
     // dist_to_cycle: サイクルまでの距離 (サイクル上の頂点は 0)
@@ -118,20 +118,32 @@ struct FunctionalGraph {
                 }
             }
         }
+#ifdef LOCAL
+        built_ = true;
+#endif
     }
 
     // 頂点 u がサイクル上に存在するか判定
     bool in_cycle(int u) const {
+#ifdef LOCAL
+        assert(built_ && "call build() before querying FunctionalGraph");
+#endif
         return dist_to_cycle[u] == 0;
     }
 
     // 頂点 u が所属するサイクルの長さを取得
     int cycle_length(int u) const {
+#ifdef LOCAL
+        assert(built_ && "call build() before querying FunctionalGraph");
+#endif
         return static_cast<int>(cycles[cycle_id[u]].size());
     }
 
     // 頂点 u から k ステップ進んだ頂点を取得 (k >= 0)
     int jump(int u, long k) const {
+#ifdef LOCAL
+        assert(built_ && "call build() before querying FunctionalGraph");
+#endif
         assert(k >= 0);
         // サイクルに到達する場合: O(1)
         if (k >= dist_to_cycle[u]) {
@@ -154,6 +166,9 @@ struct FunctionalGraph {
 
     // 頂点 u から頂点 v へ到達可能なら最小ステップ数、不可能な場合 -1 を返す
     int dist(int u, int v) const {
+#ifdef LOCAL
+        assert(built_ && "call build() before querying FunctionalGraph");
+#endif
         if (cycle_id[u] != cycle_id[v]) return -1;
 
         if (in_cycle(v)) {
@@ -183,4 +198,9 @@ struct FunctionalGraph {
         std::cerr << "]\n";
 #endif
     }
+
+#ifdef LOCAL
+   private:
+    bool built_ = false;
+#endif
 };
