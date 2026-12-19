@@ -248,17 +248,16 @@ int main() {
 
 ## 関数グラフのしっぽの先端を探す
 
-[FunctionalGraph](../graph/functional_graph.hpp) のしっぽの先端は、入次数が 0 の頂点（`fg.in_deg[v] == 0`）です。一本道のしっぽがある ρ 型なら 1 個、分岐すれば複数、閉路だけ（自己ループも含む）なら 0 個です。`root[v]` は先端ではなく、`v` からたどって最初に入る閉路上の頂点です。
+[FunctionalGraph](../graph/functional_graph.hpp) の `fg.sources()` は、しっぽの先端（入次数が 0 の頂点）を頂点番号順に返します。一本道のしっぽがある ρ 型なら 1 個、分岐すれば複数、閉路だけ（自己ループも含む）なら 0 個です。`root[v]` は先端ではなく、`v` からたどって最初に入る閉路上の頂点です。
 
 各頂点からの辺を登録し、`fg.build()` した後なら、各成分の先端を 1 回の走査でまとめられます。
 
 ```cpp
 std::vector<std::vector<int>> starts(fg.cycles.size());
-for (int v = 0; v < fg.n; ++v)
-    if (fg.in_deg[v] == 0) starts[fg.cycle_id[v]].push_back(v);
+for (int v : fg.sources()) starts[fg.cycle_id[v]].push_back(v);
 ```
 
-`in_deg` は登録した辺の入次数なので、先端の判定だけなら全辺の登録後に `build()` なしで可能です。`cycle_id` や `root` などの分解結果と各問い合わせは `build()` の後に使います。`-DLOCAL` で問い合わせを呼ぶと、構築を忘れた場合は `build()` を案内する assert で止まります。
+`sources()` は O(N) で、全辺の登録後なら `build()` 前でも使えます。成分分けに使う `cycle_id` や、ほかの分解結果・問い合わせには `build()` が必要です。`-DLOCAL` では、構築が必要な問い合わせを先に呼ぶと `build()` を案内する assert で止まります。
 
 <a name="example-functional-graph-push-sum"></a>
 

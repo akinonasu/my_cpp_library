@@ -6,7 +6,7 @@
 #include <queue>
 #include <vector>
 
-// 各頂点から出る辺を 1 本ずつ追加し、build() を 1 回呼んでから問い合わせる。
+// 各頂点から出る辺を 1 本ずつ追加する。サイクル分解・jump・dist の利用前に build() を 1 回呼ぶ。
 // 初期化 O(n)、辺追加 O(1)、構築・空間 O(n log(n+1))、jump, dist は O(log(n+1))。
 struct FunctionalGraph {
     int n;
@@ -36,6 +36,15 @@ struct FunctionalGraph {
     void add_edge(int u, int v) {
         to[u] = v;
         in_deg[v]++;
+    }
+
+    // 全辺の追加後、入次数 0 の頂点を番号順に返す。build() は不要。時間 O(n)、空間 O(k)（k は返す頂点数）。
+    std::vector<int> sources() const {
+        std::vector<int> result;
+        for (int v = 0; v < n; ++v) {
+            if (in_deg[v] == 0) result.push_back(v);
+        }
+        return result;
     }
 
     // グラフの構築と成分分解
