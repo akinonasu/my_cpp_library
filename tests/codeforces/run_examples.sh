@@ -165,3 +165,42 @@ INPUT
 check cf622f '55' <<'INPUT'
 5 2
 INPUT
+
+check cf706d $'5\n7\n7\n1' <<'INPUT'
+8
+? 5
++ 6
++ 6
+? 1
+- 6
+? 1
+- 6
+? 1
+INPUT
+
+check cf546e $'YES\n1 2 0\n0 0 0\n0 0 1' <<'INPUT'
+3 1
+3 0 1
+1 2 1
+1 2
+INPUT
+
+check cf429d '37' <<'INPUT'
+3
+1 6 6
+INPUT
+
+check cf438e $'1\n3\n9\n31' <<'INPUT'
+2 4
+1 2
+INPUT
+
+check cf835d '10 6 1 0' <<'INPUT'
+aaaa
+INPUT
+
+check cf628d '3' <<'INPUT'
+3 1
+21
+81
+INPUT
