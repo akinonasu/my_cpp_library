@@ -75,3 +75,39 @@ check cf2060e $'5\n0' <<'INPUT'
 1 2
 2 3
 INPUT
+
+check cf786b '0 5 7 7 8' <<'INPUT'
+5 3 1
+1 1 2 5
+2 2 3 4 2
+3 5 3 4 1
+INPUT
+
+check cf1925c $'YES\nNO\nba\nNO\naaa' <<'INPUT'
+3
+2 2 4
+abba
+2 2 4
+aabb
+3 1 2
+aa
+INPUT
+
+check cf1000e '3' <<'INPUT'
+7 7
+1 2
+2 3
+3 1
+3 4
+4 5
+4 6
+6 7
+INPUT
+
+check cf380c $'4\n0\n2' <<'INPUT'
+())(()
+3
+1 6
+2 5
+4 6
+INPUT
