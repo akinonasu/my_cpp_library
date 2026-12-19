@@ -13,5 +13,10 @@
 | [1925C](cf1925c.cpp) | [Did We Get Everything Covered?](https://codeforces.com/problemset/problem/1925/C) | `shortest_absent_subsequence`：最短の欠けた部分列から、指定長で欠けた文字列を作る。 |
 | [1000E](cf1000e.cpp) | [We Need More Bosses](https://codeforces.com/problemset/problem/1000/E) | `lowlink`・`bfs`：橋を残して連結成分を縮約し、できた木の直径を求める。 |
 | [380C](cf380c.cpp) | [Sereja and Brackets](https://codeforces.com/problemset/problem/380/C) | `RangeBracket`：区間内で対応が付く括弧の組数から、最長正括弧部分列の長さを求める。 |
+| [427D](cf427d.cpp) | [Match & Catch](https://codeforces.com/problemset/problem/427/D) | `shortest_unique_substring`：両方の文字列にちょうど1回ずつ現れる最短部分文字列を探す。 |
+| [1100F](cf1100f.cpp) | [Ivan and Burgers](https://codeforces.com/problemset/problem/1100/F) | `range_max_subset_xor`：各区間から選んだ価格の XOR を最大化する。 |
+| [342E](cf342e.cpp) | [Xenia and Tree](https://codeforces.com/problemset/problem/342/E) | `centroid_decomposition`：重心の祖先をたどって、追加済みの赤頂点への最近距離を求める。 |
+| [87E](cf87e.cpp) | [Mogohu-Rea Idol](https://codeforces.com/problemset/problem/87/E) | `minkowski_sum`：3つの凸多角形から一点ずつ選べる重心の範囲を求める。 |
+| [622F](cf622f.cpp) | [The Sum of the k-th Powers](https://codeforces.com/problemset/problem/622/F) | `interpolate_consecutive`：小さい整数点で求めた冪和から、大きい整数点の値を補間で求める。 |
 
-リポジトリルートで `bash tests/codeforces/run_examples.sh` を実行すると、9 例をビルドして自作ケースで確認できます。Codeforces への提出は行いません。
+リポジトリルートで `bash tests/codeforces/run_examples.sh` を実行すると、14 例をビルドして自作ケースで確認できます。Codeforces への提出は行いません。

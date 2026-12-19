@@ -207,7 +207,7 @@
 | 選択した頂点集合の直径・最遠対を頂点の追加・削除ごとに更新 | [active_tree_diameter.hpp](../graph/active_tree_diameter.hpp) | `ActiveTreeDiameter` | [ABC460 F](../tests/atcoder/abc460_f.cpp) |
 | 木の走査順・木 DP・全方位木 DP | [tree_dp.hpp](../graph/tree_dp.hpp) | `tree_order`, `tree_dp`, `rerooting` | [同じ木で二部彩色・直径・部分木サイズを求める](graphs.md#example-bipartite-coloring) / [ABC160 F](../tests/atcoder/abc160_f.cpp) / [ABC487 F](../tests/atcoder/abc487_f.cpp) / [ABC479 E](../tests/atcoder/abc479_e.cpp) / [ABC348 E](../tests/atcoder/abc348_e.cpp) / [ABC447 F](../tests/atcoder/abc447_f.cpp) |
 | 固定木で頂点を更新しながら木 DP（Static Top Tree） | [static_top_tree.hpp](../graph/static_top_tree.hpp) | `StaticTopTree` | [頂点更新と木 DP](graphs.md#example-static-top-tree) / [ABC351 G](../tests/atcoder/abc351_g.cpp) |
-| 木の重心分解 | [centroid_decomposition.hpp](../graph/centroid_decomposition.hpp) | `centroid_decomposition` | [木を重心で分割する](graphs.md#example-centroid-decomposition) |
+| 木の重心分解 | [centroid_decomposition.hpp](../graph/centroid_decomposition.hpp) | `centroid_decomposition` | [木を重心で分割する](graphs.md#example-centroid-decomposition) / [CF 342E](../tests/codeforces/cf342e.cpp) |
 | 木の距離の度数分布（重心分解・畳み込み） | [frequency_table_of_tree_distance.hpp](../graph/frequency_table_of_tree_distance.hpp) | `frequency_table_of_tree_distance` | [木の頂点対を距離ごとに数える](graphs.md#example-frequency-table-of-tree-distance) |
 | 木の距離区間の重み和・距離区間加算 | [tree_distance_range.hpp](../graph/tree_distance_range.hpp) | `TreeDistanceRangeSum`, `TreeDistanceRangeAdd` | [木の距離区間の集計と加算](graphs.md#example-tree-distance-range) |
 | 指定頂点と必要な LCA を結ぶ補助木（Virtual Tree） | [virtual_tree.hpp](../graph/virtual_tree.hpp) | `virtual_tree` | [指定した頂点を結ぶ補助木を作る](graphs.md#example-virtual-tree) / [ABC359 G](../tests/atcoder/abc359_g.cpp) / [ABC368 D](../tests/atcoder/abc368_d.cpp) / [ABC340 G](../tests/atcoder/abc340_g.cpp) |
@@ -299,7 +299,7 @@
 | マンハッタン距離での最小全域木 | [manhattan_mst.hpp](../geometry/manhattan_mst.hpp) | `manhattan_mst` | [マンハッタン距離の最小全域木](geometry.md#example-manhattan-mst) |
 | ユークリッド距離での最小全域木（ドロネー三角形分割） | [euclidean_mst.hpp](../geometry/euclidean_mst.hpp) | `euclidean_mst` | [ユークリッド距離の最小全域木](geometry.md#example-euclidean-mst) |
 | 軸平行長方形の和集合の周長 | [rectangle_union_perimeter.hpp](../geometry/rectangle_union_perimeter.hpp) | `rectangle_union_perimeter` | [長方形の和集合の周長を求める](geometry.md#example-rectangle-union-perimeter) |
-| 凸多角形のミンコフスキー和 | [minkowski_sum.hpp](../geometry/minkowski_sum.hpp) | `minkowski_sum` | [凸多角形同士を足す（ミンコフスキー和）](geometry.md#example-minkowski-sum) / [ABC478 G](../tests/atcoder/abc478_g.cpp) |
+| 凸多角形のミンコフスキー和 | [minkowski_sum.hpp](../geometry/minkowski_sum.hpp) | `minkowski_sum` | [凸多角形同士を足す（ミンコフスキー和）](geometry.md#example-minkowski-sum) / [ABC478 G](../tests/atcoder/abc478_g.cpp) / [CF 87E](../tests/codeforces/cf87e.cpp) |
 | 長方形に指定回数以上覆われる面積 | [rectangle_coverage_areas.hpp](../geometry/rectangle_coverage_areas.hpp) | `rectangle_coverage_areas` | [長方形が何枚以上重なるかごとに面積を求める](geometry.md#example-rectangle-coverage-areas) / [ABC318 B](../tests/atcoder/abc318_b.cpp) / [ABC346 G](../tests/atcoder/abc346_g.cpp) / [ABC449 F](../tests/atcoder/abc449_f.cpp) |
 | 軸平行線分の直交ペア数 | [count_orthogonal_intersections.hpp](../geometry/count_orthogonal_intersections.hpp) | `count_orthogonal_intersections` | [交わる水平線分と垂直線分の組数を求める](geometry.md#example-count-orthogonal-intersections) |
 | 最小包含円・円周上の点の判定 | [minimum_enclosing_circle.hpp](../geometry/minimum_enclosing_circle.hpp) | `minimum_enclosing_circle`, `minimum_enclosing_circle_with_boundary` | [すべての点を含む最小の円を求める](geometry.md#example-minimum-enclosing-circle) / [ABC151 F](../tests/atcoder/abc151_f.cpp) |
@@ -405,7 +405,7 @@
 | 二つの列を一致させる最小隣接交換回数（重複可） | [adjacent_swap_distance.hpp](../algorithm/adjacent_swap_distance.hpp) | `adjacent_swap_distance` | [二つの列の最小隣接交換回数](sequences.md#example-adjacent-swap-distance) / [ARC120 C](../tests/atcoder/arc120_c.cpp) |
 | 任意の二点を交換して安定ソートする最小回数 | [inversion_num.hpp](../algorithm/inversion_num.hpp) | `min_swaps_to_sort` | [隣接交換との違い](sequences.md#example-adjacent-swap-distance) |
 | 区間の転倒数・Mo | [range_inversions.hpp](../algorithm/range_inversions.hpp) | `range_inversions` | [各区間の転倒数](sequences.md#example-range-inversions) |
-| 区間内の部分集合 XOR の最大値・XOR 基底 | [range_max_subset_xor.hpp](../algorithm/range_max_subset_xor.hpp) | `RangeSubsetXorQuery` | [区間内の部分集合で XOR の最大値を求める](sequences.md#example-range-max-subset-xor) |
+| 区間内の部分集合 XOR の最大値・XOR 基底 | [range_max_subset_xor.hpp](../algorithm/range_max_subset_xor.hpp) | `RangeSubsetXorQuery` | [区間内の部分集合で XOR の最大値を求める](sequences.md#example-range-max-subset-xor) / [CF 1100F](../tests/codeforces/cf1100f.cpp) |
 | 区間 LIS・最長増加／非減少部分列の長さ | [range_lis.hpp](../algorithm/range_lis.hpp) | `range_lis` | [各区間の最長増加部分列の長さ](sequences.md#example-range-lis) |
 | 更新のない列の区間クエリを、端の追加・削除でまとめて処理（Mo 法） | [mo.hpp](../algorithm/mo.hpp) | `mo` | [左右端の出し入れ（Mo 法）](sequences.md#example-mo) / [ABC242 G](../tests/atcoder/abc242_g.cpp) / [ABC293 G](../tests/atcoder/abc293_g.cpp) |
 
@@ -546,7 +546,7 @@
 | 多項式を法とする逆元（拡張 Euclid・Half-GCD） | [polynomial_inverse.hpp](../math/polynomial/polynomial_inverse.hpp) | `polynomial_inverse` | [多項式を法とする逆元](math.md#example-polynomial-inverse) |
 | 多項式の根・有限体上の方程式（法 998244353） | [polynomial_root_finding.hpp](../math/polynomial/polynomial_root_finding.hpp) | `polynomial_roots` | [有限体上で多項式の根を列挙する](math.md#example-polynomial-root-finding) |
 | 多項式の因数分解・既約因子と重複度（素数法） | [polynomial_factorization.hpp](../math/polynomial/polynomial_factorization.hpp) | `factorize_polynomial`, `PolynomialFactorization` | [素数を法として多項式を既約因子に分解する](math.md#example-polynomial-factorization) |
-| 連続整数点からの多項式補間 | [interpolate_consecutive.hpp](../math/polynomial/interpolate_consecutive.hpp) | `interpolate_consecutive` | [連続する整数での値から多項式を補間する](math.md#example-interpolate-consecutive) |
+| 連続整数点からの多項式補間 | [interpolate_consecutive.hpp](../math/polynomial/interpolate_consecutive.hpp) | `interpolate_consecutive` | [連続する整数での値から多項式を補間する](math.md#example-interpolate-consecutive) / [CF 622F](../tests/codeforces/cf622f.cpp) |
 | 多点評価・多項式補間（法 998244353） | [multipoint_evaluation.hpp](../math/polynomial/multipoint_evaluation.hpp) | `multipoint_evaluation / polynomial_interpolation` | [任意の点での多点評価と多項式補間](math.md#example-multipoint-evaluation) |
 | 多項式の標本点の平行移動 | [shift_of_sampling_points.hpp](../math/polynomial/shift_of_sampling_points.hpp) | `shift_of_sampling_points` | [連続する整数での値から別の区間の値を求める](math.md#example-shift-of-sampling-points) |
 | 多項式 f(x+c) の係数 | [taylor_shift.hpp](../math/polynomial/taylor_shift.hpp) | `taylor_shift` | [多項式の変数を平行移動する](math.md#example-taylor-shift) |
@@ -593,7 +593,7 @@
 | 接尾辞配列でのパターン検索・LCP | [suffix_array_index.hpp](../string/suffix_array_index.hpp) | `SuffixArrayIndex` | [任意の 2 位置の LCP とパターンの出現区間](strings.md#example-suffix-array-index) / [ABC362 G](../tests/atcoder/abc362_g.cpp) / [ABC485 G](../tests/atcoder/abc485_g.cpp) |
 | 異なる部分文字列・出現回数 | [suffix_automaton.hpp](../string/suffix_automaton.hpp) | `SuffixAutomaton` | [末尾に文字を追加しながら部分文字列を検索する](strings.md#example-suffix-automaton) / [ABC347 B](../tests/atcoder/abc347_b.cpp) |
 | 辞書順と長さ別の相異なる部分文字列検索 | [distinct_substring_index.hpp](../string/distinct_substring_index.hpp) | `DistinctSubstringIndex` | [辞書順で k 番目の異なる部分文字列を探す](strings.md#example-distinct-substring-index) / [ABC097 C](../tests/atcoder/abc097_c.cpp) |
-| 各位置で始まる一意な部分文字列の最短長 | [shortest_unique_substring.hpp](../string/shortest_unique_substring.hpp) | `shortest_unique_substring` | [各位置から始まる一意な部分文字列の最短長](strings.md#example-shortest-unique-substring) |
+| 各位置で始まる一意な部分文字列の最短長 | [shortest_unique_substring.hpp](../string/shortest_unique_substring.hpp) | `shortest_unique_substring` | [各位置から始まる一意な部分文字列の最短長](strings.md#example-shortest-unique-substring) / [CF 427D](../tests/codeforces/cf427d.cpp) |
 | 複数文字列に共通する最長部分文字列 | [longest_common_substring_many.hpp](../string/longest_common_substring_many.hpp) | `longest_common_substring_many` | [複数の文字列に共通する最長の部分文字列を探す](strings.md#example-longest-common-substring-many) |
 
 <a name="string-subsequence"></a>
