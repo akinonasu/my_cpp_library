@@ -111,3 +111,57 @@ check cf380c $'4\n0\n2' <<'INPUT'
 2 5
 4 6
 INPUT
+
+check cf427d '3' <<'INPUT'
+abab
+baba
+INPUT
+
+check cf1100f $'6\n3\n7' <<'INPUT'
+4
+5 3 1 7
+3
+1 2
+2 3
+1 4
+INPUT
+
+check cf342e $'3\n2\n1\n0' <<'INPUT'
+5 6
+1 2
+2 3
+2 4
+4 5
+2 5
+1 3
+2 4
+1 5
+2 4
+2 5
+INPUT
+
+check cf87e $'YES\nYES\nNO' <<'INPUT'
+4
+0 0
+2 0
+2 2
+0 2
+4
+0 0
+2 0
+2 2
+0 2
+4
+0 0
+2 0
+2 2
+0 2
+3
+0 0
+2 2
+3 1
+INPUT
+
+check cf622f '55' <<'INPUT'
+5 2
+INPUT
