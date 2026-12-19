@@ -1,4 +1,5 @@
 #pragma once
+#include <algorithm>
 #include <cassert>
 #include <iostream>
 #include <tuple>
@@ -70,6 +71,35 @@ struct Tree {
                 order.push_back(c);
             }
         }
+    }
+
+    // 非空の重みなし無向木（各辺を両方向に 1 回ずつ格納）を root で根付ける。時間・追加空間 O(n)。
+    static Tree from_graph(const std::vector<std::vector<int>>& g, int root = 0) {
+        int n = int(g.size());
+#ifdef LOCAL
+        assert(0 <= root && root < n);
+#endif
+        std::vector<int> parent(n, -1), order{root};
+        order.reserve(n);
+        for (int i = 0; i < int(order.size()); ++i) {
+            int v = order[i];
+#ifdef LOCAL
+            assert(v == root || std::count(g[v].begin(), g[v].end(), parent[v]) == 1);
+#endif
+            for (int to : g[v]) {
+#ifdef LOCAL
+                assert(0 <= to && to < n);
+                assert(to == parent[v] || (to != root && parent[to] == -1));
+#endif
+                if (to == parent[v]) continue;
+                parent[to] = v;
+                order.push_back(to);
+            }
+        }
+#ifdef LOCAL
+        assert(int(order.size()) == n);
+#endif
+        return Tree(parent);
     }
 
     int size() const { return n_; }

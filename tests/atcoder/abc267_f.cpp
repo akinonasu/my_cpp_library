@@ -1,5 +1,4 @@
 #include "graph/parent_tree.hpp"
-#include "graph/tree_dp.hpp"
 #include "utility/input.hpp"
 
 #include <iostream>
@@ -7,7 +6,7 @@
 int main() {
     int n = read_val<int>();
     auto g = read_graph(n, n - 1);
-    Tree tree(tree_order(g).second);
+    auto tree = Tree::from_graph(g);
     auto [length, a, b] = tree.diameter();
 
     int q = read_val<int>();

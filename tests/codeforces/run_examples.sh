@@ -204,3 +204,9 @@ check cf628d '3' <<'INPUT'
 21
 81
 INPUT
+
+check cf471d '2' <<'INPUT'
+13 5
+2 4 5 5 4 3 2 2 2 3 3 2 1
+3 4 4 3 2
+INPUT

@@ -87,6 +87,8 @@ int main() {
 }
 ```
 
+整数の `RangeMax` では、`mx.first_at_least(l, r, x)` は `[l, r)` で値が `x` 以上の最初の添字を O(log(n+1)) で返します。該当なし・空区間なら `r`、空でなく `x` が要素型の最小値以下なら `l` です。要素としきい値には標準の符号付き・符号なし整数型を混在させられます（例：`int` と `unsigned long`）。[ABC368 G](../tests/atcoder/abc368_g.cpp) では、次に乗算を試す位置を `mx.first_at_least(l, r, 2)` で探します。
+
 <a name="example-standard-monoids"></a>
 
 ## 定番モノイドを op や e を書かずに使う

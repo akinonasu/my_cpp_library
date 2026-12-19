@@ -1,5 +1,4 @@
 #include "graph/parent_tree.hpp"
-#include "graph/tree_dp.hpp"
 #include "graph/virtual_tree.hpp"
 #include "math/modint.hpp"
 
@@ -26,7 +25,7 @@ int main() {
     }
 
     // 葉の色を固定すると、その色の頂点と分岐点だけ残せばよい。全色で O(N log N)。
-    Tree tree(tree_order(g).second);
+    auto tree = Tree::from_graph(g);
     mint ans = 0;
     for (const auto& vertices : groups) {
         if (vertices.empty()) continue;

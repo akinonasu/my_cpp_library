@@ -13,6 +13,7 @@
 | [1925C](cf1925c.cpp) | [Did We Get Everything Covered?](https://codeforces.com/problemset/problem/1925/C) | `shortest_absent_subsequence`：最短の欠けた部分列から、指定長で欠けた文字列を作る。 |
 | [1000E](cf1000e.cpp) | [We Need More Bosses](https://codeforces.com/problemset/problem/1000/E) | `lowlink`・`bfs`：橋を残して連結成分を縮約し、できた木の直径を求める。 |
 | [380C](cf380c.cpp) | [Sereja and Brackets](https://codeforces.com/problemset/problem/380/C) | `RangeBracket`：区間内で対応が付く括弧の組数から、最長正括弧部分列の長さを求める。 |
+| [471D](cf471d.cpp) | [MUH and Cube Walls](https://codeforces.com/problemset/problem/471/D) | `kmp_search`：隣り合う塔の高さの差を照合し、上下にずらして重なる区間を数える。 |
 | [427D](cf427d.cpp) | [Match & Catch](https://codeforces.com/problemset/problem/427/D) | `shortest_unique_substring`：両方の文字列にちょうど1回ずつ現れる最短部分文字列を探す。 |
 | [1100F](cf1100f.cpp) | [Ivan and Burgers](https://codeforces.com/problemset/problem/1100/F) | `range_max_subset_xor`：各区間から選んだ価格の XOR を最大化する。 |
 | [342E](cf342e.cpp) | [Xenia and Tree](https://codeforces.com/problemset/problem/342/E) | `centroid_decomposition`：重心の祖先をたどって、追加済みの赤頂点への最近距離を求める。 |
@@ -25,4 +26,4 @@
 | [835D](cf835d.cpp) | [Palindromic characteristics](https://codeforces.com/problemset/problem/835/D) | `PalindromicTree`：回文の接尾辞リンクを使い、半分の長さの回文から次数を求めて出現回数を足す。 |
 | [628D](cf628d.cpp) | [Magic Numbers](https://codeforces.com/problemset/problem/628/D) | `digit_dp_fold`：桁位置で使える数字を切り替え、剰余を状態にして範囲内の数を数える。 |
 
-リポジトリルートで `bash tests/codeforces/run_examples.sh` を実行すると、20 例をビルドして自作ケースで確認できます。Codeforces への提出は行いません。
+リポジトリルートで `bash tests/codeforces/run_examples.sh` を実行すると、21 例をビルドし、公式サンプルまたは自作ケースで確認できます。Codeforces への提出は行いません。
