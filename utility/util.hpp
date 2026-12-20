@@ -53,19 +53,6 @@ using common_int_t =
 
 // 商を負・正の方向に丸める。除数は非零で、引数と商は共通整数型で表現可能とする。時間・空間 O(1)。
 template <class T, class U>
-constexpr auto div_floor(T a, U b) {
-    using C = common_int_t<T, U>;
-    C ca = static_cast<C>(a);
-    C cb = static_cast<C>(b);
-    C q = ca / cb;
-    C r = ca % cb;
-    if (r != 0 && ((ca < 0) != (cb < 0))) {
-        --q;
-    }
-    return q;
-}
-
-template <class T, class U>
 constexpr auto div_ceil(T a, U b) {
     using C = common_int_t<T, U>;
     C ca = static_cast<C>(a);
@@ -74,6 +61,19 @@ constexpr auto div_ceil(T a, U b) {
     C r = ca % cb;
     if (r != 0 && ((ca < 0) == (cb < 0))) {
         ++q;
+    }
+    return q;
+}
+
+template <class T, class U>
+constexpr auto div_floor(T a, U b) {
+    using C = common_int_t<T, U>;
+    C ca = static_cast<C>(a);
+    C cb = static_cast<C>(b);
+    C q = ca / cb;
+    C r = ca % cb;
+    if (r != 0 && ((ca < 0) != (cb < 0))) {
+        --q;
     }
     return q;
 }
