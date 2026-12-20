@@ -1,14 +1,17 @@
 #pragma once
 #include <algorithm>
+#include <array>
 #include <bit>
 #include <cassert>
 #include <cerrno>
+#include <cfloat>
 #include <charconv>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <iostream>
+#include <limits>
 #include <string>
 #include <tuple>
 #include <type_traits>
@@ -208,7 +211,7 @@ class Scanner {
             }
         }
 
-        using U = std::conditional_t<(sizeof(T) > 8), __uint128_t, unsigned long>;
+        using U = std::conditional_t<(sizeof(T) > sizeof(std::uint64_t)), __uint128_t, std::uint64_t>;
         U val = 0;
 
 #ifdef LOCAL
@@ -223,7 +226,8 @@ class Scanner {
         } else if constexpr (std::is_same_v<T, bool>) {
             limit = 1;
         } else {
-            limit = (bits == static_cast<int>(sizeof(U) * 8)) ? ~U(0) : ((U(1) << bits) - 1);
+            if constexpr (bits == static_cast<int>(sizeof(U) * 8)) limit = ~U(0);
+            else limit = (U(1) << bits) - 1;
         }
         U limit_div10 = limit / 10;
         U limit_mod10 = limit % 10;
@@ -293,74 +297,76 @@ class Scanner {
         char* p = ptr_;
         char* e = end_;
         if (!begin_value(p, e)) return;
-        char* start = p;
-        bool neg = false;
-        if (*p == '-' || *p == '+') {
-            neg = (*p == '-');
-            ++p;
-        }
-        unsigned long m = 0;
-        int digits = 0;
-        int frac = 0;
-        bool seen_dot = false;
-        bool fast_ok = true;
-        while (p < e && static_cast<unsigned char>(*p) > ' ') {
-            unsigned char c = static_cast<unsigned char>(*p);
-            if (c >= '0' && c <= '9') {
-                m = m * 10 + (c - '0');
-                ++digits;
-                if (seen_dot) ++frac;
-            } else if (c == '.' && !seen_dot) {
-                seen_dot = true;
-            } else {
-                fast_ok = false;
-                break;
+        const char* start = p;
+        if constexpr (FLT_EVAL_METHOD == 0 && std::numeric_limits<T>::radix == 2) {
+            const bool neg = (*p == '-');
+            if (neg || *p == '+') ++p;
+            // 仮数と除数がどちらも正確に表せる範囲だけ、除算 1 回で変換する。
+            constexpr int max_digits = std::min(std::numeric_limits<T>::digits10, 18);
+            std::uint64_t m = 0;
+            int digits = 0;
+            int frac = 0;
+            bool seen_dot = false;
+            while (p < e && static_cast<unsigned char>(*p) > ' ') {
+                unsigned char c = static_cast<unsigned char>(*p);
+                if (c >= '0' && c <= '9') {
+                    if (++digits > max_digits) break;
+                    m = m * 10 + (c - '0');
+                    if (seen_dot) ++frac;
+                } else if (c == '.' && !seen_dot) {
+                    seen_dot = true;
+                } else {
+                    break;
+                }
+                ++p;
             }
-            ++p;
+            if (p < e && static_cast<unsigned char>(*p) <= ' ' && digits > 0) {
+                static constexpr auto pow10 = [] {
+                    std::array<T, max_digits + 1> values{};
+                    values[0] = 1;
+                    for (int i = 1; i <= max_digits; ++i)
+                        values[i] = values[i - 1] * 10;
+                    return values;
+                }();
+                T res = static_cast<T>(m);
+                if (frac > 0) res /= pow10[frac];
+                out = neg ? -res : res;
+                ptr_ = p;
+                return;
+            }
         }
-        constexpr int max_digits = (sizeof(T) > 8) ? 18 : 15;
-        if (fast_ok && p < e && digits > 0 && digits <= max_digits && frac <= 18) {
-            static constexpr long double pow10_tbl[19] = {
-                1e0L, 1e1L, 1e2L, 1e3L, 1e4L, 1e5L, 1e6L, 1e7L, 1e8L, 1e9L, 1e10L, 1e11L, 1e12L, 1e13L, 1e14L, 1e15L, 1e16L, 1e17L, 1e18L,
-            };
-            T res = static_cast<T>(m);
-            if (frac > 0) res /= static_cast<T>(pow10_tbl[frac]);
-            out = neg ? -res : res;
-            ptr_ = p;
-            return;
-        }
-        while (p < e && static_cast<unsigned char>(*p) > ' ')
-            ++p;
-        if (p < e) {
-            auto [res_p, ec] = std::from_chars(start, p, out);
+
+        const auto parse = [&](const char* first, const char* last) {
+            // from_chars は先頭の '+' を受け付けない。
+            if (last - first >= 2 && *first == '+' && first[1] != '-') ++first;
+            auto [res_p, ec] = std::from_chars(first, last, out);
 #ifdef LOCAL
-            if (ec != std::errc{} || res_p != p) fail_read();
+            if (ec != std::errc{} || res_p != last) fail_read();
 #else
             (void)res_p;
             (void)ec;
 #endif
+        };
+        while (p < e && static_cast<unsigned char>(*p) > ' ')
+            ++p;
+        if (p < e) {
+            parse(start, p);
             ptr_ = p;
             return;
         }
-        tmp_.assign(start, p);
+        tmp_.assign(start, static_cast<const char*>(p));
         ptr_ = p;
         while (fill()) {
             p = ptr_;
             e = end_;
-            start = p;
+            char* chunk = p;
             while (p < e && static_cast<unsigned char>(*p) > ' ')
                 ++p;
-            tmp_.append(start, p);
+            tmp_.append(chunk, p);
             ptr_ = p;
             if (p < e) break;
         }
-        auto [res_p, ec] = std::from_chars(tmp_.data(), tmp_.data() + tmp_.size(), out);
-#ifdef LOCAL
-        if (ec != std::errc{} || res_p != tmp_.data() + tmp_.size()) fail_read();
-#else
-        (void)res_p;
-        (void)ec;
-#endif
+        parse(tmp_.data(), tmp_.data() + tmp_.size());
     }
 };
 
