@@ -36,12 +36,19 @@ struct Plus1Wrapper {
 
 namespace internal::output {
 
+template <class T>
+inline constexpr bool is_plus1_number_v =
+#if defined(__SIZEOF_INT128__)
+    std::is_same_v<T, __int128_t> || std::is_same_v<T, __uint128_t> ||
+#endif
+    std::is_arithmetic_v<T>;
+
 template <class T, class = void>
 struct is_plus1_supported : std::false_type {};
 
 template <class T>
 struct is_plus1_supported<
-    T, std::enable_if_t<std::is_arithmetic_v<std::remove_cvref_t<T>> && !std::is_same_v<std::remove_cvref_t<T>, bool> &&
+    T, std::enable_if_t<is_plus1_number_v<std::remove_cvref_t<T>> && !std::is_same_v<std::remove_cvref_t<T>, bool> &&
                         !std::is_same_v<std::remove_cvref_t<T>, char> && !std::is_same_v<std::remove_cvref_t<T>, signed char> &&
                         !std::is_same_v<std::remove_cvref_t<T>, unsigned char> && !std::is_same_v<std::remove_cvref_t<T>, wchar_t> &&
 #if defined(__cpp_char8_t)
