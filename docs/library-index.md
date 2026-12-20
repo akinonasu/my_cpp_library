@@ -72,7 +72,7 @@
 | 座標の追加・削除と近接成分 | [gap_components.hpp](../data_structure/gap_components.hpp) | `GapComponents` | [一直線上の点を近さでグループ分けする](data-structures.md#example-gap-components) / [ABC356 F](../tests/atcoder/abc356_f.cpp) |
 | 区間の挿入・削除・mex | [interval_set.hpp](../data_structure/interval_set.hpp) | `IntervalSet` | [ABC370 D の使用例](../tests/atcoder/abc370_d.cpp) / [ABC411 C](../tests/atcoder/abc411_c.cpp) / [ABC330 E](../tests/atcoder/abc330_e.cpp) / [ABC435 E](../tests/atcoder/abc435_e.cpp) |
 | 値付き区間の代入・上書き前の区間列挙 | [interval_map.hpp](../data_structure/interval_map.hpp) | `IntervalMap` | [代入前の値を区間ごとに列挙する](data-structures.md#example-interval-map) / [ABC255 Ex](../tests/atcoder/abc255_h.cpp) |
-| 区間の被覆長・重なり | [interval_overlap.hpp](../data_structure/interval_overlap.hpp) | `IntervalOverlap`, `intersect_count` | [ABC355 D](../tests/atcoder/abc355_d.cpp) |
+| 区間の被覆長・重なり | [interval_overlap.hpp](../data_structure/interval_overlap.hpp) | `IntervalOverlap`, `intersect_count` | [ABC489 C](../tests/atcoder/abc489_c.cpp)、[ABC355 D](../tests/atcoder/abc355_d.cpp) |
 | キー順に走査できる連想配列 | [fast_ordered_map.hpp](../data_structure/fast_ordered_map.hpp) | `FastOrderedMap` | [ABC309 C](../tests/atcoder/abc309_c.cpp) |
 | ハッシュ表 | [fast_unordered_map.hpp](../data_structure/fast_unordered_map.hpp) | `FastUnorderedMap` | [ABC483 E](../tests/atcoder/abc483_e.cpp) |
 | 集合・多重集合、区間の偶奇と並べ替え一致（Zobrist ハッシュ） | [zobrist_hash.hpp](../algorithm/zobrist_hash.hpp) | `zobrist::ZobristSet`, `zobrist::ZobristMultiset`, `zobrist::RangeZobristXor`, `zobrist::RangeZobristMultiset` | [ABC367 F](../tests/atcoder/abc367_f.cpp) |

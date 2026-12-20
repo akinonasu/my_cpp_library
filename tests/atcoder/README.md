@@ -61,6 +61,7 @@
 - [二つの区間を並べ替えて一致するかを区間多重集合ハッシュで判定する](abc367_f.cpp)（[ABC367 F](https://atcoder.jp/contests/abc367/tasks/abc367_f)）
 - [2列への区間加算を別々に処理し、対応する要素の積の区間和を求める](abc357_f.cpp)（[ABC357 F](https://atcoder.jp/contests/abc357/tasks/abc357_f)）
 - [座標集合の更新と近接成分のサイズ](abc356_f.cpp)（[ABC356 F](https://atcoder.jp/contests/abc356/tasks/abc356_f)）
+- [問い合わせの半開区間と交差する予約を数え、常に空いている部屋数を求める](abc489_c.cpp)（[ABC489 C](https://atcoder.jp/contests/abc489/tasks/abc489_c)）
 - [閉区間の右端を1だけ延ばし、端点だけで接する場合も含めて交差する組を数える](abc355_d.cpp)（[ABC355 D](https://atcoder.jp/contests/abc355/tasks/abc355_d)）
 - [逆順列の区間最小値と最大値から、連続する K 個の値の位置の差を最小化する](abc352_d.cpp)（[ABC352 D](https://atcoder.jp/contests/abc352/tasks/abc352_d)）
 - [範囲更新の任意取り消しと一点最大値](abc342_g.cpp)（[ABC342 G](https://atcoder.jp/contests/abc342/tasks/abc342_g)）
