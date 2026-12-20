@@ -162,6 +162,7 @@
 - [HLD とセグメント木で辺の重みを更新し、経路和を求める](abc294_g.cpp)（[ABC294 G](https://atcoder.jp/contests/abc294/tasks/abc294_g)）
 - [何度でも通れる辺を縮約し、指定された辺を一度ずつ通る道を判定する](abc286_g.cpp)（[ABC286 G](https://atcoder.jp/contests/abc286/tasks/abc286_g)）
 - [名前変更を依存グラフにし、トポロジカルソートで循環がないか調べる](abc285_d.cpp)（[ABC285 D](https://atcoder.jp/contests/abc285/tasks/abc285_d)）
+- [筒の上下関係を `DirectedGraph::add_edge` で登録し、色を取り除ける順序があるか判定する](abc216_d.cpp)（[ABC216 D](https://atcoder.jp/contests/abc216/tasks/abc216_d)）
 - [木の直径の両端を候補にして、頂点から距離 k にある点を復元する](abc267_f.cpp)（[ABC267 F](https://atcoder.jp/contests/abc267/tasks/abc267_f)）
 - [無向グラフの三角形を1回ずつ列挙し、3組の辺が全て存在する頂点の組を数える](abc262_b.cpp)（[ABC262 B](https://atcoder.jp/contests/abc262/tasks/abc262_b)）
 - [強連結成分から閉路を見つけ、各閉路につき最小のコストを払う](abc256_e.cpp)（[ABC256 E](https://atcoder.jp/contests/abc256/tasks/abc256_e)）

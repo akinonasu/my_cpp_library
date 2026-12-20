@@ -4,6 +4,7 @@
 #include <queue>
 #include <utility>
 #include <vector>
+#include "directed_graph.hpp"
 
 // 有向グラフのトポロジカル順を {true, 頂点列} で返す。閉路があれば {false, {}}、空なら {true, {}}。
 // 頂点は [0, n)。時間 O(n+m)、lexicographic が真なら辞書順最小を O(m+n log(n+1)) で求める。

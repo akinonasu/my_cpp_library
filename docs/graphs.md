@@ -4,6 +4,8 @@
 
 頂点番号は `int`、辺の重みは `long`。隣接リストには行き先（重み付きなら `{行き先, 重み}`）を入れ、無向辺は両方向に記録します。[utility/input.hpp](../utility/input.hpp) の `read_graph` / `read_weighted_graph` は 1 始まりの入力用です（有向なら第 3 引数を `true`）。先読みが別なので、`read` 系と `std::cin` は混ぜません（例：`read(n, m); auto g = read_graph(n, m);`）。
 
+問題の条件から有向辺を自分で作るときは、`topological_sort.hpp` だけで `DirectedGraph g(n);`、`g.add_edge(u, v);`、`topological_sort(g.adj());` と書けます。`add_edge` は 0 始まりの頂点間に有向辺を 1 本追加し、`adj()` はコピーしない読み取り専用参照です。[ABC216 D の使用例](../tests/atcoder/abc216_d.cpp)。
+
 <details>
 <summary>このページの使用例</summary>
 
