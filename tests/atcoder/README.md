@@ -250,6 +250,7 @@
 - [アメの個数の余りを状態にして、重み付きダブリングで K 回分の増加量を合計する](abc241_e.cpp)（[ABC241 E](https://atcoder.jp/contests/abc241/tasks/abc241_e)）
 - [負の数や0を含む列で、和がちょうど K の空でない連続部分列を数える](abc233_d.cpp)（[ABC233 D](https://atcoder.jp/contests/abc233/tasks/abc233_d)）
 - [2人の評価を座標にし、どちらも相手を羨まないプレゼントの組を矩形和で数える](abc231_f.cpp)（[ABC231 F](https://atcoder.jp/contests/abc231/tasks/abc231_f)）
+- [円環を2本のテープで一周覆う組を数える（残り区間の包含を矩形和に帰着）](abc489_e.cpp)（[ABC489 E](https://atcoder.jp/contests/abc489/tasks/abc489_e)）
 - [行と列を別々に座標圧縮し、空の行・列を削除したあとの位置を求める](abc213_c.cpp)（[ABC213 C](https://atcoder.jp/contests/abc213/tasks/abc213_c)）
 - [番号順にお菓子を均等に分配し、各人の個数を入力順に戻す](abc208_c.cpp)（[ABC208 C](https://atcoder.jp/contests/abc208/tasks/abc208_c)）
 - [部分和をビット集合で求め、2台のオーブンの調理時間をなるべく均等に分ける](abc204_d.cpp)（[ABC204 D](https://atcoder.jp/contests/abc204/tasks/abc204_d)）
