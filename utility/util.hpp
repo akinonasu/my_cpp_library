@@ -3,6 +3,7 @@
 #include <cassert>
 #include <charconv>
 #include <cstddef>
+#include <cstdint>
 #include <limits>
 #include <numeric>
 #include <ranges>
@@ -14,7 +15,12 @@
 #include <vector>
 
 #define ALL(a) (a).begin(), (a).end()
+using i32 = std::int32_t;
+using i64 = std::int64_t;
+using u32 = std::uint32_t;
+using u64 = std::uint64_t;
 using i128 = __int128;
+using u128 = unsigned __int128;
 
 // valの符号を返す。正なら1、負なら-1、0は0を返す。
 template <class T>
