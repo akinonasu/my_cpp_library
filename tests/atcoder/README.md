@@ -266,6 +266,7 @@
 
 ### 数学
 
+- [巨大な整数を 10 の累乗で割った商の和を、多倍長整数の一式で求める](abc233_e.cpp)（[ABC233 E](https://atcoder.jp/contests/abc233/tasks/abc233_e)）
 - [部分列の折り返し位置を固定し、ヴァンデルモンドの恒等式で組合せを数える](abc433_f.cpp)（[ABC433 F](https://atcoder.jp/contests/abc433/tasks/abc433_f)）
 - [繰り返す数字を等比和でまとめ、合成数の法でも割り算せず巨大な数の余りを求める](abc448_e.cpp)（[ABC448 E](https://atcoder.jp/contests/abc448/tasks/abc448_e)）
 - [すき間の選択と重複組合せで、数字の個数が指定された列を数える](abc458_e.cpp)（[ABC458 E](https://atcoder.jp/contests/abc458/tasks/abc458_e)）
