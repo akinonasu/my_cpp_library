@@ -82,6 +82,7 @@
 - [各軸の端を折り返して多次元配列を畳み込む](#example-multivariate-convolution-cyclic)
 - [集合冪級数の各べきと重みの内積を求める](#example-set-power-series-projection)
 - [2⁶⁴ 元体での畳み込み](#example-convolution-gf-2-64)
+- [多倍長整数で四則演算する](#example-big-integer)
 - [多倍長整数を割る](#example-big-integer-division)
 - [位置ごとに上下限がある広義単調増加列を数える](#example-count-nondecreasing-sequences)
 - [変換長の上限を超える多項式の積](#example-convolution-large)
@@ -1695,6 +1696,28 @@ int main() {
     assert(convolution_gf_2_64({U(1) << 63}, {2})[0] == 0x1b);
 }
 ```
+
+<a name="example-big-integer"></a>
+
+## 多倍長整数で四則演算する
+
+`BigInt` は符号付きの多倍長整数です。整数や 10 進文字列から作れます。比較・四則演算・剰余、`<<`、`>>`、`to_string()` に対応します。
+
+```cpp
+#include "math/big_integer.hpp"
+#include <cassert>
+
+int main() {
+    BigInt a("100000000000000000000");
+    assert((a * 3 + 1).to_string() == "300000000000000000001");
+    auto [q, r] = BigInt(-17).divmod(5);
+    assert(q == -3 && r == -2);
+}
+```
+
+商は 0 方向に丸め、余りは 0 または被除数と同じ符号です。商と余りが両方必要なら `divmod` を使います。値は絶対値で 300 万桁まで。結果の桁数超過は `std::length_error`、0 除算は `std::domain_error` です。非負の文字列や 16 進の除算には既存の [big_integer_divmod](#example-big-integer-division) が使えます。
+
+[ABC233 E の使用例](../tests/atcoder/abc233_e.cpp)では、`(10 * X - X の桁和) / 9` で切り捨てた商の総和を求めます。
 
 <a name="example-big-integer-division"></a>
 

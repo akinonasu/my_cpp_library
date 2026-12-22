@@ -15,7 +15,9 @@ struct BigIntegerDivision {
     static_assert(radix == 10 || radix == 16);
     static constexpr int width = radix == 10 ? 6 : 5;
     static constexpr int base = radix == 10 ? 1'000'000 : 1 << 20;
+    static constexpr int max_limbs = 500'000;
     static constexpr int school_limit = 256;
+    static constexpr int school_multiply_limit = 128;
     using Digits = std::vector<int>;
 
     static void trim(Digits& a) {
@@ -23,7 +25,7 @@ struct BigIntegerDivision {
     }
 
     static Digits parse(std::string_view s) {
-        assert(!s.empty() && s.size() <= 500'000 * width);
+        assert(!s.empty() && s.size() <= max_limbs * width);
         Digits a;
         a.reserve((s.size() + width - 1) / width);
         for (int i = int(s.size()); i > 0; i -= width) {
@@ -57,10 +59,10 @@ struct BigIntegerDivision {
     }
 
     static void add(Digits& a, const Digits& b) {
-        int carry = 0;
-        for (int i = 0; i < int(b.size()) || carry; ++i) {
+        int carry = 0, m = int(b.size());
+        for (int i = 0; i < m || carry; ++i) {
             if (i == int(a.size())) a.push_back(0);
-            a[i] += carry + (i < int(b.size()) ? b[i] : 0);
+            a[i] += carry + (i < m ? b[i] : 0);
             carry = a[i] >= base;
             if (carry) a[i] -= base;
         }
@@ -76,22 +78,64 @@ struct BigIntegerDivision {
         trim(a);
     }
 
-    static Digits multiply(const Digits& a, const Digits& b) {
-        if (a.empty() || b.empty()) return {};
+    static void multiply_small(Digits& a, int b) {
+        long carry = 0;
+        for (int& x : a) {
+            carry += long(x) * b;
+            x = int(carry % base);
+            carry /= base;
+        }
+        if (carry) a.push_back(int(carry));
+    }
+
+    static int divide_small(Digits& a, int b) {
+        long rem = 0;
+        for (int i = int(a.size()) - 1; i >= 0; --i) {
+            rem = rem * base + a[i];
+            a[i] = int(rem / b);
+            rem %= b;
+        }
+        trim(a);
+        return int(rem);
+    }
+
+    static Digits school_multiply(const Digits& a, const Digits& b) {
+        Digits c(a.size() + b.size());
+        for (int i = 0; i < int(a.size()); ++i) {
+            if (a[i] == 0) continue;
+            long carry = 0;
+            for (int j = 0; j < int(b.size()); ++j) {
+                carry += c[i + j] + long(a[i]) * b[j];
+                c[i + j] = int(carry % base);
+                carry /= base;
+            }
+            c[i + int(b.size())] = int(carry);
+        }
+        trim(c);
+        return c;
+    }
+
+    static Digits multiply_ntt(const Digits& a, const Digits& b) {
+        constexpr int p = 754974721, q = 998244353;
         int n = int(a.size() + b.size()) - 1;
+        // 2 法とも長さ 2^23 まで。係数の上界が 2 法の積を下回るので正確に復元できる。
+        assert(n <= (1 << 23) && long(std::min(a.size(), b.size())) * (base - 1) * (base - 1) < long(p) * q);
         int size = int(std::bit_ceil(unsigned(n)));
         auto product = [&]<int mod, int root>() {
-            Digits x = a, y = b;
-            x.resize(size);
-            y.resize(size);
+            Digits x(size);
+            std::copy(a.begin(), a.end(), x.begin());
             convolution_mod_ntt<mod, root>(x, false);
-            convolution_mod_ntt<mod, root>(y, false);
-            for (int i = 0; i < size; ++i) x[i] = int(long(x[i]) * y[i] % mod);
+            if (&a == &b) {
+                for (int& v : x) v = int(long(v) * v % mod);
+            } else {
+                Digits y(size);
+                std::copy(b.begin(), b.end(), y.begin());
+                convolution_mod_ntt<mod, root>(y, false);
+                for (int i = 0; i < size; ++i) x[i] = int(long(x[i]) * y[i] % mod);
+            }
             convolution_mod_ntt<mod, root>(x, true);
             return x;
         };
-        // 各係数は 500001 × 2^40 以下で 2 素数の積より小さい。
-        constexpr int p = 754974721, q = 998244353;
         constexpr long inv = convolution_mod_power<q>(p, q - 2);
         auto x = product.template operator()<p, 11>();
         auto y = product.template operator()<q, 3>();
@@ -105,6 +149,21 @@ struct BigIntegerDivision {
         x.resize(n);
         if (carry) x.push_back(int(carry));
         return x;
+    }
+
+    static Digits multiply(const Digits& a, const Digits& b) {
+        if (a.empty() || b.empty()) return {};
+        if (a.size() > b.size()) return multiply(b, a);
+        if (a.size() == 1) {
+            Digits c = b;
+            if (a[0] != 1) multiply_small(c, a[0]);
+            return c;
+        }
+        // 短い側が小さい積は、長い側を NTT に載せるより筆算が軽い。
+        if (a.size() <= school_multiply_limit || (a.size() <= 2 * school_multiply_limit && 8 * a.size() <= b.size())) {
+            return school_multiply(a, b);
+        }
+        return multiply_ntt(a, b);
     }
 
     // 筆算。上位 2 桁から見積もった商が大きいときだけ引き過ぎた分を戻す。
@@ -182,22 +241,20 @@ struct BigIntegerDivision {
         return part;
     }
 
-    static std::pair<Digits, Digits> divide(Digits a, Digits b) {
-        assert(!b.empty());
-        if (less(a, b)) return {{}, std::move(a)};
+    static std::pair<Digits, Digits> divide(Digits a, const Digits& divisor) {
+        assert(!divisor.empty());
+        if (less(a, divisor)) return {{}, std::move(a)};
+        if (divisor.size() == 1) {
+            int rem = divide_small(a, divisor[0]);
+            return {std::move(a), rem ? Digits{rem} : Digits{}};
+        }
         // 除数の最上位桁が D/2 以上となるように両方を同じ定数倍する。
+        Digits b = divisor;
         int scale = base / (b.back() + 1);
-        auto normalize = [&](Digits& v) {
-            long carry = 0;
-            for (int& x : v) {
-                carry += long(x) * scale;
-                x = int(carry % base);
-                carry /= base;
-            }
-            if (carry) v.push_back(int(carry));
-        };
-        normalize(a);
-        normalize(b);
+        if (scale > 1) {
+            multiply_small(a, scale);
+            multiply_small(b, scale);
+        }
         int m = int(b.size()), len = int(a.size()) - m + 1;
         Digits q, r;
         if (std::min(m, len) <= school_limit) {
@@ -219,13 +276,7 @@ struct BigIntegerDivision {
             }
             trim(q);
         }
-        long rem = 0;
-        for (int i = int(r.size()) - 1; i >= 0; --i) {
-            rem = rem * base + r[i];
-            r[i] = int(rem / scale);
-            rem %= scale;
-        }
-        trim(r);
+        if (scale > 1) divide_small(r, scale);
         return {std::move(q), std::move(r)};
     }
 };
