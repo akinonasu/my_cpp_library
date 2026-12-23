@@ -200,6 +200,8 @@ int main() {
 
 [ABC457 G](../tests/atcoder/abc457_g.cpp) は、座標を変換してできた列を非減少部分列に分割する最小個数の問題です。`lis_length(v, true, std::greater<>{})` で最長狭義減少部分列の長さを求めます。
 
+[ABC479 F](../tests/atcoder/abc479_f.cpp) は座標圧縮で人の順位を求め、人同士のすれ違いを転倒数、空きマスとのすれ違いを座標と順位の差で数えます。
+
 <a name="example-adjacent-swap-distance"></a>
 
 ## 二つの列の最小隣接交換回数
@@ -500,6 +502,8 @@ int main() {
     assert(dp.count(4) == 0);
 }
 ```
+
+[ABC222 E](../tests/atcoder/abc222_e.cpp) は重軽分解で木の辺ごとの通過回数を集計し、赤・青の通過回数の差を部分和に直して数えます。通過しない辺はそれぞれ 2 通りです。
 
 <a name="example-range-lis"></a>
 
