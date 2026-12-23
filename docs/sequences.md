@@ -109,6 +109,8 @@ int main() {
 
 どちらも前の行の境界から左へ進むだけです。判定は高々 h+w 回、追加空間は O(1)。[ABC389 D](../tests/atcoder/abc389_d.cpp) は円に収まる個数を数えるだけなので `count` 版です。[ABC321 D](../tests/atcoder/abc321_d.cpp) は境界の前後で価格を分け、[ABC246 D](../tests/atcoder/abc246_d.cpp) は最初の偽を候補にするので `for_each` 版です。
 
+[ABC461 D](../tests/atcoder/abc461_d.cpp) では二次元累積和で上下端を固定し、左端を逆順、右端を昇順に並べることで和が上限以下となる範囲を単調境界にします。上限が K と K−1 の個数の差を取ります。
+
 <a name="example-two-pointers"></a>
 
 ## 異なる値が 2 種類以下の最長区間（尺取り法）

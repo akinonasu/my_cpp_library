@@ -151,6 +151,8 @@ int main() {
 }
 ```
 
+[ABC480 G](../tests/atcoder/abc480_g.cpp) は `previous_greater_indices` で右端を伸ばすと区間の最大値・最小値が変わる開始位置をまとめ、`RangeAddMin<long>` で分割 DP の候補を区間加算・区間最小します。
+
 <a name="example-sparse-table"></a>
 
 ## 更新のない配列で区間積を求める
@@ -425,6 +427,8 @@ int main() {
 ```
 
 実戦例：[ABC420 E のコード](../tests/atcoder/abc420_e.cpp)。
+
+[ABC470 F](../tests/atcoder/abc470_f.cpp) は `groups()` で交換可能な連結成分を列挙し、各成分の文字数から多重集合の並べ方を `multinomial` で数えます。
 
 <a name="example-enumerable-unionfind"></a>
 

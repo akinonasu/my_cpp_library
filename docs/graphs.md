@@ -596,6 +596,8 @@ int main() {
 }
 ```
 
+[ABC401 F](../tests/atcoder/abc401_f.cpp) は `tree_eccentricities` で両方の木の各頂点から最遠頂点までの距離を求め、`2*max(a,b)=a+b+|a-b|` と重み付き絶対距離和を使って直径の総和を線形時間で求めます。
+
 <a name="example-dijkstra"></a>
 
 ## 重み付き木の最短距離と直径
@@ -640,6 +642,8 @@ int main() {
 ## 頂点値を更新しながら木 DP を求める（Static Top Tree）
 
 木の辺と根が固定され、頂点値だけを更新する場合は [static_top_tree.hpp](../graph/static_top_tree.hpp) を使えます。子の寄与のまとめ方と、重い子から親への遷移の合成を定義します。それぞれが O(1) なら、更新と任意の部分木の DP 値の取得は O(log n)、木全体の答えは O(1) です。[ABC351 G のコード](../tests/atcoder/abc351_g.cpp)では、軽い子の積を係数にし、重い子から親への遷移を一次関数にします。根の付け替えや辺の追加・削除には対応しません。
+
+[ARC201 C](../tests/atcoder/arc201_c.cpp) は全単語を Trie にして固定木を作り、部分集合がすべての接頭辞領域を覆う確率の DP を一次式として合成します。単語が有効になるたび、その終端の頂点だけを更新します。
 
 <a name="example-doubling"></a>
 

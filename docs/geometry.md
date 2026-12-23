@@ -112,6 +112,8 @@ int main() {
 }
 ```
 
+[ABC207 D](../tests/atcoder/abc207_d.cpp) は整数座標のまま重心を原点に移し、偏角順の隣接ベクトルを長さ・内積・外積の列にします。回転で一致するかは巡回シフトの一致なので KMP で判定できます。
+
 <a name="example-closest-pair"></a>
 
 ## 最近点対と最遠点対を求める
@@ -459,6 +461,8 @@ int main() {
 ```
 
 格子の近傍だけを調べるため、答えの個数を P とすると、時間 O(n log(n+1) + P)、追加メモリ O(n + P) です。[ABC234 Ex の使用例](../tests/atcoder/abc234_h.cpp)では、距離条件を満たすすべての点対を出力します。
+
+[ABC413 G](../tests/atcoder/abc413_g.cpp) は壁の座標を2倍し、距離3以下の点対を列挙すると斜めを含む8近傍だけが得られることを使います。Union-Find で壁が経路を遮断しているか判定します。
 
 <a name="example-segment-distance"></a>
 

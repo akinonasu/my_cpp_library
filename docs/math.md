@@ -127,6 +127,8 @@ int main() {
 }
 ```
 
+[ABC470 F](../tests/atcoder/abc470_f.cpp) は Union-Find で連結成分を求め、`multinomial` で成分の文字の並べ方を数えます。すべての成分で文字が相異なる場合だけ、交換回数の偶奇により半分になります。
+
 <a name="example-ext-gcd"></a>
 
 ## 合同式を解く
@@ -675,6 +677,8 @@ int main() {
     assert(f(6) - f(2) == 3);  // [2, 6) に入るのは 2, 5, 4
 }
 ```
+
+[ABC465 G](../tests/atcoder/abc465_g.cpp) は剰余の開始点を合同式で逆引きし、`count_mod_less` で区間内の開始点の出現回数を数えます。存在値の連続区間を `IntervalSet` で更新すると mex の総和を差分で管理できます。
 
 <a name="example-multiplicative-order"></a>
 

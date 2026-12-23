@@ -57,6 +57,8 @@ int main() {
 
 [ABC257 G](../tests/atcoder/abc257_g.cpp) は `z_algorithm(s + '#' + t)` で各開始位置の最長一致区間を作り、`min_interval_cover_count` で必要な接頭辞の最小個数を求めます。被覆が重なっても、前の接頭辞を次の開始位置で切れば連結できます。
 
+[ABC207 D](../tests/atcoder/abc207_d.cpp) では、点集合を偏角順に並べて回転で不変な整数の組の列にします。列を2周分つなぎ、もう一方が出現するか `kmp_search` で調べます。
+
 <a name="example-aho-corasick"></a>
 
 ## 複数のパターンを一度に検索する
