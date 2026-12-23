@@ -376,7 +376,7 @@
 
 | やりたいこと | ヘッダ | 主な型・関数 | 使用例 |
 |---|---|---|---|
-| 行ごとに縮む真の区間 [0, k) の境界を列挙 | [monotone_prefix.hpp](../algorithm/monotone_prefix.hpp) | `for_each_monotone_prefix` | [使い方](sequences.md#example-monotone-prefix) / [ABC389 D](../tests/atcoder/abc389_d.cpp) / [ABC321 D](../tests/atcoder/abc321_d.cpp) / [ABC246 D](../tests/atcoder/abc246_d.cpp) |
+| 条件を満たす組の総数・行ごとに縮む境界の列挙 | [monotone_prefix.hpp](../algorithm/monotone_prefix.hpp) | `count_monotone_prefix`, `for_each_monotone_prefix` | [使い方](sequences.md#example-monotone-prefix) / [ABC389 D](../tests/atcoder/abc389_d.cpp) / [ABC321 D](../tests/atcoder/abc321_d.cpp) / [ABC246 D](../tests/atcoder/abc246_d.cpp) |
 | 尺取り法（しゃくとり法）・条件を満たす区間の長さや個数 | [two_pointers.hpp](../algorithm/two_pointers.hpp) | `shakutori_max`, `shakutori_min`, `max_subarray_length`, `count_subarrays_max` | [異なる値が 2 種類以下の最長区間（尺取り法）](sequences.md#example-two-pointers) / [ABC381 D](../tests/atcoder/abc381_d.cpp) / [ABC130 D](../tests/atcoder/abc130_d.cpp) / [ABC444 E](../tests/atcoder/abc444_e.cpp) |
 | 部分区間の和が指定値・範囲内：個数・長さ | [zero_sum_ranges.hpp](../algorithm/zero_sum_ranges.hpp) | `count_subarray_sum`, `count_subarray_sum_in_range` | [負の値を含む列で総和が指定範囲に入る区間の個数と最短長](sequences.md#example-zero-sum-ranges) / [ABC233 D](../tests/atcoder/abc233_d.cpp) |
 | 並列二分探索 | [parallel_binary_search.hpp](../algorithm/parallel_binary_search.hpp) | `parallel_binary_search` | [共通の更新列に対する並列二分探索](sequences.md#example-parallel-binary-search) / [ABC394 G](../tests/atcoder/abc394_g.cpp) |

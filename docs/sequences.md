@@ -6,7 +6,7 @@
 <summary>このページの使用例</summary>
 
 - [区間ごとの 0-1 ナップサックをまとめて解く](#example-range-knapsack)
-- [各行で条件を満たす先頭の個数を求める](#example-monotone-prefix)
+- [条件を満たす組を数える・行ごとの境界を使う](#example-monotone-prefix)
 - [異なる値が 2 種類以下の最長区間（尺取り法）](#example-two-pointers)
 - [非負の列で総和が 7 以上の最短区間を探す](#example-two-pointers-2)
 - [非負の列で総和が 10 以下の区間を数える](#example-two-pointers-3)
@@ -79,23 +79,35 @@ int main() {
 
 <a name="example-monotone-prefix"></a>
 
-## 各行で条件を満たす先頭の個数を求める
+## 条件を満たす組を数える・行ごとの境界を使う
 
-各行の真の範囲が `[0, k)` で、次の行では伸びないときに使います。各行を二分探索し直す代わりに、前の行の境界を左へ動かします。行数を h、列数を w とすると、判定は全行合わせて高々 h+w 回、追加空間は O(1) です。
+縦に `h` 通り、横に `w` 通りを並べ、組を選ぶ条件を `ok(i, j)` に書きます。使えるのは、各行を左から見て「真のあとに偽」だけで、次の行の真の個数が増えないときです。
+
+- **何組ある？** → `count_monotone_prefix(h, w, ok)` が全行の合計を `long` で返します。
+- **行ごとの境目を使う？** → `for_each_monotone_prefix(h, w, ok, report)`。各行で `report(i, k)` が呼ばれ、`[0, k)` が真、`[k, w)` が偽です。全て真なら `k == w` なので `b[k]` は読めません。
+
+例えば、昇順の 2 列から 1 個ずつ選び、和が 5 以下になる組を数えます。横へ進むと和が増えるか同じなので真は先頭に集まり、縦へ進んでも和は減らないので境界は右に動きません。
 
 ```cpp
 #include "algorithm/monotone_prefix.hpp"
 #include <cassert>
+#include <vector>
 
 int main() {
-    long count = 0;
-    auto ok = [](int x, int y) { return x + y < 4; };
-    for_each_monotone_prefix(3, 4, ok, [&](int, int k) { count += k; });
-    assert(count == 9);  // 各行の真は先頭から 4, 3, 2 個
+    const std::vector<int> a{1, 3, 5}, b{1, 2, 4};
+    int h = int(a.size()), w = int(b.size());  // 縦に a、横に b
+    auto ok = [&](int i, int j) { return a[i] + b[j] <= 5; };
+
+    long count = count_monotone_prefix(h, w, ok);
+    assert(count == 5);  // a が 1 なら 3 組、3 なら 2 組、5 なら 0 組
+
+    std::vector<int> ends(h);
+    for_each_monotone_prefix(h, w, ok, [&](int i, int k) { ends[i] = k; });
+    assert((ends == std::vector<int>{3, 2, 0}));
 }
 ```
 
-`k` は個数であり、最初の偽の位置でもあります（全て真なら `k == w`）。[ABC389 D](../tests/atcoder/abc389_d.cpp) は個数を足し、[ABC321 D](../tests/atcoder/abc321_d.cpp) はそこで価格を二分し、[ABC246 D](../tests/atcoder/abc246_d.cpp) は最初の偽を候補にします。
+どちらも前の行の境界から左へ進むだけです。判定は高々 h+w 回、追加空間は O(1)。[ABC389 D](../tests/atcoder/abc389_d.cpp) は円に収まる個数を数えるだけなので `count` 版です。[ABC321 D](../tests/atcoder/abc321_d.cpp) は境界の前後で価格を分け、[ABC246 D](../tests/atcoder/abc246_d.cpp) は最初の偽を候補にするので `for_each` 版です。
 
 <a name="example-two-pointers"></a>
 
