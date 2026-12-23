@@ -6,6 +6,7 @@
 <summary>このページの使用例</summary>
 
 - [区間ごとの 0-1 ナップサックをまとめて解く](#example-range-knapsack)
+- [各行で条件を満たす先頭の個数を求める](#example-monotone-prefix)
 - [異なる値が 2 種類以下の最長区間（尺取り法）](#example-two-pointers)
 - [非負の列で総和が 7 以上の最短区間を探す](#example-two-pointers-2)
 - [非負の列で総和が 10 以下の区間を数える](#example-two-pointers-3)
@@ -75,6 +76,26 @@ int main() {
 ```
 
 区間が分割点をまたぐときだけ左右の DP を合わせます。各分割点で使う表を再利用するため、全分割点の表を保存する必要はありません。 最大容量を K、品物数を N、質問数を Q とすると、時間 O((K+1)(N log(N+1)+Q))、追加空間 O(N(K+1)+Q) です。[ABC426 G](../tests/atcoder/abc426_g.cpp) が使い方の例です。
+
+<a name="example-monotone-prefix"></a>
+
+## 各行で条件を満たす先頭の個数を求める
+
+各行の真の範囲が `[0, k)` で、次の行では伸びないときに使います。各行を二分探索し直す代わりに、前の行の境界を左へ動かします。行数を h、列数を w とすると、判定は全行合わせて高々 h+w 回、追加空間は O(1) です。
+
+```cpp
+#include "algorithm/monotone_prefix.hpp"
+#include <cassert>
+
+int main() {
+    long count = 0;
+    auto ok = [](int x, int y) { return x + y < 4; };
+    for_each_monotone_prefix(3, 4, ok, [&](int, int k) { count += k; });
+    assert(count == 9);  // 各行の真は先頭から 4, 3, 2 個
+}
+```
+
+`k` は個数であり、最初の偽の位置でもあります（全て真なら `k == w`）。[ABC389 D](../tests/atcoder/abc389_d.cpp) は個数を足し、[ABC321 D](../tests/atcoder/abc321_d.cpp) はそこで価格を二分し、[ABC246 D](../tests/atcoder/abc246_d.cpp) は最初の偽を候補にします。
 
 <a name="example-two-pointers"></a>
 
