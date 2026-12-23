@@ -242,6 +242,8 @@ int main() {
 
 候補から F 種類を除外して上位 R 件が欲しい場合は、全体で上位 F + R 種類を残せば足ります。[ABC447 G](../tests/atcoder/abc447_g.cpp) は 2 種類を除いて上位 2 件、[ABC345 E](../tests/atcoder/abc345_e.cpp) は直前と異なる色の最大値を求める例です。
 
+[ABC445 E](../tests/atcoder/abc445_e.cpp) は素因数分解した指数を添字ごとに上位2件にして、各要素を除いた LCM を求めます。最大指数が同点なら、除外しても最大指数は下がりません。
+
 <a name="example-concat-dag"></a>
 
 ## 連結した列を展開せずに指定位置を読む
@@ -349,6 +351,8 @@ int main() {
     assert(trie.count(4) == 1 && trie.kth_smallest(0) == 1);
 }
 ```
+
+[ABC451 G](../tests/atcoder/abc451_g.cpp) は閉路の XOR 基底で頂点ごとの値を正規化し、`BinaryTrie<30>` で XOR が指定値以下の頂点ペアを数えます。
 
 <a name="example-li-chao-tree"></a>
 
@@ -789,6 +793,8 @@ int main() {
 [ABC324 G](../tests/atcoder/abc324_g.cpp) では逆順列に Wavelet Matrix を作ります。もとの位置と値の範囲を個別に持つと、値での分割も、左から指定個数での分割も同じ構造で処理できます。
 
 [ABC337 G](../tests/atcoder/abc337_g.cpp) では重軽分解で部分木を連続区間にし、頂点番号が指定値未満の頂点数を求めます。
+
+[ABC379 F](../tests/atcoder/abc379_f.cpp) は単調スタックで直前の高いビルの位置を列に変換し、`WaveletMatrix<int, void>::count_less_eq(r + 1, n, l)` で遮られないビルの個数を数えます。
 
 <a name="example-persistent-lazy-segtree"></a>
 

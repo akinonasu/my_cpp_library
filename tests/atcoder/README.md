@@ -11,6 +11,21 @@
 - 基本の操作： [一点更新と区間和（ABC442 D）](abc442_d.cpp) · [集合の前後検索（ABC217 D）](abc217_d.cpp) · [最短路（ABC340 D）](abc340_d.cpp)
 - 発展の使い方： [区間ソート（ABC237 G）](abc237_g.cpp) · [動的な木のパス（ABC350 G）](abc350_g.cpp) · [複数パターンの出現を追う DP（ABC419 F）](abc419_f.cpp)
 
+## 分野をまたぐ組み合わせ
+
+問題を別の形に変換してから、もう一つのライブラリで解く使用例です。
+
+| 問題 | 組み合わせ | 着眼点 |
+|---|---|---|
+| [AWC0228 E](awc0228_e.cpp) | 区間併合 × 直交線分交差数 | 同方向の重複を消して縦横の交差を引く |
+| [ABC457 G](abc457_g.cpp) | 座標変換 × LIS | 時刻・位置の到達条件を単調な部分列に変える |
+| [ABC379 F](abc379_f.cpp) | 単調スタック × Wavelet Matrix | 遮るビルの添字を区間頻度に変える |
+| [ABC257 G](abc257_g.cpp) | Z アルゴリズム × 最小区間被覆 | 接頭辞の連結を区間の被覆に変える |
+| [ABC445 E](abc445_e.cpp) | 素因数分解 × 異なるキーの上位2件 | 1 要素を除いた素数指数の最大を求める |
+| [ABC213 F](abc213_f.cpp) | 接尾辞配列・LCP × Cartesian 木 | 共通接頭辞長の和を区間最小値の分割で集計する |
+| [ABC451 G](abc451_g.cpp) | グラフ × XOR 基底 × Binary Trie | 閉路の XOR を消して点対を数える |
+| [ABC452 G](abc452_g.cpp) | ランレングス圧縮 × 接尾辞配列・LCP | 条件を満たす連長を符号化して異なる部分文字列を数える |
+
 <a name="以前のabc"></a>
 <a name="最近のabc新しい回から"></a>
 <a name="abc-以外の使用例"></a>
@@ -23,6 +38,7 @@
 
 ### 配列・集合
 
+- [直前の高いビルの添字を Wavelet Matrix に載せ、2地点から見えるビルを数える](abc379_f.cpp)（[ABC379 F](https://atcoder.jp/contests/abc379/tasks/abc379_f)）
 - [白マスの区間集合から塗った区間を除き、残った長さを求める](abc435_e.cpp)（[ABC435 E](https://atcoder.jp/contests/abc435/tasks/abc435_e)）
 - [値ごとの個数と総和を二つの Fenwick 木に持たせ、上下限で丸めた後の和を求める](abc432_e.cpp)（[ABC432 E](https://atcoder.jp/contests/abc432/tasks/abc432_e)）
 - [値の近い組がない区間を、順序付き集合を出し入れする尺取りで数える](abc444_e.cpp)（[ABC444 E](https://atcoder.jp/contests/abc444/tasks/abc444_e)）
@@ -97,6 +113,7 @@
 
 ### グラフ・木
 
+- [グラフの閉路 XOR を基底にし、正規化した頂点間 XOR がしきい値以下になる組を数える](abc451_g.cpp)（[ABC451 G](https://atcoder.jp/contests/abc451/tasks/abc451_g)）
 - [頂点番号の小さい順に必要な木のパスを伸ばし、mex が下限以上になる組の数を足す](abc438_f.cpp)（[ABC438 F](https://atcoder.jp/contests/abc438/tasks/abc438_f)）
 - [バケツの移動と途中で加わる水量をダブリングで集約する](abc438_e.cpp)（[ABC438 E](https://atcoder.jp/contests/abc438/tasks/abc438_e)）
 - [高さの負値からカルテジアン木を作り、猫が移動できる距離の最大値を木 DP で求める](abc435_f.cpp)（[ABC435 F](https://atcoder.jp/contests/abc435/tasks/abc435_f)）
@@ -271,6 +288,7 @@
 
 ### 数学
 
+- [素因数分解して素数ごとに異なる添字の上位2指数を持ち、一つ除いた LCM を求める](abc445_e.cpp)（[ABC445 E](https://atcoder.jp/contests/abc445/tasks/abc445_e)）
 - [巨大な整数を 10 の累乗で割った商の和を、多倍長整数の一式で求める](abc233_e.cpp)（[ABC233 E](https://atcoder.jp/contests/abc233/tasks/abc233_e)）
 - [部分列の折り返し位置を固定し、ヴァンデルモンドの恒等式で組合せを数える](abc433_f.cpp)（[ABC433 F](https://atcoder.jp/contests/abc433/tasks/abc433_f)）
 - [繰り返す数字を等比和でまとめ、合成数の法でも割り算せず巨大な数の余りを求める](abc448_e.cpp)（[ABC448 E](https://atcoder.jp/contests/abc448/tasks/abc448_e)）
@@ -330,6 +348,9 @@
 
 ### 文字列
 
+- [連長圧縮を利用して正しい連長の区間を符号化し、接尾辞配列から異なる部分文字列を数える](abc452_g.cpp)（[ABC452 G](https://atcoder.jp/contests/abc452/tasks/abc452_g)）
+- [Z アルゴリズムで各位置から使える接頭辞の長さを求め、最小区間被覆にする](abc257_g.cpp)（[ABC257 G](https://atcoder.jp/contests/abc257/tasks/abc257_g)）
+- [接尾辞配列の隣接 LCP を Cartesian 木で分割し、全接尾辞との LCP の和を求める](abc213_f.cpp)（[ABC213 F](https://atcoder.jp/contests/abc213/tasks/abc213_f)）
 - [最長共通接頭辞で一致範囲を飛ばし、ちょうど1か所だけ異なる隣接区間の組を数える](abc485_g.cpp)（[ABC485 G](https://atcoder.jp/contests/abc485/tasks/abc485_g)）
 - [2文字ずつ伏せて近い文字列を集計し、同じ組の重複を補正する](abc483_e.cpp)（[ABC483 E](https://atcoder.jp/contests/abc483/tasks/abc483_e)）
 - [Trie で正誤列を削除・再挿入し、辞書順の通過ラインで同点も含めて判定する](abc475_e.cpp)（[ABC475 E](https://atcoder.jp/contests/abc475/tasks/abc475_e)）
@@ -367,6 +388,7 @@
 
 ### 幾何
 
+- [時刻と位置を2つの座標に変換し、最長狭義減少部分列から必要なロボット台数を求める](abc457_g.cpp)（[ABC457 G](https://atcoder.jp/contests/abc457/tasks/abc457_g)）
 - [同じ行・列の区間を併合し、縦横の交差数を引いて黒マスを数える](awc0228_e.cpp)（[AWC0228 E](https://atcoder.jp/contests/awc0228/tasks/awc0228_e)）
 - [座標の置き換えでマンハッタン距離を軸ごとの最大差にし、更新つきで区間の最遠距離を求める](abc437_f.cpp)（[ABC437 F](https://atcoder.jp/contests/abc437/tasks/abc437_f)）
 - [黒マスに重なる窓の左上座標を長方形にし、和集合の面積を引く](abc449_f.cpp)（[ABC449 F](https://atcoder.jp/contests/abc449/tasks/abc449_f)）

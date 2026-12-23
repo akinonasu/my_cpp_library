@@ -151,6 +151,8 @@ int main() {
 }
 ```
 
+[ABC457 G](../tests/atcoder/abc457_g.cpp) では `manhattan_to_chebyshev(t, x)` を使って移動可能条件を `t+x` と `t-x` がともに非減少である条件に変換します。辞書順に整列して、`t-x` の最長狭義減少部分列の長さを求めます。
+
 <a name="example-manhattan-mst"></a>
 
 ## マンハッタン距離の最小全域木

@@ -196,6 +196,8 @@ int main() {
 }
 ```
 
+[ABC457 G](../tests/atcoder/abc457_g.cpp) は、座標を変換してできた列を非減少部分列に分割する最小個数の問題です。`lis_length(v, true, std::greater<>{})` で最長狭義減少部分列の長さを求めます。
+
 <a name="example-adjacent-swap-distance"></a>
 
 ## 二つの列の最小隣接交換回数

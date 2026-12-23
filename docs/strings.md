@@ -55,6 +55,8 @@ int main() {
 }
 ```
 
+[ABC257 G](../tests/atcoder/abc257_g.cpp) は `z_algorithm(s + '#' + t)` で各開始位置の最長一致区間を作り、`min_interval_cover_count` で必要な接頭辞の最小個数を求めます。被覆が重なっても、前の接頭辞を次の開始位置で切れば連結できます。
+
 <a name="example-aho-corasick"></a>
 
 ## 複数のパターンを一度に検索する
@@ -161,6 +163,10 @@ int main() {
     assert(longest_common_substring(s, "ananas") == "anana");
 }
 ```
+
+[ABC213 F](../tests/atcoder/abc213_f.cpp) は隣接 LCP の区間最小値が離れた2接尾辞の LCP になることを使い、Cartesian 木で左右の接尾辞への寄与をまとめて集計します。
+
+[ABC452 G](../tests/atcoder/abc452_g.cpp) はランレングス圧縮で値と長さを符号化して、区切りを含まない異なる部分文字列の個数を接尾辞配列・LCP から求めます。
 
 <a name="example-minimum-rotation"></a>
 
