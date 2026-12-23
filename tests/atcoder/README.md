@@ -25,6 +25,14 @@
 | [ABC213 F](abc213_f.cpp) | 接尾辞配列・LCP × Cartesian 木 | 共通接頭辞長の和を区間最小値の分割で集計する |
 | [ABC451 G](abc451_g.cpp) | グラフ × XOR 基底 × Binary Trie | 閉路の XOR を消して点対を数える |
 | [ABC452 G](abc452_g.cpp) | ランレングス圧縮 × 接尾辞配列・LCP | 条件を満たす連長を符号化して異なる部分文字列を数える |
+| [ABC207 D](abc207_d.cpp) | 偏角ソート × KMP | 回転・平行移動で合同かを巡回列の一致に変える |
+| [ABC401 F](abc401_f.cpp) | 木の偏心度 × 重み付き絶対距離和 | 木を結んだときの直径の総和を整数軸へ移す |
+| [ABC413 G](abc413_g.cpp) | 近傍点対列挙 × Union-Find | 巨大盤面の到達判定を壁の連結性に変える |
+| [ABC461 D](abc461_d.cpp) | 二次元累積和 × 単調境界 | 長方形の和が K 以下となる端点の組を数える |
+| [ABC465 G](abc465_g.cpp) | 区間集合 × 剰余の数え上げ | mex の変化を円環上の区間と開始点の頻度に変える |
+| [ABC470 F](abc470_f.cpp) | Union-Find × 多項係数 | 連結成分内の文字の並べ方と交換の偶奇を数える |
+| [ABC480 G](abc480_g.cpp) | 単調スタック × 遅延セグメント木 | 極値が変わる開始位置を区間更新して分割 DP を進める |
+| [ARC201 C](arc201_c.cpp) | Trie × Static Top Tree | 接頭辞での被覆を頂点更新つきの木 DP に変換する |
 
 <a name="以前のabc"></a>
 <a name="最近のabc新しい回から"></a>
@@ -38,6 +46,7 @@
 
 ### 配列・集合
 
+- [円環の存在値を区間集合で管理し、開始点の剰余の頻度から mex の総和を更新する](abc465_g.cpp)（[ABC465 G](https://atcoder.jp/contests/abc465/tasks/abc465_g)）
 - [直前の高いビルの添字を Wavelet Matrix に載せ、2地点から見えるビルを数える](abc379_f.cpp)（[ABC379 F](https://atcoder.jp/contests/abc379/tasks/abc379_f)）
 - [白マスの区間集合から塗った区間を除き、残った長さを求める](abc435_e.cpp)（[ABC435 E](https://atcoder.jp/contests/abc435/tasks/abc435_e)）
 - [値ごとの個数と総和を二つの Fenwick 木に持たせ、上下限で丸めた後の和を求める](abc432_e.cpp)（[ABC432 E](https://atcoder.jp/contests/abc432/tasks/abc432_e)）
@@ -113,6 +122,8 @@
 
 ### グラフ・木
 
+- [2本の木の偏心度を求め、重み付き絶対距離和に変換して結んだ木の直径の総和を求める](abc401_f.cpp)（[ABC401 F](https://atcoder.jp/contests/abc401/tasks/abc401_f)）
+- [連結成分の文字多重集合の並べ方を掛け、交換回数の偶奇を考慮する](abc470_f.cpp)（[ABC470 F](https://atcoder.jp/contests/abc470/tasks/abc470_f)）
 - [グラフの閉路 XOR を基底にし、正規化した頂点間 XOR がしきい値以下になる組を数える](abc451_g.cpp)（[ABC451 G](https://atcoder.jp/contests/abc451/tasks/abc451_g)）
 - [頂点番号の小さい順に必要な木のパスを伸ばし、mex が下限以上になる組の数を足す](abc438_f.cpp)（[ABC438 F](https://atcoder.jp/contests/abc438/tasks/abc438_f)）
 - [バケツの移動と途中で加わる水量をダブリングで集約する](abc438_e.cpp)（[ABC438 E](https://atcoder.jp/contests/abc438/tasks/abc438_e)）
@@ -200,6 +211,8 @@
 
 ### グリッド
 
+- [斜めも含む近傍の壁を幾何の点対列挙で結び、左上から右下への経路を遮るか判定する](abc413_g.cpp)（[ABC413 G](https://atcoder.jp/contests/abc413/tasks/abc413_g)）
+- [上下端を固定し、二次元累積和と単調境界から和が K の長方形を数える](abc461_d.cpp)（[ABC461 D](https://atcoder.jp/contests/abc461/tasks/abc461_d)）
 - [鏡を変えるかどうかを 0 / 1 の辺にし、反射経路の最少変更回数を求める](abc431_e.cpp)（[ABC431 E](https://atcoder.jp/contests/abc431/tasks/abc431_e)）
 - [盤面の各列を min-plus 行列にし、マスを切り替えるたびに最短距離を求める](abc429_f.cpp)（[ABC429 F](https://atcoder.jp/contests/abc429/tasks/abc429_f)）
 - [6 桁の ID を 6 次元座標に見立て、各桁の範囲を満たす個数を数える](abc465_f.cpp)（[ABC465 F](https://atcoder.jp/contests/abc465/tasks/abc465_f)）
@@ -231,6 +244,7 @@
 
 ### 列・DP
 
+- [単調スタックで最大値・最小値が変わる区間を求め、遅延セグ木で分割 DP の候補を更新する](abc480_g.cpp)（[ABC480 G](https://atcoder.jp/contests/abc480/tasks/abc480_g)）
 - [円に収まる正方形の各列の個数を足し、90 度回転の対称性で全体に戻す](abc389_d.cpp)（[ABC389 D](https://atcoder.jp/contests/abc389/tasks/abc389_d)）
 - [整列した主菜・副菜の価格に上限がかかる境界で分け、定食の総額を求める](abc321_d.cpp)（[ABC321 D](https://atcoder.jp/contests/abc321/tasks/abc321_d)）
 - [二変数関数がしきい値以上になる各行の最初の値を比べる](abc246_d.cpp)（[ABC246 D](https://atcoder.jp/contests/abc246/tasks/abc246_d)）
@@ -348,6 +362,7 @@
 
 ### 文字列
 
+- [全単語の Trie を固定木にし、接頭辞が選ばれる確率の木 DP を頂点更新で管理する](arc201_c.cpp)（[ARC201 C](https://atcoder.jp/contests/arc201/tasks/arc201_c)）
 - [連長圧縮を利用して正しい連長の区間を符号化し、接尾辞配列から異なる部分文字列を数える](abc452_g.cpp)（[ABC452 G](https://atcoder.jp/contests/abc452/tasks/abc452_g)）
 - [Z アルゴリズムで各位置から使える接頭辞の長さを求め、最小区間被覆にする](abc257_g.cpp)（[ABC257 G](https://atcoder.jp/contests/abc257/tasks/abc257_g)）
 - [接尾辞配列の隣接 LCP を Cartesian 木で分割し、全接尾辞との LCP の和を求める](abc213_f.cpp)（[ABC213 F](https://atcoder.jp/contests/abc213/tasks/abc213_f)）
@@ -388,6 +403,7 @@
 
 ### 幾何
 
+- [重心を合わせて偏角順に並べ、隣接ベクトルの長さ・内積・外積を巡回列にして合同判定する](abc207_d.cpp)（[ABC207 D](https://atcoder.jp/contests/abc207/tasks/abc207_d)）
 - [時刻と位置を2つの座標に変換し、最長狭義減少部分列から必要なロボット台数を求める](abc457_g.cpp)（[ABC457 G](https://atcoder.jp/contests/abc457/tasks/abc457_g)）
 - [同じ行・列の区間を併合し、縦横の交差数を引いて黒マスを数える](awc0228_e.cpp)（[AWC0228 E](https://atcoder.jp/contests/awc0228/tasks/awc0228_e)）
 - [座標の置き換えでマンハッタン距離を軸ごとの最大差にし、更新つきで区間の最遠距離を求める](abc437_f.cpp)（[ABC437 F](https://atcoder.jp/contests/abc437/tasks/abc437_f)）
