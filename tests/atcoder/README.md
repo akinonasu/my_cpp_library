@@ -367,6 +367,7 @@
 
 ### 幾何
 
+- [同じ行・列の区間を併合し、縦横の交差数を引いて黒マスを数える](awc0228_e.cpp)（[AWC0228 E](https://atcoder.jp/contests/awc0228/tasks/awc0228_e)）
 - [座標の置き換えでマンハッタン距離を軸ごとの最大差にし、更新つきで区間の最遠距離を求める](abc437_f.cpp)（[ABC437 F](https://atcoder.jp/contests/abc437/tasks/abc437_f)）
 - [黒マスに重なる窓の左上座標を長方形にし、和集合の面積を引く](abc449_f.cpp)（[ABC449 F](https://atcoder.jp/contests/abc449/tasks/abc449_f)）
 - [頂点列を弦で閉じた部分多角形の面積と重心を求める](abc472_f.cpp)（[ABC472 F](https://atcoder.jp/contests/abc472/tasks/abc472_f)）

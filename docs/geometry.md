@@ -249,6 +249,8 @@ int main() {
 }
 ```
 
+[AWC0228 E](../tests/atcoder/awc0228_e.cpp) では、同じ行・列の重複を `merge_intervals` で先に併合します。各閉区間のマス数 `r-l+1` の合計から、水平線分と垂直線分の交差数を引くと、黒マスの総数になります。
+
 <a name="example-minimum-enclosing-circle"></a>
 
 ## すべての点を含む最小の円を求める
