@@ -62,10 +62,15 @@ check() {
     seen[$name]=1
     if "$list_only"; then return 0; fi
     printf '%s\n' "$2" > "$tmp/in"
-    printf '%s\n' "$3" > "$tmp/expected"
     "$cxx" -std=c++23 -O2 -Wall -Wextra -Werror -I. "tests/atcoder/$name.cpp" -o "$tmp/run"
     "$tmp/run" < "$tmp/in" > "$tmp/actual"
-    diff -u "$tmp/expected" "$tmp/actual"
+    if (( $# == 2 )); then
+        # 解が一意でない例は入出力を問題専用チェッカーに渡す。
+        perl "tests/atcoder/${name}_check.pl" "$tmp/in" "$tmp/actual"
+    else
+        printf '%s\n' "$3" > "$tmp/expected"
+        diff -u "$tmp/expected" "$tmp/actual"
+    fi
     printf '%s: OK\n' "$name"
 }
 
@@ -2718,3 +2723,20 @@ check abc216_d '2 2
 1 2
 2
 1 2' 'Yes'
+
+check abc448_f '3
+0 6
+3 5
+2 4'
+
+check abc448_f '10
+9706344 19786176
+19341349 15565412
+5711023 19068083
+12521132 14054301
+14767612 17088029
+14961700 18526945
+13801766 5740101
+6581153 8643675
+13176196 16586661
+4086263 5172719'

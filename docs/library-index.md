@@ -409,6 +409,7 @@
 | 区間内の部分集合 XOR の最大値・XOR 基底 | [range_max_subset_xor.hpp](../algorithm/range_max_subset_xor.hpp) | `RangeSubsetXorQuery` | [区間内の部分集合で XOR の最大値を求める](sequences.md#example-range-max-subset-xor) / [CF 1100F](../tests/codeforces/cf1100f.cpp) |
 | 区間 LIS・最長増加／非減少部分列の長さ | [range_lis.hpp](../algorithm/range_lis.hpp) | `range_lis` | [各区間の最長増加部分列の長さ](sequences.md#example-range-lis) |
 | 更新のない列の区間クエリを、端の追加・削除でまとめて処理（Mo 法） | [mo.hpp](../algorithm/mo.hpp) | `mo` | [左右端の出し入れ（Mo 法）](sequences.md#example-mo) / [ABC242 G](../tests/atcoder/abc242_g.cpp) / [ABC293 G](../tests/atcoder/abc293_g.cpp) |
+| 平面上の点を縦の帯に分けて蛇行する順序を作る | [mo.hpp](../algorithm/mo.hpp) | `mo_order` | [点の巡回順を作る](sequences.md#example-mo-order) / [ABC448 F](../tests/atcoder/abc448_f.cpp) |
 
 <a name="section-math"></a>
 

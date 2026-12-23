@@ -214,6 +214,7 @@
 
 ### 列・DP
 
+- [平面上の点を縦の帯ごとに蛇行して、移動距離を抑えた巡回順を作る](abc448_f.cpp)（[ABC448 F](https://atcoder.jp/contests/abc448/tasks/abc448_f)）
 - [目標個数との差を相殺し、最少のやり取りを復元する](abc432_f.cpp)（[ABC432 F](https://atcoder.jp/contests/abc432/tasks/abc432_f)）
 - [品物を必ず選ぶ場合と外す場合の最大価値を比べ、最適解での採否を分類する](abc441_f.cpp)（[ABC441 F](https://atcoder.jp/contests/abc441/tasks/abc441_f)）
 - [一方を昇順・同値の中はもう一方を降順に並べ、最長増加部分列を求める](abc439_e.cpp)（[ABC439 E](https://atcoder.jp/contests/abc439/tasks/abc439_e)）
