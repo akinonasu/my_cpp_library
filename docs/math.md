@@ -357,6 +357,8 @@ int main() {
 }
 ```
 
+[ABC445 E](../tests/atcoder/abc445_e.cpp) は素因数分解と `DistinctTopK<2, int>` を組み合わせて、素数ごとに除外したときの指数の減少量を求めます。
+
 <a name="example-matrix"></a>
 
 ## 行列累乗・逆行列と連立一次方程式

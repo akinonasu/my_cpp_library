@@ -916,6 +916,8 @@ int main() {
 }
 ```
 
+[ABC213 F](../tests/atcoder/abc213_f.cpp) は接尾辞配列の隣接 LCP の最小値で接尾辞を左右に分け、反復処理で各接尾辞との LCP の和を求めます。
+
 <a name="example-small-cycles"></a>
 
 ## 三角形の列挙と辺ごとの 4 閉路数
