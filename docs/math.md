@@ -192,6 +192,8 @@ int main() {
 
 [Rational](../math/rational.hpp) は分子・分母を既約分数で持ち、計算や比較を丸めずに行います。約分後の分子と正の分母が `long` に収まる範囲で使えます。[ABC274 F のコード](../tests/atcoder/abc274_f.cpp)では、閉区間へ入る時刻と出る時刻を正確に並べ、同時なら入る魚を足してから出る魚を引きます。分母に上限をつけて値を近似したい場合は、下の Stern–Brocot 木を使います。
 
+[ABC479 G](../tests/atcoder/abc479_g.cpp) は比例条件を原点を通る直線に置き換え、傾きを重み付き中央値として求めます。有理数と外積で丸め誤差のない答えを計算します。
+
 <a name="example-stern-brocot-tree"></a>
 
 ## 分母の上限を指定して平方根を近似する
@@ -520,6 +522,10 @@ int main() {
 ```
 
 色ごとの包除原理をまとめる [ABC462 G](../tests/atcoder/abc462_g.cpp) と、確率の母関数を掛け合わせる [ABC473 G](../tests/atcoder/abc473_g.cpp) の両方で使えます。
+
+[ARC115 D](../tests/atcoder/arc115_d.cpp) は連結成分ごとの奇数次数頂点の選び方を二項係数で表し、母関数の積にします。全域森の外の辺の選択は独立です。
+
+[ABC331 G](../tests/atcoder/abc331_g.cpp) は未収集のラベル集合の枚数を多項式の次数にし、包除の符号つき係数から全種類が揃うまでの期待値を求めます。
 
 <a name="example-subset-convolution"></a>
 

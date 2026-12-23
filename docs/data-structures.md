@@ -611,6 +611,8 @@ int main() {
 }
 ```
 
+[ABC218 G](../tests/atcoder/abc218_g.cpp) は根から各頂点までの値を永続 Binary Trie の版にし、親の版を変更せず子へ分岐します。葉で経路の中央値を求めて木のゲームを解きます。
+
 <a name="example-range-majority"></a>
 
 ## 区間の過半数を占める値
@@ -799,6 +801,8 @@ int main() {
 [ABC337 G](../tests/atcoder/abc337_g.cpp) では重軽分解で部分木を連続区間にし、頂点番号が指定値未満の頂点数を求めます。
 
 [ABC379 F](../tests/atcoder/abc379_f.cpp) は単調スタックで直前の高いビルの位置を列に変換し、`WaveletMatrix<int, void>::count_less_eq(r + 1, n, l)` で遮られないビルの個数を数えます。
+
+[ABC438 G](../tests/atcoder/abc438_g.cpp) は周期列の相手の添字を関数グラフのサイクルに並べ、しきい値未満の値の和と個数から min の総和を求めます。
 
 <a name="example-persistent-lazy-segtree"></a>
 

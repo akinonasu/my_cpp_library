@@ -524,6 +524,8 @@ int main() {
 
 [ABC445 G](../tests/atcoder/abc445_g.cpp) では、同時に選べないマスを辺で結んで二部グラフにし、最大独立集合を盤面の配置に戻します。
 
+[ABC274 G](../tests/atcoder/abc274_g.cpp) は盤面を横・縦の空き区間に分け、マスを辺とみなすことで、カメラの最小台数を二部グラフの最小頂点被覆に帰着します。
+
 <a name="example-graph-isomorphism"></a>
 
 ## グラフの同型判定と頂点の対応
@@ -921,6 +923,8 @@ int main() {
 ```
 
 [ABC213 F](../tests/atcoder/abc213_f.cpp) は接尾辞配列の隣接 LCP の最小値で接尾辞を左右に分け、反復処理で各接尾辞との LCP の和を求めます。
+
+[ABC311 G](../tests/atcoder/abc311_g.cpp) は長方形の上下端を固定し、各列の最小値で Cartesian 木を作ります。部分木の横幅まで広げ、二次元累積和で総和を得ると最小値と総和の積を最大化できます。
 
 <a name="example-small-cycles"></a>
 
