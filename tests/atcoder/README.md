@@ -214,6 +214,10 @@
 
 ### 列・DP
 
+- [円に収まる正方形の各列の個数を足し、90 度回転の対称性で全体に戻す](abc389_d.cpp)（[ABC389 D](https://atcoder.jp/contests/abc389/tasks/abc389_d)）
+- [整列した主菜・副菜の価格に上限がかかる境界で分け、定食の総額を求める](abc321_d.cpp)（[ABC321 D](https://atcoder.jp/contests/abc321/tasks/abc321_d)）
+- [二変数関数がしきい値以上になる各行の最初の値を比べる](abc246_d.cpp)（[ABC246 D](https://atcoder.jp/contests/abc246/tasks/abc246_d)）
+
 - [平面上の点を縦の帯ごとに蛇行して、移動距離を抑えた巡回順を作る](abc448_f.cpp)（[ABC448 F](https://atcoder.jp/contests/abc448/tasks/abc448_f)）
 - [目標個数との差を相殺し、最少のやり取りを復元する](abc432_f.cpp)（[ABC432 F](https://atcoder.jp/contests/abc432/tasks/abc432_f)）
 - [品物を必ず選ぶ場合と外す場合の最大価値を比べ、最適解での採否を分類する](abc441_f.cpp)（[ABC441 F](https://atcoder.jp/contests/abc441/tasks/abc441_f)）
@@ -288,7 +292,6 @@
 - [素因数がちょうど2種類の整数を篩で選び、その平方から指定値以下の最大値を探す](abc400_e.cpp)（[ABC400 E](https://atcoder.jp/contests/abc400/tasks/abc400_e)）
 - [倍数ゼータ変換で倍数の個数を数え、各要素を含む K 個の GCD を最大化する](abc393_e.cpp)（[ABC393 E](https://atcoder.jp/contests/abc393/tasks/abc393_e)）
 - [集合を表す多項式を自己畳み込みし、等差数列になる三つ組の両端を数える](abc392_g.cpp)（[ABC392 G](https://atcoder.jp/contests/abc392/tasks/abc392_g)）
-- [円の中に収まる正方形の個数を、各列の上端を整数平方根で求めて数える](abc389_d.cpp)（[ABC389 D](https://atcoder.jp/contests/abc389/tasks/abc389_d)）
 - [XOR 変換で部分列の集計を変換先ごとの独立な計算に分ける](abc367_g.cpp)（[ABC367 G](https://atcoder.jp/contests/abc367/tasks/abc367_g)）
 - [GF(2) の解空間の基底を各ビットに割り当て、隣接頂点の XOR が0になる正整数を構成する](abc366_g.cpp)（[ABC366 G](https://atcoder.jp/contests/abc366/tasks/abc366_g)）
 - [同じ完全累乗数を重複なく数え、別扱いの 1 を加える](abc361_f.cpp)（[ABC361 F](https://atcoder.jp/contests/abc361/tasks/abc361_f)）

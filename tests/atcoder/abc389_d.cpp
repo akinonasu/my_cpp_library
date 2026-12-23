@@ -1,18 +1,17 @@
-#include "math/kth_root_integer.hpp"
+#include "algorithm/monotone_prefix.hpp"
 
 #include <iostream>
 
 int main() {
-    long r;
+    int r;
     std::cin >> r;
 
-    // 座標を 2 倍すると、最も遠い頂点の条件は (2|x|+1)² + (2|y|+1)² <= 4r²。
-    long answer = 0;
-    for (long x = 0; x < r; ++x) {
-        long dx = 2 * x + 1;
-        long dy = kth_root_integer(4 * r * r - dx * dx);
-        long max_y = (dy - 1) / 2;
-        answer += (x == 0 ? 1 : 2) * (2 * max_y + 1);
-    }
+    // 原点以外の中心は、90 度ずつ回すとちょうど 1 つが x > 0, y >= 0 に入る。
+    long answer = 1;
+    auto inside = [r](int i, int y) {
+        long dx = 2L * (i + 1) + 1, dy = 2L * y + 1;  // 最も遠い頂点 (x+1/2, y+1/2) の座標を 2 倍
+        return dx * dx + dy * dy <= 4L * r * r;
+    };
+    for_each_monotone_prefix(r - 1, r, inside, [&](int, int k) { answer += 4L * k; });
     std::cout << answer << '\n';
 }
