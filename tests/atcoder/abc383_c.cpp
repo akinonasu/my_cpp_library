@@ -15,12 +15,12 @@ int main() {
     Grid g(rows);
 
     // 全加湿器を同時に始点にすると、各マスの距離は最寄りの加湿器からの歩数になる。
-    auto dist = grid_bfs(g, g.find_all('H'));
+    auto dist = grid_bfs_within(g, g.find_all('H'), d);
     int ans = 0;
     for (int r = 0; r < h; ++r) {
         for (int c = 0; c < w; ++c) {
-            // 壁や未到達のマスは -1。加湿器自身は距離 0 として数える。
-            if (0 <= dist(r, c) && dist(r, c) <= d) ++ans;
+            // 加湿されないマスは -1。加湿器自身は距離 0 として数える。
+            if (dist(r, c) != -1) ++ans;
         }
     }
     std::cout << ans << '\n';

@@ -21,7 +21,7 @@ int main() {
         // 自分以外にも同じ接頭辞を持つ単語があれば、その頂点を 2 語以上が通る。
         int v = 0, len = 0;
         for (char ch : word) {
-            v = trie.nodes[v].next[ch - 'a'];
+            v = trie.step(v, ch);
             if (trie.nodes[v].subtree_count < 2) break;
             ++len;
         }

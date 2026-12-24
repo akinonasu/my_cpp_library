@@ -13,6 +13,7 @@
 
 - [迷路の最短経路を移動文字列にする](#example-bfs)
 - [複数の始点からの距離と連結成分](#example-bfs-2)
+- [指定歩数以内に到達できるマスを調べる](#example-bfs-within)
 - [周囲に接している連結成分を調べる](#example-adjacent-ids)
 - [壁を壊す回数や移動費用を最小化する](#example-bfs-3)
 - [隣接リストに変換してワープ辺を足す](#example-to-graph)
@@ -70,6 +71,33 @@ int main() {
     assert(islands.count() == 3);
 }
 ```
+
+<a name="example-bfs-within"></a>
+
+## 指定歩数以内に到達できるマスを調べる
+`grid_bfs_within(g, starts, d)` は最短距離が `d` 以下のマスだけ距離を返します。距離が `d` を超えるマスや壁・未到達のマスは `-1` になります。始点は 1 マスでも複数でもよく、`d = 0` なら始点だけが距離 0 です。
+
+```cpp
+#include "grid_graph/bfs.hpp"
+#include <cassert>
+
+int main() {
+    Grid g{"H...", ".#H.", "...."};
+    auto dist = grid_bfs_within(g, g.find_all('H'), 1);
+    assert(dist(0, 0) == 0);   // 始点自身
+    assert(dist(1, 3) == 1);   // ちょうど 1 歩も含む
+    assert(dist(2, 0) == -1);  // 2 歩必要
+    assert(dist(1, 1) == -1);  // 壁
+
+    int count = 0;
+    for (int r = 0; r < g.h(); ++r)
+        for (int c = 0; c < g.w(); ++c)
+            if (dist(r, c) != -1) ++count;
+    assert(count == 7);
+}
+```
+
+始点が空なら全マス `-1` です。既定は 4 近傍、`grid_bfs_within<8>(...)` なら 8 近傍です。`d` は非負を渡し、壁の文字や通過判定は `grid_bfs` と同様に末尾の引数に指定できます（文字盤面の壁始点は無視、通過判定関数の場合は移動先だけを判定します）。上限を超える探索は省きますが、距離盤面の初期化・返却は必要なので時間 O(HW+始点数)、空間 O(HW) です。
 
 <a name="example-adjacent-ids"></a>
 

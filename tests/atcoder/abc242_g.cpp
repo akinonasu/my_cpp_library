@@ -1,4 +1,4 @@
-#include "algorithm/mo.hpp"
+#include "algorithm/range_frequency_sum.hpp"
 
 #include <iostream>
 #include <utility>
@@ -19,15 +19,7 @@ int main() {
         --l;
     }
 
-    // 追加後にその色の人数が偶数なら 1 組増え、削除前に偶数なら 1 組減る。
-    std::vector<int> count(n + 1), answer(q);
-    int pairs = 0;
-    auto add = [&](int i) {
-        if (++count[color[i]] % 2 == 0) ++pairs;
-    };
-    auto remove = [&](int i) {
-        if (count[color[i]]-- % 2 == 0) --pairs;
-    };
-    mo(n, queries, add, remove, [&](int id) { answer[id] = pairs; });
-    for (int x : answer) std::cout << x << '\n';
+    // 色ごとの出現回数を c とすると、作れるペアは c / 2 組。
+    auto answer = range_frequency_sum(color, queries, [](long c) { return c / 2; });
+    for (long x : answer) std::cout << x << '\n';
 }

@@ -34,7 +34,7 @@ int main() {
     for (int i = 0; i < n; ++i) {
         for (int j = 0; j < n; ++j) {
             // 末尾が s[i] のとき、s[j] の接頭辞と重なる分は追加しない。
-            int overlap = prefix_function(s[j] + '#' + s[i]).back();
+            int overlap = suffix_prefix_overlap(s[i], s[j]);
             cost[i][j] = int(s[j].size()) - overlap;
         }
     }

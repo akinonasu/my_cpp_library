@@ -6,7 +6,9 @@
 #include <vector>
 
 // 無向木を重軽分解し、パスを O(log n) 個、部分木を 1 個の半開区間で表す。
-// 全辺を追加してから build を呼ぶ。構築は非再帰で時間・空間 O(n)、LCA・祖先・パス分解は O(log n)。
+// 非空の無向連結木（頂点は [0, n)、各辺を両方向に 1 回ずつ格納）が前提。
+// from_graph(g, root) で構築するか、全辺を追加してから build(root) を呼ぶ。
+// 構築は非再帰で時間・空間 O(n)、LCA・祖先・パス分解は O(log n)。
 class HeavyLightDecomposition {
     int n;
     std::vector<std::vector<int>> g;
@@ -21,9 +23,20 @@ class HeavyLightDecomposition {
 #endif
     }
 
+    HeavyLightDecomposition(int n, std::vector<std::vector<int>> graph)
+        : n(n), g(std::move(graph)), parent_(n, -1), depth_(n, 0), sz_(n, 0), heavy_(n, -1), head_(n, 0), in_(n, 0), out_(n, 0), rev_(n, 0) {}
+
    public:
     explicit HeavyLightDecomposition(int n)
-        : n(n), g(n), parent_(n, -1), depth_(n, 0), sz_(n, 0), heavy_(n, -1), head_(n, 0), in_(n, 0), out_(n, 0), rev_(n, 0) {}
+        : HeavyLightDecomposition(n, std::vector<std::vector<int>>(n)) {}
+
+    // 隣接リストの順序を保って構築する。直後から問い合わせ可能で、build(root) による再根付けも可。
+    static HeavyLightDecomposition from_graph(std::vector<std::vector<int>> g, int root = 0) {
+        int n = int(g.size());
+        HeavyLightDecomposition hld(n, std::move(g));
+        hld.build(root);
+        return hld;
+    }
 
     // 無向辺を追加
     void add_edge(int u, int v) {

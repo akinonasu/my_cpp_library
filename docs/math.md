@@ -19,6 +19,7 @@
 - [行列累乗・逆行列と連立一次方程式](#example-matrix)
 - [線形漸化式の第 n 項を求める](#example-linear-recurrence)
 - [ボスタン–モリ法で遠い項を求める](#example-bostan-mori)
+- [各重みを何回でも選んで目標の和を作る](#example-count-unbounded-sum)
 - [冪ごとに同じ次数の係数を一括で求める](#example-fps-power-projection)
 - [多項式とビット演算の畳み込み](#example-convolution)
 - [多項式列の総積を求める](#example-polynomial-product)
@@ -123,7 +124,6 @@ int main() {
 ```
 
 [ABC350 D](../tests/atcoder/abc350_d.cpp) は各連結成分の人数から作れる友達の組数を数えます。
-[ABC293 G](../tests/atcoder/abc293_g.cpp) では Mo の追加・削除時に選んだ 1 個と組む 2 個の選び方を集計します。
 
 <a name="example-combination"></a>
 
@@ -453,7 +453,33 @@ int main() {
 }
 ```
 
-[ABC198 F](../tests/atcoder/abc198_f.cpp) では立方体の回転ごとの面の閉路長から母関数の分母を作ります。`polynomial_product` と `bostan_mori` で各回転に固定される割り当てを数え、その平均を求めます。
+重み付きの非負整数解を数えるときは、次の `count_unbounded_sum` が内部で `polynomial_product` と `bostan_mori` を使います。
+
+<a name="example-count-unbounded-sum"></a>
+
+## 各重みを何回でも選んで目標の和を作る
+
+`count_unbounded_sum(weights, target)` は、各重みを何個使うか決めて、重み付き和がちょうど `target` になる非負整数ベクトルの個数を法998244353の `int` で返します。同じ重みでも別々の変数とし、選ぶ順序は数えません。
+
+重みは正の `int`、目標は `long`。負の目標は0通り、目標0は1通りです。
+正の目標に使える重みがない場合や、使える重みの最大公約数で目標が割り切れない場合は0通りです。それ以外では、目標を超える重みを除き、最大公約数で割った後の総和 D が 2²²−1 以下であることが条件です。目標が巨大で D が小さい問題に向き、D が大きく目標が小さい場合は通常の完全ナップサック DP が適します。
+
+```cpp
+#include "math/count_unbounded_sum.hpp"
+#include <cassert>
+
+int main() {
+    // x + 2*y = 3 → (3,0), (1,1)
+    assert(count_unbounded_sum({1, 2}, 3) == 2);
+    // 2*x + 2*y = 4 → (0,2), (1,1), (2,0)
+    assert(count_unbounded_sum({2, 2}, 4) == 3);
+    // 2*x + 3*y <= 4 → 余り用の変数 z を加えて 2*x+3*y+z=4
+    assert(count_unbounded_sum({2, 3, 1}, 4) == 4);
+}
+```
+
+[ABC198 F](../tests/atcoder/abc198_f.cpp) は立方体の回転で同じ値を取る面の閉路長を重みにし、各回転で固定される割り当てを数えます。
+[ABC436 G](../tests/atcoder/abc436_g.cpp) は不等式を余り用の重み1の変数を追加して等式に直します。
 
 <a name="example-fps-power-projection"></a>
 

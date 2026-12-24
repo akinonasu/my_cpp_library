@@ -1,23 +1,14 @@
 #include "data_structure/wavelet_matrix.hpp"
 #include "graph/heavy_light_decomposition.hpp"
+#include "utility/input.hpp"
 
 #include <iostream>
 #include <numeric>
 #include <vector>
 
 int main() {
-    std::ios::sync_with_stdio(false);
-    std::cin.tie(nullptr);
-
-    int n;
-    std::cin >> n;
-    HeavyLightDecomposition tree(n);
-    for (int i = 1; i < n; ++i) {
-        int u, v;
-        std::cin >> u >> v;
-        tree.add_edge(u - 1, v - 1);
-    }
-    tree.build();
+    int n = read_val<int>();
+    auto tree = HeavyLightDecomposition::from_graph(read_graph(n, n - 1));
 
     // 部分木を連続区間にし、その中で指定した頂点番号より小さい頂点を数える。
     std::vector<int> order(n);

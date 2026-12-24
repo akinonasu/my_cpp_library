@@ -1,5 +1,4 @@
-#include "algorithm/mo.hpp"
-#include "math/choose2.hpp"
+#include "algorithm/range_frequency_sum.hpp"
 
 #include <iostream>
 #include <utility>
@@ -19,18 +18,7 @@ int main() {
         --l;
     }
 
-    // 出し入れする 1 個と組む 2 個を、追加前・削除後の同じ値の c 個から選ぶ。
-    std::vector<int> count(200001);
-    std::vector<long> answer(q);
-    long triples = 0;
-    auto add = [&](int i) {
-        int c = count[a[i]]++;
-        triples += choose2(c);
-    };
-    auto remove = [&](int i) {
-        int c = --count[a[i]];
-        triples -= choose2(c);
-    };
-    mo(n, queries, add, remove, [&](int id) { answer[id] = triples; });
+    // 同じ値が c 個なら、そのうち 3 個を選ぶ組数は cC3。
+    auto answer = range_frequency_sum(a, queries, [](long c) { return c * (c - 1) * (c - 2) / 6; });
     for (long x : answer) std::cout << x << '\n';
 }

@@ -78,15 +78,21 @@ struct Trie {
         return true;
     }
 
-    // 指定した接頭辞を持つノード番号を取得 (存在しない場合は -1) - O(|prefix|)
+    // ノード v から文字 ch の辺を 1 回たどる。v は有効なノード番号 (根は 0) または -1。
+    // 辺がない・文字が範囲外・v == -1 なら -1。erase 後も構造上の辺は残る。時間・空間 O(1)。
+    int step(int v, char ch) const {
+        assert(v == -1 || (0 <= v && v < node_count()));
+        int c = ch - BASE;
+        if (v == -1 || c < 0 || c >= ALPHABET_SIZE) return -1;
+        return nodes[v].next[c];
+    }
+
+    // 指定した接頭辞の構造上のノード番号を取得 (存在しない場合は -1、空なら 0) - O(|prefix|)
     int find(std::string_view prefix) const {
         int node_id = 0;
         for (char ch : prefix) {
-            int c = ch - BASE;
-            if (c < 0 || c >= ALPHABET_SIZE || nodes[node_id].next[c] == -1) {
-                return -1;
-            }
-            node_id = nodes[node_id].next[c];
+            node_id = step(node_id, ch);
+            if (node_id == -1) return -1;
         }
         return node_id;
     }

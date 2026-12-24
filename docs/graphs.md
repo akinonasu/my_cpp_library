@@ -1356,6 +1356,15 @@ int main() {
 <a name="example-hld-edge-path-sum"></a>
 
 ## 辺の重みを更新して木の経路和を求める
+
+無向木の隣接リストがあれば、`auto hld = HeavyLightDecomposition::from_graph(g);` と書けます。根は既定で 0、第 2 引数で指定できます。入力が 1-indexed なら、`utility/input.hpp` の `read_graph(n, n - 1)` と組み合わせられます。
+
+```cpp
+auto hld = HeavyLightDecomposition::from_graph(read_graph(n, n - 1));
+```
+
+既存の `HeavyLightDecomposition hld(n);` に `add_edge(u, v)` で辺を加えて `build(root)` する方法も使えます。隣接リストは非空の無向連結木で、両向きの辺を 1 回ずつ含む 0-indexed の表とします。どちらの構築方法でも根を変えて `build(root)` し直せますが、区間・頂点の位置も変わるので、連携するセグメント木などは並べ直してください。
+
 辺の重みは子側の頂点の位置 `hld.index(hld.edge_to_child(u, v))` に置きます。その位置を一点更新し、`path_query(u, v, true, ...)` が渡す半開区間の和を足します。`true` は共通祖先に入る辺を除く指定です。同じ頂点間の経路和は 0 です。[ABC294 G の全体コード](../tests/atcoder/abc294_g.cpp)も参照してください。
 
 HLD は再帰を使わずに構築します。20 万頂点の一本道でも、スタック容量を増やさずに動くことを回帰テストで確認しています。
@@ -1367,10 +1376,8 @@ HLD は再帰を使わずに構築します。20 万頂点の一本道でも、�
 #include <vector>
 
 int main() {
-    HeavyLightDecomposition hld(3);
-    hld.add_edge(0, 1);
-    hld.add_edge(0, 2);
-    hld.build();
+    std::vector<std::vector<int>> g{{1, 2}, {0}, {0}};
+    auto hld = HeavyLightDecomposition::from_graph(g);
 
     const int a = hld.index(hld.edge_to_child(0, 1));
     const int b = hld.index(hld.edge_to_child(0, 2));

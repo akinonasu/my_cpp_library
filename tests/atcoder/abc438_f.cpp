@@ -1,20 +1,20 @@
 #include "graph/heavy_light_decomposition.hpp"
+#include "utility/input.hpp"
 
 #include <iostream>
+#include <utility>
+#include <vector>
 
 int main() {
-    std::ios::sync_with_stdio(false);
-    std::cin.tie(nullptr);
-
-    int n;
-    std::cin >> n;
-    HeavyLightDecomposition hld(n);
+    int n = read_val<int>();
+    // 辺の入力は 0-indexed なので隣接リストをそのまま作る。
+    std::vector<std::vector<int>> g(n);
     for (int i = 1; i < n; ++i) {
-        int u, v;
-        std::cin >> u >> v;
-        hld.add_edge(u, v);
+        auto [u, v] = read_pair<int, int>();
+        g[u].push_back(v);
+        g[v].push_back(u);
     }
-    hld.build(0);
+    auto hld = HeavyLightDecomposition::from_graph(std::move(g));
 
     // mex >= 1 のパスは 0 を通る。全組から、根の同じ子の部分木に収まる組を引く。
     long ans = long(n) * (n + 1) / 2;

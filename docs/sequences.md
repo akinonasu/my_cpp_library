@@ -18,6 +18,7 @@
 - [絶対誤差の合計を最小にして非減少列に直す（Slope Trick）](#example-slope-trick)
 - [各区間に含まれる値の種類数](#example-range-distinct)
 - [各区間の転倒数](#example-range-inversions)
+- [区間ごとの出現回数からペア数や三つ組数を求める](#example-range-frequency-sum)
 - [左右端の出し入れで区間の答えを求める（Mo 法）](#example-mo)
 - [平面上の点を帯ごとに蛇行して巡る](#example-mo-order)
 - [区間に含まれない最小の非負整数（mex）](#example-range-mex)
@@ -35,6 +36,7 @@
 - [ランレングス圧縮した2列を展開せずに比較する](#example-run-length-zip)
 
 - [座標圧縮で各要素の順位と復元表を作る](#example-coordinate-compress)
+- [順列から値の現在位置を求める](#example-inverse-permutation)
 
 - [一定間隔を空けて選ぶ個数ごとの最大和を求める](#example-max-spaced-sum-by-size)
 
@@ -276,13 +278,42 @@ int main() {
 }
 ```
 
+<a name="example-range-frequency-sum"></a>
+
+## 区間ごとの出現回数からペア数や三つ組数を求める
+
+`range_frequency_sum(a, queries, score)` は、各半開区間 `[l, r)` について値ごとの出現回数 c に `score(c)` を適用した和を返します。追加時・削除時の差分は Mo 法で自動更新するので、**c 個あるときの答え**だけを書けば使えます。
+
+```cpp
+#include "algorithm/range_frequency_sum.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    std::vector<int> a{1, 2, 1, 1, 2};
+    std::vector<std::pair<int, int>> queries{{0, 5}, {1, 4}, {2, 2}};
+
+    // ABC242 G: 同色のペア数（1 個は 1 組にしか使えない）。
+    auto pairs = range_frequency_sum(a, queries, [](long c) { return c / 2; });
+    assert((pairs == std::vector<long>{2, 1, 0}));
+
+    // ABC293 G: 同値の 3 個を選ぶ組数。
+    auto triples = range_frequency_sum(a, queries, [](long c) { return c * (c - 1) * (c - 2) / 6; });
+    assert((triples == std::vector<long>{1, 0, 0}));
+}
+```
+
+- [ABC242 G](../tests/atcoder/abc242_g.cpp) / [ABC293 G](../tests/atcoder/abc293_g.cpp)
+- 列の更新はなく、`score(0) = 0`。前計算では 0 から n までの出現回数のスコアを使うため、全スコアと答えは `long` に収まること。負のスコアも可。
+- 比較・スコア計算を O(1) として、時間 O(n log(n+1)+n√(q+1)+q log(q+1))、追加空間 O(n+q)。
+- 種類数だけなら `range_distinct`、k 回以上出現する種類数（k は全区間で共通）なら `range_count_at_least` が高速です。出現順や値そのものに依存する集計には `mo` を使います。
+
 <a name="example-mo"></a>
 
 ## 左右端の出し入れで区間の答えを求める（Mo 法）
 
-[mo.hpp](../algorithm/mo.hpp) は、列に更新がなく、要素を 1 個出し入れするたびに答えを更新できるときに使います。区間を `[l, r)` でまとめて渡し、`report(id)` で元のクエリ番号に答えを書き戻します。転倒数のように順序が関係する場合は、左右それぞれの追加・削除を渡せます。[ABC242 G のコード](../tests/atcoder/abc242_g.cpp)では、色ごとの人数が奇数から偶数になるたびにペアを 1 組増やします。
-
-[ABC293 G](../tests/atcoder/abc293_g.cpp) では、値 x を追加する前の個数が c なら、その x を含む新しい三つ組が c(c−1)/2 個増えます。
+[mo.hpp](../algorithm/mo.hpp) は、列に更新がなく、要素を 1 個出し入れするたびに答えを更新できるときに使います。区間を `[l, r)` でまとめて渡し、`report(id)` で元のクエリ番号に答えを書き戻します。転倒数のように順序が関係する場合は、左右それぞれの追加・削除を渡せます。出現回数だけの集計には `range_frequency_sum` も使えます。
 
 [ABC238 G](../tests/atcoder/abc238_g.cpp) は区間積が立方数かを各素数の指数の剰余で判定し、100以下の素数は累積値、残りは Mo 法で追加・削除しながら非零の種類数を保ちます。
 
@@ -650,6 +681,29 @@ int main() {
 実戦例：[ABC213 C のコード](../tests/atcoder/abc213_c.cpp)。
 
 [ABC232 G](../tests/atcoder/abc232_g.cpp) は `(A_i+B_j) mod M` を円周上の有向距離として捉えます。座標圧縮した円周の隣接点と費用0の乗換辺だけを張ると、完全グラフを作らずに `dijkstra` で最短路を求められます。
+
+<a name="example-inverse-permutation"></a>
+
+## 順列から値の現在位置を求める
+
+`inverse_permutation(p)` は位置から値を引く順列 p を、値から位置を引く順列に変えます。p は `0, 1, ..., n-1` の並べ替えに限り、重複は許しません。空列なら空列です。時間 O(n)、結果を除く追加空間 O(1)。
+
+```cpp
+#include "algorithm/inverse_permutation.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> p{2, 0, 1};
+    auto pos = inverse_permutation(p);
+    assert((pos == std::vector{1, 2, 0}));
+    assert(pos[2] == 0);  // 値 2 は 0 番目にある
+}
+```
+
+1 始まりの入力は `read_vec<int>(n, true)` などで 0 始まりにしてから渡します。元の順列も必要なときや、操作後の順列を逆引きしたいときに便利です。
+
+[ABC279 E](../tests/atcoder/abc279_e.cpp) は全交換後の順列から球ごとの最終位置を求めます。[ABC350 C](../tests/atcoder/abc350_c.cpp) は元の順列と各値の位置を両方持ち、交換するたびに両者を更新します。
 
 <a name="example-cumulative-sum-nd"></a>
 

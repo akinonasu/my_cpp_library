@@ -25,5 +25,6 @@
 | [438E](cf438e.cpp) | [The Child and Binary Tree](https://codeforces.com/problemset/problem/438/E) | `fps_sqrt`：二分木の個数を表す母関数の二次方程式を、級数の平方根と逆元で解く。 |
 | [835D](cf835d.cpp) | [Palindromic characteristics](https://codeforces.com/problemset/problem/835/D) | `PalindromicTree`：回文の接尾辞リンクを使い、半分の長さの回文から次数を求めて出現回数を足す。 |
 | [628D](cf628d.cpp) | [Magic Numbers](https://codeforces.com/problemset/problem/628/D) | `digit_dp_fold`：桁位置で使える数字を切り替え、剰余を状態にして範囲内の数を数える。 |
+| [1200E](cf1200e.cpp) | [Compress Words](https://codeforces.com/problemset/problem/1200/E) | `suffix_prefix_overlap`：直前までの文字列の末尾と次の語の先頭の重なりを除いて連結する。 |
 
-リポジトリルートで `bash tests/codeforces/run_examples.sh` を実行すると、21 例をビルドし、公式サンプルまたは自作ケースで確認できます。Codeforces への提出は行いません。
+リポジトリルートで `bash tests/codeforces/run_examples.sh` を実行すると、22 例をビルドし、公式サンプルまたは自作ケースで確認できます。Codeforces への提出は行いません。
