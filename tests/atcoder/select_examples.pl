@@ -101,13 +101,15 @@ for my $entry (@files) {
     open my $fh, '<', $path or die "$path: $!";
     while (<$fh>) {
         next if m{^#include <(?:[a-z0-9_]+(?:\.h)?|bits/stdc\+\+\.h)>$};
-        if (/^#include $hpp$/ || /^#if __has_include\($hpp\)$/) {
+        # Linux の既知のシステムヘッダだけを許可し、ライブラリの angle include は既存と同じ衝突判定へ。
+        next if m{^#include <sys/(?:resource|wait)\.h>$};
+        if (/^#include $hpp$/ || /^#if __has_include\($hpp\)$/ || m{^#include <(utility/debug\.hpp)>$}) {
             full('possible include shadowing') if $names{basename($1)};
             next;
         }
         full('ambiguous directive') if /\\\s*$|%:|\?\?=|\0|\r/;
         next if m{^\s*//} && !m{\*/};
-        full('ambiguous include') if /__has_|include|import|embed/ || m{(?:^\s*#|\*/).*##};
+        full("ambiguous include at $path:$.") if /__has_|include|import|embed/ || m{(?:^\s*#|\*/).*##};
     }
     die "$path: $!" unless eof $fh;
 }
