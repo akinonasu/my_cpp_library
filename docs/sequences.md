@@ -204,6 +204,8 @@ int main() {
 
 [ABC479 F](../tests/atcoder/abc479_f.cpp) は座標圧縮で人の順位を求め、人同士のすれ違いを転倒数、空きマスとのすれ違いを座標と順位の差で数えます。
 
+[ABC380 G](../tests/atcoder/abc380_g.cpp) ではシャッフル窓の外と中をまたぐ転倒数の総和は変わりません。`inversion_number` で全体の転倒数を求め、Fenwick 木で窓をずらして窓内の転倒数を集計し、その増減の期待値を足します。
+
 <a name="example-adjacent-swap-distance"></a>
 
 ## 二つの列の最小隣接交換回数
@@ -614,6 +616,8 @@ int main() {
 ```
 
 実戦例：[ABC213 C のコード](../tests/atcoder/abc213_c.cpp)。
+
+[ABC232 G](../tests/atcoder/abc232_g.cpp) は `(A_i+B_j) mod M` を円周上の有向距離として捉えます。座標圧縮した円周の隣接点と費用0の乗換辺だけを張ると、完全グラフを作らずに `dijkstra` で最短路を求められます。
 
 <a name="example-cumulative-sum-nd"></a>
 

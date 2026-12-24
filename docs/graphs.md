@@ -124,6 +124,8 @@ int main() {
 }
 ```
 
+[ABC232 G](../tests/atcoder/abc232_g.cpp) は `(A_i+B_j) mod M` を円周上の有向距離として捉えます。座標圧縮した円周の隣接点と費用0の乗換辺だけを張ると、完全グラフを作らずに `dijkstra` で最短路を求められます。
+
 <a name="example-complement-graph-bfs"></a>
 
 ## 補グラフを作らずに最短路を求める
@@ -331,6 +333,8 @@ int main() {
 }
 ```
 
+[典型90 049](../tests/atcoder/typical90_049.cpp) では区間反転を両端の境界2点の XOR 反転に変換します。任意の境界対を反転できることはグラフの連結性と同値なので、必要な操作の最小費用が最小全域木になります。
+
 <a name="example-steiner-tree-costs"></a>
 
 ## 指定頂点にあと1点を加える費用を全頂点分求める
@@ -453,6 +457,8 @@ int main() {
 ```
 
 [ABC347 G](../tests/atcoder/abc347_g.cpp) では、隣接マスの値の差の二乗を二項費用にし、盤面の割り当ても復元します。
+
+[ABC193 F](../tests/atcoder/abc193_f.cpp) では格子の市松模様の片側を反転し、異色隣接辺数の最大化を不一致の二項費用 `{{0,1},{1,0}}` の最小化に変えます。既知色を固定して `OrderedLabelCut` を使います。
 
 <a name="example-gomory-hu-tree"></a>
 
@@ -807,6 +813,8 @@ int main() {
 
 [ABC340 G](../tests/atcoder/abc340_g.cpp) では色ごとに、印を付けた元の頂点と補助頂点を区別しながら部分木を数えます。
 
+[ABC133 F](../tests/atcoder/abc133_f.cpp) では各色の辺を子の部分木区間と色の矩形に変え、`RectangleAddPointGet` で根から各頂点までの同色辺の本数と長さを得ます。LCA との差分で経路の値を集計できます。
+
 <a name="example-block-cut-forest"></a>
 
 ## 関節点で分かれるブロックと森を求める
@@ -1154,6 +1162,8 @@ int main() {
 }
 ```
 
+[ABC335 E](../tests/atcoder/abc335_e.cpp) では隣接する同値頂点だけ Union-Find で併合し、成分間の辺を値が増える向きに張ります。DAG の最長路の辺数に1を足せば異なる値の種類数になります。
+
 <a name="example-dag-path-cover"></a>
 
 ## DAG を最少本数のパスに分ける
@@ -1195,6 +1205,8 @@ int main() {
 ```
 
 [ABC354 G](../tests/atcoder/abc354_g.cpp) では、部分文字列の関係を辺にして、両立する文字列の重みの総和を最大化します。
+
+[ABC237 Ex](../tests/atcoder/abc237_h.cpp) は回文木の各回文からその内側と最長の真の回文接尾辞に辺を張ります。この DAG の到達関係が回文の包含関係を表し、`maximum_weight_antichain` で互いに含まない最大集合を求められます。
 
 <a name="example-offline-dynamic-component-sum"></a>
 

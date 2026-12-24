@@ -80,6 +80,8 @@ int main() {
 }
 ```
 
+[ABC295 F](../tests/atcoder/abc295_f.cpp) は `AhoCorasick<10, '0'>` の状態を `digit_dp_fold` に載せ、桁ごとの各状態で通り数と出現回数の総和を持ちます。桁埋めの先頭0は未開始状態で読み飛ばし、実際の0や重なる一致は通常どおり数えます。
+
 <a name="example-manacher"></a>
 
 ## 区間が回文か判定する
@@ -224,6 +226,8 @@ int main() {
     assert(t.length(t.longest_suffix()) == 5);  // babab
 }
 ```
+
+[ABC237 Ex](../tests/atcoder/abc237_h.cpp) は回文木の各回文からその内側と最長の真の回文接尾辞に辺を張ります。この DAG の到達関係が回文の包含関係を表し、`maximum_weight_antichain` で互いに含まない最大集合を求められます。
 
 <a name="example-lyndon-factorization"></a>
 

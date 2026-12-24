@@ -159,6 +159,8 @@ int main() {
 
 [ABC457 G](../tests/atcoder/abc457_g.cpp) では `manhattan_to_chebyshev(t, x)` を使って移動可能条件を `t+x` と `t-x` がともに非減少である条件に変換します。辞書順に整列して、`t-x` の最長狭義減少部分列の長さを求めます。
 
+[ABC233 Ex](../tests/atcoder/abc233_h.cpp) はマンハッタン距離のひし形を座標変換で軸平行矩形にし、横座標で整列した点の縦座標を `WaveletMatrix` の区間頻度で数えることで、k 番目の距離を二分探索します。
+
 <a name="example-manhattan-mst"></a>
 
 ## マンハッタン距離の最小全域木
@@ -177,6 +179,8 @@ int main() {
     for (auto [i, j] : tree.edges) assert(i < j);
 }
 ```
+
+[ABC283 F](../tests/atcoder/abc283_f.cpp) は順列の添字と値を平面の点と考えます。各点の最近点までの距離は、マンハッタン最小全域木でその頂点に接する最短辺の長さと等しいため、全点対の距離を作る必要がありません。
 
 <a name="example-rectangle-union-perimeter"></a>
 

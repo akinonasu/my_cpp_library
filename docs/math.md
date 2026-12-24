@@ -429,6 +429,8 @@ int main() {
 }
 ```
 
+[ABC198 F](../tests/atcoder/abc198_f.cpp) では立方体の回転ごとの面の閉路長から母関数の分母を作ります。`polynomial_product` と `bostan_mori` で各回転に固定される割り当てを数え、その平均を求めます。
+
 <a name="example-fps-power-projection"></a>
 
 ## 冪ごとに同じ次数の係数を一括で求める
@@ -506,6 +508,8 @@ int main() {
 ```
 
 [ABC367 G](../tests/atcoder/abc367_g.cpp) では整数の出現回数を順変換し、変換先ごとに法の下で答えを計算してから逆変換します。
+
+[ABC212 H](../tests/atcoder/abc212_h.cpp) は山の個数ごとの XOR 畳み込みを `xor_transform` で変換し、`geometric_power_sum` で1回から N 回までまとめて計算します。逆変換の非零 XOR の係数和が勝つ組数です。
 
 <a name="example-polynomial-product"></a>
 
@@ -1814,6 +1818,8 @@ int main() {
 ```
 
 [ABC349 F の使用例](../tests/atcoder/abc349_f.cpp)では、各約数 d について d の約数である入力値を数え、そこから作れる非空部分列の個数を逆変換すると、LCM がちょうど M の個数が得られます。
+
+[ABC304 F](../tests/atcoder/abc304_f.cpp) は文字列の周期を N の約数に限定します。周期 d で強制されない剰余類の選び方を数え、`DivisorLattice::divisor_zeta_transform(f, true)` で最小周期ごとに分類します。
 
 <a name="example-factorize-range"></a>
 

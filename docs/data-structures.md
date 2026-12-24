@@ -71,6 +71,8 @@ int main() {
 }
 ```
 
+[ABC380 G](../tests/atcoder/abc380_g.cpp) ではシャッフル窓の外と中をまたぐ転倒数の総和は変わりません。`inversion_number` で全体の転倒数を求め、Fenwick 木で窓をずらして窓内の転倒数を集計し、その増減の期待値を足します。
+
 <a name="example-segtree"></a>
 
 ## 一点更新と区間最小値（セグメント木）
@@ -154,6 +156,8 @@ int main() {
 ```
 
 [ABC480 G](../tests/atcoder/abc480_g.cpp) は `previous_greater_indices` で右端を伸ばすと区間の最大値・最小値が変わる開始位置をまとめ、`RangeAddMin<long>` で分割 DP の候補を区間加算・区間最小します。
+
+[ABC256 F](../tests/atcoder/abc256_f.cpp) は2重累積和を `RangeArithmetic<mint998244353>` で管理します。元の列の一点の差分を等差数列の区間加算にすると、3重累積和は `prod_sum(0, x+1)` になります。
 
 <a name="example-sparse-table"></a>
 
@@ -805,6 +809,8 @@ int main() {
 [ABC379 F](../tests/atcoder/abc379_f.cpp) は単調スタックで直前の高いビルの位置を列に変換し、`WaveletMatrix<int, void>::count_less_eq(r + 1, n, l)` で遮られないビルの個数を数えます。
 
 [ABC438 G](../tests/atcoder/abc438_g.cpp) は周期列の相手の添字を関数グラフのサイクルに並べ、しきい値未満の値の和と個数から min の総和を求めます。
+
+[ABC233 Ex](../tests/atcoder/abc233_h.cpp) はマンハッタン距離のひし形を座標変換で軸平行矩形にし、横座標で整列した点の縦座標を `WaveletMatrix` の区間頻度で数えることで、k 番目の距離を二分探索します。
 
 <a name="example-persistent-lazy-segtree"></a>
 
