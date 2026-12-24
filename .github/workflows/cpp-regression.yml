@@ -38,6 +38,9 @@ jobs:
           g++ --version
           test "$(g++ -dumpfullversion)" = 15.2.0
 
+      - name: Test AtCoder example selection
+        run: bash tests/atcoder/test_select_examples.sh
+
       - name: Run full regression tests (manual)
         if: github.event_name == 'workflow_dispatch'
         run: bash tests/run_added_library_tests.sh
