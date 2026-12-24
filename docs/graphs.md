@@ -897,7 +897,9 @@ int main() {
 <a name="example-two-sat"></a>
 
 ## 2-SAT で条件をすべて満たす割り当てを求める
-`add_clause(i, f, j, g)` は「`x[i] == f` または `x[j] == g`」を追加します。変数 n 個・節 m 個なら判定と復元は O(n+m) です。`answer()` は `satisfiable()` が真を返した後に使います。節を追加したら再判定してください。
+`add_clause(i, f, j, g)` は「`x[i] == f` または `x[j] == g`」を追加します。`answer()` は `satisfiable()` が真を返した後に使います。節を追加したら再判定してください。
+
+複数の条件のうち真になるものが高々 1 個でよければ、`add_at_most_one(conditions)` を使います。`conditions` は `(i, f)` の配列で、各要素は `x[i] == f` を表します。全て偽でも構いません。重複する条件も別々に数えるので、同じ条件を 2 回入れるとその条件は偽に固定されます。空・1 個の配列は何も追加せず、判定結果も無効にしません。
 
 ```cpp
 #include "graph/two_sat.hpp"
@@ -914,7 +916,23 @@ int main() {
 }
 ```
 
-[ABC210 F](../tests/atcoder/abc210_f.cpp) はカードの面を素因数分解し、各素数を含む面のうち高々1つを選ぶという条件を補助変数で線形個の節にして充足判定します。
+```cpp
+#include "graph/two_sat.hpp"
+#include <cassert>
+
+int main() {
+    TwoSat sat(3);
+    // x[0] が真、x[1] が偽、x[2] が真という条件のうち高々 1 個。
+    sat.add_at_most_one({{0, true}, {1, false}, {2, true}});
+    sat.add_clause(0, true, 0, true);  // x[0] を真に固定
+    assert(sat.satisfiable());
+    assert(sat.answer()[1] && !sat.answer()[2]);
+}
+```
+
+k 個の条件を追加する時間・追加空間は償却 O(k) です。補助変数を含む変数総数 N、節総数 M に対する判定と復元は O(N+M) です。両 API に渡す添字は `TwoSat(n)` の `[0, n)`、`answer()` の長さも n のままです。
+
+[ABC210 F](../tests/atcoder/abc210_f.cpp) ではカードの各面を素因数分解し、素数ごとに `add_at_most_one` を呼ぶだけで、同じ素数を含む面を同時に選ばないという制約を追加できます。
 
 <a name="example-cartesian-tree"></a>
 

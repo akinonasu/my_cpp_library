@@ -17,8 +17,8 @@ int main() {
         int l, r;
         std::cin >> l >> r;
         // 初めて l 以上になる位置から、初めて r を超える位置の直前までを一括更新。
-        int first = ratings.max_right(0, [l](int mx) { return mx < l; });
-        int last = ratings.max_right(0, [r](int mx) { return mx <= r; });
+        int first = ratings.first_at_least(0, ratings.size(), l);
+        int last = ratings.first_at_least(0, ratings.size(), long(r) + 1);
         ratings.apply(first, last, 1);
     }
 

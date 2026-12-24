@@ -8,7 +8,22 @@
 #include <iostream>
 #include <iterator>
 #include <limits>
+#include <type_traits>
+#include <utility>
 #include <vector>
+
+namespace internal::lazy_ops {
+template <class T>
+struct AddMin;
+template <class T>
+struct AddMax;
+template <class T>
+struct Assignment;
+template <class T>
+struct UpdateMin;
+template <class T>
+struct UpdateMax;
+}  // namespace internal::lazy_ops
 
 // 遅延セグメント木。添字は 0 始まり、区間は半開区間 [l, r)。
 // 事前条件:
@@ -20,10 +35,25 @@
 //   - RangeAddSum, RangeUpdateSum, RangeAffineSum の初期値は各要素 0、長さ 1。
 // 計算量:
 //   - 構築: 時間 O(N), 空間 O(N)
-//   - set, get, prod, apply, max_right, min_left: 時間 O(log N)
+//   - set, get, prod, apply, max_right, min_left, first_at_least, first_at_most: 時間 O(log N)
 //   - all_prod: 時間 O(1)
 template <class S, auto op, auto e, class F, auto mapping, auto composition, auto id, auto leaf = e>
 struct LazySegTree {
+   private:
+    // std::cmp_less / cmp_greater で比較できる標準の符号付き・符号なし整数型。
+    template <class T>
+    static constexpr bool search_integer_ =
+        std::is_same_v<T, signed char> || std::is_same_v<T, unsigned char> ||
+        std::is_same_v<T, short> || std::is_same_v<T, unsigned short> ||
+        std::is_same_v<T, int> || std::is_same_v<T, unsigned int> ||
+        std::is_same_v<T, long> || std::is_same_v<T, unsigned long> ||
+        std::is_same_v<T, long long> || std::is_same_v<T, unsigned long long>;
+
+    template <class Ops, class Action>
+    static constexpr bool is_builtin_extreme_ =
+        std::is_same_v<LazySegTree, LazySegTree<S, Ops::op, Ops::e, Action, Ops::mapping, Ops::composition, Ops::id>>;
+
+   public:
     LazySegTree() : LazySegTree(0) {}
 
     explicit LazySegTree(int n) : n_(n) {
@@ -150,6 +180,30 @@ struct LazySegTree {
             ++l;
         } while ((l & -l) != l);
         return n_;
+    }
+
+    // 整数の RangeAddMax / RangeUpdateMax 用。[l, r) で値が x 以上の最初の添字。なければ r。
+    template <class T>
+        requires (search_integer_<S> && search_integer_<T> &&
+                  ((std::is_signed_v<S> && is_builtin_extreme_<internal::lazy_ops::AddMax<S>, S>) ||
+                   is_builtin_extreme_<internal::lazy_ops::UpdateMax<S>, internal::lazy_ops::Assignment<S>>))
+    int first_at_least(int l, int r, T x) {
+        assert(0 <= l && l <= r && r <= n_);
+        // 単位元も条件を満たすなら、どの要素も条件を満たす。
+        if (l == r || !std::cmp_less(e(), x)) return l;
+        return std::min(r, max_right(l, [x](S value) { return std::cmp_less(value, x); }));
+    }
+
+    // 整数の RangeAddMin / RangeUpdateMin 用。[l, r) で値が x 以下の最初の添字。なければ r。
+    template <class T>
+        requires (search_integer_<S> && search_integer_<T> &&
+                  ((std::is_signed_v<S> && is_builtin_extreme_<internal::lazy_ops::AddMin<S>, S>) ||
+                   is_builtin_extreme_<internal::lazy_ops::UpdateMin<S>, internal::lazy_ops::Assignment<S>>))
+    int first_at_most(int l, int r, T x) {
+        assert(0 <= l && l <= r && r <= n_);
+        // 単位元も条件を満たすなら、どの要素も条件を満たす。
+        if (l == r || !std::cmp_greater(e(), x)) return l;
+        return std::min(r, max_right(l, [x](S value) { return std::cmp_greater(value, x); }));
     }
 
     template <class Pred>
@@ -344,6 +398,9 @@ struct AffineSum {
 // 頻出 Lazy Segment Tree エイリアス（既定は long）。途中の積と和は T に収まること。
 // RangeAddMin, RangeAddMax の要素の絶対値は更新後も numeric_limits<T>::max() / 4 未満とする。
 // RangeUpdate 系は apply(l, r, x) で区間代入、空の作用は {}。
+// Max 系の first_at_least、Min 系の first_at_most は、空区間・該当なしなら r を返す。
+// 探索は標準整数型に対応。RangeAddMin/Max の探索では要素型は符号付き整数に限る。
+// しきい値は符号付き・符号なし両方可。
 
 // 区間加算・区間最小値
 template <class T = long>
