@@ -20,6 +20,7 @@
 | [87E](cf87e.cpp) | [Mogohu-Rea Idol](https://codeforces.com/problemset/problem/87/E) | `minkowski_sum`：3つの凸多角形から一点ずつ選べる重心の範囲を求める。 |
 | [622F](cf622f.cpp) | [The Sum of the k-th Powers](https://codeforces.com/problemset/problem/622/F) | `interpolate_consecutive`：小さい整数点で求めた冪和から、大きい整数点の値を補間で求める。 |
 | [706D](cf706d.cpp) | [Vasiliy's Multiset](https://codeforces.com/problemset/problem/706/D) | `BinaryTrie`：追加・1個削除をしながら、指定値との最大 XOR を求める。 |
+| [817E](cf817e.cpp) | [Choosing The Commander](https://codeforces.com/problemset/problem/817/E) | `BinaryTrie::count_less(upper, xor_mask)`：追加・削除をしながら、指定値との XOR がしきい値未満になる要素を数える。 |
 | [546E](cf546e.cpp) | [Soldier and Traveling](https://codeforces.com/problemset/problem/546/E) | `MaxFlow::get_edge`：各辺に流れた量を読み出し、都市間の移動表を復元する。 |
 | [429D](cf429d.cpp) | [Tricky Function](https://codeforces.com/problemset/problem/429/D) | `closest_pair`：添字差と区間和の二乗の和を、累積和で作った点の距離に置き換える。 |
 | [438E](cf438e.cpp) | [The Child and Binary Tree](https://codeforces.com/problemset/problem/438/E) | `fps_sqrt`：二分木の個数を表す母関数の二次方程式を、級数の平方根と逆元で解く。 |
@@ -27,4 +28,4 @@
 | [628D](cf628d.cpp) | [Magic Numbers](https://codeforces.com/problemset/problem/628/D) | `digit_dp_fold`：桁位置で使える数字を切り替え、剰余を状態にして範囲内の数を数える。 |
 | [1200E](cf1200e.cpp) | [Compress Words](https://codeforces.com/problemset/problem/1200/E) | `suffix_prefix_overlap`：直前までの文字列の末尾と次の語の先頭の重なりを除いて連結する。 |
 
-リポジトリルートで `bash tests/codeforces/run_examples.sh` を実行すると、22 例をビルドし、公式サンプルまたは自作ケースで確認できます。Codeforces への提出は行いません。
+リポジトリルートで `bash tests/codeforces/run_examples.sh` を実行すると、23 例をビルドし、公式サンプルまたは自作ケースで確認できます。Codeforces への提出は行いません。

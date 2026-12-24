@@ -92,7 +92,7 @@
 - [白マスの区間集合から塗った区間を除き、残った長さを求める](abc435_e.cpp)（[ABC435 E](https://atcoder.jp/contests/abc435/tasks/abc435_e)）
 - [値ごとの個数と総和を二つの Fenwick 木に持たせ、上下限で丸めた後の和を求める](abc432_e.cpp)（[ABC432 E](https://atcoder.jp/contests/abc432/tasks/abc432_e)）
 - [値の近い組がない区間を、順序付き集合を出し入れする尺取りで数える](abc444_e.cpp)（[ABC444 E](https://atcoder.jp/contests/abc444/tasks/abc444_e)）
-- [文字の個数差を累積し、その列の転倒数から条件を満たす部分文字列を数える](abc441_e.cpp)（[ABC441 E](https://atcoder.jp/contests/abc441/tasks/abc441_e)）
+- [文字の個数差を累積和に変換し、その列の転倒数から条件を満たす部分文字列を数える](abc441_e.cpp)（[ABC441 E](https://atcoder.jp/contests/abc441/tasks/abc441_e)）
 - [各値の左右にある小さい値の個数を Fenwick 木で数え、条件を満たす部分列を集計する](abc439_f.cpp)（[ABC439 F](https://atcoder.jp/contests/abc439/tasks/abc439_f)）
 - [布を左端順に並べ、右端の前駆値と重複数から区間を覆えるか判定する](abc457_e.cpp)（[ABC457 E](https://atcoder.jp/contests/abc457/tasks/abc457_e)）
 - [値を出現頻度の順に並べ、増えていく候補集合から辞書順の k 番目を取り出す](abc449_e.cpp)（[ABC449 E](https://atcoder.jp/contests/abc449/tasks/abc449_e)）

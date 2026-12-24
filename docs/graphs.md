@@ -39,6 +39,7 @@
 - [木を重心で分割する](#example-centroid-decomposition)
 - [木の頂点対を距離ごとに数える](#example-frequency-table-of-tree-distance)
 - [指定した頂点を結ぶ補助木を作る](#example-virtual-tree)
+- [根から各頂点までの値をまとめて足す](#example-root-path-sums)
 - [関節点で分かれるブロックと森を求める](#example-block-cut-forest)
 - [全辺を 1 回ずつ通るオイラー路を復元する](#example-eulerian-trail)
 - [奇閉路のあるグラフで最大マッチングを求める](#example-general-matching)
@@ -826,6 +827,27 @@ int main() {
 [ABC340 G](../tests/atcoder/abc340_g.cpp) では色ごとに、印を付けた元の頂点と補助頂点を区別しながら部分木を数えます。
 
 [ABC133 F](../tests/atcoder/abc133_f.cpp) では各色の辺を子の部分木区間と色の矩形に変え、`RectangleAddPointGet` で根から各頂点までの同色辺の本数と長さを得ます。LCA との差分で経路の値を集計できます。
+
+<a name="example-root-path-sums"></a>
+
+## 根から各頂点までの値をまとめて足す
+
+`tree.root_path_sums(values)` は、頂点値の配列から根〜各頂点（両端を含む）の和を元の頂点番号順で求めます。親の番号が子より大きくても正しく集計し、森なら木ごとに独立して計算します。長さは頂点数と等しく、加算は結合的・可換で途中の和が要素型に収まる必要があります。時間 O(n)、受け取った配列以外の追加空間 O(1) です。元の配列が不要なら `std::move(values)` で渡せます。
+
+```cpp
+#include "graph/parent_tree.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    Tree tree({2, 2, -1, 1});  // 根は頂点 2
+    std::vector<long> a{3, -5, 10, 7};
+    auto sum = tree.root_path_sums(a);
+    assert((sum == std::vector<long>{13, 5, 10, 12}));
+}
+```
+
+[ABC133 F](../tests/atcoder/abc133_f.cpp) のように、辺の重みをその子に、根に 0 を置けば根からの距離が求まります。[ABC479 E](../tests/atcoder/abc479_e.cpp) では、部分木への加算分をその根に置いておき、最後に根からの和を一度求めることで差分を全頂点に反映します。
 
 <a name="example-block-cut-forest"></a>
 

@@ -178,6 +178,15 @@ check cf706d $'5\n7\n7\n1' <<'INPUT'
 ? 1
 INPUT
 
+check cf817e $'1\n0' <<'INPUT'
+5
+1 3
+1 4
+3 6 3
+2 4
+3 6 3
+INPUT
+
 check cf546e $'YES\n1 2 0\n0 0 0\n0 0 1' <<'INPUT'
 3 1
 3 0 1

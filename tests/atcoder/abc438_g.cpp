@@ -29,7 +29,8 @@ int main() {
         WaveletMatrix<int> wm(seq);
         auto capped_sum = [&](int l, int r, int x) {
             // B < x は値をそのまま、それ以外は1個につき x を足す。
-            return wm.sum_less(l, r, x) + long(x) * (r - l - wm.count_less(l, r, x));
+            auto [count, sum] = wm.count_sum_less(l, r, x);
+            return sum + long(x) * (r - l - count);
         };
         for (int p = 0; p < len; ++p) {
             // 最初の B の添字が cycle[p] となる A[i] を列挙する。

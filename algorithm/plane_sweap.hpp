@@ -50,8 +50,8 @@ struct CoordCompress {
 
 }  // namespace internal
 
-// 静的 2D 点群に対する矩形和 [xl, xr) x [yl, yr)
-// 計算量: 時間 O((N + Q) log N), 空間 O(N + Q) (N: 点数, Q: クエリ数)
+// 静的 2D 点群に対する矩形和 [xl, xr) x [yl, yr) または x <= X, y >= Y の点の重みの和
+// 計算量: 時間 O((N + Q) log(N + Q + 1)), 空間 O(N + Q) (N: 点数, Q: クエリ数)
 // 事前条件: T は +, -, T{} を持つ可換群。xl <= xr かつ yl <= yr。
 template <class T = long>
 struct RectangleSum {
@@ -60,7 +60,15 @@ struct RectangleSum {
     int add_query(long xl, long xr, long yl, long yr) {
         assert(xl <= xr && yl <= yr);
         int id = int(queries_.size());
-        queries_.push_back({xl, xr, yl, yr});
+        queries_.push_back({xl, xr, yl, yr, false});
+        return id;
+    }
+
+    // x <= x_max かつ y >= y_min の点の重みの和。両端を含む。座標は long 全域。
+    // add_query と同じ順でクエリ ID を返す。登録は償却 O(1)。
+    int add_query_le_ge(long x_max, long y_min) {
+        int id = int(queries_.size());
+        queries_.push_back({0, x_max, y_min, 0, true});
         return id;
     }
 
@@ -74,10 +82,12 @@ struct RectangleSum {
             cy.add(p.y);
         cy.build();
 
+        // 同じ x では半開区間の端点（点の x < 端点）を、閉じた上限（点の x <= 上限）より先に処理する。
+        enum class Kind { subtract, add, add_inclusive };
         struct Event {
             long x;
             int id;
-            int sign;
+            Kind kind;
             int yl_id;
             int yr_id;
         };
@@ -85,14 +95,21 @@ struct RectangleSum {
         events.reserve(2L * q);
         for (int i = 0; i < q; ++i) {
             const auto& qr = queries_[i];
+            if (qr.le_ge) {
+                int yl_id = cy.id(qr.yl);
+                if (yl_id < cy.size()) events.push_back({qr.xr, i, Kind::add_inclusive, yl_id, cy.size()});
+                continue;
+            }
             if (qr.xl == qr.xr || qr.yl == qr.yr) continue;
             int yl_id = cy.id(qr.yl);
             int yr_id = cy.id(qr.yr);
             if (yl_id == yr_id) continue;
-            events.push_back({qr.xl, i, -1, yl_id, yr_id});
-            events.push_back({qr.xr, i, 1, yl_id, yr_id});
+            events.push_back({qr.xl, i, Kind::subtract, yl_id, yr_id});
+            events.push_back({qr.xr, i, Kind::add, yl_id, yr_id});
         }
-        std::sort(events.begin(), events.end(), [](const Event& a, const Event& b) { return a.x < b.x; });
+        std::sort(events.begin(), events.end(), [](const Event& a, const Event& b) {
+            return a.x != b.x ? a.x < b.x : (a.kind == Kind::add_inclusive) < (b.kind == Kind::add_inclusive);
+        });
 
         struct P {
             long x;
@@ -110,15 +127,15 @@ struct RectangleSum {
         int idx = 0;
         int n = int(pts.size());
         for (const auto& ev : events) {
-            while (idx < n && pts[idx].x < ev.x) {
+            while (idx < n && (pts[idx].x < ev.x || (ev.kind == Kind::add_inclusive && pts[idx].x == ev.x))) {
                 fw.add(pts[idx].y_id, pts[idx].w);
                 ++idx;
             }
             T val = fw.sum(ev.yl_id, ev.yr_id);
-            if (ev.sign == 1)
-                ans[ev.id] += val;
-            else
+            if (ev.kind == Kind::subtract)
                 ans[ev.id] -= val;
+            else
+                ans[ev.id] += val;
         }
         return ans;
     }
@@ -132,8 +149,12 @@ struct RectangleSum {
             std::cerr << "\n";
         }
         for (int i = 0; i < int(queries_.size()); ++i) {
-            std::cerr << "  qr[" << i << "]: [" << queries_[i].xl << ", " << queries_[i].xr << ") x [" << queries_[i].yl << ", "
-                      << queries_[i].yr << ")\n";
+            const auto& qr = queries_[i];
+            std::cerr << "  qr[" << i << "]: ";
+            if (qr.le_ge)
+                std::cerr << "x <= " << qr.xr << ", y >= " << qr.yl << '\n';
+            else
+                std::cerr << '[' << qr.xl << ", " << qr.xr << ") x [" << qr.yl << ", " << qr.yr << ")\n";
         }
 #endif
     }
@@ -145,6 +166,7 @@ struct RectangleSum {
     };
     struct Query {
         long xl, xr, yl, yr;
+        bool le_ge;  // 真なら xr は x の閉じた上限、yl は y の閉じた下限。xl, yr は未使用。
     };
     std::vector<Point> points_;
     std::vector<Query> queries_;

@@ -1,4 +1,5 @@
 #include "algorithm/monotone_prefix.hpp"
+#include "algorithm/prefix_sums.hpp"
 
 #include <algorithm>
 #include <iostream>
@@ -11,12 +12,12 @@ int main() {
     int n, m;
     long p;
     std::cin >> n >> m >> p;
-    std::vector<long> a(n), b(m), prefix(m + 1);
+    std::vector<long> a(n), b(m);
     for (long& x : a) std::cin >> x;
     for (long& x : b) std::cin >> x;
     std::sort(a.begin(), a.end());
     std::sort(b.begin(), b.end());
-    for (int j = 0; j < m; ++j) prefix[j + 1] = prefix[j] + b[j];
+    auto prefix = prefix_sums(b);
 
     long answer = 0;
     auto below_cap = [&](int i, int j) { return a[i] + b[j] < p; };

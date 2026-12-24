@@ -60,12 +60,18 @@ struct BinaryTrie {
         mask_ ^= x;
     }
 
-    int count_less(long x) const {
-        if (x <= 0) return 0;
-        if ((x >> B) != 0) return size();
+    // 現在の各要素 y について、1 引数は y < upper、2 引数は (y ^ xor_mask) < upper となる個数。
+    // 追加の XOR はこの問い合わせだけに適用する。upper は long 全域、重複も数える。
+    int count_less(long upper) const { return count_less(upper, 0); }
+
+    int count_less(long upper, long xor_mask) const {
+        assert(xor_mask >= 0 && (xor_mask >> B) == 0);
+        if (upper <= 0) return 0;
+        if ((upper >> B) != 0) return size();
+        long mask = mask_ ^ xor_mask;
         int v = 0, res = 0;
         for (int i = B - 1; i >= 0 && v != -1; --i) {
-            int zero = (mask_ >> i) & 1, b = (x >> i) & 1;
+            int zero = (mask >> i) & 1, b = (upper >> i) & 1;
             if (b) res += subtree_size(nodes_[v].child[zero]);
             v = nodes_[v].child[zero ^ b];
         }
