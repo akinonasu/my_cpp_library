@@ -15,7 +15,7 @@ int main() {
     while (q--) {
         int l, r, x;
         std::cin >> l >> r >> x;
-        // x は最大 10^9 なので、x 以下を x + 1 未満に読み替えられる。
-        std::cout << wm.count_less(l, r, x + 1) << ' ' << wm.sum_less(l, r, x + 1) << '\n';
+        auto [count, sum] = wm.count_sum_less_eq(l, r, x);
+        std::cout << count << ' ' << sum << '\n';
     }
 }

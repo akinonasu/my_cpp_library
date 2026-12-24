@@ -311,6 +311,30 @@ class WaveletMatrix {
         return sum_less_id(l, r, lower_id(upper));
     }
 
+    // [l, r) で x <= upper を満たす要素の重み和: O(log(σ+2))
+    SumT sum_less_eq(int l, int r, const T& upper) const
+        requires has_sum
+    {
+        assert(0 <= l && l <= r && r <= n_);
+        return sum_less_id(l, r, upper_id(upper));
+    }
+
+    // [l, r) で x < upper を満たす要素の {個数, 重み和} を同時に求める: O(log(σ+2))
+    auto count_sum_less(int l, int r, const T& upper) const
+        requires has_sum
+    {
+        assert(0 <= l && l <= r && r <= n_);
+        return count_sum_less_id(l, r, lower_id(upper));
+    }
+
+    // [l, r) で x <= upper を満たす要素の {個数, 重み和} を同時に求める: O(log(σ+2))
+    auto count_sum_less_eq(int l, int r, const T& upper) const
+        requires has_sum
+    {
+        assert(0 <= l && l <= r && r <= n_);
+        return count_sum_less_id(l, r, upper_id(upper));
+    }
+
     // [l, r) で値が小さい方から k 個の重み和 (0 <= k <= r - l): O(log σ)
     // ※同値が複数ある場合、元の配列で左にある要素が優先されます
     SumT kth_smallest_sum(int l, int r, int k) const
@@ -656,6 +680,28 @@ class WaveletMatrix {
             const int r0 = bv_[d].rank0(r);
             if ((uid >> d) & 1) {
                 res += sums_.pref_sum[d][r0] - sums_.pref_sum[d][l0];
+                l = mid_[d] + (l - l0);
+                r = mid_[d] + (r - r0);
+            } else {
+                l = l0;
+                r = r0;
+            }
+        }
+        return res;
+    }
+
+    auto count_sum_less_id(int l, int r, int uid) const
+        requires has_sum
+    {
+        std::pair<int, SumT> res{};
+        if (uid <= 0 || l == r) return res;
+        if (uid >= sigma_) return std::pair<int, SumT>{r - l, range_sum(l, r)};
+        for (int d = bit_len_ - 1; d >= 0; --d) {
+            const int l0 = bv_[d].rank0(l);
+            const int r0 = bv_[d].rank0(r);
+            if ((uid >> d) & 1) {
+                res.first += r0 - l0;
+                res.second += sums_.pref_sum[d][r0] - sums_.pref_sum[d][l0];
                 l = mid_[d] + (l - l0);
                 r = mid_[d] + (r - r0);
             } else {

@@ -9,7 +9,8 @@
 // 親配列から静的な根付き森を構築する。空の森も可。頂点番号は [0, n)、歩数 k は非負。
 // 根は -1（self_is_root が真なら自分自身も可）。各頂点から親をたどると根に着くこと。
 // 構築時間・空間 O(n)。lca, dist, kth_ancestor, jump, path_segments は O(log(n+1))。
-// path は経路の頂点数を p として O(p+1)、diameter, centroids は対象の木の頂点数を m として O(m)。
+// root_path_sums は O(n)、path は経路の頂点数を p として O(p+1)。
+// diameter, centroids は対象の木の頂点数を m として O(m)。
 // その他の問い合わせは O(1)。異なる木の 2 頂点では is_ancestor は偽、lca, dist, jump は -1、
 // path, path_segments は空を返す。dump は LOCAL 時のみ親配列を O(n) で出力する。
 struct Tree {
@@ -130,6 +131,19 @@ struct Tree {
     int subtree_size(int v) const {
         assert(0 <= v && v < n_);
         return sz_[v];
+    }
+
+    // 各頂点について、属する木の根から自分まで（両端含む）の頂点値の和を元の頂点番号順で返す。
+    // values.size() == size()、T の += は結合的・可換で途中の和が T に収まること。空の森も可。
+    // 時間 O(n)、受け取った配列以外の追加空間 O(1)。
+    template <class T>
+    std::vector<T> root_path_sums(std::vector<T> values) const {
+        assert(values.size() == par_.size());
+        for (int v : inv_) {
+            int p = par_[v];
+            if (p != -1) values[v] += values[p];
+        }
+        return values;
     }
 
     // u が v の祖先か (u == v も true)

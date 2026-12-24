@@ -22,8 +22,8 @@ int main() {
         int l = int(alpha ^ ans) - 1;
         int r = int(beta ^ ans);
         int x = int(gamma ^ ans);
-        // 値をそのまま重みに使う。X 以下は X+1 未満（X は最大 10^9）。
-        ans = wm.sum_less(l, r, x + 1);
+        // 値をそのまま重みに使い、X 以下の総和を求める。
+        ans = wm.sum_less_eq(l, r, x);
         std::cout << ans << '\n';
     }
 }

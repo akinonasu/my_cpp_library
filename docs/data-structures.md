@@ -392,6 +392,7 @@ int main() {
 
 ## 整数の多重集合で XOR を最小化する
 `BinaryTrie<B>` は B ビットの非負整数を扱います。既定は 63 ビットです。`min_xor(x)` と `max_xor(x)` は XOR を取った結果を返し、空なら `-1` です。
+`count_less(upper)` は今の要素のうち upper 未満の個数、`count_less(upper, x)` は今の各要素 y との XOR が `(y ^ x) < upper` になる個数を返します。重複する要素もそれぞれ数え、問い合わせで集合や一括 XOR の状態は変わりません。x は B ビット以内、upper は long 全域で、upper が 0 以下なら 0、全ての値より大きければ size() を返します。
 
 ```cpp
 #include "data_structure/binary_trie.hpp"
@@ -403,13 +404,17 @@ int main() {
     trie.insert(6);
     trie.insert(6);
     assert(trie.min_xor(7) == 1);
+    assert(trie.count_less(3, 7) == 2); // XOR 後は 4, 1, 1。3 未満は 2 個。
+    assert(trie.count_less(3) == 0);    // 元の要素は 3, 6, 6 のまま。
     trie.xor_all(2);  // 現在の要素は 1, 4, 4
+    assert(trie.count_less(3, 5) == 2); // 一括 XOR 適用後の要素に、検索時だけさらに 5 を XOR。
     trie.erase(4);
     assert(trie.count(4) == 1 && trie.kth_smallest(0) == 1);
 }
 ```
 
-[ABC451 G](../tests/atcoder/abc451_g.cpp) は閉路の XOR 基底で頂点ごとの値を正規化し、`BinaryTrie<30>` で XOR が指定値以下の頂点ペアを数えます。
+[ABC451 G](../tests/atcoder/abc451_g.cpp) は閉路の XOR 基底で頂点ごとの値を正規化し、`count_less(long(k) + 1, z)` で XOR が k 以下の頂点ペアを数えます。
+[CF 817E](../tests/codeforces/cf817e.cpp) は `count_less(l, p)` で XOR が l 未満になる現在の戦士の個数を直接求めます。
 
 <a name="example-li-chao-tree"></a>
 
@@ -836,7 +841,11 @@ int main() {
 <a name="example-wavelet-matrix-sum"></a>
 
 ## 区間内でしきい値以下の値の和を求める
-`sum_less(l, r, upper)` は `[l, r)` にある `upper` 未満の値の和を、重複も含めて返します。整数で「`x` 以下」なら、`x + 1` が値の型に収まることを確認してから渡します。[ABC339 G の全体コード](../tests/atcoder/abc339_g.cpp)では、直前の答えで次の入力を復号してから問い合わせます。
+`sum_less(l, r, x)` は `[l, r)` の各値が x 未満、`sum_less_eq(l, r, x)` は x 以下の要素の重み和を返します。個数と和を同時に使うなら、`count_sum_less(l, r, x)` / `count_sum_less_eq(l, r, x)` が一度の走査で `{個数, 重み和}` を返します。重複も数え、空区間ならどちらも 0。整数の上限でも x+1 に直す必要はありません。計算量は O(log(σ+2))（σ は異なる値の数）です。
+
+値と別の重みを指定して構築した場合、和は**重みの和**です。`WaveletMatrix<T, void>` では和を取得できません。
+
+[ABC339 G の全体コード](../tests/atcoder/abc339_g.cpp)では、直前の答えで次の入力を復号してから問い合わせます。
 
 ```cpp
 #include "data_structure/wavelet_matrix.hpp"
@@ -845,9 +854,11 @@ int main() {
 
 int main() {
     WaveletMatrix<long> wm(std::vector<long>{2, 2, 7, 10, 3});
-    assert(wm.sum_less(0, 5, 3) == 4); // 2 以下。2 を二つとも足す。
-    assert(wm.sum_less(1, 4, 8) == 9); // [1, 4) で 7 以下。
-    assert(wm.sum_less(2, 2, 100) == 0);
+    assert(wm.sum_less(0, 5, 3) == 4);    // 3 未満。
+    assert(wm.sum_less_eq(0, 5, 2) == 4); // 2 以下。同じ値も二つとも数える。
+    assert(wm.sum_less_eq(2, 2, 100) == 0);
+    auto [count, sum] = wm.count_sum_less_eq(0, 5, 7);
+    assert(count == 4 && sum == 14);
 }
 ```
 
@@ -857,7 +868,9 @@ int main() {
 
 [ABC379 F](../tests/atcoder/abc379_f.cpp) は単調スタックで直前の高いビルの位置を列に変換し、`WaveletMatrix<int, void>::count_less_eq(r + 1, n, l)` で遮られないビルの個数を数えます。
 
-[ABC438 G](../tests/atcoder/abc438_g.cpp) は周期列の相手の添字を関数グラフのサイクルに並べ、しきい値未満の値の和と個数から min の総和を求めます。
+[ABC438 G](../tests/atcoder/abc438_g.cpp) は周期列の相手の添字を関数グラフのサイクルに並べ、`count_sum_less` でしきい値未満の値の和と個数を同時に取り、min の総和を求めます。
+
+[Static Range Sum with Upper Bound](../tests/library_checker/static_range_sum_with_upper_bound.cpp) は `count_sum_less_eq` で個数・重み和を1回で求めます。
 
 [ABC233 Ex](../tests/atcoder/abc233_h.cpp) はマンハッタン距離のひし形を座標変換で軸平行矩形にし、横座標で整列した点の縦座標を `WaveletMatrix` の区間頻度で数えることで、k 番目の距離を二分探索します。
 

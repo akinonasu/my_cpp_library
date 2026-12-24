@@ -2,6 +2,7 @@
 #include "graph/parent_tree.hpp"
 
 #include <iostream>
+#include <utility>
 #include <vector>
 
 struct ColorStats {
@@ -47,10 +48,8 @@ int main() {
         auto [l, r] = tree.subtree_range(child);
         stats.add_rect(l, r, color, color + 1, {1, length});
     }
-    for (int i = 1; i < n; ++i) {
-        int v = tree.vertex_at(i);
-        dist[v] += dist[tree.parent(v)];
-    }
+    // 子側の頂点に置いた辺の長さ（根は 0）を、根からの距離に変換する。
+    dist = tree.root_path_sums(std::move(dist));
 
     struct Query {
         int a, b, lca;

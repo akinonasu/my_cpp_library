@@ -45,9 +45,7 @@ int main() {
         long ans = 0;
         for (int x : d) {
             int z = cycles.min_xor(x);
-            seen.xor_all(z);
-            ans += seen.count_less(long(k) + 1);
-            seen.xor_all(z); // 元に戻してから次の頂点を登録する。
+            ans += seen.count_less(long(k) + 1, z);
             seen.insert(z);
         }
         std::cout << ans << '\n';

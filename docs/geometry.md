@@ -10,6 +10,7 @@
 - [点の向きと線分の交差を判定する](#example-geometry)
 - [凸包を作り、面積と格子点数を求める](#example-convex-hull)
 - [点が多角形のどこにあるか調べる](#example-polygon)
+- [2つの座標条件に合う点を数える](#example-rectangle-sum-le-ge)
 - [原点の周りで偏角順に並べる](#example-arg-sort)
 - [最近点対と最遠点対を求める](#example-closest-pair)
 - [点を追加しながらマンハッタン距離の最大値を求める](#example-chebyshev-manhattan-dist)
@@ -96,6 +97,31 @@ int main() {
 ```
 
 [ABC211 F](../tests/atcoder/abc211_f.cpp) は直交多角形から符号付きの矩形を作り、`RectangleAddPointGet` で各半整数座標を含む多角形の個数を一括で求めます。
+
+<a name="example-rectangle-sum-le-ge"></a>
+
+## 2つの座標条件に合う点を数える
+`RectangleSum<T>` には点を `(x, y, weight)` で登録します。`add_query_le_ge(X, Y)` は `x <= X` かつ `y >= Y` の点の重みの和を求めるクエリです。`le` は以下、`ge` は以上で、両方の等号を含みます。座標は `long` 全域で、人工的な下限・上限や `+1` は不要です。
+
+```cpp
+#include "algorithm/plane_sweap.hpp"
+#include <cassert>
+
+int main() {
+    RectangleSum<long> rs;
+    rs.add_point(-2, 3, 5);
+    rs.add_point(4, 7, 8);
+    rs.add_point(4, 1, 2);
+    int a = rs.add_query_le_ge(4, 3);  // x <= 4, y >= 3
+    int b = rs.add_query(-2, 4, 3, 8);  // 半開矩形：x=4 は含まない
+    auto ans = rs.solve();
+    assert(ans[a] == 13 && ans[b] == 5);
+}
+```
+
+重みを省略すると 1 になり、同じ座標の点も登録した数だけ数えます。半開矩形の `add_query` と混在しても、`solve()` の答えはクエリ登録順です。クエリ登録は償却 O(1)、一括計算は点数 N・クエリ数 Q に対して時間 O((N+Q) log(N+Q+1))、空間 O(N+Q) です。
+
+[ABC231 F](../tests/atcoder/abc231_f.cpp) は2つの評価値の大小関係を、[ABC489 E](../tests/atcoder/abc489_e.cpp) は円環の残り区間を含む相手の始点・終点条件を、このクエリで数えています。
 
 <a name="example-arg-sort"></a>
 

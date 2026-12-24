@@ -11,6 +11,7 @@
 - [非負の列で総和が 7 以上の最短区間を探す](#example-two-pointers-2)
 - [非負の列で総和が 10 以下の区間を数える](#example-two-pointers-3)
 - [負の値を含む列で総和が指定範囲に入る区間の個数と最短長](#example-zero-sum-ranges)
+- [一次元累積和で区間和・累積値を求める](#example-prefix-sums)
 - [転倒数と最長増加部分列の復元](#example-inversion-num)
 - [二つの列の最小隣接交換回数](#example-adjacent-swap-distance)
 - [長方形の一括加算と領域の総和](#example-cumulative-sum-2d)
@@ -78,6 +79,35 @@ int main() {
 ```
 
 区間が分割点をまたぐときだけ左右の DP を合わせます。各分割点で使う表を再利用するため、全分割点の表を保存する必要はありません。 最大容量を K、品物数を N、質問数を Q とすると、時間 O((K+1)(N log(N+1)+Q))、追加空間 O(N(K+1)+Q) です。[ABC426 G](../tests/atcoder/abc426_g.cpp) が使い方の例です。
+
+<a name="example-prefix-sums"></a>
+
+## 一次元累積和で区間和・累積値を求める
+
+`prefix_sums(a)` は、先頭に 0 を含む長さ n+1 の累積和配列を返します。区間 `[l, r)` の和は `p[r] - p[l]` です。空の列なら `{0}` です。既定の累積値の型は `long` で、`prefix_sums<int>(a)` や `prefix_sums<mint>(a)` のように指定もできます。
+
+値を変換してから足したい場合は `prefix_sums<T>(n, value)` を使います。value(i) を i の昇順に 1 回ずつ呼ぶので、変換後の列を別に作る必要はありません。value(i) 内の式も、必要に応じて `long(a[i]) - x` のように演算前に型を広げます。
+
+```cpp
+#include "algorithm/prefix_sums.hpp"
+#include <cassert>
+#include <string>
+#include <vector>
+
+int main() {
+    auto p = prefix_sums(std::vector{2, -3, 7});
+    assert((p == std::vector<long>{0, 2, -1, 6}));
+    assert(p[3] - p[1] == 4);  // [1, 3) の和
+
+    std::string s = "ABCA";
+    auto diff = prefix_sums<int>(int(s.size()), [&](int i) {
+        return (s[i] == 'B') - (s[i] == 'A');
+    });
+    assert((diff == std::vector{0, -1, 0, 0, -1}));
+}
+```
+
+長さ n は `INT_MAX` 未満とし、値の変換・累積途中の和・必要な区間和は指定した型に収まるようにします。時間 O(n+1)、結果を除く追加空間 O(1)（各要素の取得と演算が定数時間の場合）。[ABC321 D](../tests/atcoder/abc321_d.cpp) は価格の先頭 k 個の和を求め、[ABC441 E](../tests/atcoder/abc441_e.cpp) は文字の個数差の累積和から転倒数を数えます。
 
 <a name="example-monotone-prefix"></a>
 
