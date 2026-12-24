@@ -5,6 +5,7 @@
 <details>
 <summary>このページの使用例</summary>
 
+- [2 個を選ぶ組数](#example-choose2)
 - [法と組合せの選び方](#example-combination)
 - [合同式を解く](#example-ext-gcd)
 - [床関数の和・添字を掛けた和・二乗和](#example-floor-sum-moments)
@@ -100,6 +101,29 @@
 - [一次式の行列の行列式を多項式として求める](#example-determinant-linear)
 
 </details>
+
+<a name="example-choose2"></a>
+
+## 2 個を選ぶ組数
+
+`choose2(n)` は n 個の要素から異なる 2 個を選ぶ組数を、剰余ではなく `long` の整数で返します。
+0 ≤ n ≤ 2³² で使え、0 個・1 個の場合は 0。階乗表の前計算は不要です。
+
+```cpp
+#include "math/choose2.hpp"
+#include <cassert>
+
+int main() {
+    assert(choose2(5) == 10);
+    int n = 100'000;
+    // n * (n - 1) / 2 では int の積があふれる。choose2 は途中の積も安全。
+    long pairs = choose2(n);
+    assert(pairs == 4'999'950'000L);
+}
+```
+
+[ABC350 D](../tests/atcoder/abc350_d.cpp) は各連結成分の人数から作れる友達の組数を数えます。
+[ABC293 G](../tests/atcoder/abc293_g.cpp) では Mo の追加・削除時に選んだ 1 個と組む 2 個の選び方を集計します。
 
 <a name="example-combination"></a>
 

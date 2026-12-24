@@ -64,7 +64,7 @@
 | [ABC256 F](abc256_f.cpp) | 累積和 × 等差数列の区間加算 | 元の列の一点更新を2重累積和の等差数列加算に変え、3重累積和を区間和で読む |
 | [ABC232 G](abc232_g.cpp) | 剰余・円周の座標圧縮 × Dijkstra | 完全グラフの剰余距離を円環の隣接座標間の有向距離にし、線形本数の辺で最短路を求める |
 | [ABC335 E](abc335_e.cpp) | Union-Find × DAG の最長路 | 隣接する同値頂点を縮約し、小さい値から大きい値への辺の最長路で異なる値の個数を求める |
-| [ABC380 G](abc380_g.cpp) | 期待値 × 転倒数 × Fenwick 木 | 窓をまたぐ転倒の総数は不変なので、窓内の転倒数の平均を引いてシャッフル後の平均を足す |
+| [ABC380 G](abc380_g.cpp) | 期待値 × 窓の転倒数 | 窓をまたぐ転倒の総数は不変なので、窓内の転倒数の平均を引いてシャッフル後の平均を足す |
 | [ABC456 F](abc456_f.cpp) | min-plus 行列 × スライド窓集約（SWAG） | 2状態の休日 DP を遷移行列にし、K 日の非可換な合成をスライド窓で求める |
 | [ABC160 F](abc160_f.cpp) | 全方位木 DP × 二項係数 | 部分木内の順序を保存して混ぜる通り数を二項係数で数え、根を変えて全頂点分求める |
 | [ABC135 F](abc135_f.cpp) | KMP × Union-Find | 周期文字列の一致開始点を辺に変え、成分がパスか閉路かで繰り返し読める回数を求める |
@@ -96,7 +96,7 @@
 - [各値の左右にある小さい値の個数を Fenwick 木で数え、条件を満たす部分列を集計する](abc439_f.cpp)（[ABC439 F](https://atcoder.jp/contests/abc439/tasks/abc439_f)）
 - [布を左端順に並べ、右端の前駆値と重複数から区間を覆えるか判定する](abc457_e.cpp)（[ABC457 E](https://atcoder.jp/contests/abc457/tasks/abc457_e)）
 - [値を出現頻度の順に並べ、増えていく候補集合から辞書順の k 番目を取り出す](abc449_e.cpp)（[ABC449 E](https://atcoder.jp/contests/abc449/tasks/abc449_e)）
-- [尺取りの窓の転倒数を Fenwick 木で更新し、転倒数がちょうど K の区間を数える](abc452_f.cpp)（[ABC452 F](https://atcoder.jp/contests/abc452/tasks/abc452_f)）
+- [尺取りで `InversionWindow` を使い、転倒数がちょうど K の区間を数える](abc452_f.cpp)（[ABC452 F](https://atcoder.jp/contests/abc452/tasks/abc452_f)）
 - [内積木に同じ列を二つ持たせ、区間加算しながら二乗和を求める](abc455_f.cpp)（[ABC455 F](https://atcoder.jp/contests/abc455/tasks/abc455_f)）
 - [加算と下限付きの写像を合成し、更新ごとに最後の返信時刻を求める](abc467_f.cpp)（[ABC467 F](https://atcoder.jp/contests/abc467/tasks/abc467_f)）
 - [加算・下限・上限の操作列を一つの写像にして、すべての入力値に適用する](abc196_e.cpp)（[ABC196 E](https://atcoder.jp/contests/abc196/tasks/abc196_e)）
@@ -434,7 +434,7 @@
 - [2文字ずつ伏せて近い文字列を集計し、同じ組の重複を補正する](abc483_e.cpp)（[ABC483 E](https://atcoder.jp/contests/abc483/tasks/abc483_e)）
 - [Trie で正誤列を削除・再挿入し、辞書順の通過ラインで同点も含めて判定する](abc475_e.cpp)（[ABC475 E](https://atcoder.jp/contests/abc475/tasks/abc475_e)）
 - [全区間から T を部分列として含む区間を引き、含まない部分文字列を数える](abc452_d.cpp)（[ABC452 D](https://atcoder.jp/contests/abc452/tasks/abc452_d)）
-- [文字列を2回つなぎ、KMP で最初の一致位置を探して左シフトの最小回数を求める](abc430_e.cpp)（[ABC430 E](https://atcoder.jp/contests/abc430/tasks/abc430_e)）
+- [周期列で最初の一致位置を探して左シフトの最小回数を求める](abc430_e.cpp)（[ABC430 E](https://atcoder.jp/contests/abc430/tasks/abc430_e)）
 - [Aho–Corasick で一度に検出した語を集合に加え、全単語を含む文字列を DP で数える](abc419_f.cpp)（[ABC419 F](https://atcoder.jp/contests/abc419/tasks/abc419_f)）
 - [最長の回文接尾辞を見つけ、末尾に最小限の文字を足して回文を作る](abc398_f.cpp)（[ABC398 F](https://atcoder.jp/contests/abc398/tasks/abc398_f)）
 - [LCS の差分をビット状態にして、1文字ごとに更新しながら長さ別の個数を求める](abc391_g.cpp)（[ABC391 G](https://atcoder.jp/contests/abc391/tasks/abc391_g)）
@@ -456,7 +456,7 @@
 - [文字の大小関係を反転し、巡回シフトの辞書順最小と最大を同じ手順で求める](abc223_b.cpp)（[ABC223 B](https://atcoder.jp/contests/abc223/tasks/abc223_b)）
 - [畳み込みで両方が1になる位置を数え、二進文字列をずらしたときの最小ハミング距離を求める](abc196_f.cpp)（[ABC196 F](https://atcoder.jp/contests/abc196/tasks/abc196_f)）
 - [KMP で ABC が始まる位置を列挙し、出現回数を数える](abc150_b.cpp)（[ABC150 B](https://atcoder.jp/contests/abc150/tasks/abc150_b)）
-- [隣接 XOR で全体への XOR を消し、Z アルゴリズムで巡回シフトを照合する](abc150_f.cpp)（[ABC150 F](https://atcoder.jp/contests/abc150/tasks/abc150_f)）
+- [隣接 XOR で全体への XOR を消し、周期列の一致位置から巡回シフトを求める](abc150_f.cpp)（[ABC150 F](https://atcoder.jp/contests/abc150/tasks/abc150_f)）
 - [各接尾辞の Z 配列から、重ならずに2回現れる最長の部分文字列の長さを求める](abc141_e.cpp)（[ABC141 E](https://atcoder.jp/contests/abc141/tasks/abc141_e)）
 - [次の文字の位置を部分列索引で探し、足りなければ元の文字列を次の周まで進める](abc138_e.cpp)（[ABC138 E](https://atcoder.jp/contests/abc138/tasks/abc138_e)）
 - [周期列上の一致位置を KMP で探し、Union-Find で連鎖と閉路を区別する](abc135_f.cpp)（[ABC135 F](https://atcoder.jp/contests/abc135/tasks/abc135_f)）

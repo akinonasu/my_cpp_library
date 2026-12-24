@@ -1,4 +1,5 @@
 #include "graph/connected_components.hpp"
+#include "math/choose2.hpp"
 
 #include <iostream>
 #include <vector>
@@ -21,7 +22,7 @@ int main() {
     long ans = -m;
     for (const auto& group : connected_components(g)) {
         long size = group.size();
-        ans += size * (size - 1) / 2;
+        ans += choose2(size);
     }
     std::cout << ans << '\n';
 }

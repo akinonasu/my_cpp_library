@@ -301,6 +301,38 @@ int main() {
 
 [ABC384 G](../tests/atcoder/abc384_g.cpp) は2本の接頭辞長を平面の点とみなして蛇行順に並べます。各軸で1要素ずつ増減し、反対側の接頭辞との絶対差の総和を Fenwick 木で更新します。
 
+<a name="example-inversion-window"></a>
+
+## 窓を動かしながら転倒数を求める
+`InversionWindow window(a);` で準備し、`window.move_to(l, r)` で窓を `[l, r)` に移して転倒数を返します。初期状態は空の `[0, 0)`。同値の組は数えず、空区間は 0 です。元の列は固定し、あらかじめ順位に変換するので参照は保持しません。
+
+- 固定長の窓：右へ 1 つずつずらす（[ABC380 G](../tests/atcoder/abc380_g.cpp)）。
+- 尺取り：転倒数が上限以下になるまで左端を進める（[ABC452 F](../tests/atcoder/abc452_f.cpp)）。
+
+```cpp
+#include "algorithm/inversion_window.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a{3, 2, 1, 2};
+    InversionWindow window(a);
+    assert(window.move_to(0, 3) == 3);
+    assert(window.move_to(1, 4) == 1);
+
+    // 転倒数が K 以下の空でない区間数（K >= 0）。
+    long k = 1, ans = 0;
+    int n = int(a.size());
+    for (int l = 0, r = 1; r <= n; ++r) {
+        while (window.move_to(l, r) > k) ++l;
+        ans += r - l;
+    }
+    assert(ans == 8);
+}
+```
+
+構築 O(n log(n+1))、追加空間 O(n)。左右端の移動距離の和を d、異なる値の数を σ として各 `move_to` は O(1+d log(σ+1))。**飛び飛びの区間クエリなら `range_inversions`** を使います。
+
 <a name="example-range-inversions"></a>
 
 ## 各区間の転倒数

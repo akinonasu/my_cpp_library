@@ -2,7 +2,6 @@
 #include "math/modint.hpp"
 
 #include <iostream>
-#include <set>
 #include <string>
 #include <vector>
 
@@ -22,12 +21,7 @@ int main() {
     long total = 0;
     for (auto p : red) {
         // 同じ成分に複数の方向から接していても、つながる成分として数えるのは 1 回。
-        std::set<int> ids;
-        for (auto q : grid.adj(p)) {
-            int id = components.id[q];
-            if (id != -1) ids.insert(id);
-        }
-        total += components.count() + 1 - int(ids.size());
+        total += components.count() + 1 - components.adjacent_ids(p).size();
     }
     std::cout << mint(total) / int(red.size()) << '\n';
 }

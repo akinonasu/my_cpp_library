@@ -4,16 +4,18 @@
 #include <cassert>
 #include <iostream>
 #include <queue>
+#include <utility>
 #include <vector>
 
-// 各頂点から出る辺を 1 本ずつ追加する。サイクル分解・jump・dist の利用前に build() を 1 回呼ぶ。
-// 初期化 O(n)、辺追加 O(1)、構築・空間 O(n log(n+1))、jump, dist は O(log(n+1))。
+// 行き先配列（0 <= to[v] < n）から構築するか、各頂点から出る辺を 1 本ずつ追加して build() を 1 回呼ぶ。
+// 行き先配列からの構築後に add_edge() や build() を呼ばない。
+// 頂点数での初期化 O(n)、辺追加 O(1)、構築・空間 O(n log(n+1))、jump, dist は O(log(n+1))。
 struct FunctionalGraph {
     int n;
     std::vector<int> to;
     std::vector<int> in_deg;
 
-    // 以下の分解結果・ダブリングテーブルを直接参照できるのは build() 後だけ。
+    // 以下の分解結果・ダブリングテーブルを直接参照できるのは構築後だけ。
     // cycle_id: 所属する連結成分のサイクル番号
     // pos_in_cycle: サイクル内の位置 (0-indexed, サイクル外は -1)
     // dist_to_cycle: サイクルまでの距離 (サイクル上の頂点は 0)
@@ -32,7 +34,18 @@ struct FunctionalGraph {
         : n(n), to(n), in_deg(n, 0), cycle_id(n, -1),
           pos_in_cycle(n, -1), dist_to_cycle(n, 0), root(n, -1) {}
 
-    // 有向辺 u -> v を追加
+    // 行き先配列から辺の登録と成分分解まで行う。空配列も可。
+    explicit FunctionalGraph(std::vector<int> successors)
+        : n(int(successors.size())), to(std::move(successors)), in_deg(n, 0), cycle_id(n, -1),
+          pos_in_cycle(n, -1), dist_to_cycle(n, 0), root(n, -1) {
+        for (int v : to) {
+            assert(0 <= v && v < n);
+            ++in_deg[v];
+        }
+        build();
+    }
+
+    // 有向辺 u -> v を追加（頂点数で初期化した場合のみ、build() 前に各 u につき 1 回）。
     void add_edge(int u, int v) {
         to[u] = v;
         in_deg[v]++;

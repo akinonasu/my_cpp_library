@@ -13,6 +13,7 @@
 
 - [迷路の最短経路を移動文字列にする](#example-bfs)
 - [複数の始点からの距離と連結成分](#example-bfs-2)
+- [周囲に接している連結成分を調べる](#example-adjacent-ids)
 - [壁を壊す回数や移動費用を最小化する](#example-bfs-3)
 - [隣接リストに変換してワープ辺を足す](#example-to-graph)
 
@@ -69,6 +70,32 @@ int main() {
     assert(islands.count() == 3);
 }
 ```
+
+<a name="example-adjacent-ids"></a>
+
+## 周囲に接している連結成分を調べる
+`cc.adjacent_ids(p)` は盤内のマス `p` に隣接する成分番号を、壁の `-1` と重複を除いて返します。`p` 自身の番号は直接加えませんが、同じ成分の隣接マスがあれば含みます。返り値はヒープ確保のない小さな値で、`.size()`、`.empty()`、範囲 for を使えます。順序は未規定です。
+
+```cpp
+#include "grid_graph/connected_components.hpp"
+#include <cassert>
+
+int main() {
+    Grid g{"###", "#.#", "#.."};
+    auto cc = grid_components(g, '.');  // '#' の成分に番号を振る
+    GridPos p{1, 1};
+    auto ids = cc.adjacent_ids(p);
+    assert(ids.size() == 1);  // 3 方向から接していても 1 成分
+    int after = cc.count() + 1 - ids.size();  // p を '#' に変えた後の成分数
+    assert(after == 1);
+
+    int total = 0;
+    for (int id : ids) total += cc.sizes[id];  // 接している成分のマス数の合計
+    assert(total == 6);
+}
+```
+
+既定は上下左右、`cc.adjacent_ids<8>(p)` なら斜めも含めます。成分の構築時に指定した近傍とは独立です。1 回の列挙は時間・追加空間 O(1) です。
 
 <a name="example-sparse-grid-components"></a>
 

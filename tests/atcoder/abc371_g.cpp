@@ -1,6 +1,7 @@
 #include "graph/functional_graph.hpp"
 #include "math/ext_gcd.hpp"
 #include "math/prime.hpp"
+#include "utility/input.hpp"
 
 #include <algorithm>
 #include <iostream>
@@ -8,20 +9,10 @@
 #include <vector>
 
 int main() {
-    std::ios::sync_with_stdio(false);
-    std::cin.tie(nullptr);
-
-    int n;
-    std::cin >> n;
-    FunctionalGraph graph(n);
-    for (int i = 0; i < n; ++i) {
-        int p;
-        std::cin >> p;
-        graph.add_edge(i, p - 1);
-    }
-    graph.build();
-    std::vector<int> a(n), ans(n);
-    for (int& x : a) std::cin >> x;
+    int n = read_val<int>();
+    FunctionalGraph graph(read_vec<int>(n, true));
+    auto a = read_vec<int>(n);
+    std::vector<int> ans(n);
 
     PrimeSieve sieve(n);
     // 全サイクルに共通の操作回数 t：素数 p ごとに、判明した最大の法での t の余りを持つ。

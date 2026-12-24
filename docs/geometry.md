@@ -324,12 +324,17 @@ int main() {
 ## 円と円・円と直線の交点
 座標は絶対値が 10^9 以下の整数、半径は 0 以上 10^9 以下の整数です。交点数は誤差なしで判定し、座標は近似値で返します。正の半径の円が一致するときは `count == -1` です。
 
+共通点があるかだけを調べるなら `circumferences_intersect(a, r, b, s)` を使えます。円**周**の判定なので、内外接や一致では真、円板の内部にもう一方の円周が完全に入る場合は偽です。半径 0 は 1 点とみなし、平方根や実数座標を計算しません。
+
 ```cpp
 #include "geometry/circle_intersections.hpp"
 #include <cassert>
 #include <cmath>
 
 int main() {
+    assert(circumferences_intersect({0, 0}, 5, {10, 0}, 5));  // 外接
+    assert(circumferences_intersect({0, 0}, 5, {0, 0}, 5));  // 一致
+    assert(!circumferences_intersect({0, 0}, 5, {0, 0}, 1));  // 包含、共通点なし
     auto a = circle_intersections({0, 0}, 5, {6, 0}, 5);
     assert(a.count == 2);
     auto [x, y] = a.points[0];  // 2 点なら中心を結ぶ有向直線の左側が先

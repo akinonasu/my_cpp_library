@@ -38,6 +38,8 @@
 ## 重なりを含む出現位置と周期を求める
 `kmp_search(text, pattern)` は文字列のほか、要素を `==` で比較できる同じ型の `std::vector<T>` 同士にも使えます。本文とパターンの合計長に対して線形時間で、重なりを含む開始位置を昇順に返します。空パターンなら本文長を n として 0 から n までの n+1 個です。
 
+`cyclic_match_positions(period, pattern)` は、period を繰り返した列での開始位置を、最初の 1 周 `[0, n)` だけ返します。文字列・整数列などに使え、pattern が period より長くても構いません。period が空なら空配列、pattern だけが空なら全 n 位置です。時間 O(n+m)、結果以外の追加空間 O(m)。
+
 最小周期は末尾の繰り返しが途中で終わってもよく、空でない文字列を同じブロックに分けられるかは長さが周期で割り切れるかで判定できます。
 
 ```cpp
@@ -49,6 +51,9 @@
 int main() {
     assert((kmp_search("ababa", "aba") == std::vector{0, 2}));
     assert((kmp_search(std::vector{3, 3, 3}, std::vector{3, 3}) == std::vector{0, 1}));
+    assert((cyclic_match_positions("ab", "bababa") == std::vector{1}));
+    assert((cyclic_match_positions("aaaa", "aa") == std::vector{0, 1, 2, 3}));
+    assert((cyclic_match_positions(std::vector{1, 2, 3}, std::vector{3, 1, 2}) == std::vector{2}));
     assert(minimum_period("ababa") == 2);
     auto z = z_algorithm("ababa");
     assert(z[0] == 5 && z[2] == 3 && z[4] == 1);
@@ -57,7 +62,9 @@ int main() {
 
 [ABC257 G](../tests/atcoder/abc257_g.cpp) は `z_algorithm(s + '#' + t)` で各開始位置の最長一致区間を作り、`min_interval_cover_count` で必要な接頭辞の最小個数を求めます。被覆が重なっても、前の接頭辞を次の開始位置で切れば連結できます。
 
-[ABC207 D](../tests/atcoder/abc207_d.cpp) では、点集合を偏角順に並べて回転で不変な整数の組の列にします。列を2周分つなぎ、もう一方が出現するか `kmp_search` で調べます。
+[ABC430 E](../tests/atcoder/abc430_e.cpp) の左シフト最小回数は、同じ長さの文字列を照合して最初の一致位置を取るだけです。結果が空ならシフトで一致させられません。
+
+[ABC135 F](../tests/atcoder/abc135_f.cpp) は複数周にまたがる一致を辺にし、Union-Find で連鎖・閉路を区別します。[ABC150 F](../tests/atcoder/abc150_f.cpp) は隣接 XOR の列を照合して全てのシフトを求めます。[ABC207 D](../tests/atcoder/abc207_d.cpp) は点集合を偏角順に並べ、回転で不変な整数の組の列を照合します。
 
 <a name="example-aho-corasick"></a>
 

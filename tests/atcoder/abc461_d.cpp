@@ -1,6 +1,7 @@
 #include "algorithm/monotone_prefix.hpp"
 #include "grid_graph/grid_base.hpp"
 #include "grid_graph/prefix_sum_2d.hpp"
+#include "math/choose2.hpp"
 
 #include <iostream>
 #include <string>
@@ -34,7 +35,7 @@ int main() {
                 // 左端は降順、右端は昇順に並べると p[r]-p[l] <= bound は単調。
                 return count_monotone_prefix(w, w, [&](int i, int j) {
                     return p[j + 1] - p[w - 1 - i] <= bound;
-                }) - long(w) * (w - 1) / 2;  // r <= l の組を除く。
+                }) - choose2(w);  // r <= l の組を除く。
             };
             ans += count_le(k) - count_le(k - 1);
         }

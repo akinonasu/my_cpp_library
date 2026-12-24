@@ -31,6 +31,15 @@ inline CircleIntersections circle_chord(Point c, long r, Point v, int m, __int12
 
 } // namespace internal
 
+// 円周に共通点があるか。座標・半径の条件は circle_intersections と同じ。
+// 内外接・一致・半径 0 の点も含み、円板の包含だけでは真にならない。整数演算のみ、時間・空間 O(1)。
+inline bool circumferences_intersect(Point a, long r, Point b, long s) {
+    assert(r >= 0 && s >= 0);
+    __int128_t d = squared_distance(a, b);
+    __int128_t lo = __int128_t(r) - s, hi = __int128_t(r) + s;
+    return lo * lo <= d && d <= hi * hi;
+}
+
 // 中心 a, b と半径 r, s。2 点なら a → b の左側が先。
 inline CircleIntersections circle_intersections(Point a, long r, Point b, long s) {
     assert(r >= 0 && s >= 0);

@@ -1,4 +1,4 @@
-#include "string/z_algorithm.hpp"
+#include "string/kmp.hpp"
 
 #include <iostream>
 #include <vector>
@@ -14,16 +14,15 @@ int main() {
     for (int& v : b) std::cin >> v;
 
     // 隣接要素の XOR を取ると、全要素に共通の x が消える。
-    // b の差分列の後ろに a の差分列を 2 周並べ、各ずらし幅をまとめて照合する。
-    std::vector<int> diff(3 * n);
+    // a の差分列を周期列として、b の差分列を照合する。
+    std::vector<int> da(n), db(n);
     for (int i = 0; i < n; ++i) {
         int j = (i + 1) % n;
-        diff[i] = b[i] ^ b[j];
-        diff[n + i] = diff[2 * n + i] = a[i] ^ a[j];
+        da[i] = a[i] ^ a[j];
+        db[i] = b[i] ^ b[j];
     }
-    auto z = z_algorithm(diff);
-    for (int k = 0; k < n; ++k) {
+    for (int k : cyclic_match_positions(da, db)) {
         // 差分列が一致すれば、先頭から決まる x で全要素が一致する。
-        if (z[n + k] >= n) std::cout << k << ' ' << (a[k] ^ b[0]) << '\n';
+        std::cout << k << ' ' << (a[k] ^ b[0]) << '\n';
     }
 }

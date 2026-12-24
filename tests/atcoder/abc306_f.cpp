@@ -1,4 +1,5 @@
 #include "algorithm/inversion_num.hpp"
+#include "math/choose2.hpp"
 
 #include <algorithm>
 #include <iostream>
@@ -19,7 +20,7 @@ int main() {
 
     // 前の行の各要素は、後ろの行に自分より小さい値があるたびに順位が 1 増える。
     // 行内を昇順にすれば、各ペアの順位和 1 + ... + m からの増分を転倒数で一括して数えられる。
-    long pairs = long(n) * (n - 1) / 2;
+    long pairs = choose2(n);
     long base = long(m) * (m + 1) / 2;
     std::cout << pairs * base + inversion_number(a) << '\n';
 }
