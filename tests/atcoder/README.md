@@ -42,6 +42,15 @@
 | [ABC438 G](abc438_g.cpp) | 関数グラフ × Wavelet Matrix | 周期列の相手の添字をサイクルにし、min の総和を周回と端数で集計する |
 | [ABC218 G](abc218_g.cpp) | 木の走査順 × 永続 Binary Trie | 親の版から分岐して根から葉の中央値を求め、逆順の木 DP で勝負を評価する |
 | [ABC479 G](abc479_g.cpp) | 平面幾何 × 有理数 × 重み付き中央値 | 比例条件を原点を通る直線とし、外積の絶対値の和を厳密に最小化する |
+| [ABC371 G](abc371_g.cpp) | 関数グラフ × 素因数分解・合同式 | 全ての閉路に共通する回転回数を素数冪ごとの剰余で管理する |
+| [ABC266 F](abc266_f.cpp) | LowLink × Union-Find | 橋だけで連結しているかを判定し、単純パスが一意かを答える |
+| [典型90 041](typical90_041.cpp) | 凸包 × 格子点数 | 最短の塀を凸包にし、内部・境界格子点の個数から追加の杭を数える |
+| [ABC228 F](abc228_f.cpp) | 二次元累積和 × スライド窓の集約（SWAG） | 小長方形の和を盤面に並べ、縦横の窓最大値から相手の最善手を求める |
+| [ABC384 G](abc384_g.cpp) | Mo の順序 × Fenwick 木 | 独立な2本の接頭辞を動かし、追加・削除する値の絶対差和を集計する |
+| [ABC211 F](abc211_f.cpp) | 多角形の向き × 矩形加算・一点取得 | 縦辺の通過を符号付き矩形加算に変え、各点を含む多角形の個数を求める |
+| [ABC258 E](abc258_e.cpp) | 尺取り法 × 関数グラフ | 1箱に詰める最短区間を求め、次の開始位置を関数グラフの辺にする |
+| [ABC210 F](abc210_f.cpp) | 素因数分解 × 2-SAT | 互いに素を「各素数を含む面のうち高々1枚の選択」という論理制約に変える |
+| [ABC238 G](abc238_g.cpp) | 素因数分解 × Mo 法 | 積を作らず素数指数の3で割った余りを持ち、小さい素数は累積値で処理する |
 
 <a name="以前のabc"></a>
 <a name="最近のabc新しい回から"></a>
@@ -55,6 +64,7 @@
 
 ### 配列・集合
 
+- [2本の接頭辞をMoの帯順で動かし、Fenwick木で値の個数と総和を管理して絶対差和を更新する](abc384_g.cpp)（[ABC384 G](https://atcoder.jp/contests/abc384/tasks/abc384_g)）
 - [長さの異なる周期列で片側を固定し、相手の添字のサイクル上の区間を Wavelet Matrix で集計する](abc438_g.cpp)（[ABC438 G](https://atcoder.jp/contests/abc438/tasks/abc438_g)）
 - [円環の存在値を区間集合で管理し、開始点の剰余の頻度から mex の総和を更新する](abc465_g.cpp)（[ABC465 G](https://atcoder.jp/contests/abc465/tasks/abc465_g)）
 - [直前の高いビルの添字を Wavelet Matrix に載せ、2地点から見えるビルを数える](abc379_f.cpp)（[ABC379 F](https://atcoder.jp/contests/abc379/tasks/abc379_f)）
@@ -132,6 +142,10 @@
 
 ### グラフ・木
 
+- [各面を素因数分解し、素数ごとの高々1選択を補助変数つきの2-SATに変換する](abc210_f.cpp)（[ABC210 F](https://atcoder.jp/contests/abc210/tasks/abc210_f)）
+- [周期列で目標重量に達する最短区間を尺取りで求め、詰めた後の位置への遷移を関数グラフにする](abc258_e.cpp)（[ABC258 E](https://atcoder.jp/contests/abc258/tasks/abc258_e)）
+- [橋だけを Union-Find で結び、2頂点間の単純パスが一意かを判定する](abc266_f.cpp)（[ABC266 F](https://atcoder.jp/contests/abc266/tasks/abc266_f)）
+- [置換を関数グラフの閉路に分け、回転回数の合同条件を素数冪で管理して辞書順最小化する](abc371_g.cpp)（[ABC371 G](https://atcoder.jp/contests/abc371/tasks/abc371_g)）
 - [木の親から子へ Binary Trie の版を分岐し、葉で経路の中央値を求めて minimax を計算する](abc218_g.cpp)（[ABC218 G](https://atcoder.jp/contests/abc218/tasks/abc218_g)）
 - [連結成分ごとの奇数次数の頂点数を多項式で表し、全成分の総積で辺の選び方を数える](arc115_d.cpp)（[ARC115 D](https://atcoder.jp/contests/arc115/tasks/arc115_d)）
 - [木の経路を区間に分解して通過回数を集計し、部分和 DP で辺の赤青の塗り方を数える](abc222_e.cpp)（[ABC222 E](https://atcoder.jp/contests/abc222/tasks/abc222_e)）
@@ -224,6 +238,7 @@
 
 ### グリッド
 
+- [小長方形の和を二次元累積和で得て、スライド窓の最大値を縦横に計算してゲームの最適値を求める](abc228_f.cpp)（[ABC228 F](https://atcoder.jp/contests/abc228/tasks/abc228_f)）
 - [横と縦の連続空き区間に番号を振り、各マスを二部グラフの辺として最小頂点被覆を求める](abc274_g.cpp)（[ABC274 G](https://atcoder.jp/contests/abc274/tasks/abc274_g)）
 - [上下端を固定し、Cartesian 木で最小値を保てる最大幅を求め、二次元累積和で矩形を評価する](abc311_g.cpp)（[ABC311 G](https://atcoder.jp/contests/abc311/tasks/abc311_g)）
 - [斜めも含む近傍の壁を幾何の点対列挙で結び、左上から右下への経路を遮るか判定する](abc413_g.cpp)（[ABC413 G](https://atcoder.jp/contests/abc413/tasks/abc413_g)）
@@ -259,6 +274,7 @@
 
 ### 列・DP
 
+- [区間積が立方数かを素因数の指数の剰余に変え、小さい素数は累積値、大きい素数はMo法で管理する](abc238_g.cpp)（[ABC238 G](https://atcoder.jp/contests/abc238/tasks/abc238_g)）
 - [座標圧縮で人の順位と左の空きマス数を分け、転倒数と空きマスの移動量から最小交換回数を求める](abc479_f.cpp)（[ABC479 F](https://atcoder.jp/contests/abc479/tasks/abc479_f)）
 - [単調スタックで最大値・最小値が変わる区間を求め、遅延セグ木で分割 DP の候補を更新する](abc480_g.cpp)（[ABC480 G](https://atcoder.jp/contests/abc480/tasks/abc480_g)）
 - [円に収まる正方形の各列の個数を足し、90 度回転の対称性で全体に戻す](abc389_d.cpp)（[ABC389 D](https://atcoder.jp/contests/abc389/tasks/abc389_d)）
@@ -420,6 +436,8 @@
 
 ### 幾何
 
+- [直交多角形の向きから縦辺ごとの符号を決め、矩形加算と一点取得で内外判定を一括計算する](abc211_f.cpp)（[ABC211 F](https://atcoder.jp/contests/abc211/tasks/abc211_f)）
+- [凸包で最短の塀を作り、内部と境界の格子点数から既設の杭を引く](typical90_041.cpp)（[典型90 041](https://atcoder.jp/contests/typical90/tasks/typical90_ao)）
 - [比例する配列を原点を通る直線に帰着し、有理数の傾きと外積から最小移動距離を求める](abc479_g.cpp)（[ABC479 G](https://atcoder.jp/contests/abc479/tasks/abc479_g)）
 - [重心を合わせて偏角順に並べ、隣接ベクトルの長さ・内積・外積を巡回列にして合同判定する](abc207_d.cpp)（[ABC207 D](https://atcoder.jp/contests/abc207/tasks/abc207_d)）
 - [時刻と位置を2つの座標に変換し、最長狭義減少部分列から必要なロボット台数を求める](abc457_g.cpp)（[ABC457 G](https://atcoder.jp/contests/abc457/tasks/abc457_g)）

@@ -131,6 +131,8 @@ int main() {
 
 独自の集約が必要なときは従来どおり `SegTree<S, op, e>` を使えます。`MonoidSegTree<M>` の `M` に `S`、`op`、`e` をまとめて渡すこともできます。
 
+[ABC228 F](../tests/atcoder/abc228_f.cpp) は二次元累積和で小長方形の総和を求め、`MonoidAggregateDeque<monoid::Max<long>>` のスライド窓を横・縦の順に使って長方形範囲の最大値を一括計算します。
+
 <a name="example-lazy-segtree"></a>
 
 ## 区間加算と区間和（遅延セグメント木）

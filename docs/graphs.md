@@ -211,6 +211,8 @@ int main() {
 
 `bridge_forest()` は `component[v]` をそのまま頂点番号に使う無向隣接リストを返します。空グラフなら空です。[CF 1000E](../tests/codeforces/cf1000e.cpp) では縮約木の直径を求めます。[CF 555E（問題）](https://codeforces.com/problemset/problem/555/E) では、異なる木にまたがる到達要求は実現できず、同じ木では経路上の橋に必要な向きが矛盾しないかを調べます。
 
+[ABC266 F](../tests/atcoder/abc266_f.cpp) は橋だけを Union-Find で併合し、2頂点間の単純パスが一意かを判定します。橋を除いた二重辺連結成分とは目的が逆です。
+
 <a name="example-scc"></a>
 
 ## 閉路を強連結成分にまとめて処理順を求める
@@ -903,6 +905,8 @@ int main() {
     assert(!sat.satisfiable());
 }
 ```
+
+[ABC210 F](../tests/atcoder/abc210_f.cpp) はカードの面を素因数分解し、各素数を含む面のうち高々1つを選ぶという条件を補助変数で線形個の節にして充足判定します。
 
 <a name="example-cartesian-tree"></a>
 
