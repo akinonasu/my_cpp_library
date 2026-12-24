@@ -22,7 +22,7 @@
 | [数学](docs/math.md) | ModInt、組合せ、素数、素因数分解、FPS、NTT、畳み込み、線形漸化式 |
 | [文字列](docs/strings.md) | KMP、Z、Aho–Corasick、接尾辞配列、回文、LCS、編集距離 |
 | [ユーティリティ](docs/library-index.md#section-utilities) | 入出力、乱数、デバッグ、テンプレート |
-| [ヒューリスティック（AHC）](heuristic/manual.md) | 焼きなまし、ビームサーチ、[拡張機能](heuristic/ahc_superset.md) |
+| [ヒューリスティック（AHC）](heuristic/manual.md) | [初心者向け3時間の練習](heuristic/beginner/README.md)、焼きなまし、ビームサーチ、[拡張機能](heuristic/ahc_superset.md) |
 
 ## 使い方と検証
 
