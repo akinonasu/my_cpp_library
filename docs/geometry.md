@@ -74,6 +74,8 @@ int main() {
 }
 ```
 
+[典型90 041](../tests/atcoder/typical90_041.cpp) は凸包を求め、内部と境界の格子点数の合計から既設の杭の本数を引くと、新たに設置する杭の本数になります。
+
 <a name="example-polygon"></a>
 
 ## 点が多角形のどこにあるか調べる
@@ -92,6 +94,8 @@ int main() {
     assert(point_in_convex_polygon(p, {1, 1}) == 2);
 }
 ```
+
+[ABC211 F](../tests/atcoder/abc211_f.cpp) は直交多角形から符号付きの矩形を作り、`RectangleAddPointGet` で各半整数座標を含む多角形の個数を一括で求めます。
 
 <a name="example-arg-sort"></a>
 
