@@ -12,8 +12,8 @@ int main() {
     while (t--) {
         std::string a, b;
         std::cin >> a >> b;
-        // 左に k 回シフトした文字列は a + a の位置 k から始まる。最初の一致が最小回数。
-        auto positions = kmp_search(a + a, b);
+        // 左に k 回シフトした文字列は周期列 a の位置 k から始まる。最初の一致が最小回数。
+        auto positions = cyclic_match_positions(a, b);
         std::cout << (positions.empty() ? -1 : positions.front()) << '\n';
     }
 }

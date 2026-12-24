@@ -37,6 +37,32 @@ std::vector<int> kmp_search_impl(const Sequence& text, const Sequence& pattern) 
     }
     return ans;
 }
+
+template <class Sequence>
+std::vector<int> cyclic_match_positions_impl(const Sequence& period, const Sequence& pattern) {
+    int n = int(period.size()), m = int(pattern.size());
+    std::vector<int> ans;
+    if (n == 0) return ans;
+    if (m == 0) {
+        ans.reserve(n);
+        for (int i = 0; i < n; ++i) ans.push_back(i);
+        return ans;
+    }
+    auto pi = internal::kmp_prefix_function(pattern);
+    int j = 0, pos = 0;
+    // 最後の開始位置 n-1 の一致を確認するまで、周期列を仮想的に読む。
+    for (long i = 0; i < long(n) + m - 1; ++i) {
+        const auto& x = period[pos];
+        while (j > 0 && !(x == pattern[j])) j = pi[j - 1];
+        if (x == pattern[j]) ++j;
+        if (j == m) {
+            ans.push_back(int(i + 1 - m));
+            j = pi[j - 1];
+        }
+        if (++pos == n) pos = 0;
+    }
+    return ans;
+}
 } // namespace internal
 
 // pi[i] は s[0, i+1) の接頭辞かつ接尾辞で、全体より短いものの最大長。
@@ -56,6 +82,18 @@ inline std::vector<int> kmp_search(std::string_view text, std::string_view patte
 template <class T>
 std::vector<int> kmp_search(const std::vector<T>& text, const std::vector<T>& pattern) {
     return internal::kmp_search_impl(text, pattern);
+}
+
+// period を無限に繰り返した列で pattern が始まる位置を、最初の 1 周 [0, n) に限って昇順に返す。
+// period が空なら空配列、pattern だけが空なら全 n 位置。重なりや複数周にまたがる一致も含む。
+// 各列の長さ n, m は int に収まること。要素比較が O(1) なら時間 O(n+m)、結果を除く追加空間 O(m)。
+inline std::vector<int> cyclic_match_positions(std::string_view period, std::string_view pattern) {
+    return internal::cyclic_match_positions_impl(period, pattern);
+}
+
+template <class T>
+std::vector<int> cyclic_match_positions(const std::vector<T>& period, const std::vector<T>& pattern) {
+    return internal::cyclic_match_positions_impl(period, pattern);
 }
 
 // s[i] == s[i+p] が範囲内で常に成り立つ最小の正の周期 p。末尾の繰り返しは途中でもよい。

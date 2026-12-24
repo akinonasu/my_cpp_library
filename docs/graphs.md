@@ -88,7 +88,7 @@
 
 - [有向グラフの各頂点から戻れる長さの周期を求める](#example-directed-cycle-periods)
 
-- [関数グラフのしっぽの先端を探す](#example-functional-graph-sources)
+- [関数グラフを行き先配列から構築する・しっぽの先端を探す](#example-functional-graph-sources)
 - [関数グラフの各到着先で各時刻の量を合計する](#example-functional-graph-push-sum)
 
 - [順序付きラベルを最小費用で割り当てる](#example-ordered-label-cut)
@@ -257,18 +257,30 @@ int main() {
 
 <a name="example-functional-graph-sources"></a>
 
-## 関数グラフのしっぽの先端を探す
+## 関数グラフを行き先配列から構築する・しっぽの先端を探す
 
-[FunctionalGraph](../graph/functional_graph.hpp) の `fg.sources()` は、しっぽの先端（入次数が 0 の頂点）を頂点番号順に返します。一本道のしっぽがある ρ 型なら 1 個、分岐すれば複数、閉路だけ（自己ループも含む）なら 0 個です。`root[v]` は先端ではなく、`v` からたどって最初に入る閉路上の頂点です。
+[FunctionalGraph](../graph/functional_graph.hpp) は、各頂点の行き先を並べた配列からそのまま構築できます。頂点番号は 0 始まりで、配列で構築した場合はさらに `add_edge()` や `build()` を呼ばず、そのまま問い合わせます。
 
-各頂点からの辺を登録し、`fg.build()` した後なら、各成分の先端を 1 回の走査でまとめられます。
+```cpp
+// 入力が 1-indexed の行き先配列の場合（utility/input.hpp も include）
+FunctionalGraph fg(read_vec<int>(n, true));
+int v = fg.jump(0, k);  // 頂点 0 から k 回進む
+```
+
+既に配列 `std::vector<int> to` があれば `FunctionalGraph fg(to);` と書けます。直接 `{0}` のように渡すと頂点数の指定になるため、配列として渡してください。
+
+行き先を順に決める場合は従来どおり `FunctionalGraph fg(n);` で用意し、各頂点の辺を `add_edge(u, v)` で1回ずつ登録してから `build()` を1回呼びます。
+
+`fg.sources()` は、しっぽの先端（入次数が 0 の頂点）を頂点番号順に返します。一本道のしっぽがある ρ 型なら 1 個、分岐すれば複数、閉路だけ（自己ループも含む）なら 0 個です。`root[v]` は先端ではなく、`v` からたどって最初に入る閉路上の頂点です。
+
+構築後なら、各成分の先端を 1 回の走査でまとめられます。
 
 ```cpp
 std::vector<std::vector<int>> starts(fg.cycles.size());
 for (int v : fg.sources()) starts[fg.cycle_id[v]].push_back(v);
 ```
 
-`sources()` は O(N) で、全辺の登録後なら `build()` 前でも使えます。成分分けに使う `cycle_id` や、ほかの分解結果・問い合わせには `build()` が必要です。`-DLOCAL` では、構築が必要な問い合わせを先に呼ぶと `build()` を案内する assert で止まります。
+`sources()` は O(N) で、全辺の登録後なら `build()` 前でも使えます。成分分けに使う `cycle_id` や、ほかの分解結果・問い合わせは構築後に利用できます。`-DLOCAL` では、構築が必要な問い合わせを先に呼ぶと `build()` を案内する assert で止まります。
 
 <a name="example-functional-graph-push-sum"></a>
 

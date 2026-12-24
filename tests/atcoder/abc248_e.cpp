@@ -1,4 +1,5 @@
 #include "geometry/geometry.hpp"
+#include "math/choose2.hpp"
 
 #include <iostream>
 #include <map>
@@ -20,10 +21,10 @@ int main() {
         for (int j = 0; j < i; ++j) ++pairs[Line(points[i], points[j])];
     }
 
-    // m 点を通る直線はちょうど m * (m - 1) / 2 組の点対から作られる。
+    // m 点を通る直線はちょうど choose2(m) 組の点対から作られる。
     int ans = 0;
     for (const auto& [line, count] : pairs) {
-        if (count >= k * (k - 1) / 2) ++ans;
+        if (count >= choose2(k)) ++ans;
     }
     std::cout << ans << '\n';
 }

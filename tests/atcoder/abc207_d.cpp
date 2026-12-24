@@ -40,11 +40,7 @@ int main() {
 
     // 同じ点数なら列の長さの差は重心にある点の有無の差。
     // 回転による偏角順のずれを巡回シフトの一致判定に帰着する。
-    bool same = false;
-    if (s.size() == t.size()) {
-        auto text = s;
-        text.insert(text.end(), s.begin(), s.end());
-        same = !kmp_search(text, t).empty();
-    }
+    // 1 点だけなら重心を取り除いた後は両方空になるので、合同として扱う。
+    bool same = s.size() == t.size() && (s.empty() || !cyclic_match_positions(s, t).empty());
     std::cout << (same ? "Yes" : "No") << '\n';
 }

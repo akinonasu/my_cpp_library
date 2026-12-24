@@ -21,8 +21,8 @@ int main() {
         if (squared_distance(s, center[i]) == radius[i] * radius[i]) uf.merge(n, i);
         if (squared_distance(t, center[i]) == radius[i] * radius[i]) uf.merge(n + 1, i);
         for (int j = 0; j < i; ++j) {
-            // 接する場合（1 点）も円周が一致する場合（-1）も乗り移れる。
-            if (circle_intersections(center[i], radius[i], center[j], radius[j]).count != 0) uf.merge(i, j);
+            // 円周に共通点があれば乗り移れる（接する場合や一致する場合も含む）。
+            if (circumferences_intersect(center[i], radius[i], center[j], radius[j])) uf.merge(i, j);
         }
     }
     std::cout << (uf.same(n, n + 1) ? "Yes" : "No") << '\n';

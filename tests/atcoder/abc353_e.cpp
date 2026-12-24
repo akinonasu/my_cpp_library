@@ -1,4 +1,5 @@
 #include "string/trie.hpp"
+#include "math/choose2.hpp"
 
 #include <iostream>
 #include <string>
@@ -19,7 +20,7 @@ int main() {
     long ans = 0;
     for (int v = 1; v < trie.node_count(); ++v) {
         long count = trie.nodes[v].subtree_count;
-        ans += count * (count - 1) / 2;
+        ans += choose2(count);
     }
     std::cout << ans << '\n';
 }

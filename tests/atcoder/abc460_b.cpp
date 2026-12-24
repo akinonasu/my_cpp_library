@@ -13,8 +13,6 @@ int main() {
         Point a, b;
         long r, s;
         std::cin >> a.x >> a.y >> r >> b.x >> b.y >> s;
-        // 円周が一致すると交点数は -1 になるので、正かどうかではなく 0 と比較する。
-        int count = circle_intersections(a, r, b, s).count;
-        std::cout << (count != 0 ? "Yes" : "No") << '\n';
+        std::cout << (circumferences_intersect(a, r, b, s) ? "Yes" : "No") << '\n';
     }
 }

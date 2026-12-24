@@ -1,4 +1,5 @@
 #include "algorithm/mo.hpp"
+#include "math/choose2.hpp"
 
 #include <iostream>
 #include <utility>
@@ -24,11 +25,11 @@ int main() {
     long triples = 0;
     auto add = [&](int i) {
         int c = count[a[i]]++;
-        triples += long(c) * (c - 1) / 2;
+        triples += choose2(c);
     };
     auto remove = [&](int i) {
         int c = --count[a[i]];
-        triples -= long(c) * (c - 1) / 2;
+        triples -= choose2(c);
     };
     mo(n, queries, add, remove, [&](int id) { answer[id] = triples; });
     for (long x : answer) std::cout << x << '\n';

@@ -2,9 +2,10 @@
 #include <algorithm>
 #include <cassert>
 #include <cmath>
-#include <numeric>
 #include <utility>
 #include <vector>
+
+#include "inversion_window.hpp"
 
 // 静的な列の各 [l, r) の転倒数（l <= i < j < r かつ a[j] < a[i] の組数）を入力順に返す。
 // 空区間は 0。T の < は狭義弱順序。n = a.size(), q = queries.size() は int に収まること。
@@ -14,15 +15,6 @@ std::vector<long> range_inversions(const std::vector<T>& a,
                                    const std::vector<std::pair<int, int>>& queries) {
     if (queries.empty()) return {};
     int n = int(a.size()), q = int(queries.size());
-    // < のみで座標圧縮する。等しい値は同じ順位にする。
-    std::vector<int> order(n), rank(n);
-    std::iota(order.begin(), order.end(), 0);
-    std::sort(order.begin(), order.end(), [&](int i, int j) { return a[i] < a[j]; });
-    int kinds = 0;
-    for (int k = 0; k < n; ++k) {
-        if (k == 0 || a[order[k - 1]] < a[order[k]]) ++kinds;
-        rank[order[k]] = kinds - 1;
-    }
 
     // Mo 法。左端のブロックごとに右端の走査方向を反転する。
     int width = std::max(1, int(n / std::sqrt(static_cast<long double>(q))));
@@ -40,44 +32,12 @@ std::vector<long> range_inversions(const std::vector<T>& a,
         return (l / width) & 1 ? r > y : r < y;
     });
 
-    std::vector<int> bit(kinds);
-    auto add = [&](int i, int x) {
-        for (; i < kinds; i |= i + 1) bit[i] += x;
-    };
-    auto sum = [&](int r) {
-        int cnt = 0;
-        for (; r > 0; r &= r - 1) cnt += bit[r - 1];
-        return cnt;
-    };
-    int l = 0, r = 0;
-    long inv = 0;
     std::vector<long> ans(q);
+    if (ids.empty()) return ans;
+    InversionWindow window(a);
     for (int i : ids) {
-        auto [x, y] = queries[i];
-        // 左端はそれより小さい値、右端はそれより大きい値の個数だけ寄与する。
-        while (l > x) {
-            int v = rank[--l];
-            inv += sum(v);
-            add(v, 1);
-        }
-        while (r < y) {
-            int v = rank[r];
-            inv += r - l - sum(v + 1);
-            add(v, 1);
-            ++r;
-        }
-        while (l < x) {
-            int v = rank[l++];
-            inv -= sum(v);
-            add(v, -1);
-        }
-        while (r > y) {
-            int v = rank[r - 1];
-            inv -= r - l - sum(v + 1);
-            add(v, -1);
-            --r;
-        }
-        ans[i] = inv;
+        auto [l, r] = queries[i];
+        ans[i] = window.move_to(l, r);
     }
     return ans;
 }

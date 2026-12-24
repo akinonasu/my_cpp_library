@@ -12,13 +12,11 @@ int main() {
     std::string s, t;
     std::cin >> s >> t;
     int n = int(s.size()), m = int(t.size());
-    // 周期列の先頭 n 箇所で t が始まるかを調べるには、末尾を m - 1 文字だけ延ばせばよい。
-    std::string text = s;
-    for (int i = 0; i < m - 1; ++i) text += s[i % n];
 
     UnionFind uf(n);
     int ans = 0;
-    for (int i : kmp_search(text, t)) {
+    // s を何周してもよいので、最初の 1 周における t の開始位置だけを列挙する。
+    for (int i : cyclic_match_positions(s, t)) {
         // 一致位置から m 進む辺を張る。入次数・出次数は高々 1 なので、各成分はパスか閉路。
         if (!uf.merge(i, (i + m) % n)) {
             std::cout << -1 << '\n';

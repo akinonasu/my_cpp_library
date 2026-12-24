@@ -1,5 +1,5 @@
 #include "algorithm/inversion_num.hpp"
-#include "data_structure/fenwick_tree.hpp"
+#include "algorithm/inversion_window.hpp"
 #include "math/modint.hpp"
 
 #include <iostream>
@@ -12,26 +12,11 @@ int main() {
     int n, k;
     std::cin >> n >> k;
     std::vector<int> p(n);
-    for (int& x : p) {
-        std::cin >> x;
-        --x;
-    }
+    for (int& x : p) std::cin >> x;
 
-    // 窓内の転倒数を、各値の出現個数を持つ Fenwick 木で更新する。
-    FenwickTree<int> bit(n);
-    long inv = 0;
-    for (int i = 0; i < k; ++i) {
-        inv += i - bit.sum(p[i] + 1);
-        bit.add(p[i], 1);
-    }
-    long total = inv;
-    for (int i = k; i < n; ++i) {
-        inv -= bit.sum(p[i - k]);
-        bit.add(p[i - k], -1);
-        inv += k - 1 - bit.sum(p[i] + 1);
-        bit.add(p[i], 1);
-        total += inv;
-    }
+    InversionWindow window(p);
+    long total = 0;
+    for (int l = 0; l <= n - k; ++l) total += window.move_to(l, l + k);
 
     // 窓外が関わる転倒数の合計は変わらない。
     // 窓内の転倒数の期待値は K(K-1)/4 なので、その増減を全窓で平均する。
