@@ -34,7 +34,11 @@ jobs:
           for mode in normal local ubsan; do
             flags=(-std=c++23 -O2 -Wall -Wextra -Werror)
             if [[ "$mode" == local ]]; then flags+=(-DLOCAL); fi
-            if [[ "$mode" == ubsan ]]; then flags+=(-fsanitize=undefined -fno-sanitize-recover=all); fi
+            if [[ "$mode" == ubsan ]]; then
+              # GCC 15.2 emits an array-bounds warning inside vector::push_back with UBSan.
+              # Keep the warning visible, but let the sanitizer run and fail on any actual UB.
+              flags+=(-fsanitize=undefined -fno-sanitize-recover=all -Wno-error=array-bounds)
+            fi
             g++ "${flags[@]}" -DSA_STEPS=1000 sa_template.cpp -o "$tmp/sa"
             g++ "${flags[@]}" beam_template.cpp -o "$tmp/beam"
             sa=$("$tmp/sa" < sa.in)
