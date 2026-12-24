@@ -11,6 +11,7 @@
 - [区間加算と区間和（遅延セグメント木）](#example-lazy-segtree)
 - [更新のない配列で区間積を求める](#example-sparse-table)
 - [一点を更新しながら矩形和を求める](#example-fenwick-tree-2d)
+- [盤面の矩形を加算しながら矩形和を求める](#example-range-add-sum-2d)
 - [片方の座標を絞って累積和の境界を探す](#example-fenwick-tree-2d-prefix-search)
 - [色や種類が異なる上位 K 件を持つ](#example-distinct-top-k)
 - [連結した列を展開せずに指定位置を読む](#example-concat-dag)
@@ -155,6 +156,30 @@ int main() {
 }
 ```
 
+### 区間更新しながらしきい値を満たす位置を探す
+
+`RangeAddMax`・`RangeUpdateMax` は `first_at_least(l, r, x)`（値が x 以上）、`RangeAddMin`・`RangeUpdateMin` は `first_at_most(l, r, x)`（値が x 以下）で、該当する最初の添字を返します。探索範囲は `[l, r)`、該当なし・空区間なら `r`、時間 O(log(n+1)) です。配列が整列している必要はありません。
+
+```cpp
+#include "data_structure/segtree/lazy_segtree.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    RangeAddMax<> mx(std::vector<long>{4, 1, 3, 2});
+    mx.apply(1, 3, 5);  // [4, 6, 8, 2]
+    assert(mx.first_at_least(0, 4, 6) == 1);
+    assert(mx.first_at_least(0, 4, 9) == 4);  // 該当なし
+    RangeUpdateMin<> mn(std::vector<long>{8, 6, 9, 2});
+    mn.apply(0, 2, 3);  // [3, 3, 9, 2]
+    assert(mn.first_at_most(1, 4, 3) == 1);
+}
+```
+
+要素としきい値は標準の整数型を混在させられます。区間加算系の探索は符号付き整数の要素型のみで、要素の絶対値は従来どおり `numeric_limits<T>::max() / 4` 未満、区間代入系は要素型の全域に対応します。
+
+[ABC389 F](../tests/atcoder/abc389_f.cpp) では初期レート順を保つので、`ratings.first_at_least(0, ratings.size(), l)` と `ratings.first_at_least(0, ratings.size(), long(r) + 1)` でレートが `[l, r]` に入る区間の両端を求め、一括で 1 を加算します。
+
 [ABC480 G](../tests/atcoder/abc480_g.cpp) は `previous_greater_indices` で右端を伸ばすと区間の最大値・最小値が変わる開始位置をまとめ、`RangeAddMin<long>` で分割 DP の候補を区間加算・区間最小します。
 
 [ABC256 F](../tests/atcoder/abc256_f.cpp) は2重累積和を `RangeArithmetic<mint998244353>` で管理します。元の列の一点の差分を等差数列の区間加算にすると、3重累積和は `prod_sum(0, x+1)` になります。
@@ -203,6 +228,30 @@ int main() {
     assert(points.sum(-10, 0, 100, 4) == 8);
 }
 ```
+
+<a name="example-range-add-sum-2d"></a>
+
+## 盤面の矩形を加算しながら矩形和を求める
+[RangeAddSum2D](../data_structure/range_add_sum_2d.hpp) は初期値 0 の密な盤面で、矩形内の全マスの加算と矩形和を交互に行います。引数は行・列の順で、どちらも半開矩形 `[r1, r2) × [c1, c2)` です。
+
+```cpp
+#include "data_structure/range_add_sum_2d.hpp"
+#include <cassert>
+
+int main() {
+    RangeAddSum2D grid(3, 4);  // 3 行 4 列（既定型 long）
+    grid.add_rect(1, 1, 3, 4, 5);   // 6 マスに +5
+    grid.add_rect(2, 0, 3, 2, -2);  // 2 マスに -2
+    assert(grid.sum(0, 0, 3, 4) == 26);
+    assert(grid.sum(2, 1, 3, 3) == 8);
+}
+```
+
+[洛谷 P4514](https://www.luogu.com.cn/problem/P4514) はこの操作を直接使う問題です。1 始まり・両端を含む矩形 `(a, b), (c, d)` は `grid.add_rect(a - 1, b - 1, c, d, delta)`、`grid.sum(a - 1, b - 1, c, d)` とします。 この問題は答えが符号付き 32 bit に収まるため、`RangeAddSum2D<int>` ならデータ本体を約 64 MiB に抑えられます。
+
+構築・空間 O(HW+1)、更新・問い合わせ O(log(H+2) log(W+2))。空矩形への更新は無視し、和は 0 です。データ本体は各マスに 4 係数分必要で、2048 × 2048 の `long` なら約 128 MiB。実際には他の領域も使うため、128 MiB 制限ではこのサイズの `long` は使えません。広い疎な座標には向きません。
+
+整数型は問い合わせた矩形の和が表現範囲に収まれば、中間和・差分係数のオーバーフローを気にせず使えます（内部は符号なし剰余演算）。小さい整数型の係数も最低 `unsigned int` の幅です。ModInt などは型本来の加減乗算を行い、途中の計算もその型に収まる必要があります。`dump()` で表示するには各マスの値が表現範囲に収まることも必要です。
 
 <a name="example-fenwick-tree-2d-prefix-search"></a>
 

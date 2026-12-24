@@ -35,7 +35,7 @@
 | 加算・下限・上限の写像を順番に合成 | [add_clamp.hpp](../data_structure/add_clamp.hpp) | `monoid::AddClamp` | [ABC467 F](../tests/atcoder/abc467_f.cpp) / [ABC196 E](../tests/atcoder/abc196_e.cpp) |
 | 一点更新・区間積・境界探索（セグ木の `max_right`・`min_left`） | [segtree.hpp](../data_structure/segtree/segtree.hpp) | `SegTree`, `RangeMin`, `RangeMax`, `RangeSum`, `RangeGcd`, `RangeXor`, `RangeAnd`, `RangeOr`, `MonoidSegTree` | [一点更新と区間最小値（セグメント木）](data-structures.md#example-segtree) / [ABC484 F](../tests/atcoder/abc484_f.cpp) / [ABC294 G](../tests/atcoder/abc294_g.cpp) / [ABC339 E](../tests/atcoder/abc339_e.cpp) / [ABC331 F](../tests/atcoder/abc331_f.cpp) / [ABC368 G（`RangeMax::first_at_least` でしきい値以上の最初の位置）](../tests/atcoder/abc368_g.cpp) |
 | 区間最小・区間最大の位置、最大部分配列和、関数合成、括弧列 | [applied_segtree.hpp](../data_structure/segtree/applied_segtree.hpp) | `RangeArgMin`, `RangeArgMax`, `RangeMaxSubarraySum`, `RangeAffine`, `RangeBracket` | [ABC476 E](../tests/atcoder/abc476_e.cpp) / [ABC223 F](../tests/atcoder/abc223_f.cpp) / [CF 380C](../tests/codeforces/cf380c.cpp) |
-| 区間更新（加算・代入）と区間和・区間最小・区間最大（遅延セグ木） | [lazy_segtree.hpp](../data_structure/segtree/lazy_segtree.hpp) | `LazySegTree`, `RangeAddSum`, `RangeAddMin`, `RangeAddMax`, `RangeUpdateSum`, `RangeUpdateMin`, `RangeUpdateMax`, `RangeAffineSum` | [区間加算と区間和（遅延セグメント木）](data-structures.md#example-lazy-segtree) / [ABC389 F](../tests/atcoder/abc389_f.cpp) / [ABC441 G](../tests/atcoder/abc441_g.cpp) / [ABC382 F](../tests/atcoder/abc382_f.cpp) / [ABC332 F](../tests/atcoder/abc332_f.cpp) / [ABC450 F](../tests/atcoder/abc450_f.cpp) / [ABC480 G](../tests/atcoder/abc480_g.cpp) |
+| 区間更新（加算・代入）と区間和・区間最小・区間最大・しきい値探索（遅延セグ木） | [lazy_segtree.hpp](../data_structure/segtree/lazy_segtree.hpp) | `LazySegTree`, `RangeAddSum`, `RangeAddMin`, `RangeAddMax`, `RangeUpdateSum`, `RangeUpdateMin`, `RangeUpdateMax`, `RangeAffineSum`, `first_at_least`, `first_at_most` | [区間加算と区間和（遅延セグメント木）](data-structures.md#example-lazy-segtree) / [ABC389 F（`first_at_least` で区間の両端を探す）](../tests/atcoder/abc389_f.cpp) / [ABC441 G](../tests/atcoder/abc441_g.cpp) / [ABC382 F](../tests/atcoder/abc382_f.cpp) / [ABC332 F](../tests/atcoder/abc332_f.cpp) / [ABC450 F](../tests/atcoder/abc450_f.cpp) / [ABC480 G](../tests/atcoder/abc480_g.cpp) |
 | 区間更新・一点取得（双対セグ木） | [dual_segtree.hpp](../data_structure/segtree/dual_segtree.hpp) | `DualSegTree`, `DualRangeAdd` | [区間に写像を作用させて一点の値を読む（双対セグメント木）](data-structures.md#example-dual-segtree) / [ABC340 E](../tests/atcoder/abc340_e.cpp) |
 | 区間 chmin・chmax と加算・総和（セグ木 Beats） | [segtree_beats.hpp](../data_structure/segtree/segtree_beats.hpp) | `SegTreeBeats` | [区間の上限・下限を変更しながら和を求める（Segment Tree Beats）](data-structures.md#example-segtree-beats) |
 | 大きな座標範囲での一点更新・区間積（動的セグ木） | [sparse_segtree.hpp](../data_structure/segtree/sparse_segtree.hpp) | `SparseSegTree`, `SparseRangeSum`, `MonoidSparseSegTree` | [未知の座標に点を追加しながら区間積を求める（動的セグメント木）](data-structures.md#example-sparse-segtree) / [ABC371 D](../tests/atcoder/abc371_d.cpp) / [ABC403 G](../tests/atcoder/abc403_g.cpp) |
@@ -103,11 +103,13 @@
 - **盤面の矩形和を読む** → 更新なしなら [`CumulativeSum2D`](sequences.md#example-cumulative-sum-2d)、一点ずつ加算するなら [`FenwickTree2D` の使用例](data-structures.md#example-fenwick-tree-2d)。
 - **同じタイルを縦横に繰り返した盤面の矩形和** → 1 枚分で [`PrefixSum2D::periodic_sum`](../tests/atcoder/abc331_d.cpp)。[負の座標](../tests/atcoder/abc354_d.cpp)もそのまま指定できます。
 - **大きな座標で更新する点が事前に分かる** → 点加算と矩形和は `CompressedFenwickTree2D`、点代入と矩形最大値は `CompressedSegTree2D`（[ABC266 Ex](../tests/atcoder/abc266_h.cpp)）。
-- **矩形内の点をまとめて更新し、矩形和を読む** → [`RectangleAffineSum` の使用例](data-structures.md#example-rectangle-affine-sum)。更新するのは登録した座標のうち、すでに値を置いた点だけです。盤面の全マスを対象に矩形加算と矩形和を交互に行う専用型ではありません。
+- **盤面の全マスを対象に矩形加算・矩形和を交互に行う** → [`RangeAddSum2D` の使用例](data-structures.md#example-range-add-sum-2d)。
+- **矩形内の登録済みの点だけをまとめて更新し、矩形和を読む** → [`RectangleAffineSum` の使用例](data-structures.md#example-rectangle-affine-sum)。更新するのは登録した座標のうち、すでに値を置いた点だけです。
 
 | やりたいこと | ヘッダ | 主な型・関数 | 使用例 |
 |---|---|---|---|
 | 二次元の一点加算・矩形和 | [fenwick_tree_2d.hpp](../data_structure/fenwick_tree_2d.hpp) | `FenwickTree2D` | [一点を更新しながら矩形和を求める](data-structures.md#example-fenwick-tree-2d) |
+| 密な盤面の矩形加算・矩形和 | [range_add_sum_2d.hpp](../data_structure/range_add_sum_2d.hpp) | `RangeAddSum2D` | [盤面の矩形を加算しながら矩形和を求める](data-structures.md#example-range-add-sum-2d) / [洛谷 P4514](https://www.luogu.com.cn/problem/P4514) |
 | 大きい座標の点集合で矩形和 | [compressed_fenwick_tree_2d.hpp](../data_structure/compressed_fenwick_tree_2d.hpp) | `CompressedFenwickTree2D` | [一点を更新しながら矩形和を求める](data-structures.md#example-fenwick-tree-2d) |
 | 静的な二次元配列の矩形最小値・最大値・GCD | [sparse_table_2d.hpp](../data_structure/sparse_table_2d.hpp) | `SparseMin2D`, `SparseMax2D`, `SparseGcd2D` | [更新のない二次元配列の矩形最小値・最大値・GCD](data-structures.md#example-sparse-table-2d) |
 | 二次元配列の一点代入・矩形最小値・最大値・GCD | [segtree_2d.hpp](../data_structure/segtree/segtree_2d.hpp) | `SegTree2D`, `RangeMin2D`, `RangeMax2D`, `RangeSum2D`, `RangeGcd2D`, `MonoidSegTree2D` | [一点を代入しながら矩形の最小値を求める](data-structures.md#example-segtree-2d) |
@@ -263,7 +265,7 @@
 | 二部グラフの最小辺彩色・同時に行える組の振り分け | [bipartite_edge_coloring.hpp](../graph/bipartite_edge_coloring.hpp) | `bipartite_edge_coloring` | [二部グラフの辺を最小限の色で塗り分ける](graphs.md#example-bipartite-edge-coloring) / [ABC317 G](../tests/atcoder/abc317_g.cpp) |
 | 彩色数・最小頂点彩色 | [chromatic_number.hpp](../graph/chromatic_number.hpp) | `chromatic_number` | [隣り合う頂点を異なる色で塗る最小色数を求める](graphs.md#example-chromatic-number) |
 | 彩色多項式・頂点の塗り分け方の数 | [chromatic_polynomial.hpp](../graph/chromatic_polynomial.hpp) | `chromatic_polynomial` | [色数を変えたときの塗り分け方を数える（彩色多項式）](graphs.md#example-chromatic-polynomial) |
-| 2-SATの充足判定・割り当て | [two_sat.hpp](../graph/two_sat.hpp) | `TwoSat` | [2-SAT で条件をすべて満たす割り当てを求める](graphs.md#example-two-sat) / [ABC210 F](../tests/atcoder/abc210_f.cpp) |
+| 2-SATの充足判定・割り当て・高々1条件の制約 | [two_sat.hpp](../graph/two_sat.hpp) | `TwoSat`, `add_at_most_one` | [2-SAT で条件をすべて満たす割り当てを求める](graphs.md#example-two-sat) / [ABC210 F](../tests/atcoder/abc210_f.cpp) |
 | 最大独立集合の復元 | [maximum_independent_set.hpp](../graph/maximum_independent_set.hpp) | `maximum_independent_set` | [互いに隣接しない頂点を最多でいくつ選べるか調べる](graphs.md#example-maximum-independent-set) |
 | 非空クリークの全列挙（Clique） | [enumerate_cliques.hpp](../graph/enumerate_cliques.hpp) | `enumerate_cliques` | [空でないクリークの列挙](graphs.md#example-enumerate-cliques) |
 | 三角形の列挙・辺ごとの 4 閉路数（C4） | [small_cycles.hpp](../graph/small_cycles.hpp) | `enumerate_triangles`, `count_four_cycles_per_edge` | [三角形の列挙と辺ごとの 4 閉路数](graphs.md#example-small-cycles) / [ABC262 B](../tests/atcoder/abc262_b.cpp) |
