@@ -23,7 +23,7 @@ int main() {
 
         int v = 0, ans = int(s.size());  // 全て削除して空文字列にする場合。
         for (int i = 0; i < int(s.size()); ++i) {
-            v = trie.nodes[v].next[s[i] - 'a'];
+            v = trie.step(v, s[i]);
             // 接頭辞をここまで残す。残りを削除し、過去の単語の最短の末尾を足す。
             int tail = int(s.size()) - i - 1;
             ans = std::min(ans, tail + min_tail[v]);

@@ -35,10 +35,9 @@ int main() {
     // 薬 i を使い、途中で他の薬を使わずに届く薬とゴールへ有向辺を張る。
     std::vector<std::vector<int>> g(n + 1);
     for (int i = 0; i < n; ++i) {
-        auto dist = grid_bfs(grid, pos[i]);
+        auto dist = grid_bfs_within(grid, pos[i], energy[i]);
         for (int j = 0; j <= n; ++j) {
-            int d = dist[pos[j]];
-            if (i != j && 0 <= d && d <= energy[i]) g[i].push_back(j);
+            if (i != j && dist[pos[j]] != -1) g[i].push_back(j);
         }
     }
     // 到達可能なら単純路があるので、同じ薬を 2 回使う必要はない。

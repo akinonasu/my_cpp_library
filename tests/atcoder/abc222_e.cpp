@@ -1,6 +1,7 @@
 #include "algorithm/dynamic_subset_sum.hpp"
 #include "graph/heavy_light_decomposition.hpp"
 #include "math/modint.hpp"
+#include "utility/input.hpp"
 
 #include <cstdlib>
 #include <iostream>
@@ -8,23 +9,10 @@
 #include <vector>
 
 int main() {
-    std::ios::sync_with_stdio(false);
-    std::cin.tie(nullptr);
-
     int n, m, k;
-    std::cin >> n >> m >> k;
-    std::vector<int> a(m);
-    for (int& v : a) {
-        std::cin >> v;
-        --v;
-    }
-    HeavyLightDecomposition hld(n);
-    for (int i = 1; i < n; ++i) {
-        int u, v;
-        std::cin >> u >> v;
-        hld.add_edge(u - 1, v - 1);
-    }
-    hld.build();
+    read(n, m, k);
+    auto a = read_vec<int>(m, true);
+    auto hld = HeavyLightDecomposition::from_graph(read_graph(n, n - 1));
 
     // 移動経路の辺を半開区間に分解する。差分の累積和が各辺の通過回数になる。
     std::vector<int> count(n + 1);

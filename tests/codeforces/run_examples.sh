@@ -210,3 +210,13 @@ check cf471d '2' <<'INPUT'
 2 4 5 5 4 3 2 2 2 3 3 2 1
 3 4 4 3 2
 INPUT
+
+check cf1200e 'Iwantorderpizza' <<'INPUT'
+5
+I want to order pizza
+INPUT
+
+check cf1200e 'sampleaseinout' <<'INPUT'
+5
+sample please ease in out
+INPUT

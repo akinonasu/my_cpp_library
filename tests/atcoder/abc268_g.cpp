@@ -23,7 +23,7 @@ int main() {
         int v = 0, before = 0;
         for (char c : s) {
             before += trie.nodes[v].exist_count;
-            v = trie.nodes[v].next[c - 'a'];
+            v = trie.step(v, c);
         }
         int after = trie.nodes[v].subtree_count - 1;
         // 残りは最初に異なる文字の順序で決まり、確率 1/2 で先になる。

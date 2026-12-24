@@ -8,6 +8,7 @@
 <summary>このページの使用例</summary>
 
 - [重なりを含む出現位置と周期を求める](#example-kmp)
+- [Trie の接頭辞を 1 文字ずつたどる](#example-trie-step)
 - [複数のパターンを一度に検索する](#example-aho-corasick)
 - [区間が回文か判定する](#example-manacher)
 - [LCS の途中状態を保存し、1文字ずつ進める](#example-lcs-transition-64)
@@ -40,6 +41,8 @@
 
 `cyclic_match_positions(period, pattern)` は、period を繰り返した列での開始位置を、最初の 1 周 `[0, n)` だけ返します。文字列・整数列などに使え、pattern が period より長くても構いません。period が空なら空配列、pattern だけが空なら全 n 位置です。時間 O(n+m)、結果以外の追加空間 O(m)。
 
+`suffix_prefix_overlap(left, right)` は、左の末尾と右の先頭で一致する最大の長さを返します。片方が空、または一致がなければ 0 です。同じ型の整数列などにも使えます。短い方の長さを k とすると、左の末尾 k 要素と右の先頭 k 要素だけを調べるので時間・追加空間 O(k) です。
+
 最小周期は末尾の繰り返しが途中で終わってもよく、空でない文字列を同じブロックに分けられるかは長さが周期で割り切れるかで判定できます。
 
 ```cpp
@@ -54,6 +57,8 @@ int main() {
     assert((cyclic_match_positions("ab", "bababa") == std::vector{1}));
     assert((cyclic_match_positions("aaaa", "aa") == std::vector{0, 1, 2, 3}));
     assert((cyclic_match_positions(std::vector{1, 2, 3}, std::vector{3, 1, 2}) == std::vector{2}));
+    assert(suffix_prefix_overlap("abcde", "defg") == 2);
+    assert(suffix_prefix_overlap(std::vector{1, 2, 3}, std::vector{3, 4}) == 1);
     assert(minimum_period("ababa") == 2);
     auto z = z_algorithm("ababa");
     assert(z[0] == 5 && z[2] == 3 && z[4] == 1);
@@ -65,6 +70,43 @@ int main() {
 [ABC430 E](../tests/atcoder/abc430_e.cpp) の左シフト最小回数は、同じ長さの文字列を照合して最初の一致位置を取るだけです。結果が空ならシフトで一致させられません。
 
 [ABC135 F](../tests/atcoder/abc135_f.cpp) は複数周にまたがる一致を辺にし、Union-Find で連鎖・閉路を区別します。[ABC150 F](../tests/atcoder/abc150_f.cpp) は隣接 XOR の列を照合して全てのシフトを求めます。[ABC207 D](../tests/atcoder/abc207_d.cpp) は点集合を偏角順に並べ、回転で不変な整数の組の列を照合します。
+
+[ABC343 G](../tests/atcoder/abc343_g.cpp) では次の語をつなげる追加長を `int(right.size()) - suffix_prefix_overlap(left, right)` で求めます。区切り文字を使った連結は不要です。[CF 1200E](../tests/codeforces/cf1200e.cpp) では `ans += word.substr(suffix_prefix_overlap(ans, word))` によって、既に長くなった ans 全体を再走査せず順番に連結します。
+
+<a name="example-trie-step"></a>
+
+## Trie の接頭辞を 1 文字ずつたどる
+
+`trie.step(v, ch)` はノード番号 `v` から文字 `ch` の辺をたどり、次のノード番号を返します。根は 0、辺がない場合・範囲外の文字・`v == -1` の場合は -1 です。1 文字ずつたどれば、各接頭辞で処理をしても全体 O(|s|) です。
+
+```cpp
+#include "string/trie.hpp"
+#include <cassert>
+#include <string>
+
+int main() {
+    Trie<2, '0'> trie;
+    trie.insert("101");
+    trie.insert("100");
+    std::string s = "101";
+    int v = 0, len = 0;
+    for (char c : s) {
+        v = trie.step(v, c);
+        if (v == -1 || trie.nodes[v].subtree_count < 2) break;
+        ++len;
+    }
+    assert(len == 2);  // 2 語に共通する接頭辞は "10"
+    int u = trie.find(s);
+    bool erased = trie.erase(s);
+    assert(erased && trie.find(s) == u);
+    assert(trie.nodes[u].subtree_count == 0);  // ノード自体は残る
+    assert(trie.step(0, '2') == -1);
+}
+```
+
+`step` / `find` は構造上のノード番号を返すため、`erase` 後でもノード番号が残ります。現在登録されている語の通過数は `nodes[v].subtree_count`、そのノードで終わる語の個数は `nodes[v].exist_count` です。未知の文字列では -1 を確認してからノードへアクセスします。
+
+[ABC287 E](../tests/atcoder/abc287_e.cpp) は他の語と共有する最長の接頭辞長を調べます。[ABC268 G](../tests/atcoder/abc268_g.cpp) は各接頭辞で終わる語数を集計し、[ABC377 G](../tests/atcoder/abc377_g.cpp) はノード番号を外部配列の添字として使います。
 
 <a name="example-aho-corasick"></a>
 

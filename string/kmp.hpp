@@ -1,11 +1,11 @@
 #pragma once
+#include <algorithm>
 #include <string_view>
 #include <vector>
 
 namespace internal {
 template <class Sequence>
-std::vector<int> kmp_prefix_function(const Sequence& s) {
-    int n = int(s.size());
+std::vector<int> kmp_prefix_function(const Sequence& s, int n) {
     std::vector<int> pi(n);
     for (int i = 1; i < n; ++i) {
         int j = pi[i - 1];
@@ -14,6 +14,25 @@ std::vector<int> kmp_prefix_function(const Sequence& s) {
         pi[i] = j;
     }
     return pi;
+}
+
+template <class Sequence>
+std::vector<int> kmp_prefix_function(const Sequence& s) {
+    return kmp_prefix_function(s, int(s.size()));
+}
+
+template <class Sequence>
+int suffix_prefix_overlap_impl(const Sequence& left, const Sequence& right) {
+    int n = int(left.size()), k = std::min(n, int(right.size()));
+    if (k == 0) return 0;
+    auto pi = kmp_prefix_function(right, k);
+    int j = 0;
+    // 重なりは高々 k 要素。k 要素の完全一致に到達するのは走査の最後だけ。
+    for (int i = n - k; i < n; ++i) {
+        while (j > 0 && !(left[i] == right[j])) j = pi[j - 1];
+        if (left[i] == right[j]) ++j;
+    }
+    return j;
 }
 
 template <class Sequence>
@@ -69,6 +88,18 @@ std::vector<int> cyclic_match_positions_impl(const Sequence& period, const Seque
 // 空なら空配列。時間 O(n)、結果を除く追加空間 O(1)。
 inline std::vector<int> prefix_function(std::string_view s) {
     return internal::kmp_prefix_function(s);
+}
+
+// left の接尾辞と right の接頭辞が一致する最大の長さを返す。重ならなければ 0、片方が空でも 0。
+// 両列の長さは int に収まること。k = min(left.size(), right.size()) とし、要素比較が O(1) なら時間・追加空間 O(k)。
+// left の末尾 k 要素と right の先頭 k 要素だけを読む。列の等値比較は == のみ。
+inline int suffix_prefix_overlap(std::string_view left, std::string_view right) {
+    return internal::suffix_prefix_overlap_impl(left, right);
+}
+
+template <class T>
+int suffix_prefix_overlap(const std::vector<T>& left, const std::vector<T>& right) {
+    return internal::suffix_prefix_overlap_impl(left, right);
 }
 
 // 長さ n の text で長さ m の pattern が始まる位置を重なりも含めて昇順に返す。

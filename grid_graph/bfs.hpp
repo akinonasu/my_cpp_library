@@ -8,9 +8,11 @@
 namespace internal {
 
 // 単位重みでは発見時に距離が確定する。0-1 BFS では短縮時に再び deque に入れる。
-template <int D, bool zero_one, class F>
+template <int D, bool zero_one, bool bounded = false, class F>
 Grid<int> grid_bfs_impl(int h, int w, const std::vector<GridPos>& starts, F step, bool filter_starts = false,
-                        Grid<int>* parent = nullptr, GridPos goal = {-1, -1}) {
+                        Grid<int>* parent = nullptr, GridPos goal = {-1, -1}, int max_dist = 0) {
+    static_assert(!bounded || !zero_one);
+    if constexpr (bounded) assert(max_dist >= 0);
     Grid<int> dist(h, w, -1);
     std::deque<GridPos> q;
     for (auto p : starts) {
@@ -26,6 +28,10 @@ Grid<int> grid_bfs_impl(int h, int w, const std::vector<GridPos>& starts, F step
         auto p = q.front();
         q.pop_front();
         if (p == goal) break;
+        // 単位重みの BFS では、この時点で上限以内の全距離が確定している。
+        if constexpr (bounded) {
+            if (dist[p] == max_dist) break;
+        }
         for (auto to : dist.adj<D>(p)) {
             int cost = 1;
             if constexpr (zero_one) {
@@ -79,6 +85,40 @@ Grid<int> grid_bfs(const Grid<char>& g, const std::vector<GridPos>& starts, char
 template <int D = 4>
 Grid<int> grid_bfs(const Grid<char>& g, GridPos start, char wall = '#') {
     return grid_bfs<D>(g, std::vector<GridPos>{start}, wall);
+}
+
+// 最短距離が max_dist 以下のマスだけを探索する単位重み BFS。max_dist >= 0、上限を超えるマス・未到達は -1。
+// 単始点・多始点、4/8 近傍、壁・passable の扱いは grid_bfs と同じ。時間 O(HW+始点数)、空間 O(HW)。
+// 距離が上限のマスから先は展開しないが、距離盤面の初期化には O(HW) かかる。
+template <int D = 4, class F>
+Grid<int> grid_bfs_within(int h, int w, const std::vector<GridPos>& starts, int max_dist, F passable) {
+    return internal::grid_bfs_impl<D, false, true>(h, w, starts, passable, false, nullptr, {-1, -1}, max_dist);
+}
+
+template <int D = 4, class F>
+Grid<int> grid_bfs_within(int h, int w, GridPos start, int max_dist, F passable) {
+    return grid_bfs_within<D>(h, w, std::vector<GridPos>{start}, max_dist, passable);
+}
+
+template <int D = 4, class T, class F>
+Grid<int> grid_bfs_within(const Grid<T>& g, const std::vector<GridPos>& starts, int max_dist, F passable) {
+    return grid_bfs_within<D>(g.h(), g.w(), starts, max_dist, passable);
+}
+
+template <int D = 4, class T, class F>
+Grid<int> grid_bfs_within(const Grid<T>& g, GridPos start, int max_dist, F passable) {
+    return grid_bfs_within<D>(g.h(), g.w(), start, max_dist, passable);
+}
+
+template <int D = 4>
+Grid<int> grid_bfs_within(const Grid<char>& g, const std::vector<GridPos>& starts, int max_dist, char wall = '#') {
+    auto passable = [&](int r, int c) { return g(r, c) != wall; };
+    return internal::grid_bfs_impl<D, false, true>(g.h(), g.w(), starts, passable, true, nullptr, {-1, -1}, max_dist);
+}
+
+template <int D = 4>
+Grid<int> grid_bfs_within(const Grid<char>& g, GridPos start, int max_dist, char wall = '#') {
+    return grid_bfs_within<D>(g, std::vector<GridPos>{start}, max_dist, wall);
 }
 
 // 最短経路を始点・終点込みで返す。両端は盤内。到達不能なら空、同じマスなら 1 要素。
