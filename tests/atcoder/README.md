@@ -426,6 +426,7 @@
 
 ### 文字列
 
+- [整数列の削除と不一致の最小費用を編集距離に帰着する](abc185_e.cpp)（[ABC185 E](https://atcoder.jp/contests/abc185/tasks/abc185_e)）
 - [桁を文字列として読み、各状態に数の個数と重なりを含む出現回数の総和を持つ](abc295_f.cpp)（[ABC295 F](https://atcoder.jp/contests/abc295/tasks/abc295_f)）
 - [回文の内側と最長の真の回文接尾辞の2辺で包含関係を表し、互いに含まない集合を選ぶ](abc237_h.cpp)（[ABC237 Ex](https://atcoder.jp/contests/abc237/tasks/abc237_h)）
 - [全単語の Trie を固定木にし、接頭辞が選ばれる確率の木 DP を頂点更新で管理する](arc201_c.cpp)（[ARC201 C](https://atcoder.jp/contests/arc201/tasks/arc201_c)）

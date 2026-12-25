@@ -2,11 +2,12 @@
 
 [トップ](../README.md) · [ヘッダ・機能一覧](library-index.md#section-strings)
 
-文字位置と長さはバイト単位です。**部分文字列**は連続した区間、**部分列**は順番を保って文字を選んだものです。
+文字列の位置と長さはバイト単位、数列の位置と長さは要素単位です。**部分文字列・部分配列**は連続した区間、**部分列**は順番を保って要素を選んだものです。
 
 <details>
 <summary>このページの使用例</summary>
 
+- [整数配列に使える文字列アルゴリズム](#example-integer-sequences)
 - [重なりを含む出現位置と周期を求める](#example-kmp)
 - [Trie の接頭辞を 1 文字ずつたどる](#example-trie-step)
 - [複数のパターンを一度に検索する](#example-aho-corasick)
@@ -34,6 +35,47 @@
 
 </details>
 
+<a name="example-integer-sequences"></a>
+
+## 整数配列に使える文字列アルゴリズム
+
+文字列を文字の列として扱うアルゴリズムは、整数の列にも応用できます。下の関数は同じ名前のまま `std::vector<int>` や `std::vector<long>` を渡せます。整数を文字に変換する必要はありません。
+
+| やりたいこと | API |
+|---|---|
+| 最小の巡回シフトで正規化する | `minimum_rotation_index(a)`, `minimum_rotation(a)` |
+| 一致位置・周期・先頭との一致長 | `kmp_search(a,b)`, `cyclic_match_positions(a,b)`, `prefix_function(a)`, `minimum_period(a)`, `z_algorithm(a)`, `suffix_prefix_overlap(a,b)` |
+| 値の一致関係で分類する | `string_pattern(a)`, `is_string_isomorphic(a,b)` |
+| 回文を求める | `manacher(a)`, `Manacher p(a)`, `longest_palindromic_subsequence(a)` |
+| 接尾辞や連続部分配列を比較する | `suffix_array(a)`, `lcp_array(a,sa)`, `suffix_array_range(a,sa,b)`, `count_distinct_substrings(a)`, `longest_common_substring(a,b)`, `lyndon_factorization(a)` |
+| 部分列・並び順を比較する | `is_subsequence(a,b)`, `count_distinct_subsequences(a,mod)`, `lcs_length(a,b)`, `longest_common_subsequence(a,b)`, `prefix_substring_lcs(a,b,queries)` |
+| 挿入・削除・置換の回数を求める | `edit_distance(a,b)`, `edit_distance_at_most(a,b,k)` |
+
+整数列の辞書順は値の大小順です。負数や int/long の範囲端もそのまま使えます。固定アルファベットや文字専用の遷移表を持つ型（Trie、AhoCorasick など）は引き続き文字列用です。
+
+```cpp
+#include "string/minimum_rotation.hpp"
+#include "string/kmp.hpp"
+#include "string/manacher.hpp"
+#include "string/suffix_array.hpp"
+#include "string/edit_distance.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a{20, -3, 20, -3};
+    assert(minimum_rotation_index(a) == 1);
+    assert((minimum_rotation(a) == std::vector{-3, 20, -3, 20}));
+    assert(minimum_period(a) == 2);
+
+    Manacher p(a);
+    assert(p.is_palindrome(0, 3));  // 20, -3, 20
+    auto sa = suffix_array(a);
+    assert((sa == std::vector{3, 1, 2, 0}));
+    assert(edit_distance(a, std::vector{20, -3, 20}) == 1);
+}
+```
+
 <a name="example-kmp"></a>
 
 ## 重なりを含む出現位置と周期を求める
@@ -43,7 +85,7 @@
 
 `suffix_prefix_overlap(left, right)` は、左の末尾と右の先頭で一致する最大の長さを返します。片方が空、または一致がなければ 0 です。同じ型の整数列などにも使えます。短い方の長さを k とすると、左の末尾 k 要素と右の先頭 k 要素だけを調べるので時間・追加空間 O(k) です。
 
-最小周期は末尾の繰り返しが途中で終わってもよく、空でない文字列を同じブロックに分けられるかは長さが周期で割り切れるかで判定できます。
+`prefix_function` と `minimum_period` も整数列に対応します。最小周期は末尾の繰り返しが途中で終わってもよく、空でない列を同じブロックに分けられるかは長さが周期で割り切れるかで判定できます。
 
 ```cpp
 #include "string/kmp.hpp"
@@ -134,7 +176,7 @@ int main() {
 <a name="example-manacher"></a>
 
 ## 区間が回文か判定する
-Manacher 法で O(n) の前処理後、各問い合わせは O(1) です。`manacher(s)` は文字上と文字間を交互に並べた各中心の最長回文長を返します。
+文字列・整数列とも Manacher 法で O(n) の前処理後、各問い合わせは O(1) です。`manacher(s)` は文字上と文字間を交互に並べた各中心の最長回文長を返します。
 
 ```cpp
 #include "string/manacher.hpp"
@@ -171,7 +213,7 @@ int main() {
 <a name="example-lcs"></a>
 
 ## 部分列の判定・数え上げ・最長共通部分列の復元
-1 回の判定には `is_subsequence(探す列, 本文)`、同じ本文に何度も問い合わせる場合は `SubsequenceIndex` を使えます。長さ n, m の 2 列からの LCS 復元は時間 O(nm) で、DP 表は行単位で保持します。
+文字列・整数列の 1 回の判定には `is_subsequence(探す列, 本文)`、同じ文字列に何度も問い合わせる場合は `SubsequenceIndex` を使えます。長さ n, m の 2 列からの LCS 復元は時間 O(nm) で、DP 表は行単位で保持します。
 
 `count_distinct_subsequences` は空でない相異なる部分列を数えます。文字列のほか、大小で並べられる要素の `std::vector<T>` にも使えます。数列版は長さ n に対して O(n log(n+1)) です。
 
@@ -196,7 +238,7 @@ int main() {
 <a name="example-suffix-array"></a>
 
 ## 接尾辞を辞書順に並べて検索する
-接尾辞配列は O(n log(n+1))、隣接する接尾辞の一致長は O(n) で構築できます。`suffix_array_range` は空でない接尾辞のうち指定したパターンで始まるものの範囲を返します。
+文字列・整数列の接尾辞配列は O(n log(n+1))、隣接する接尾辞の一致長は O(n) で構築できます。整数列の接尾辞配列は値の大小で圧縮してから構築します。`suffix_array_range` は空でない接尾辞のうち指定したパターンで始まるものの範囲を返します。
 
 ```cpp
 #include "string/suffix_array.hpp"
@@ -219,23 +261,29 @@ int main() {
 
 [ABC213 F](../tests/atcoder/abc213_f.cpp) は隣接 LCP の区間最小値が離れた2接尾辞の LCP になることを使い、Cartesian 木で左右の接尾辞への寄与をまとめて集計します。
 
-[ABC452 G](../tests/atcoder/abc452_g.cpp) はランレングス圧縮で値と長さを符号化して、区切りを含まない異なる部分文字列の個数を接尾辞配列・LCP から求めます。
+[ABC452 G](../tests/atcoder/abc452_g.cpp) はランレングス圧縮で値と長さを符号化して、区切りを含まない異なる部分文字列の個数を接尾辞配列・LCP から求めます。この例では値域が小さいので高速な文字列版を使っていますが、任意の整数値なら `vector<int>` にして `suffix_array(a)`、`lcp_array(a, sa)` を直接呼べます。
 
 <a name="example-minimum-rotation"></a>
 
 ## 回転や文字の置換で一致する文字列を分類する
+文字列と整数列の最小巡回シフトは O(n)、同率なら最小の開始位置です。空の開始位置は 0、最小シフトは空列です。`string_pattern(a)` は整数列でも初出順に値を 0,1,... に置き換えます（大小順ではありません）。整数列のこの関数と `is_string_isomorphic` は異なる値が d 種類なら O(n log(d+2)) 時間です。
 ```cpp
 #include "string/minimum_rotation.hpp"
 #include "string/string_isomorphism.hpp"
 #include <cassert>
+#include <vector>
 
 int main() {
     assert(minimum_rotation_index("baba") == 1);  // 同率なら最小の位置
     assert(minimum_rotation("bca") == minimum_rotation("cab"));
     assert(is_string_isomorphic("abac", "xyxz"));
     assert(string_pattern("abac") != string_pattern("xyzz"));
+    assert((minimum_rotation(std::vector{4, -2, 4}) == std::vector{-2, 4, 4}));
+    assert((string_pattern(std::vector{100, -7, 100}) == std::vector{0, 1, 0}));
 }
 ```
+
+[ABC207 D](../tests/atcoder/abc207_d.cpp) の合同判定は回転不変な整数の組の巡回列を比べる問題です。既存例の KMP に代えて、各列を `minimum_rotation(s)` と `minimum_rotation(t)` で正規化して比較することもできます。同じ向きの巡回列を集合や map のキーにしたい場合にも使えます。
 
 <a name="example-rolling-hash"></a>
 
@@ -281,7 +329,7 @@ int main() {
 <a name="example-lyndon-factorization"></a>
 
 ## 文字列を Lyndon 語に分解する
-Lyndon 語は、先頭から 1 文字以上削って残る空でない接尾辞のどれよりも辞書順で小さい語です。`lyndon_factorization` は因子が辞書順で前の因子以下になるように分解し、各因子の半開区間を返します。比較は符号なしバイト順で、時間 O(n)、結果を除く追加空間 O(1) です。
+Lyndon 語は、先頭から 1 文字以上削って残る空でない接尾辞のどれよりも辞書順で小さい語です。`lyndon_factorization` は因子が辞書順で前の因子以下になるように分解し、各因子の半開区間を返します。比較は文字列なら符号なしバイト順、整数列なら値の大小順で、時間 O(n)、結果を除く追加空間 O(1) です。
 
 ```cpp
 #include "string/lyndon_factorization.hpp"
@@ -360,7 +408,7 @@ int main() {
 
 ## 文字列全体の編集距離が K 以下か判定する
 
-[edit_distance.hpp](../string/edit_distance.hpp) の `edit_distance_at_most(s, t, k)` は、挿入・削除・置換それぞれを 1 回と数え、文字列全体を `k` 回以下で一致させられるかバイト単位で判定します。負の `k` には `false` を返します。時間は O((min(|s|, |t|)+1)(k+1))、追加メモリは O(k+1) です。距離そのものが必要なら `edit_distance`、短いパターンを文章の一部から探すなら次の近似検索を使います。[ABC386 F の使用例](../tests/atcoder/abc386_f.cpp)では、長い文字列でも編集回数の上限が小さいことを利用します。
+[edit_distance.hpp](../string/edit_distance.hpp) の `edit_distance_at_most(s, t, k)` は、挿入・削除・置換それぞれを 1 回と数え、文字列全体を `k` 回以下で一致させられるか文字列ならバイト単位、整数列なら要素単位で判定します。負の `k` には `false` を返します。時間は O((min(|s|, |t|)+1)(k+1))、追加メモリは O(k+1) です。距離そのものが必要なら `edit_distance` を使います。整数列版の距離計算は O(nm) 時間・O(min(n,m)) 追加空間（文字列版のビット並列化は使いません）。短いパターンを文章の一部から探すなら次の近似検索を使います。[ABC386 F の使用例](../tests/atcoder/abc386_f.cpp)では、長い文字列でも編集回数の上限が小さいことを利用します。[ABC185 E](../tests/atcoder/abc185_e.cpp) は整数列の削除と不一致の費用を挿入・削除・置換に対応させ、`edit_distance(a, b)` で求めます。
 
 ```cpp
 #include "string/edit_distance.hpp"
@@ -488,7 +536,7 @@ int main() {
 <a name="example-longest-palindromic-subsequence"></a>
 
 ## 連続とは限らない最長回文部分列の復元
-文字をいくつか飛ばして作れる最長の回文の添字を返します。時間・追加空間は O(n²) で、復元用の表は 1 組の添字につき 1 ビットです。
+文字列・整数列から要素をいくつか飛ばして作れる最長の回文の添字を返します。時間・追加空間は O(n²) で、復元用の表は 1 組の添字につき 1 ビットです。
 
 ```cpp
 #include "string/longest_palindromic_subsequence.hpp"

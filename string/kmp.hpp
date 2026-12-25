@@ -90,6 +90,12 @@ inline std::vector<int> prefix_function(std::string_view s) {
     return internal::kmp_prefix_function(s);
 }
 
+// 数列版。要素の比較には == のみを使う。
+template <class T>
+std::vector<int> prefix_function(const std::vector<T>& a) {
+    return internal::kmp_prefix_function(a);
+}
+
 // left の接尾辞と right の接頭辞が一致する最大の長さを返す。重ならなければ 0、片方が空でも 0。
 // 両列の長さは int に収まること。k = min(left.size(), right.size()) とし、要素比較が O(1) なら時間・追加空間 O(k)。
 // left の末尾 k 要素と right の先頭 k 要素だけを読む。列の等値比較は == のみ。
@@ -131,4 +137,10 @@ std::vector<int> cyclic_match_positions(const std::vector<T>& period, const std:
 // 空なら 0。時間・追加空間 O(n)。
 inline int minimum_period(std::string_view s) {
     return s.empty() ? 0 : int(s.size()) - prefix_function(s).back();
+}
+
+// 数列版。空なら 0。長さが周期の倍数でなくてもよい。
+template <class T>
+int minimum_period(const std::vector<T>& a) {
+    return a.empty() ? 0 : int(a.size()) - prefix_function(a).back();
 }

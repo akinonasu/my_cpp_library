@@ -581,11 +581,12 @@
 
 ### 検索・比較・圧縮
 
+[整数配列にも直接使える文字列アルゴリズムの一覧](strings.md#example-integer-sequences)。
 パターンが 1 個なら `kmp_search`、周期列なら `cyclic_match_positions`、複数なら `AhoCorasick`。同じ値の連続をまとめるなら[ランレングス圧縮](#section-utilities)。
 
 | やりたいこと | ヘッダ | 主な型・関数 | 使用例 |
 |---|---|---|---|
-| 文字列・配列での 1 パターンの出現位置、文字列の周期（KMP 法） | [kmp.hpp](../string/kmp.hpp) | `kmp_search`, `prefix_function`, `minimum_period` | [重なりを含む出現位置と周期を求める](strings.md#example-kmp) / [CF 471D（隣り合う高さの差）](../tests/codeforces/cf471d.cpp) / [ABC150 B](../tests/atcoder/abc150_b.cpp) / [ABC343 G](../tests/atcoder/abc343_g.cpp) |
+| 文字列・配列での 1 パターンの出現位置、周期（KMP 法） | [kmp.hpp](../string/kmp.hpp) | `kmp_search`, `prefix_function`, `minimum_period` | [重なりを含む出現位置と周期を求める](strings.md#example-kmp) / [CF 471D（隣り合う高さの差）](../tests/codeforces/cf471d.cpp) / [ABC150 B](../tests/atcoder/abc150_b.cpp) / [ABC343 G](../tests/atcoder/abc343_g.cpp) |
 | 周期列・巡回シフトの一致位置（複数周にまたがる一致も可） | [kmp.hpp](../string/kmp.hpp) | `cyclic_match_positions` | [重なりを含む出現位置と周期を求める](strings.md#example-kmp) / [ABC430 E](../tests/atcoder/abc430_e.cpp) / [ABC135 F](../tests/atcoder/abc135_f.cpp) / [ABC150 F](../tests/atcoder/abc150_f.cpp) / [ABC207 D](../tests/atcoder/abc207_d.cpp) |
 | 左の末尾と右の先頭が一致する最大長 | [kmp.hpp](../string/kmp.hpp) | `suffix_prefix_overlap` | [重なりを含む出現位置と周期を求める](strings.md#example-kmp) / [ABC343 G](../tests/atcoder/abc343_g.cpp) / [CF 1200E](../tests/codeforces/cf1200e.cpp) |
 | 先頭との一致長（Z アルゴリズム） | [z_algorithm.hpp](../string/z_algorithm.hpp) | `z_algorithm` | [重なりを含む出現位置と周期を求める](strings.md#example-kmp) / [ABC141 E](../tests/atcoder/abc141_e.cpp) / [ABC257 G](../tests/atcoder/abc257_g.cpp) |
@@ -593,11 +594,11 @@
 | ワイルドカード付きの完全一致 | [wildcard_search.hpp](../string/wildcard_search.hpp) | `wildcard_search` | [ワイルドカードを含むパターンの一致位置](strings.md#example-wildcard-search) |
 | 単語の追加・削除、辞書順で k 番目、接頭辞の個数・最長共通接頭辞（LCP）の総和 | [trie.hpp](../string/trie.hpp) | `Trie`, `step`, `erase`, `kth_element` | [Trie の接頭辞を1文字ずつたどる](strings.md#example-trie-step) / [ABC475 E](../tests/atcoder/abc475_e.cpp) / [ABC353 E](../tests/atcoder/abc353_e.cpp) / [ABC268 G](../tests/atcoder/abc268_g.cpp) / [ABC377 G](../tests/atcoder/abc377_g.cpp) / [ABC287 E](../tests/atcoder/abc287_e.cpp) / [ARC201 C](../tests/atcoder/arc201_c.cpp) |
 | 部分文字列のハッシュ比較・連結（ローリングハッシュ） | [rolling_hash.hpp](../string/rolling_hash.hpp) | `RollingHash` | [部分文字列の比較と連結](strings.md#example-rolling-hash) / [ABC284 F](../tests/atcoder/abc284_f.cpp) / [ABC331 F](../tests/atcoder/abc331_f.cpp) |
-| 文字の一対一の置換で一致するか | [string_isomorphism.hpp](../string/string_isomorphism.hpp) | `is_string_isomorphic`, `string_pattern` | [回転や文字の置換で一致する文字列を分類する](strings.md#example-minimum-rotation) / [ABC110 C](../tests/atcoder/abc110_c.cpp) |
-| 辞書順最小の巡回シフト | [minimum_rotation.hpp](../string/minimum_rotation.hpp) | `minimum_rotation_index`, `minimum_rotation` | [回転や文字の置換で一致する文字列を分類する](strings.md#example-minimum-rotation) / [ABC223 B](../tests/atcoder/abc223_b.cpp) |
-| 編集距離（レーベンシュタイン距離）・挿入、削除、置換の回数の上限判定 | [edit_distance.hpp](../string/edit_distance.hpp) | `edit_distance`, `edit_distance_at_most` | [編集距離が K 以下か判定](strings.md#example-edit-distance-at-most) / [ABC386 F](../tests/atcoder/abc386_f.cpp) |
+| 文字・整数値の一対一の置換で一致するか | [string_isomorphism.hpp](../string/string_isomorphism.hpp) | `is_string_isomorphic`, `string_pattern` | [回転や文字の置換で一致する文字列を分類する](strings.md#example-minimum-rotation) / [ABC110 C](../tests/atcoder/abc110_c.cpp) |
+| 文字列・整数列の辞書順最小の巡回シフト | [minimum_rotation.hpp](../string/minimum_rotation.hpp) | `minimum_rotation_index`, `minimum_rotation` | [回転や文字の置換で一致する文字列を分類する](strings.md#example-minimum-rotation) / [ABC223 B](../tests/atcoder/abc223_b.cpp) |
+| 文字列・整数列の編集距離・挿入、削除、置換の回数の上限判定 | [edit_distance.hpp](../string/edit_distance.hpp) | `edit_distance`, `edit_distance_at_most` | [編集距離が K 以下か判定](strings.md#example-edit-distance-at-most) / [ABC386 F](../tests/atcoder/abc386_f.cpp) / [ABC185 E](../tests/atcoder/abc185_e.cpp) |
 | 編集距離での近似文字列検索 | [approximate_search.hpp](../string/approximate_search.hpp) | `approximate_search` | [編集距離を指定して短いパターンを近似検索する](strings.md#example-approximate-search) |
-| Lyndon分解 | [lyndon_factorization.hpp](../string/lyndon_factorization.hpp) | `lyndon_factorization` | [文字列を Lyndon 語に分解する](strings.md#example-lyndon-factorization) |
+| 文字列・整数列の Lyndon 分解 | [lyndon_factorization.hpp](../string/lyndon_factorization.hpp) | `lyndon_factorization` | [文字列を Lyndon 語に分解する](strings.md#example-lyndon-factorization) |
 | 極大な繰り返し区間の列挙 | [enumerate_runs.hpp](../string/enumerate_runs.hpp) | `enumerate_runs` | [極大な繰り返し区間を列挙する](strings.md#example-enumerate-runs) |
 
 <a name="string-substring"></a>
@@ -606,7 +607,7 @@
 
 | やりたいこと | ヘッダ | 主な型・関数 | 使用例 |
 |---|---|---|---|
-| 接尾辞配列（Suffix Array）・最長共通部分文字列 | [suffix_array.hpp](../string/suffix_array.hpp) | `suffix_array`, `lcp_array`, `longest_common_substring` | [接尾辞を辞書順に並べて検索する](strings.md#example-suffix-array) / [ABC272 F](../tests/atcoder/abc272_f.cpp) / [ABC213 F](../tests/atcoder/abc213_f.cpp) / [ABC452 G](../tests/atcoder/abc452_g.cpp) |
+| 文字列・整数列の接尾辞配列（Suffix Array）・最長共通連続部分列 | [suffix_array.hpp](../string/suffix_array.hpp) | `suffix_array`, `lcp_array`, `suffix_array_range`, `count_distinct_substrings`, `longest_common_substring` | [接尾辞を辞書順に並べて検索する](strings.md#example-suffix-array) / [ABC272 F](../tests/atcoder/abc272_f.cpp) / [ABC213 F](../tests/atcoder/abc213_f.cpp) / [ABC452 G](../tests/atcoder/abc452_g.cpp) |
 | 接尾辞配列でのパターン検索・LCP | [suffix_array_index.hpp](../string/suffix_array_index.hpp) | `SuffixArrayIndex` | [任意の 2 位置の LCP とパターンの出現区間](strings.md#example-suffix-array-index) / [ABC362 G](../tests/atcoder/abc362_g.cpp) / [ABC485 G](../tests/atcoder/abc485_g.cpp) |
 | 異なる部分文字列・出現回数 | [suffix_automaton.hpp](../string/suffix_automaton.hpp) | `SuffixAutomaton` | [末尾に文字を追加しながら部分文字列を検索する](strings.md#example-suffix-automaton) / [ABC347 B](../tests/atcoder/abc347_b.cpp) |
 | 辞書順と長さ別の相異なる部分文字列検索 | [distinct_substring_index.hpp](../string/distinct_substring_index.hpp) | `DistinctSubstringIndex` | [辞書順で k 番目の異なる部分文字列を探す](strings.md#example-distinct-substring-index) / [ABC097 C](../tests/atcoder/abc097_c.cpp) |
@@ -622,12 +623,12 @@
 | やりたいこと | ヘッダ | 主な型・関数 | 使用例 |
 |---|---|---|---|
 | 部分列判定・種類数（文字列・数列） | [subsequence.hpp](../string/subsequence.hpp) | `is_subsequence`, `SubsequenceIndex`, `count_distinct_subsequences`, `count_substrings_containing_subsequence` | [部分列の判定・数え上げ・最長共通部分列の復元](strings.md#example-lcs) / [ABC138 E](../tests/atcoder/abc138_e.cpp) / [ABC349 C](../tests/atcoder/abc349_c.cpp) / [ABC452 D](../tests/atcoder/abc452_d.cpp) |
-| 最長共通部分列（LCS）の長さ・復元 | [lcs.hpp](../string/lcs.hpp) | `lcs_length`, `longest_common_subsequence` | [部分列の判定・数え上げ・最長共通部分列の復元](strings.md#example-lcs) |
+| 文字列・整数列の最長共通部分列（LCS）の長さ・復元 | [lcs.hpp](../string/lcs.hpp) | `lcs_length`, `longest_common_subsequence` | [部分列の判定・数え上げ・最長共通部分列の復元](strings.md#example-lcs) |
 | 固定した 64 バイト以下の列との LCS を1文字ずつ更新 | [lcs_transition_64.hpp](../string/lcs_transition_64.hpp) | `LcsTransition64` | [LCS の状態遷移](strings.md#example-lcs-transition-64) / [ABC391 G](../tests/atcoder/abc391_g.cpp) |
 | 接頭辞と部分文字列の LCS（半局所 LCS） | [prefix_substring_lcs.hpp](../string/prefix_substring_lcs.hpp) | `prefix_substring_lcs` | [接頭辞と部分文字列の最長共通部分列をまとめて求める](strings.md#example-prefix-substring-lcs) |
 | 最短の存在しない部分列 | [shortest_absent_subsequence.hpp](../string/shortest_absent_subsequence.hpp) | `shortest_absent_subsequence` | [部分列として現れない最短の文字列を求める](strings.md#example-shortest-absent-subsequence) / [CF 1925C](../tests/codeforces/cf1925c.cpp) |
-| 最長回文部分列の添字を復元 | [longest_palindromic_subsequence.hpp](../string/longest_palindromic_subsequence.hpp) | `longest_palindromic_subsequence` | [連続とは限らない最長回文部分列の復元](strings.md#example-longest-palindromic-subsequence) |
-| 区間の回文判定・最長回文・回文の個数・回文接尾辞 | [manacher.hpp](../string/manacher.hpp) | `Manacher`, `manacher` | [区間が回文か判定する](strings.md#example-manacher) / [ABC398 F](../tests/atcoder/abc398_f.cpp) / [ABC320 B](../tests/atcoder/abc320_b.cpp) |
+| 文字列・整数列の最長回文部分列の添字を復元 | [longest_palindromic_subsequence.hpp](../string/longest_palindromic_subsequence.hpp) | `longest_palindromic_subsequence` | [連続とは限らない最長回文部分列の復元](strings.md#example-longest-palindromic-subsequence) |
+| 文字列・整数列の区間回文判定・最長回文・回文の個数・回文接尾辞 | [manacher.hpp](../string/manacher.hpp) | `Manacher`, `manacher` | [区間が回文か判定する](strings.md#example-manacher) / [ABC398 F](../tests/atcoder/abc398_f.cpp) / [ABC320 B](../tests/atcoder/abc320_b.cpp) |
 | 異なる回文部分文字列・出現回数 | [palindromic_tree.hpp](../string/palindromic_tree.hpp) | `PalindromicTree` | [異なる回文部分文字列と出現回数](strings.md#example-palindromic-tree) / [CF 835D](../tests/codeforces/cf835d.cpp) / [ABC237 Ex](../tests/atcoder/abc237_h.cpp) |
 | 両端の追加・削除に対応する回文木（両端 Eertree） | [palindromic_deque.hpp](../string/palindromic_deque.hpp) | `PalindromicDeque` | [両端を更新しながら回文の種類数と最長回文長を求める](strings.md#example-palindromic-deque) |
 | 回文への最小分割と区間復元 | [minimum_palindrome_partition.hpp](../string/minimum_palindrome_partition.hpp) | `minimum_palindrome_partition` | [最少個の回文に分ける](strings.md#example-minimum-palindrome-partition) |

@@ -1,5 +1,6 @@
 #pragma once
 #include <array>
+#include <map>
 #include <string_view>
 #include <vector>
 
@@ -27,6 +28,35 @@ inline bool is_string_isomorphic(std::string_view s, std::string_view t) {
         unsigned char x = s[i], y = t[i];
         if (a[x] != b[y]) return false;
         a[x] = b[y] = i + 1;
+    }
+    return true;
+}
+
+// 数列の値を初出順に 0, 1, ... と番号付けする（大小順の座標圧縮とは異なる）。
+// < で同値な要素は同じ番号。異なる値が d 種類なら時間 O(n log(d+2))、結果を除く追加空間 O(d)。
+template <class T>
+std::vector<int> string_pattern(const std::vector<T>& a) {
+    std::map<T, int> id;
+    std::vector<int> pattern;
+    pattern.reserve(a.size());
+    for (const auto& x : a) {
+        auto it = id.try_emplace(x, int(id.size())).first;
+        pattern.push_back(it->second);
+    }
+    return pattern;
+}
+
+// 各列内で値の一致する位置関係がすべて等しいか。要素型は異なってもよい。
+// 長さ n、異なる値が最大 d 種類なら時間 O(n log(d+2))、追加空間 O(d)。
+template <class T, class U>
+bool is_string_isomorphic(const std::vector<T>& a, const std::vector<U>& b) {
+    if (a.size() != b.size()) return false;
+    std::map<T, int> first_a;
+    std::map<U, int> first_b;
+    for (int i = 0; i < int(a.size()); ++i) {
+        int ia = first_a.try_emplace(a[i], i).first->second;
+        int ib = first_b.try_emplace(b[i], i).first->second;
+        if (ia != ib) return false;
     }
     return true;
 }
