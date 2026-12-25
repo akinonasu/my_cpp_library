@@ -7,12 +7,17 @@ ABC490（2026年12月26日 21:00 JST 開始予定）に向けた、独自の練�
 | [巨大な剰余列の転倒数](modular_inversions/README.md) | 剰余の大小を床関数の差に変える | [main.cpp](modular_inversions/main.cpp) | [solution.cpp](modular_inversions/solution.cpp) |
 | [2つの周期ゲート](periodic_gates/README.md) | 合同式で候補を列挙せず絞り、剰余条件を数える | [main.cpp](periodic_gates/main.cpp) | [solution.cpp](periodic_gates/solution.cpp) |
 | [2種類のパックで作れる第K番目の合計](kth_pack_sum/README.md) | 表し方を一意にし、格子点を数えて二分探索 | [main.cpp](kth_pack_sum/main.cpp) | [solution.cpp](kth_pack_sum/solution.cpp) |
+| [壊れた周回ログ](clock_log/README.md) | 1ビットまでの近似一致を開始位相の区間に変換する | [main.cpp](clock_log/main.cpp) | [solution.cpp](clock_log/solution.cpp) |
+| [対岸の電波塔](radio_towers/README.md) | 1本の休止で変化する最近傍の縦帯だけ数え直す | [main.cpp](radio_towers/main.cpp) | [solution.cpp](radio_towers/solution.cpp) |
+| [円環の給水所](circular_water/README.md) | 距離を区間ごとに一次式に分け、剰余の個数と総和を使う | [main.cpp](circular_water/main.cpp) | [solution.cpp](circular_water/solution.cpp) |
 
 ## 見分け方
 
 - 一次式を割った商の総和 → `floor_sum(n,m,a,b)`
 - 剰余が指定範囲に入る個数 → `count_mod_less(n,m,a,b,r)-count_mod_less(n,m,a,b,l)`
 - 床関数に添字を掛けて集計、または二乗和 → `floor_sum_moments(n,m,a,b)`
+
+区間の共通部分や、最近傍が変わる境界、中点での距離の区分など、最初に問題をこれらの形に直すことが鍵になります。
 
 いずれも `0 <= i < n` を数えます。`floor_sum` の答えは `long` に収まる必要があり、`floor_sum_moments` の各結果は符号付き128bitです。
 
