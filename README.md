@@ -26,6 +26,8 @@
 
 ## 使い方と検証
 
+- [独自の予想問題・事前練習](predictions/README.md)
+
 例を `main.cpp` にコピーし、リポジトリルートで `g++ -std=c++23 -O2 -I. main.cpp -o main` でビルドできます。添字は 0 始まり、区間は半開区間 `[l, r)` です。詳しくは [フォルダ構成と使い方](docs/layout.md) を参照してください。
 
 - [Library Checker の検証結果・提出用ソース](tests/library_checker/README.md)
