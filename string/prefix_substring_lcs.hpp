@@ -8,10 +8,9 @@
 #include <vector>
 #include "../data_structure/fenwick_tree.hpp"
 
-// 各 {a, l, r} について s[0,a) と t[l,r) の最長共通部分列の長さを入力順に返す。片方が空なら 0。
-// m = |s|, n = |t|, q = クエリ数。0 <= a <= m, 0 <= l <= r <= n。m+1, n+1, q は int に収まること。
-// 時間 O(m+n+(mn+q) log(n+2))、追加空間 O(m+n+q)。全クエリを先に与える。
-inline std::vector<int> prefix_substring_lcs(std::string_view s, std::string_view t, const std::vector<std::array<int, 3>>& queries) {
+namespace internal {
+template <class Seq>
+std::vector<int> prefix_substring_lcs_impl(const Seq& s, const Seq& t, const std::vector<std::array<int, 3>>& queries) {
     int m = int(s.size()), n = int(t.size()), q = int(queries.size());
     std::vector<int> ans(q);
     std::vector<std::vector<int>> by_prefix(m + 1);
@@ -54,4 +53,18 @@ inline std::vector<int> prefix_substring_lcs(std::string_view s, std::string_vie
         }
     }
     return ans;
+}
+}  // namespace internal
+
+// 各 {a, l, r} について s[0,a) と t[l,r) の最長共通部分列の長さを入力順に返す。片方が空なら 0。
+// m = |s|, n = |t|, q = クエリ数。0 <= a <= m, 0 <= l <= r <= n。m+1, n+1, q は int に収まること。
+// 時間 O(m+n+(mn+q) log(n+2))、追加空間 O(m+n+q)。全クエリを先に与える。
+inline std::vector<int> prefix_substring_lcs(std::string_view s, std::string_view t, const std::vector<std::array<int, 3>>& queries) {
+    return internal::prefix_substring_lcs_impl(s, t, queries);
+}
+
+// 等値比較できる要素列版。同じ {a,l,r} と計算量で、圧縮は不要。
+template <class T>
+std::vector<int> prefix_substring_lcs(const std::vector<T>& s, const std::vector<T>& t, const std::vector<std::array<int, 3>>& queries) {
+    return internal::prefix_substring_lcs_impl(s, t, queries);
 }

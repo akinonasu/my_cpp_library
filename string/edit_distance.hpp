@@ -3,6 +3,7 @@
 #include <array>
 #include <bit>
 #include <cassert>
+#include <cstddef>
 #include <cstdint>
 #include <cstring>
 #include <limits>
@@ -266,11 +267,36 @@ inline int edit_distance(std::string_view s, std::string_view t) {
     return edit_distance_detail::bit_parallel(s, t);
 }
 
-// 全文同士の編集距離（1 バイトの挿入・削除・置換が各 1）が k 以下か判定する。k < 0 なら false。
-// 各長さは int に収まること。短い方の長さを n とし、k >= 0 で時間 O((n+1)(k+1))、追加空間 O(k+1)。
-inline bool edit_distance_at_most(std::string_view s, std::string_view t, int k) {
+// 等値比較できる要素列の編集距離。1 要素の挿入・削除・置換が各 1。長さは int に収まること。
+// 文字列用ビット並列版とは異なり、時間 O((n+1)(m+1))、追加空間 O(min(n,m)+1)。
+template <class T>
+int edit_distance(const std::vector<T>& s, const std::vector<T>& t) {
+    if (s.size() < t.size()) return edit_distance(t, s);
+    int n = int(s.size()), m = int(t.size()), first = 0;
+    while (first < m && s[first] == t[first]) ++first;
+    while (first < m && s[n - 1] == t[m - 1]) {
+        --n;
+        --m;
+    }
+    if (first == m) return n - first;
+    std::vector<int> dp(std::size_t(m - first) + 1);
+    for (int j = first; j < m; ++j) dp[j - first + 1] = j - first + 1;
+    for (int i = first; i < n; ++i) {
+        int diag = dp[0]++;
+        for (int j = first; j < m; ++j) {
+            int p = j - first + 1, old = dp[p];
+            dp[p] = s[i] == t[j] ? diag : 1 + std::min({diag, old, dp[p - 1]});
+            diag = old;
+        }
+    }
+    return dp.back();
+}
+
+namespace edit_distance_detail {
+template <class Seq>
+bool at_most(const Seq& s, const Seq& t, int k) {
     assert(s.size() <= std::numeric_limits<int>::max() && t.size() <= std::numeric_limits<int>::max());
-    if (s.size() > t.size()) std::swap(s, t);
+    if (s.size() > t.size()) return at_most(t, s, k);
     int n = int(s.size()), m = int(t.size()), gap = m - n;
     if (k < gap) return false;
     if (k >= m) return true;
@@ -295,4 +321,17 @@ inline bool edit_distance_at_most(std::string_view s, std::string_view t, int k)
         if (best > k) return false;
     }
     return dp[base + gap] <= k;
+}
+}  // namespace edit_distance_detail
+
+// 全文同士の編集距離（1 バイトの挿入・削除・置換が各 1）が k 以下か判定する。k < 0 なら false。
+// 各長さは int に収まること。短い方の長さを n とし、k >= 0 で時間 O((n+1)(k+1))、追加空間 O(k+1)。
+inline bool edit_distance_at_most(std::string_view s, std::string_view t, int k) {
+    return edit_distance_detail::at_most(s, t, k);
+}
+
+// 等値比較できる要素列の編集距離が k 以下か判定。負の k は false。計算量は文字列版と同じ。
+template <class T>
+bool edit_distance_at_most(const std::vector<T>& s, const std::vector<T>& t, int k) {
+    return edit_distance_detail::at_most(s, t, k);
 }

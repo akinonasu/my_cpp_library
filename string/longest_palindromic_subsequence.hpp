@@ -2,10 +2,10 @@
 #include <string_view>
 #include <vector>
 
-// 最長の回文部分列を 1 つ、元の添字の昇順列で返す。連続でなくてよい。空なら空配列。
-// 任意のバイト列。n = s.size() は int に収まること。時間 O(n²)、追加空間 O(n²)。
-// 長さの DP は 1 行だけ持ち、復元用に n(n-1)/2 ビットを使う。
-inline std::vector<int> longest_palindromic_subsequence(std::string_view s) {
+namespace internal {
+
+template <class Seq>
+std::vector<int> longest_palindromic_subsequence_indices(const Seq& s) {
     int n = int(s.size());
     if (!n) return {};
     std::vector<int> dp(n, 1);
@@ -41,4 +41,19 @@ inline std::vector<int> longest_palindromic_subsequence(std::string_view s) {
             --j;
     }
     return ans;
+}
+
+}  // namespace internal
+
+// 最長の回文部分列を 1 つ、元の添字の昇順列で返す。連続でなくてよい。空なら空配列。
+// n = s.size() は int に収まること。時間 O(n²)、追加空間 O(n²)。
+// 長さの DP は 1 行だけ持ち、復元用に n(n-1)/2 ビットを使う。
+inline std::vector<int> longest_palindromic_subsequence(std::string_view s) {
+    return internal::longest_palindromic_subsequence_indices(s);
+}
+
+// 配列版。要素は == で比較し、座標圧縮は不要。
+template <class T>
+std::vector<int> longest_palindromic_subsequence(const std::vector<T>& a) {
+    return internal::longest_palindromic_subsequence_indices(a);
 }

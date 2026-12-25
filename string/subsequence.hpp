@@ -8,14 +8,27 @@
 #include <string_view>
 #include <vector>
 
+namespace internal {
+template <class Sequence>
+bool is_subsequence_impl(const Sequence& pattern, const Sequence& text) {
+    auto it = pattern.begin();
+    for (const auto& x : text) {
+        if (it == pattern.end()) break;
+        if (x == *it) ++it;
+    }
+    return it == pattern.end();
+}
+} // namespace internal
+
 // pattern が text の部分列かを判定する。空パターンは常に真。時間 O(|text|)、追加空間 O(1)。
 inline bool is_subsequence(std::string_view pattern, std::string_view text) {
-    int j = 0, m = int(pattern.size());
-    for (char ch : text) {
-        if (j == m) break;
-        if (ch == pattern[j]) ++j;
-    }
-    return j == m;
+    return internal::is_subsequence_impl(pattern, text);
+}
+
+// 数列版。要素の比較には == のみを使う。
+template <class T>
+bool is_subsequence(const std::vector<T>& pattern, const std::vector<T>& text) {
+    return internal::is_subsequence_impl(pattern, text);
 }
 
 // 長さ n の同じ本文に対する部分列判定。各バイトの出現位置を昇順に記録する。

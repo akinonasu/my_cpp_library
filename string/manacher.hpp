@@ -6,9 +6,10 @@
 #include <utility>
 #include <vector>
 
-// 各中心の最長回文の長さを返す。添字 2i は文字 i、2i+1 は文字 i と i+1 の間。
-// 空なら空配列。2n が int に収まること。時間 O(n)、結果を除く追加空間 O(1)。
-inline std::vector<int> manacher(std::string_view s) {
+namespace internal {
+
+template <class Seq>
+std::vector<int> manacher_lengths(const Seq& s) {
     int n = int(s.size());
     if (n == 0) return {};
     std::vector<int> len(2 * n - 1);
@@ -35,19 +36,25 @@ inline std::vector<int> manacher(std::string_view s) {
     return len;
 }
 
-// 静的な文字列の区間回文判定。2n が int に収まること。構築時間・空間 O(n)、各問い合わせ O(1)。
+}  // namespace internal
+
+// 各中心の最長回文の長さを返す。添字 2i は要素 i、2i+1 は要素 i と i+1 の間。
+// 空なら空配列。2n が int に収まること。時間 O(n)、結果を除く追加空間 O(1)。
+inline std::vector<int> manacher(std::string_view s) { return internal::manacher_lengths(s); }
+
+// 配列版。要素は == で比較し、座標圧縮は不要。
+template <class T>
+std::vector<int> manacher(const std::vector<T>& a) {
+    return internal::manacher_lengths(a);
+}
+
+// 静的な文字列・配列の区間回文判定。2n が int に収まること。構築時間・空間 O(n)、各問い合わせ O(1)。
 // 空区間も回文。count() は空でない回文の出現数、longest() は最長のうち左端が最小の [l, r)。
 struct Manacher {
-    explicit Manacher(std::string_view s) : n_(int(s.size())), len_(manacher(s)) {
-        for (int i = 0; i < int(len_.size()); ++i) {
-            int d = len_[i];
-            count_ += (d + 1) / 2;
-            if (d > best_.second - best_.first) {
-                int l = (i + 1 - d) / 2;
-                best_ = {l, l + d};
-            }
-        }
-    }
+    explicit Manacher(std::string_view s) : Manacher(int(s.size()), manacher(s)) {}
+
+    template <class T>
+    explicit Manacher(const std::vector<T>& a) : Manacher(int(a.size()), manacher(a)) {}
 
     bool is_palindrome(int l, int r) const {
         assert(0 <= l && l <= r && r <= n_);
@@ -69,6 +76,17 @@ struct Manacher {
     }
 
 private:
+    Manacher(int n, std::vector<int> len) : n_(n), len_(std::move(len)) {
+        for (int i = 0; i < int(len_.size()); ++i) {
+            int d = len_[i];
+            count_ += (d + 1) / 2;
+            if (d > best_.second - best_.first) {
+                int l = (i + 1 - d) / 2;
+                best_ = {l, l + d};
+            }
+        }
+    }
+
     int n_;
     std::vector<int> len_;
     long count_ = 0;
