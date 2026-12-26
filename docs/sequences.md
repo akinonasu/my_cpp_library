@@ -11,6 +11,7 @@
 - [非負の列で総和が 7 以上の最短区間を探す](#example-two-pointers-2)
 - [非負の列で総和が 10 以下の区間を数える](#example-two-pointers-3)
 - [負の値を含む列で総和が指定範囲に入る区間の個数と最短長](#example-zero-sum-ranges)
+- [長さに上限のある区間加算の最小回数](#example-bounded-interval-add)
 - [一次元累積和で区間和・累積値を求める](#example-prefix-sums)
 - [転倒数と最長増加部分列の復元](#example-inversion-num)
 - [二つの列の最小隣接交換回数](#example-adjacent-swap-distance)
@@ -646,6 +647,41 @@ int main() {
 ```
 
 [ABC464 F の使用例](../tests/atcoder/abc464_f.cpp)では、まだ金庫を開け続ける状態をこの API でまとめ、次に得る金額の期待値を足します。整数の上限を含めたい場合は、`__int128_t(limit) + 1` を閾値にします。
+
+<a name="example-bounded-interval-add"></a>
+
+## 長さに上限のある区間加算の最小回数
+
+`min_bounded_interval_add_count(a, max_len)` は、全要素 0 の列から、1 回につき長さ 1 以上 `max_len` 以下の半開区間 `[l, r)` の各要素に 1 を足して、**ちょうど**非負整数列 `a` を作る最小操作回数を `long` で返します。逆向きに `a` を全て 0 にする区間減算でも同じ回数です。
+
+```cpp
+#include "algorithm/bounded_interval_add.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a{1, 2, 1, 2};
+    // [0, 2), [1, 4), [3, 4) の 3 回。
+    assert(min_bounded_interval_add_count(a, 3) == 3);
+    assert(min_bounded_interval_add_count(a, 1) == 6);
+    assert(min_bounded_interval_add_count(std::vector<long>{}, 1) == 0);
+}
+```
+
+`max_len >= 1` が必要で、列の長さより大きくても構いません。空列・全て 0 の列は 0 です。`vector<int>` / `vector<long>` を渡せます。列の長さは `int`、各要素と答えは `long` に収まることが条件です。入力列は変更しません。時間 O(n)、追加メモリ O(min(n, max_len)) です。
+
+### 差分からの考え方
+
+差分 `a[i] - a[i - 1]`（`a[-1] = 0` とみなす）は、位置 `i` で開始する区間数から終了する区間数を引いたものです。長さ上限による終了を先に処理し、終了した本数を差分に足します。残る差分が正ならその本数を開始し、負なら古い開始位置の区間から終了させます。古い区間より新しい区間のほうが長く継続できるので、新しい区間を残すほうが有利です。
+
+実装では累積開始数 `dp[t]`（先頭 t 要素まで）を管理します。`k = max_len`、`dp[0] = 0` とすると、次の二つの下界の最大値が答えになります。
+
+- `dp[i] + max(0, a[i] - a[i-1])`：差分の増加だけ新規の区間が必要。
+- `dp[max(0, i+1-k)] + a[i]`：位置 i の区間は全て直近 k 個の開始位置で始まっている。
+
+各位置で終了する累計本数を `dp[i+1] - a[i]` とすれば、これは非減少で、期限切れの区間を全て含み、既に開始した本数を超えません。古い順に終了することで両下界を同時に達成できます。実装はリングバッファで必要な過去の値だけ保持します。要素の総和は不要です。
+
+左端から最長の区間を毎回選ぶ方法では、上の例で最初に `[0, 3)` を選ぶと残りが `[0, 1, 0, 2]` となって合計 4 回かかります。[ABC490 E](../tests/atcoder/abc490_e.cpp) では、T シャツのまとめ買いを区間減算に読み替えるだけでこの API を使えます。既存の `min_interval_cover_count` のように区間候補から領域を覆う問題ではなく、位置ごとの回数を完全に一致させる問題です。
 
 <a name="example-interval-assignment"></a>
 
