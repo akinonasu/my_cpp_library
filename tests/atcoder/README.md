@@ -301,6 +301,7 @@
 
 ### 列・DP
 
+- [T シャツのまとめ買いを長さ制限つき区間減算に直し、全て 0 にする最小回数を求める](abc490_e.cpp)（[ABC490 E](https://atcoder.jp/contests/abc490/tasks/abc490_e)）
 - [区間積が立方数かを素因数の指数の剰余に変え、小さい素数は累積値、大きい素数はMo法で管理する](abc238_g.cpp)（[ABC238 G](https://atcoder.jp/contests/abc238/tasks/abc238_g)）
 - [座標圧縮で人の順位と左の空きマス数を分け、転倒数と空きマスの移動量から最小交換回数を求める](abc479_f.cpp)（[ABC479 F](https://atcoder.jp/contests/abc479/tasks/abc479_f)）
 - [単調スタックで最大値・最小値が変わる区間を求め、遅延セグ木で分割 DP の候補を更新する](abc480_g.cpp)（[ABC480 G](https://atcoder.jp/contests/abc480/tasks/abc480_g)）
