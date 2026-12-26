@@ -15,7 +15,7 @@
 |---|---|
 | [配列と集合](docs/data-structures.md) | BIT、セグ木、遅延セグ木、Union-Find、Trie、区間集合 |
 | [グラフと木](docs/graphs.md) | 最短路、SCC、MST、最大流、マッチング、LCA、HLD、木DP |
-| [整数幾何](docs/geometry.md) | 点・線分、偏角、凸包、マンハッタン距離、円、矩形 |
+| [平面幾何](docs/geometry.md) | 点・線分・交点、回転・射影、偏角、凸包、マンハッタン距離、円、矩形 |
 | [格子グラフ](docs/grid-graph.md) | BFS、Dijkstra、最短経路、二次元累積和、座標と近傍 |
 | [文字グリッド](docs/grid-tiling.md) | 文字盤面、敷き詰め、回転・反転 |
 | [列の探索と数え上げ](docs/sequences.md) | 尺取り法、LIS、転倒数、部分和、ナップサック、Mo、mex |

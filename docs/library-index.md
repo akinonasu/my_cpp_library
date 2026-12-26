@@ -4,7 +4,7 @@
 
 やりたい操作から分野を選び、**ヘッダ名**から実装、**使用例**から使い方や解答コードを開けます。名前が分かるときはページ内検索（Ctrl+F / ⌘F）で `セグ木`、`RMQ`、`subtree_range` などを探してください。
 
-[配列と集合](#section-data-structures) · [グラフと木](#section-graphs) · [整数幾何](#section-geometry) · [格子グラフ](#section-grid-graph) · [文字グリッド](#section-grid-tiling) · [列・DP・区間クエリ](#section-sequences) · [数学](#section-math) · [文字列](#section-strings) · [ユーティリティ](#section-utilities) · [ヒューリスティック（AHC）](#section-heuristic)
+[配列と集合](#section-data-structures) · [グラフと木](#section-graphs) · [平面幾何](#section-geometry) · [格子グラフ](#section-grid-graph) · [文字グリッド](#section-grid-tiling) · [列・DP・区間クエリ](#section-sequences) · [数学](#section-math) · [文字列](#section-strings) · [ユーティリティ](#section-utilities) · [ヒューリスティック（AHC）](#section-heuristic)
 
 - **区間**：[和・最小値・更新](#ds-range) · [k 番目・集合](#ds-order) · [矩形](#ds-rectangle) · [種類数・mex・転倒数](#seq-query)
 - **グラフ**：[最短路](#graph-distance) · [Union-Find](#ds-unionfind) · [強連結成分](#graph-components) · [フロー](#graph-flow) · [木・パス](#graph-trees)
@@ -277,13 +277,16 @@
 
 <a name="section-geometry"></a>
 
-## 整数幾何
+## 平面幾何
 
 [説明と使用例をまとめて読む](geometry.md)
 
 | やりたいこと | ヘッダ | 主な型・関数 | 使用例 |
 |---|---|---|---|
 | 点・直線・内積・外積・線分交差 | [geometry.hpp](../geometry/geometry.hpp) | `Point`, `Line`, `dot`, `orientation`, `ccw`, `intersect`, `squared_distance` | [点の向きと線分の交差を判定する](geometry.md#example-geometry) / [ABC248 E](../tests/atcoder/abc248_e.cpp) / [ABC442 E](../tests/atcoder/abc442_e.cpp) / [ABC362 B](../tests/atcoder/abc362_b.cpp) / [ABC224 C](../tests/atcoder/abc224_c.cpp) / [ABC250 F](../tests/atcoder/abc250_f.cpp) / [ABC275 C](../tests/atcoder/abc275_c.cpp) / [ABC348 B](../tests/atcoder/abc348_b.cpp) / [ABC479 G](../tests/atcoder/abc479_g.cpp) |
+| 整数ベクトルの方向をそろえる・90 度回す | [point_operations.hpp](../geometry/point_operations.hpp) | `primitive_direction`, `undirected_direction`, `rotate90_ccw`, `rotate90_cw` | [方向と回転](geometry.md#example-point-operations) / [ABC226 D](../tests/atcoder/abc226_d.cpp) / [ABC275 C](../tests/atcoder/abc275_c.cpp) / [ABC168 E](../tests/atcoder/abc168_e.cpp) |
+| 任意角の回転・垂線の足・鏡像・直線までの距離 | [real_geometry.hpp](../geometry/real_geometry.hpp) | `RealPoint`, `rotate_point`, `project_onto_line`, `reflect_across_line`, `point_line_distance` | [回転・射影・反射](geometry.md#example-real-geometry) / [ABC197 D](../tests/atcoder/abc197_d.cpp) |
+| 直線・線分の交点座標と重なり | [line_intersections.hpp](../geometry/line_intersections.hpp) | `line_intersection`, `segment_intersection`, `LinearIntersection` | [交点の座標を求める](geometry.md#example-line-intersections) / [ABC183 B](../tests/atcoder/abc183_b.cpp) |
 | 点と線分・線分同士の最短距離 | [segment_distance.hpp](../geometry/segment_distance.hpp) | `point_segment_distance`, `segment_distance` | [点や線分までの最短距離](geometry.md#example-segment-distance) / [ARC042 B](../tests/atcoder/arc042_b.cpp) / [CF 613A](../tests/codeforces/cf613a.cpp) |
 | 点を偏角順に並べる | [arg_sort.hpp](../geometry/arg_sort.hpp) | `ArgLess`, `arg_sort`, `arg_sort_indices` | [原点の周りで偏角順に並べる](geometry.md#example-arg-sort) / [ABC481 E](../tests/atcoder/abc481_e.cpp) / [ABC442 E](../tests/atcoder/abc442_e.cpp) / [ABC207 D](../tests/atcoder/abc207_d.cpp) |
 | 凸包の頂点や元の添字を得る | [convex_hull.hpp](../geometry/convex_hull.hpp) | `convex_hull`, `convex_hull_indices` | [凸包を作り、面積と格子点数を求める](geometry.md#example-convex-hull) / [ABC251 G](../tests/atcoder/abc251_g.cpp) / [ABC478 G](../tests/atcoder/abc478_g.cpp) / [典型90 041](../tests/atcoder/typical90_041.cpp) |

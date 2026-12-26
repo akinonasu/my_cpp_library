@@ -1,12 +1,15 @@
-# 整数幾何
+# 平面幾何
 
 [トップ](../README.md) · [ヘッダ・機能一覧](library-index.md#section-geometry)
 
-座標は `long` です。外積による向きの判定、面積の 2 倍、距離の二乗は整数のまま計算します。途中の差・積・和は符号付き 128 bit に収まる範囲で使います。各ヘッダは必要な共通型を読み込みます。
+整数座標は `Point`（`long`）で受けます。向き・交差の判定、面積の 2 倍、距離の二乗は整数のまま計算します（途中の差・積・和は符号付き 128 bit に収まること）。回転や射影で小数の座標が必要なら `RealPoint`（`long double`）を使います。各ヘッダは必要な共通型を読み込みます。
 
 <details>
 <summary>このページの使用例</summary>
 
+- [方向をそろえる・90 度回す](#example-point-operations)
+- [中心の周りで回す・垂線の足や鏡像を求める](#example-real-geometry)
+- [直線・線分の交点座標を求める](#example-line-intersections)
 - [点の向きと線分の交差を判定する](#example-geometry)
 - [凸包を作り、面積と格子点数を求める](#example-convex-hull)
 - [点が多角形のどこにあるか調べる](#example-polygon)
@@ -31,6 +34,99 @@
 - [ユークリッド距離の最小全域木](#example-euclidean-mst)
 
 </details>
+
+<a name="example-point-operations"></a>
+
+## 方向をそろえる・90 度回す
+
+2 点 `a, b` の差 `b - a` は、`a` から `b` へ向かうベクトルです。**動く向き**を数えるなら逆向きは別、**平行な方向**を数えるなら逆向きも同じものとして扱います。
+
+```cpp
+#include "geometry/point_operations.hpp"
+#include <cassert>
+
+int main() {
+    Point a{0, 0}, b{-6, 9};
+    assert(primitive_direction(b - a) == Point(-2, 3));   // 向きを保って最大公約数で割る
+    assert(primitive_direction(a - b) == Point(2, -3));   // 逆向きは別
+    assert(undirected_direction(b - a) == undirected_direction(a - b));
+    assert(undirected_direction(b - a) == Point(2, -3));  // 最初の非零成分を正にそろえる
+    assert(rotate90_ccw({2, 1}) == Point(-1, 2));         // 反時計回り
+    assert(rotate90_cw({2, 1}) == Point(1, -2));          // 時計回り
+}
+```
+
+零ベクトルはどの関数でも `{0, 0}` のままです。正規化は時間 O(log(M+2))（M は成分の最大絶対値）、90 度回転は O(1)。`primitive_direction` は `long` 全域のベクトルに対応します。差 `b - a` を先に作る場合の差、符号をそろえた結果、回転後の各成分は `long` に収まる必要があります。
+
+別の位置にある平行線まで区別して「同じ直線」をまとめたい場合は、方向だけでなく `Line(a, b)` をキーにします（`a != b`）。[ABC226 D](../tests/atcoder/abc226_d.cpp) は移動方向の重複を消す例、[ABC275 C](../tests/atcoder/abc275_c.cpp) は一辺のベクトルを 90 度回して正方形を作る例です。
+
+[ABC168 E](../tests/atcoder/abc168_e.cpp) では、同時に選べない条件が「内積が 0」です。零ベクトルを別にし、残りを `key = undirected_direction(v)` でまとめると、相性の悪い方向は `undirected_direction(rotate90_ccw(key))` の 1 種類だけ。直交する 2 グループごとに選び方を数え、その組数を法 10⁹+7 で掛け合わせます。
+
+<a name="example-real-geometry"></a>
+
+## 中心の周りで回す・垂線の足や鏡像を求める
+
+任意角の回転は `rotate_point(回す点, ラジアン, 中心)`。正の角は反時計回り、中心を省略すると原点です。ちょうど 90 度で整数の答えが欲しいときは、上の `rotate90_ccw` / `rotate90_cw` を使うと丸め誤差がありません。
+
+```cpp
+#include "geometry/real_geometry.hpp"
+#include <cassert>
+#include <cmath>
+#include <numbers>
+
+int main() {
+    // (1,1) を中心に (3,1) を 60 度だけ反時計回りに回す
+    auto [x, y] = rotate_point({3, 1}, std::numbers::pi_v<long double> / 3, {1, 1});
+    assert(std::abs(x - 2) < 1e-12L && std::abs(y - 1 - std::sqrt(3.0L)) < 1e-12L);
+
+    Point p{3, 2}, a{0, 0}, b{1, 0};  // 直線 ab は x 軸
+    auto foot = project_onto_line(p, a, b);       // 垂線の足 (3,0)。線分 ab の外でもよい
+    auto image = reflect_across_line(p, a, b);    // x 軸を鏡にした点 (3,-2)
+    auto dist = point_line_distance(p, a, b);     // 直線までの距離 2
+    assert(std::abs(foot.x - 3) < 1e-12L && std::abs(foot.y) < 1e-12L);
+    assert(std::abs(image.x - 3) < 1e-12L && std::abs(image.y + 2) < 1e-12L);
+    assert(std::abs(dist - 2) < 1e-12L);
+}
+```
+
+射影・反射・距離の引数の順は「対象の点 `p`、直線上の異なる 2 点 `a, b`」です。入力・座標差・途中の計算結果は有限であることが前提です。4 関数とも O(1)。点を返す 3 関数の戻り値は `RealPoint`、距離は `long double` で、いずれも近似値です。
+
+引数には `Point` も `RealPoint` もそのまま渡せます。逆に `RealPoint` から整数の `Point` には自動変換しません。線分までの距離なら [`point_segment_distance`](#example-segment-distance) を選びます。[ABC197 D](../tests/atcoder/abc197_d.cpp) は対頂点の中点を回転中心にして正多角形の次の頂点を求める例です。
+
+<a name="example-line-intersections"></a>
+
+## 直線・線分の交点座標を求める
+
+同じ 4 点でも、`line_intersection(a, b, c, d)` は **両側へ延びる直線**、`segment_intersection(a, b, c, d)` は **両端を含む線分** として `ab` と `cd` を調べます。共通点の個数は整数で判定し、座標だけを `long double` の近似値で返します。線分が交わるかだけでよければ、以前どおり `intersect(a, b, c, d)` で十分です。
+
+| `hit.count` | 意味 | 読んでよい値 |
+|---|---|---|
+| `0` | 共通点なし | 座標は読まない |
+| `1` | 1 点で交わる（端点での接触も含む） | `hit.points[0]` |
+| `-1` | 共通点が無数にある | 線分なら重なる区間の両端が `points[0], points[1]`（辞書順）。直線なら一致なので座標は読まない |
+
+```cpp
+#include "geometry/line_intersections.hpp"
+#include <cassert>
+#include <cmath>
+
+int main() {
+    Point a{0, 0}, b{1, 0}, c{2, -1}, d{3, 1};
+    auto hit = line_intersection(a, b, c, d);  // 直線は (2.5,0) で交わる
+    assert(hit.count == 1);
+    auto [x, y] = hit.points[0];
+    assert(std::abs(x - 2.5L) < 1e-12L && std::abs(y) < 1e-12L);
+    assert(segment_intersection(a, b, c, d).count == 0);  // 線分には届かない
+
+    auto overlap = segment_intersection({0, 0}, {4, 0}, {3, 0}, {1, 0});
+    assert(overlap.count == -1);  // 重なりは (1,0) から (3,0) まで
+    assert(overlap.points[0].x == 1 && overlap.points[1].x == 3);
+}
+```
+
+直線は同じ点 2 つでは定まらないので `a != b`, `c != d` が必要です。線分は長さ 0 でも使えます。方程式から作った 2 本の `Line` も `line_intersection(l1, l2)` に直接渡せます。4 点を渡す版は各座標の絶対値が 10⁹ 以下なら使えます。それを超える場合、差・積・和などの途中値が符号付き 128 bit に収まる必要があります。いずれも時間・追加空間 O(1) です。
+
+[ABC183 B](../tests/atcoder/abc183_b.cpp) はゴールを整数座標のまま x 軸対称に移し、始点と結んだ直線が x 軸を横切る位置を求めます。
 
 <a name="example-geometry"></a>
 
