@@ -1,4 +1,4 @@
-#include "geometry/geometry.hpp"
+#include "geometry/point_operations.hpp"
 
 #include <iostream>
 #include <set>
@@ -19,8 +19,7 @@ int main() {
     for (auto a : pawns) {
         for (auto b : pawns) {
             if (a == b) continue;
-            Point d = b - a;
-            Point shift(-d.y, d.x);
+            Point shift = rotate90_ccw(b - a);
             if (pawns.contains(a + shift) && pawns.contains(b + shift)) ++count;
         }
     }

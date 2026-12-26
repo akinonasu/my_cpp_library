@@ -17,6 +17,7 @@
 
 | 問題 | 組み合わせ | 着眼点 |
 |---|---|---|
+| [ABC168 E](abc168_e.cpp) | 方向の正規化・90度回転 × 組合せ | 直交する方向を対にして、片方だけから選ぶ通り数を掛け合わせる |
 | [AWC0228 E](awc0228_e.cpp) | 区間併合 × 直交線分交差数 | 同方向の重複を消して縦横の交差を引く |
 | [ABC457 G](abc457_g.cpp) | 座標変換 × LIS | 時刻・位置の到達条件を単調な部分列に変える |
 | [ABC379 F](abc379_f.cpp) | 単調スタック × Wavelet Matrix | 遮るビルの添字を区間頻度に変える |
@@ -502,8 +503,12 @@
 - [2点を通る直線を正規化し、同じ直線を作る点対の数から K 点以上を通る直線を数える](abc248_e.cpp)（[ABC248 E](https://atcoder.jp/contests/abc248/tasks/abc248_e)）
 - [最遠点対の添字を取得し、距離の二乗の平方根は最後に一度だけ計算する](abc234_b.cpp)（[ABC234 B](https://atcoder.jp/contests/abc234/tasks/abc234_b)）
 - [距離が K 以下の点対を格子で絞り込み、元の添字の組を列挙する](abc234_h.cpp)（[ABC234 Ex](https://atcoder.jp/contests/abc234/tasks/abc234_h)）
+- [街から別の街へのベクトルを向き付きで正規化し、必要な魔法の種類数を求める](abc226_d.cpp)（[ABC226 D](https://atcoder.jp/contests/abc226/tasks/abc226_d)）
 - [3点が同一直線上にある場合を除き、面積が正の三角形を数える](abc224_c.cpp)（[ABC224 C](https://atcoder.jp/contests/abc224/tasks/abc224_c)）
+- [正多角形の対頂点の中点を中心に回転し、隣の頂点を求める](abc197_d.cpp)（[ABC197 D](https://atcoder.jp/contests/abc197/tasks/abc197_d)）
+- [ゴールを x 軸の反対側に映し、直線と x 軸の交点から反射位置を求める](abc183_b.cpp)（[ABC183 B](https://atcoder.jp/contests/abc183/tasks/abc183_b)）
 - [点を順に追加し、2点間のマンハッタン距離の最大値を求める](abc178_e.cpp)（[ABC178 E](https://atcoder.jp/contests/abc178/tasks/abc178_e)）
+- [逆向きをまとめて直交する方向同士を対にし、同時に選べる組合せを数える](abc168_e.cpp)（[ABC168 E](https://atcoder.jp/contests/abc168/tasks/abc168_e)）
 - [点集合を覆う最小の円の半径を求める](abc151_f.cpp)（[ABC151 F](https://atcoder.jp/contests/abc151/tasks/abc151_f)）
 - [点から多角形の各辺への距離を計算し、最小値を求める](arc042_b.cpp)（[ARC042 B](https://atcoder.jp/contests/arc042/tasks/arc042_b)）
 
