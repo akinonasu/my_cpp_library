@@ -19,6 +19,7 @@
 |---|---|---|
 | [ABC168 E](abc168_e.cpp) | 方向の正規化・90度回転 × 組合せ | 直交する方向を対にして、片方だけから選ぶ通り数を掛け合わせる |
 | [AWC0228 E](awc0228_e.cpp) | 区間併合 × 直交線分交差数 | 同方向の重複を消して縦横の交差を引く |
+| [AWC0229 E](awc0229_e.cpp) | 区間交差数 × 転倒数 | 円を軸上の区間に射影し、閉区間の交差対数から両端が厳密に包含される対を引く |
 | [ABC457 G](abc457_g.cpp) | 座標変換 × LIS | 時刻・位置の到達条件を単調な部分列に変える |
 | [ABC379 F](abc379_f.cpp) | 単調スタック × Wavelet Matrix | 遮るビルの添字を区間頻度に変える |
 | [ABC257 G](abc257_g.cpp) | Z アルゴリズム × 最小区間被覆 | 接頭辞の連結を区間の被覆に変える |
@@ -480,6 +481,7 @@
 - [重心を合わせて偏角順に並べ、隣接ベクトルの長さ・内積・外積を巡回列にして合同判定する](abc207_d.cpp)（[ABC207 D](https://atcoder.jp/contests/abc207/tasks/abc207_d)）
 - [時刻と位置を2つの座標に変換し、最長狭義減少部分列から必要なロボット台数を求める](abc457_g.cpp)（[ABC457 G](https://atcoder.jp/contests/abc457/tasks/abc457_g)）
 - [同じ行・列の区間を併合し、縦横の交差数を引いて黒マスを数える](awc0228_e.cpp)（[AWC0228 E](https://atcoder.jp/contests/awc0228/tasks/awc0228_e)）
+- [円を軸上の区間に射影して重なる対を数え、厳密な包含対を転倒数で引く](awc0229_e.cpp)（[AWC0229 E](https://atcoder.jp/contests/awc0229/tasks/awc0229_e)）
 - [座標の置き換えでマンハッタン距離を軸ごとの最大差にし、更新つきで区間の最遠距離を求める](abc437_f.cpp)（[ABC437 F](https://atcoder.jp/contests/abc437/tasks/abc437_f)）
 - [黒マスに重なる窓の左上座標を長方形にし、和集合の面積を引く](abc449_f.cpp)（[ABC449 F](https://atcoder.jp/contests/abc449/tasks/abc449_f)）
 - [頂点列を弦で閉じた部分多角形の面積と重心を求める](abc472_f.cpp)（[ABC472 F](https://atcoder.jp/contests/abc472/tasks/abc472_f)）
