@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <array>
 #include <cassert>
+#include <cstdint>
 #include <iostream>
 #include <limits>
 #include <numeric>
@@ -31,7 +32,7 @@ bool is_subsequence(const std::vector<T>& pattern, const std::vector<T>& text) {
     return internal::is_subsequence_impl(pattern, text);
 }
 
-// 長さ n の同じ本文に対する部分列判定。各バイトの出現位置を昇順に記録する。
+// 長さ n（int に収まる）の同じ本文に対する部分列判定。各バイトの出現位置を昇順に記録する。
 // 構築時間・空間 O(n+256)、next は O(log(n+1))、長さ m の contains は O(m log(n+1))。
 struct SubsequenceIndex {
     explicit SubsequenceIndex(std::string_view text) : n_(int(text.size())) {
@@ -44,6 +45,21 @@ struct SubsequenceIndex {
         const auto& p = pos_[static_cast<unsigned char>(ch)];
         auto it = std::lower_bound(p.begin(), p.end(), i);
         return it == p.end() ? -1 : *it;
+    }
+
+    // 本文の繰り返しの [i, limit) から ch を k 個拾った直後の最小位置。足りなければ -1。
+    // 0 <= i <= limit, 0 <= k。k=0 なら i、空本文で k>0 なら -1。時間 O(log(n+1))。
+    long advance_periodic(long i, char ch, long k, long limit = std::numeric_limits<long>::max()) const {
+        assert(0 <= i && i <= limit && k >= 0);
+        if (k == 0) return i;
+        if (k > limit - i) return -1;
+        const auto& p = pos_[static_cast<unsigned char>(ch)];
+        if (p.empty()) return -1;
+        long m = long(p.size());
+        auto it = std::lower_bound(p.begin(), p.end(), int(i % n_));
+        __int128_t q = __int128_t(it - p.begin()) + k - 1;
+        __int128_t end = (__int128_t(i / n_) + q / m) * n_ + p[int(q % m)] + 1;
+        return end <= limit ? long(end) : -1;
     }
 
     bool contains(std::string_view pattern) const {

@@ -7,6 +7,7 @@
 
 - [2 個を選ぶ組数](#example-choose2)
 - [法と組合せの選び方](#example-combination)
+- [巨大盤面で少数の壁を避ける経路数](#example-monotone-paths-avoiding)
 - [合同式を解く](#example-ext-gcd)
 - [床関数の和・添字を掛けた和・二乗和](#example-floor-sum-moments)
 - [切り捨ての和と商が一定の区間](#example-floor-sum)
@@ -152,6 +153,26 @@ int main() {
 ```
 
 [ABC470 F](../tests/atcoder/abc470_f.cpp) は Union-Find で連結成分を求め、`multinomial` で成分の文字の並べ方を数えます。すべての成分で文字が相異なる場合だけ、交換回数の偶奇により半分になります。
+
+<a name="example-monotone-paths-avoiding"></a>
+
+## 巨大盤面で少数の壁を避ける経路数
+
+`count_monotone_paths_avoiding<Mint>(h,w,blocked)` は (0,0) から (h-1,w-1) まで右・下に進み、壁を通らない経路数を返します。壁は 0 始まりの (行,列) の組で、重複可。始点や終点が壁なら 0 です。h,w>0、法は素数、h+w-2 < Mint::mod() が必要です。
+
+```cpp
+#include "math/count_monotone_paths_avoiding.hpp"
+#include <cassert>
+
+int main() {
+    using M = mint1000000007;
+    assert(count_monotone_paths_avoiding<M>(3, 3, {}) == 6);
+    assert(count_monotone_paths_avoiding<M>(3, 3, {{1, 1}}) == 2);
+    assert(count_monotone_paths_avoiding<M>(3, 3, {{0, 0}}) == 0);
+}
+```
+
+B を壁の入力数とすると O(H+W+B²+log mod) 時間、O(H+W+B) 空間です。壁が少数だけ列挙されるとき向けで、密な小盤面では普通のマスDPも検討します。[ABC034 C](../tests/atcoder/abc034_c.cpp) の壁なしの二項係数を [EDPC Y](../tests/atcoder/dp_y.cpp) で一般化しています。
 
 <a name="example-ext-gcd"></a>
 

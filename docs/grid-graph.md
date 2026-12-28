@@ -14,6 +14,7 @@
 - [迷路の最短経路を移動文字列にする](#example-bfs)
 - [複数の始点からの距離と連結成分](#example-bfs-2)
 - [指定歩数以内に到達できるマスを調べる](#example-bfs-within)
+- [1 手で最大 K マス直進する](#example-grid-stride-bfs)
 - [周囲に接している連結成分を調べる](#example-adjacent-ids)
 - [壁を壊す回数や移動費用を最小化する](#example-bfs-3)
 - [隣接リストに変換してワープ辺を足す](#example-to-graph)
@@ -98,6 +99,32 @@ int main() {
 ```
 
 始点が空なら全マス `-1` です。既定は 4 近傍、`grid_bfs_within<8>(...)` なら 8 近傍です。`d` は非負を渡し、壁の文字や通過判定は `grid_bfs` と同様に末尾の引数に指定できます（文字盤面の壁始点は無視、通過判定関数の場合は移動先だけを判定します）。上限を超える探索は省きますが、距離盤面の初期化・返却は必要なので時間 O(HW+始点数)、空間 O(HW) です。
+
+<a name="example-grid-stride-bfs"></a>
+
+## 1 手で最大 K マス直進する
+
+`grid_stride_bfs(g, s, k)` は、上下左右の同じ方向に 1〜k マス進む移動を 1 手とし、各マスへの最短手数を返します。壁を飛び越すことはできません。経路全体の歩数上限を指定する `grid_bfs_within` とは異なります。
+
+```cpp
+#include "grid_graph/stride_bfs.hpp"
+#include <cassert>
+
+int main() {
+    Grid g{"S.#", "..G"};
+    auto s = g.find('S'), t = g.find('G');
+    auto dist = grid_stride_bfs(g, s, 2);
+    assert(dist[t] == 2);  // 下に1マス、右に2マス
+
+    Grid b{"S..", "...", "..G"};
+    auto diag = grid_stride_bfs(b, b.find('S'), b.h(), '#', GridStrideDirections::diagonal);
+    assert(diag[b.find('G')] == 1);
+}
+```
+
+始点は1マスまたは複数。壁文字の既定は `'#'`、斜めのみは `GridStrideDirections::diagonal`、全8方向は `eight` を指定します。判定関数 `passable(r,c)` も使用可能で、通常の callback 版 BFS と異なり通行不可の始点も無視します。k>=1、未到達は -1。O(HW+始点数) 時間、O(HW) 空間（方向数固定）。
+
+[ABC007 C](../tests/atcoder/abc007_c.cpp) の通常BFSを [ABC170 F](../tests/atcoder/abc170_f.cpp) では直進BFSに、[ABC246 E](../tests/atcoder/abc246_e.cpp) では斜め直進に拡張できます。
 
 <a name="example-adjacent-ids"></a>
 

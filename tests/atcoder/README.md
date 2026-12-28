@@ -11,6 +11,8 @@
 - 基本の操作： [一点更新と区間和（ABC442 D）](abc442_d.cpp) · [集合の前後検索（ABC217 D）](abc217_d.cpp) · [最短路（ABC340 D）](abc340_d.cpp)
 - 発展の使い方： [区間ソート（ABC237 G）](abc237_g.cpp) · [動的な木のパス（ABC350 G）](abc350_g.cpp) · [複数パターンの出現を追う DP（ABC419 F）](abc419_f.cpp)
 
+- [基本問題から制約・変数を一般化する（比較10組）](../../docs/problem-generalizations.md)
+
 ## 分野をまたぐ組み合わせ
 
 問題を別の形に変換してから、もう一つのライブラリで解く使用例です。
@@ -165,6 +167,8 @@
 
 ### グラフ・木
 
+- [部分木への加算をまとめ、根からの和を求める](abc138_d.cpp)（[ABC138 D](https://atcoder.jp/contests/abc138/tasks/abc138_d)）
+- [辺を切った親側への加算を全体加算と部分木減算に直す](abc187_e.cpp)（[ABC187 E](https://atcoder.jp/contests/abc187/tasks/abc187_e)）
 - [色付き辺を部分木と色の矩形にし、根からの色別本数と長さを経路の差分で求める](abc133_f.cpp)（[ABC133 F](https://atcoder.jp/contests/abc133/tasks/abc133_f)）
 - [区間反転を境界2頂点の反転に変え、任意のビット列が作れる条件を連結性にする](typical90_049.cpp)（[典型90 049](https://atcoder.jp/contests/typical90/tasks/typical90_aw)）
 - [完全グラフの剰余距離を円環の隣接座標間の有向距離にし、線形本数の辺で最短路を求める](abc232_g.cpp)（[ABC232 G](https://atcoder.jp/contests/abc232/tasks/abc232_g)）
@@ -265,6 +269,9 @@
 
 ### グリッド
 
+- [1 マスずつ移動する迷路の最短手数を求める](abc007_c.cpp)（[ABC007 C](https://atcoder.jp/contests/abc007/tasks/abc007_3)）
+- [1 手で最大 K マスの直進を許す迷路の最短手数を求める](abc170_f.cpp)（[ABC170 F](https://atcoder.jp/contests/abc170/tasks/abc170_f)）
+- [斜め方向への直進だけを許すビショップの最短手数を求める](abc246_e.cpp)（[ABC246 E](https://atcoder.jp/contests/abc246/tasks/abc246_e)）
 - [白黒を市松模様で反転し、異色辺の最大化を隣接ラベルの不一致費用の最小化に変える](abc193_f.cpp)（[ABC193 F](https://atcoder.jp/contests/abc193/tasks/abc193_f)）
 - [小長方形の和を二次元累積和で得て、スライド窓の最大値を縦横に計算してゲームの最適値を求める](abc228_f.cpp)（[ABC228 F](https://atcoder.jp/contests/abc228/tasks/abc228_f)）
 - [横と縦の連続空き区間に番号を振り、各マスを二部グラフの辺として最小頂点被覆を求める](abc274_g.cpp)（[ABC274 G](https://atcoder.jp/contests/abc274/tasks/abc274_g)）
@@ -302,6 +309,8 @@
 
 ### 列・DP
 
+- [平均が K 以上の区間数を全区間数から累積和の転倒数を引いて求める](arc075_c.cpp)（[ARC075 E](https://atcoder.jp/contests/arc075/tasks/arc075_c)）
+- [半径の二分探索と閉区間内の個数で K 番目の距離を求める](abc364_d.cpp)（[ABC364 D](https://atcoder.jp/contests/abc364/tasks/abc364_d)）
 - [T シャツのまとめ買いを長さ制限つき区間減算に直し、全て 0 にする最小回数を求める](abc490_e.cpp)（[ABC490 E](https://atcoder.jp/contests/abc490/tasks/abc490_e)）
 - [区間積が立方数かを素因数の指数の剰余に変え、小さい素数は累積値、大きい素数はMo法で管理する](abc238_g.cpp)（[ABC238 G](https://atcoder.jp/contests/abc238/tasks/abc238_g)）
 - [座標圧縮で人の順位と左の空きマス数を分け、転倒数と空きマスの移動量から最小交換回数を求める](abc479_f.cpp)（[ABC479 F](https://atcoder.jp/contests/abc479/tasks/abc479_f)）
@@ -365,6 +374,9 @@
 
 ### 数学
 
+- [障害物のない盤面で右・下への経路数を二項係数で求める](abc034_c.cpp)（[ABC034 C](https://atcoder.jp/contests/abc034/tasks/abc034_c)）
+- [疎な壁を最初に踏む経路数を引いて単調経路数を求める](dp_y.cpp)（[EDPC Y](https://atcoder.jp/contests/dp/tasks/dp_y)）
+- [N 個の GCD の総和を倍数方向の Möbius 反転で求める](abc162_e.cpp)（[ABC162 E](https://atcoder.jp/contests/abc162/tasks/abc162_e)）
 - [山の個数ごとの XOR 畳み込みを変換後の等比和にまとめ、XOR が非零の選び方を数える](abc212_h.cpp)（[ABC212 H](https://atcoder.jp/contests/abc212/tasks/abc212_h)）
 - [出勤を強制される剰余類を数え、約数ごとの周期を最小周期別に数え直す](abc304_f.cpp)（[ABC304 F](https://atcoder.jp/contests/abc304/tasks/abc304_f)）
 - [回転で同じ値になる面の閉路を重み付きの変数にし、固定される整数の配置数を遠い係数から求める](abc198_f.cpp)（[ABC198 F](https://atcoder.jp/contests/abc198/tasks/abc198_f)）
@@ -429,6 +441,7 @@
 
 ### 文字列
 
+- [周期文字列から指定回数ずつ拾えるかを判定し回数を二分探索する](abc346_f.cpp)（[ABC346 F](https://atcoder.jp/contests/abc346/tasks/abc346_f)）
 - [整数列の削除と不一致の最小費用を編集距離に帰着する](abc185_e.cpp)（[ABC185 E](https://atcoder.jp/contests/abc185/tasks/abc185_e)）
 - [桁を文字列として読み、各状態に数の個数と重なりを含む出現回数の総和を持つ](abc295_f.cpp)（[ABC295 F](https://atcoder.jp/contests/abc295/tasks/abc295_f)）
 - [回文の内側と最長の真の回文接尾辞の2辺で包含関係を表し、互いに含まない集合を選ぶ](abc237_h.cpp)（[ABC237 Ex](https://atcoder.jp/contests/abc237/tasks/abc237_h)）
@@ -464,7 +477,7 @@
 - [KMP で ABC が始まる位置を列挙し、出現回数を数える](abc150_b.cpp)（[ABC150 B](https://atcoder.jp/contests/abc150/tasks/abc150_b)）
 - [隣接 XOR で全体への XOR を消し、周期列の一致位置から巡回シフトを求める](abc150_f.cpp)（[ABC150 F](https://atcoder.jp/contests/abc150/tasks/abc150_f)）
 - [各接尾辞の Z 配列から、重ならずに2回現れる最長の部分文字列の長さを求める](abc141_e.cpp)（[ABC141 E](https://atcoder.jp/contests/abc141/tasks/abc141_e)）
-- [次の文字の位置を部分列索引で探し、足りなければ元の文字列を次の周まで進める](abc138_e.cpp)（[ABC138 E](https://atcoder.jp/contests/abc138/tasks/abc138_e)）
+- [周期文字列から次の文字を1個ずつ拾った最短カーソルを求める](abc138_e.cpp)（[ABC138 E](https://atcoder.jp/contests/abc138/tasks/abc138_e)）
 - [周期列上の一致位置を KMP で探し、Union-Find で連鎖と閉路を区別する](abc135_f.cpp)（[ABC135 F](https://atcoder.jp/contests/abc135/tasks/abc135_f)）
 - [文字の一対一の置き換えで2つの文字列を一致させられるか判定する](abc110_c.cpp)（[ABC110 C](https://atcoder.jp/contests/abc110/tasks/abc110_c)）
 - [異なる部分文字列のうち辞書順で K 番目のものを、元の文字列から切り出す](abc097_c.cpp)（[ABC097 C](https://atcoder.jp/contests/abc097/tasks/arc097_a)）
