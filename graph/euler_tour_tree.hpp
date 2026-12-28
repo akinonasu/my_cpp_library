@@ -11,6 +11,7 @@
 // 頂点に値を持つ動的な森。頂点は [0,n)。部分木は既存の辺 {v,p} を除いた v 側で、v 自身を含む。
 // 初期値・加算値は負でもよい。3n と操作回数は int の範囲とし、頂点値・総和は __int128_t で保持。
 // 孤立点からの構築・空間 O(n)。辺の追加・削除、連結判定、点取得、部分木加算・部分木和は償却 O(log(n+2))。
+// 初期辺がある場合は無向森の隣接リストと頂点値を渡す。各辺を両端に 1 回ずつ記録する。構築 O(n log(n+2))。
 struct EulerTourTree {
     explicit EulerTourTree(const std::vector<long>& a) : n_(int(a.size())), nodes_(3 * n_ + 1) {
         for (int v = 0; v < n_; ++v) {
@@ -18,6 +19,13 @@ struct EulerTourTree {
             nodes_[v + 1].count = 1;
         }
         for (int i = 1; i < n_; ++i) free_.push_back(n_ + 2 * i - 1);
+    }
+
+    EulerTourTree(const std::vector<std::vector<int>>& g, const std::vector<long>& a) : EulerTourTree(a) {
+        assert(g.size() == a.size());
+        for (int u = 0; u < int(g.size()); ++u)
+            for (int v : g[u])
+                if (u < v) link(u, v);
     }
 
     __int128_t get(int v) {

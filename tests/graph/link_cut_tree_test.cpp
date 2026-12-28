@@ -1,3 +1,5 @@
+#include "graph/link_cut_tree.hpp"
+
 #include <algorithm>
 #include <cassert>
 #include <iostream>
@@ -5,7 +7,6 @@
 #include <sstream>
 #include <string>
 #include <vector>
-#include "graph/link_cut_tree.hpp"
 
 long add(long x, long y) { return x + y; }
 long zero() { return 0; }
@@ -36,6 +37,12 @@ std::string path(const Graph& g, const std::vector<std::string>& a, int u, int v
 
 int main() {
     using Tree = LinkCutTree<long, add, zero>;
+    const Graph forest{{2}, {}, {3, 0}, {2}};
+    LinkCutTree<std::string, concat, empty_string> initial(forest, {"a", "b", "c", "d"});
+    assert(initial.prod(3, 0) == "dca" && !initial.same(0, 1));
+    assert(initial.cut(0, 2) && initial.link(1, 3));
+    assert(initial.prod(1, 2) == "bdc" && !initial.same(0, 3));
+
     Tree empty(0), t(4);
     assert(t.get(0) == 0 && t.prod(0, 0) == 0);
     assert(!t.link(0, 0) && !t.cut(0, 0));

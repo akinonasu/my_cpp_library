@@ -135,6 +135,7 @@ int main() {
         auto hld = HeavyLightDecomposition::from_graph(g);
         HeavyLightDecomposition old(1);
         old.build();
+        check(HeavyLightDecomposition(g), old, g, 0);
         check(hld, old, g, 0);
         hld.build();
         check(hld, old, g, 0);
@@ -177,10 +178,14 @@ int main() {
         int root = int(rng() % n);
         old.build(root);
         auto hld = HeavyLightDecomposition::from_graph(g, root);
+        HeavyLightDecomposition direct(g, root);
+        check(direct, hld, g, root);
         check(hld, old, g, root);
         root = (root + 1) % n;
         hld.build(root);
         old.build(root);
+        direct.build(root);
+        check(direct, old, g, root);
         check(hld, old, g, root);
     }
 

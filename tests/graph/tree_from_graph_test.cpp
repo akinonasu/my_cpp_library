@@ -32,6 +32,9 @@ void expect_invalid(const Graph& g, int root = 0) {
 
 int main() {
     assert(Tree::from_graph(Graph(1)).parent(0) == -1);
+    assert(Tree(Graph(1)).parent(0) == -1);
+    assert(Tree({-1}).parent(0) == -1);
+    assert(Tree({0}).parent(0) == -1);
     assert(Tree::from_graph({{1}, {0}}).parent(1) == 0);
     // 親配列からは今まで通り空の森、複数の根を持つ森も構築できる。
     assert(Tree(std::vector<int>{}).size() == 0);
@@ -58,8 +61,11 @@ int main() {
                 }
                 const Tree ref(expected);
                 const auto tree = Tree::from_graph(g, root);
+                const Tree direct(g, root);
                 assert(tree.size() == n && tree.roots() == std::vector<int>{root});
                 for (int v = 0; v < n; ++v) {
+                    assert(direct.parent(v) == expected[v]);
+                    assert(direct.subtree_range(v) == tree.subtree_range(v));
                     assert(tree.parent(v) == expected[v] && tree.depth(v) == ref.depth(v));
                     assert(tree.subtree_range(v) == ref.subtree_range(v));
                     for (int u = 0; u < n; ++u) {

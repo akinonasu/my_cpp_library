@@ -3,10 +3,12 @@
 #include <cassert>
 #include <iostream>
 #include <tuple>
+#include <type_traits>
 #include <utility>
 #include <vector>
 
-// 親配列から静的な根付き森を構築する。空の森も可。頂点番号は [0, n)、歩数 k は非負。
+// 親配列から静的な根付き森（空も可）、または非空の無向木の隣接リストから根付き木を構築する。
+// 頂点番号は [0, n)、歩数 k は非負。無向辺は両端に 1 回ずつ記録する。既定の根は 0。
 // 根は -1（self_is_root が真なら自分自身も可）。各頂点から親をたどると根に着くこと。
 // 構築時間・空間 O(n)。lca, dist, kth_ancestor, jump, path_segments は O(log(n+1))。
 // root_path_sums は O(n)、path は経路の頂点数を p として O(p+1)。
@@ -21,6 +23,11 @@ struct Tree {
     };
 
     Tree() = default;
+
+    // Tree({-1}) などの親配列との曖昧さを避け、型が確定した隣接リストだけを受け取る。
+    template <class G>
+        requires std::is_same_v<G, std::vector<std::vector<int>>>
+    explicit Tree(const G& g, int root = 0) : Tree(from_graph(g, root)) {}
 
     explicit Tree(const std::vector<int>& parent, bool self_is_root = true)
         : n_(int(parent.size())), par_(parent), children_(n_), dep_(n_), sz_(n_, 1),

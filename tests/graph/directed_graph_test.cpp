@@ -1,3 +1,4 @@
+#include "graph/directed_graph.hpp"
 #include "graph/topological_sort.hpp"
 
 #include <cassert>
@@ -6,6 +7,7 @@
 int main() {
     DirectedGraph empty(0);
     assert(empty.size() == 0);
+    assert(DirectedGraph(std::vector<std::vector<int>>{}).size() == 0);
     assert(topological_sort(empty.adj()).first);
 
     auto old_api = &topological_sort;
@@ -35,6 +37,10 @@ int main() {
             }
         }
         assert(g.adj() == raw);
+        DirectedGraph copy(raw);
+        assert(copy.adj() == raw);
+        copy.add_edge(2, 0);
+        assert(copy.adj()[2].size() == raw[2].size() + 1);
         assert(topological_sort(g.adj()) == topological_sort(raw));
         assert(topological_sort(g.adj(), true) == topological_sort(raw, true));
     }

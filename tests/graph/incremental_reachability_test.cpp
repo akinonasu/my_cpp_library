@@ -9,6 +9,11 @@
 int main() {
     IncrementalReachability empty(0);
     assert(empty.size() == 0 && empty.count() == 0 && empty.order().empty());
+    assert(IncrementalReachability(std::vector<std::vector<int>>{}).size() == 0);
+
+    IncrementalReachability initial(std::vector<std::vector<int>>{{2, 1, 2}, {}, {3}, {3}});
+    initial.add_source(0);
+    assert((initial.order() == std::vector<int>{0, 2, 1, 3}));
 
     IncrementalReachability g(6);
     g.add_edge(2, 3);
@@ -30,8 +35,10 @@ int main() {
     std::mt19937 rng(446);
     for (int t = 0; t < 500; ++t) {
         int n = 1 + int(rng() % 25);
-        IncrementalReachability reach(n);
         std::vector<std::vector<int>> adj(n);
+        for (int i = 0; i < t % n; ++i) adj[rng() % n].push_back(rng() % n);
+        IncrementalReachability reach(adj);
+        assert(reach.size() == n && reach.count() == 0);
         std::vector<int> sources;
         for (int q = 0; q < 80; ++q) {
             auto old = reach.order();

@@ -7,7 +7,8 @@
 
 // 点・半開区間の間の有向辺を圧縮する。元の頂点は [0,n)、補助頂点は n 以上。頂点総数は int に収まること。
 // 区間が空なら何もしない。区間同士は始点・終点の全組に同じ重みの辺を張る（重なる部分の自己辺も含む）。
-// 構築 O(n)。点同士は償却 O(1)、区間を含む追加は償却 O(log(n+2))。q 回追加後の頂点数 O(n+q)、空間 O(n+q log(n+2))。
+// 初期辺 m 本からの構築 O(n+m)。点同士は償却 O(1)、区間を含む追加は償却 O(log(n+2))。
+// q 回追加後の頂点数 O(n+q)、空間 O(n+m+q log(n+2))。
 // graph() は補助頂点を含む隣接リストへの参照を O(1) で返す。Dijkstra に渡す場合は全コストを非負にする。
 struct RangeEdgeGraph {
     explicit RangeEdgeGraph(int n) : n_(n) {
@@ -19,6 +20,13 @@ struct RangeEdgeGraph {
             g_[down(child / 2)].emplace_back(down(child), 0);
             g_[up(child)].emplace_back(up(child / 2), 0);
         }
+    }
+
+    // 元の頂点間の {行き先, 重み} を有向辺として取り込む。
+    explicit RangeEdgeGraph(const std::vector<std::vector<std::pair<int, long>>>& g)
+        : RangeEdgeGraph(int(g.size())) {
+        for (int u = 0; u < n_; ++u)
+            for (auto [v, cost] : g[u]) add_edge(u, v, cost);
     }
 
     void add_edge(int from, int to, long cost) {

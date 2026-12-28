@@ -1,6 +1,9 @@
 #pragma once
 #include <algorithm>
 #include <cassert>
+#ifdef LOCAL
+#include <iostream>
+#endif
 #include <utility>
 #include <vector>
 
@@ -10,6 +13,9 @@ struct CycleResult {
     std::vector<int> edges;     // 閉路の辺ID列 [e_0, e_1, ..., e_{k-1}]
 };
 
+// 有向・無向グラフの単純閉路を復元する。頂点は [0,n)、自己ループ・多重辺も可。
+// 既定は有向。偶閉路の検索は無向専用。閉路がなければ {false, {}, {}} を返す。
+// 構築・各検索は時間・空間 O(n+m)、辺追加は償却 O(1)。辺 ID は 0 始まりの追加順。
 class CycleDetector {
     int n;
     bool directed;
@@ -390,6 +396,26 @@ class CycleDetector {
    public:
     explicit CycleDetector(int n, bool directed = true) : n(n), directed(directed), adj(n) { assert(n >= 0); }
 
+    // 辺 ID は edges の添字と一致する。
+    CycleDetector(int n, const std::vector<std::pair<int, int>>& edges, bool directed = true)
+        : CycleDetector(n, directed) {
+        for (auto [u, v] : edges) add_edge(u, v);
+    }
+
+    // 辺 ID は頂点番号順・各行の記録順。無向辺は両端に記録し、小さい端点側だけ数える。
+    // 無向の自己ループは同じ行に 2 回記録し、奇数回目の出現だけ数える。
+    explicit CycleDetector(const std::vector<std::vector<int>>& g, bool directed = true)
+        : CycleDetector(int(g.size()), directed) {
+        for (int u = 0; u < n; ++u) {
+            int loops = 0;
+            for (int v : g[u]) {
+                assert(0 <= v && v < n);
+                if (directed || u < v || (u == v && ++loops % 2)) add_edge(u, v);
+            }
+            assert(loops % 2 == 0);
+        }
+    }
+
     int add_edge(int u, int v) {
         assert(0 <= u && u < n);
         assert(0 <= v && v < n);
@@ -461,5 +487,15 @@ class CycleDetector {
     CycleResult find_even_cycle() const {
         assert(!directed);
         return find_undirected_even_cycle();
+    }
+
+    void dump() const {
+#ifdef LOCAL
+        for (int u = 0; u < n; ++u) {
+            std::cerr << u << ':';
+            for (auto [v, id] : adj[u]) std::cerr << " (" << v << ", " << id << ')';
+            std::cerr << '\n';
+        }
+#endif
     }
 };

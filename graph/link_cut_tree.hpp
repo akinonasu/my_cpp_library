@@ -9,6 +9,7 @@
 // 頂点に値を持つ動的な森。op は結合的、e() は単位元。可換性は不要。
 // prod(u, v) は同じ木の頂点 u から v まで、両端を含む順序付きの積。
 // 孤立点からの構築・空間 O(n)、get は O(1)、辺の追加・削除、連結判定、点更新、パス積は償却 O(log n)。
+// 初期辺がある場合は無向森の隣接リストと頂点値を渡す。各辺を両端に 1 回ずつ記録する。構築 O(n log(n+2))。
 template <class S, auto op, auto e>
 struct LinkCutTree {
     explicit LinkCutTree(int n) {
@@ -19,6 +20,13 @@ struct LinkCutTree {
     explicit LinkCutTree(const std::vector<S>& a) {
         nodes_.reserve(a.size());
         for (const auto& x : a) nodes_.emplace_back(x);
+    }
+
+    LinkCutTree(const std::vector<std::vector<int>>& g, const std::vector<S>& a) : LinkCutTree(a) {
+        assert(g.size() == a.size());
+        for (int u = 0; u < int(g.size()); ++u)
+            for (int v : g[u])
+                if (u < v) link(u, v);
     }
 
     S get(int v) const {
@@ -62,12 +70,16 @@ struct LinkCutTree {
 
     void dump() const {
 #ifdef LOCAL
-        std::cerr << '[';
-        for (int i = 0; i < int(nodes_.size()); ++i) {
-            if (i) std::cerr << ' ';
-            std::cerr << get(i);
+        if constexpr (requires(const S& x) { std::cerr << x; }) {
+            std::cerr << '[';
+            for (int i = 0; i < int(nodes_.size()); ++i) {
+                if (i) std::cerr << ' ';
+                std::cerr << get(i);
+            }
+            std::cerr << "]\n";
+        } else {
+            std::cerr << "size = " << nodes_.size() << '\n';
         }
-        std::cerr << "]\n";
 #endif
     }
 

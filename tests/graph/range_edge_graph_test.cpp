@@ -14,6 +14,14 @@ int main() {
     empty.add_range_to_range(0, 0, 0, 0, 5);
     assert(empty.graph().empty());
 
+    using Graph = std::vector<std::vector<std::pair<int, long>>>;
+    assert(RangeEdgeGraph(Graph{}).graph().empty());
+    RangeEdgeGraph initial(Graph{{{1, 9000000000L}, {1, 7000000000L}}, {{1, 1}}, {}, {}});
+    initial.add_point_to_range(1, 2, 4, 5);
+    auto from_zero = dijkstra(initial.graph(), 0);
+    assert(from_zero[2] == 7000000005L && from_zero[3] == 7000000005L);
+    assert(dijkstra(initial.graph(), 1)[0] == -1);
+
     RangeEdgeGraph one(1);
     one.add_range_to_point(0, 1, 0, 13);
     one.add_point_to_range(0, 1, 1, 2);

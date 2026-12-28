@@ -12,6 +12,7 @@
 // 頂点数だけ指定した場合は各頂点を leaf() で初期化する。和に加算する場合は S に長さを持たせ、
 // e() の長さを 0、leaf() および各頂点の長さを 1 とする。
 // 各演算が定数時間なら、孤立点からの構築・空間 O(n)、辺操作・連結判定・点操作・パス操作は償却 O(log n)。
+// 初期辺がある場合は無向森の隣接リストと頂点値を渡す。各辺を両端に 1 回ずつ記録する。構築 O(n log(n+2))。
 template <class S, auto op, auto e, class F, auto mapping, auto composition, auto id, auto leaf = e>
 struct LazyLinkCutTree {
     explicit LazyLinkCutTree(int n) {
@@ -22,6 +23,13 @@ struct LazyLinkCutTree {
     explicit LazyLinkCutTree(const std::vector<S>& a) {
         nodes_.reserve(a.size());
         for (const auto& x : a) nodes_.emplace_back(x);
+    }
+
+    LazyLinkCutTree(const std::vector<std::vector<int>>& g, const std::vector<S>& a) : LazyLinkCutTree(a) {
+        assert(g.size() == a.size());
+        for (int u = 0; u < int(g.size()); ++u)
+            for (int v : g[u])
+                if (u < v) link(u, v);
     }
 
     S get(int v) {
@@ -71,13 +79,17 @@ struct LazyLinkCutTree {
 
     void dump() const {
 #ifdef LOCAL
-        auto copy = *this;
-        std::cerr << '[';
-        for (int i = 0; i < int(nodes_.size()); ++i) {
-            if (i) std::cerr << ' ';
-            std::cerr << copy.get(i);
+        if constexpr (requires(const S& x) { std::cerr << x; }) {
+            auto copy = *this;
+            std::cerr << '[';
+            for (int i = 0; i < int(nodes_.size()); ++i) {
+                if (i) std::cerr << ' ';
+                std::cerr << copy.get(i);
+            }
+            std::cerr << "]\n";
+        } else {
+            std::cerr << "size = " << nodes_.size() << '\n';
         }
-        std::cerr << "]\n";
 #endif
     }
 

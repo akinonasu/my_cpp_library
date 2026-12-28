@@ -1,17 +1,28 @@
 #pragma once
 #include <cassert>
 #include <iostream>
+#include <utility>
 #include <vector>
 
 // 有向辺と始点を追加し、いずれかの始点から到達できる頂点を管理する。削除は不可。
-// 頂点は [0,n)。初期状態は辺・始点ともになく、自己辺・多重辺・始点の重複も可。
-// 構築 O(n)、辺 m 本と始点 s 回の追加は合計 O(n+m+s)、各参照 O(1)、空間 O(n+m)。
+// 頂点は [0,n)。初期状態に始点はなく、自己辺・多重辺・始点の重複も可。
+// 初期辺を含めて m 本、始点追加 s 回として構築 O(n+m)、更新は合計 O(n+m+s)、各参照 O(1)、空間 O(n+m)。
 struct IncrementalReachability {
     explicit IncrementalReachability(int n) {
         assert(n >= 0);
         pending_.resize(n);
         seen_.resize(n);
         order_.reserve(n);
+    }
+
+    explicit IncrementalReachability(const std::vector<std::vector<int>>& g)
+        : pending_(g), seen_(g.size()) {
+        order_.reserve(g.size());
+    }
+
+    explicit IncrementalReachability(std::vector<std::vector<int>>&& g)
+        : pending_(std::move(g)), seen_(pending_.size()) {
+        order_.reserve(pending_.size());
     }
 
     int size() const { return int(seen_.size()); }
@@ -63,6 +74,7 @@ struct IncrementalReachability {
     std::vector<int> order_;
 
     void discover(int v) {
+        assert(0 <= v && v < size());
         if (seen_[v]) return;
         seen_[v] = true;
         order_.push_back(v);

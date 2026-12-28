@@ -35,6 +35,13 @@ Path mapping(Affine f, Path x) {
 using Tree = LazyLinkCutTree<Path, op, e, Affine, mapping, composition, id, leaf>;
 
 void check_basic() {
+    Tree initial({{2}, {}, {3, 0}, {2}}, {vertex(1), vertex(2), vertex(3), vertex(4)});
+    assert(!initial.same(0, 1));
+    initial.apply(0, 3, {1, 2});
+    assert((initial.prod(3, 0) == Path{14, 25, 3}));
+    assert(initial.cut(0, 2) && initial.link(1, 3));
+    assert((initial.prod(1, 2) == Path{13, 29, 3}));
+
     Tree empty(0), single(1);
     assert(!single.link(0, 0) && !single.cut(0, 0));
     single.apply(0, 0, {0, 8});

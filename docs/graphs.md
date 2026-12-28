@@ -4,6 +4,20 @@
 
 頂点番号は `int`、辺の重みは `long`。隣接リストには行き先（重み付きなら `{行き先, 重み}`）を入れ、無向辺は両方向に記録します。[utility/input.hpp](../utility/input.hpp) の `read_graph` / `read_weighted_graph` は 1 始まりの入力用です（有向なら第 3 引数を `true`）。先読みが別なので、`read` 系と `std::cin` は混ぜません（例：`read(n, m); auto g = read_graph(n, m);`）。
 
+入力に初期辺があるときは、次のように隣接リストを直接渡せます。木の例では `g = read_graph(n, n - 1)`、`a` は頂点番号順の初期値です。
+
+| 用途 | 構築例 |
+|---|---|
+| 有向辺を追加する | `DirectedGraph graph(read_graph(n, m, true));` |
+| 到達可能な頂点を管理する | `IncrementalReachability reach(read_graph(n, m, true));` の後に `reach.add_source(s);` |
+| 閉路を探す（有向） | `CycleDetector cycle(read_graph(n, m, true));` |
+| 閉路を探す（無向） | `CycleDetector cycle(read_graph(n, m), false);` |
+| 重み付き有向グラフに区間辺を追加する | `RangeEdgeGraph graph(read_weighted_graph(n, m, true));` |
+| 木を根付ける・重軽分解する | `Tree tree(g, root);`、`HeavyLightDecomposition hld(g, root);` |
+| 辺を張り替える | `LinkCutTree<S, op, e> tree(g, a);`、`LazyLinkCutTree<S, op, e, F, mapping, composition, id> tree(g, a);`、`EulerTourTree tree(g, a);` |
+
+[CycleDetector](../graph/cycle_detection.hpp) の辺 ID は頂点番号順に各行を読んで 0 から振ります。無向辺は小さい端点側だけ、無向の自己ループは同じ行の 2 回の記録につき 1 本と数えます。**入力順の辺 ID が必要な場合**は、1 始まりの無向辺なら `CycleDetector cycle(n, read_vec_pair<int, int>(m, true), false);` と書けます。
+
 問題の条件から有向辺を自分で作るときは、`topological_sort.hpp` だけで `DirectedGraph g(n);`、`g.add_edge(u, v);`、`topological_sort(g.adj());` と書けます。`add_edge` は 0 始まりの頂点間に有向辺を 1 本追加し、`adj()` はコピーしない読み取り専用参照です。[ABC216 D の使用例](../tests/atcoder/abc216_d.cpp)。
 
 <details>
@@ -820,7 +834,7 @@ int main() {
 }
 ```
 
-空でない連結な重みなし木の隣接リスト（各辺を両向きに 1 回ずつ登録）なら、`Tree::from_graph(g, root)` で親配列を用意せずに構築できます。根を省略すると 0 です。親配列や森には従来どおり `Tree(parent)` を使います。
+空でない連結な重みなし木の隣接リスト（各辺を両向きに 1 回ずつ登録）なら、`Tree tree(g, root);` または `Tree::from_graph(g, root)` で親配列を用意せずに構築できます。根を省略すると 0 です。親配列や森には従来どおり `Tree(parent)` を使います。
 
 補助木を隣接リストから 1 回だけ作る場合は n 頂点・k 個の指定に対して時間 O(n+k)、追加空間 O(n) です。何度も作る場合は既存の `Tree` を再利用すると、各回の時間は O(k log(k+1) + k log(n+1))、追加空間は O(k) です。`Tree` に森を渡した場合は木ごとに処理されます。
 
@@ -1288,7 +1302,7 @@ int main() {
 <a name="example-link-cut-tree"></a>
 
 ## 辺をつなぎ替えながらパス上の頂点の積を求める（Link-Cut Tree）
-`LinkCutTree<S, op, e>` は、頂点の初期値の配列（またはすべて `e()` で初期化する頂点数）から、辺のない森を作ります。`link(u, v)` は既に連結なら、`cut(u, v)` はその辺がなければ、森を変更せず `false` を返します。`same(u, v)` が真のとき、`prod(u, v)` は **u から v へ** 両端を含む順で `op` を適用するので、一次関数の合成など非可換な演算にも使えます。構築・空間 O(n)、`get` は O(1)、`set` と辺の操作・連結判定・パス積は償却 O(log n) です。
+`LinkCutTree<S, op, e>` は、頂点の初期値の配列（またはすべて `e()` で初期化する頂点数）から、辺のない森を作ります。`link(u, v)` は既に連結なら、`cut(u, v)` はその辺がなければ、森を変更せず `false` を返します。`same(u, v)` が真のとき、`prod(u, v)` は **u から v へ** 両端を含む順で `op` を適用するので、一次関数の合成など非可換な演算にも使えます。辺なしの構築は O(n)、無向森の隣接リストと頂点値からの構築は O(n log(n+2))、空間は O(n) です。`get` は O(1)、`set` と辺の操作・連結判定・パス積は償却 O(log n) です。
 
 ```cpp
 #include "graph/link_cut_tree.hpp"
@@ -1299,9 +1313,8 @@ long op(long x, long y) { return x + y; }
 long e() { return 0; }
 
 int main() {
-    LinkCutTree<long, op, e> tree(std::vector<long>{2, 3, 5});
-    tree.link(0, 1);
-    tree.link(1, 2);
+    std::vector<std::vector<int>> g{{1}, {0, 2}, {1}};
+    LinkCutTree<long, op, e> tree(g, {2, 3, 5});
     assert(tree.prod(0, 2) == 10);
     tree.cut(1, 2);
     assert(!tree.same(0, 2));
@@ -1315,7 +1328,7 @@ int main() {
 
 ## 辺をつなぎ替えながらパス全体を更新する
 
-[LazyLinkCutTree](../graph/lazy_link_cut_tree.hpp) は、動的な森で `link`・`cut` に加え、`apply(u, v, f)` で両端を含むパスの各頂点に同じ写像を適用できます。`prod(u, v)` は u から v への順で集約します。写像の引数順は遅延セグ木と同じで、`composition(f, g)` は「g を先、f を後」です。パス操作・辺の操作は償却 O(log n)。木の形が変わらないなら、重軽分解と遅延セグ木でも扱えます。
+[LazyLinkCutTree](../graph/lazy_link_cut_tree.hpp) は、動的な森で `link`・`cut` に加え、`apply(u, v, f)` で両端を含むパスの各頂点に同じ写像を適用できます。`prod(u, v)` は u から v への順で集約します。写像の引数順は遅延セグ木と同じで、`composition(f, g)` は「g を先、f を後」です。無向森の隣接リストと頂点値からの構築は O(n log(n+2))、パス操作・辺の操作は償却 O(log n) です。木の形が変わらないなら、重軽分解と遅延セグ木でも扱えます。
 
 ```cpp
 #include "graph/lazy_link_cut_tree.hpp"
@@ -1336,10 +1349,8 @@ Affine compose(Affine f, Affine g) { return {f.a * g.a, f.a * g.b + f.b}; }
 Affine id() { return {1, 0}; }
 
 int main() {
-    LazyLinkCutTree<Sum, op, e, Affine, map, compose, id> tree(
-        std::vector<Sum>{{2, 1}, {3, 1}, {5, 1}});
-    tree.link(0, 1);
-    tree.link(1, 2);
+    std::vector<std::vector<int>> g{{1}, {0, 2}, {1}};
+    LazyLinkCutTree<Sum, op, e, Affine, map, compose, id> tree(g, {{2, 1}, {3, 1}, {5, 1}});
     tree.apply(0, 2, {2, 1}); // 5, 7, 11
     tree.apply(2, 1, {1, 3}); // 5, 10, 14
     assert(tree.prod(0, 2).value == 29);
@@ -1379,10 +1390,10 @@ int main() {
 
 ## 辺の重みを更新して木の経路和を求める
 
-無向木の隣接リストがあれば、`auto hld = HeavyLightDecomposition::from_graph(g);` と書けます。根は既定で 0、第 2 引数で指定できます。入力が 1-indexed なら、`utility/input.hpp` の `read_graph(n, n - 1)` と組み合わせられます。
+無向木の隣接リストがあれば、`HeavyLightDecomposition hld(g);` または `auto hld = HeavyLightDecomposition::from_graph(g);` で構築直後から問い合わせできます。根は既定で 0、第 2 引数で指定できます。入力が 1-indexed なら、`utility/input.hpp` の `read_graph(n, n - 1)` と組み合わせられます。
 
 ```cpp
-auto hld = HeavyLightDecomposition::from_graph(read_graph(n, n - 1));
+HeavyLightDecomposition hld(read_graph(n, n - 1));
 ```
 
 既存の `HeavyLightDecomposition hld(n);` に `add_edge(u, v)` で辺を加えて `build(root)` する方法も使えます。隣接リストは非空の無向連結木で、両向きの辺を 1 回ずつ含む 0-indexed の表とします。どちらの構築方法でも根を変えて `build(root)` し直せますが、区間・頂点の位置も変わるので、連携するセグメント木などは並べ直してください。
@@ -1732,17 +1743,14 @@ int main() {
 ## 辺をつなぎ替えながら部分木に加算し、総和を求める（Euler Tour Tree）
 `EulerTourTree` は頂点の初期値から辺のない森を作ります。`subtree_add(v, p, delta)` と `subtree_sum(v, p)` は、現在の辺 `{v, p}` を外したときの **v 側**（v 自身を含む）を対象にします。根は固定せず、引数を逆にすれば反対側を扱えます。
 
-初期値と加算値は `long` で負でもよく、`get(v)` と部分木和は `__int128_t` を返します。`same(u, v)` は連結判定です。`link(u, v)` は既に連結なら、`cut(u, v)` は辺がなければ、変更せず `false` を返します。構築・空間は O(n)、各操作は償却 O(log(n+2)) です。
+初期値と加算値は `long` で負でもよく、`get(v)` と部分木和は `__int128_t` を返します。`same(u, v)` は連結判定です。`link(u, v)` は既に連結なら、`cut(u, v)` は辺がなければ、変更せず `false` を返します。辺なしの構築は O(n)、無向森の隣接リストと頂点値からの構築は O(n log(n+2))、空間は O(n)、各操作は償却 O(log(n+2)) です。
 
 ```cpp
 #include "graph/euler_tour_tree.hpp"
 #include <cassert>
 
 int main() {
-    EulerTourTree tree({2, 3, 5, 7});
-    tree.link(0, 1);
-    tree.link(1, 2);
-    tree.link(1, 3);
+    EulerTourTree tree({{1}, {0, 2, 3}, {1}, {1}}, {2, 3, 5, 7});
     tree.subtree_add(1, 0, -1); // 頂点 1, 2, 3 に加算
     assert(tree.subtree_sum(1, 0) == 12);
     assert(tree.subtree_sum(0, 1) == 2);

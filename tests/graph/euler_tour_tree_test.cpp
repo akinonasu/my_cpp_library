@@ -26,6 +26,12 @@ std::vector<int> side(const Graph& g, int v, int p) {
 }
 
 int main() {
+    EulerTourTree initial({{2}, {}, {3, 0}, {2}}, {1, 2, 3, 4});
+    assert(!initial.same(0, 1) && initial.subtree_sum(2, 0) == 7);
+    initial.subtree_add(2, 0, 2);
+    assert(initial.cut(0, 2) && initial.link(1, 3));
+    assert(initial.subtree_sum(3, 2) == 8 && !initial.same(0, 3));
+
     EulerTourTree empty({}), singleton({-4});
     assert(singleton.same(0, 0) && !singleton.link(0, 0) && !singleton.cut(0, 0));
     assert(singleton.get(0) == -4);
