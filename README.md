@@ -24,6 +24,10 @@
 | [ユーティリティ](docs/library-index.md#section-utilities) | 入出力、乱数、デバッグ、テンプレート |
 | [ヒューリスティック（AHC）](heuristic/manual.md) | [初心者向け3時間の練習](heuristic/beginner/README.md)、焼きなまし、ビームサーチ、[拡張機能](heuristic/ahc_superset.md) |
 
+## 問題から発想をつなげる
+
+- [基本問題から制約・変数を一般化する（比較10組）](docs/problem-generalizations.md)：残る発想、壊れる前提、補う手段を対比。
+
 ## 使い方と検証
 
 - [独自の予想問題・事前練習](predictions/README.md)

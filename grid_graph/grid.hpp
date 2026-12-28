@@ -4,6 +4,7 @@
 #include "grid_base.hpp"
 #include "path.hpp"
 #include "bfs.hpp"
+#include "stride_bfs.hpp"
 #include "dijkstra.hpp"
 #include "connected_components.hpp"
 #include "to_graph.hpp"

@@ -14,6 +14,7 @@
 - [区間が回文か判定する](#example-manacher)
 - [LCS の途中状態を保存し、1文字ずつ進める](#example-lcs-transition-64)
 - [部分列の判定・数え上げ・最長共通部分列の復元](#example-lcs)
+- [周期文字列から同じ文字をまとめて拾う](#example-periodic-subsequence)
 - [接尾辞を辞書順に並べて検索する](#example-suffix-array)
 - [回転や文字の置換で一致する文字列を分類する](#example-minimum-rotation)
 - [部分文字列の比較と連結](#example-rolling-hash)
@@ -234,6 +235,26 @@ int main() {
     assert(longest_common_subsequence("abcde", "ace") == "ace");
 }
 ```
+
+<a name="example-periodic-subsequence"></a>
+
+## 周期文字列から同じ文字をまとめて拾う
+
+`SubsequenceIndex::advance_periodic(pos,ch,k,limit)` は、本文を繰り返した文字列の半開区間 [pos,limit) から ch を k 個拾い、最後に拾った文字の直後のカーソル（最小の接頭辞長）を返します。不足なら -1。limit の既定は LONG_MAX、0<=pos<=limit、k>=0。k=0 は pos、空本文で k>0 は -1。1 回 O(log(n+1)) 時間、O(1) 追加空間です。
+
+```cpp
+#include "string/subsequence.hpp"
+#include <cassert>
+
+int main() {
+    SubsequenceIndex repeated("abac");
+    assert(repeated.advance_periodic(1, 'a', 3) == 7);
+    assert(repeated.advance_periodic(1, 'a', 3, 6) == -1);
+    assert(repeated.advance_periodic(1, 'a', 0, 6) == 1);
+}
+```
+
+[ABC138 E](../tests/atcoder/abc138_e.cpp) の k=1 の処理を [ABC346 F](../tests/atcoder/abc346_f.cpp) では任意の k に一般化できます。本文を実際に繰り返す必要はありません。
 
 <a name="example-suffix-array"></a>
 
