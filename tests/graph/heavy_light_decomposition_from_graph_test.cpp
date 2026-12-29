@@ -11,6 +11,11 @@ using Interval = std::pair<int, int>;
 
 void check(const HeavyLightDecomposition& hld, const HeavyLightDecomposition& old, const std::vector<std::vector<int>>& g, int root) {
     int n = int(g.size());
+    auto values = hld.reorder(g);
+    for (int v = 0; v < n; ++v) {
+        assert(hld.order()[hld.index(v)] == v);
+        assert(values[hld.index(v)] == g[v]);
+    }
     std::vector<int> parents(n, -1), depths(n), order{root};
     for (int i = 0; i < n; ++i) {
         int u = order[i];

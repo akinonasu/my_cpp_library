@@ -8,11 +8,15 @@
 
 // B 木を用いた順序付き集合・多重集合。順位や k 番目の要素を取得できる。ノードはプールで管理する。
 // 要素数 N として、挿入・削除・順位・k 番目の取得・境界探索は O(log N)。
-// 空間 O(N)。
+// 空の構築 O(1)、配列からの構築 O(N log(N+2))、空間 O(N)。重複は OrderedMultiset で保持する。
 // Compare は T に対する狭義弱順序。T はデフォルト構築・ムーブが可能であること。
 template <class T, class Compare = std::less<T>, bool Multi = false>
 struct OrderedSet {
     explicit OrderedSet(Compare comp = Compare()) : comp_(comp) {}
+
+    explicit OrderedSet(const std::vector<T>& a, Compare comp = Compare()) : OrderedSet(comp) {
+        for (const auto& x : a) insert(x);
+    }
 
     int size() const {
         if (root_ == -1) return 0;
@@ -403,12 +407,16 @@ struct OrderedSet {
 
     void dump() const {
 #ifdef LOCAL
-        std::cerr << '[';
-        for (int i = 0; i < size(); ++i) {
-            if (i) std::cerr << ' ';
-            std::cerr << kth(i);
+        if constexpr (requires(const T& x) { std::cerr << x; }) {
+            std::cerr << '[';
+            for (int i = 0; i < size(); ++i) {
+                if (i) std::cerr << ' ';
+                std::cerr << kth(i);
+            }
+            std::cerr << "]\n";
+        } else {
+            std::cerr << "size = " << size() << '\n';
         }
-        std::cerr << "]\n";
 #endif
     }
 

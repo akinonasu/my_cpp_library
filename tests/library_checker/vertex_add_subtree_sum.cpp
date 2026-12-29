@@ -21,9 +21,7 @@ int main() {
     hld.build(0);
 
     // 重軽分解の順に並べると、部分木は根自身を含む連続区間になる。
-    std::vector<long> values(n);
-    for (int v = 0; v < n; ++v) values[hld.index(v)] = a[v];
-    FenwickTree<long> ft(values);
+    FenwickTree<long> ft(hld.reorder(a));
     while (q--) {
         int type, u;
         std::cin >> type >> u;

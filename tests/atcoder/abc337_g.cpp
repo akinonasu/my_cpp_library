@@ -8,12 +8,10 @@
 
 int main() {
     int n = read_val<int>();
-    auto tree = HeavyLightDecomposition::from_graph(read_graph(n, n - 1));
+    HeavyLightDecomposition tree(read_graph(n, n - 1));
 
     // 部分木を連続区間にし、その中で指定した頂点番号より小さい頂点を数える。
-    std::vector<int> order(n);
-    for (int v = 0; v < n; ++v) order[tree.index(v)] = v;
-    WaveletMatrix<int, void> wm(order);
+    WaveletMatrix<int, void> wm(tree.order());
 
     // 根が 0 のときの転倒数に、根を各辺に沿って移したときの差分を重ねる。時間 O(N log N)。
     std::vector<long> diff(n + 1);

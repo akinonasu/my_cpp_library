@@ -37,11 +37,11 @@ int main() {
         g[v].push_back(u);
     }
 
-    auto tree = Tree::from_graph(g);
+    Tree tree(g);
     RectangleAddPointGet<ColorStats> stats;
     std::vector<long> dist(n);
     for (auto [u, v, color, length] : edges) {
-        int child = tree.parent(u) == v ? u : v;
+        int child = tree.edge_to_child(u, v);
         dist[child] = length;
         // 根から z への道がこの辺を通る条件は、z が child の部分木にあること。
         // その部分木 × この色の1列に、本数と元の長さを加算する。

@@ -10,17 +10,15 @@ int main() {
     int n, k, q;
     std::cin >> n >> k >> q;
     std::vector<int> a(n);
-    KLargestSum top(k);
-    for (int x : a) top.insert(x);
+    KLargestSum top(k, a);
 
     while (q--) {
         int x, y;
         std::cin >> x >> y;
         --x;
         // 同じ点数が複数あっても、更新前の点数を 1 個だけ消して入れ直す。
-        top.erase(a[x]);
+        top.replace(a[x], y);
         a[x] = y;
-        top.insert(y);
         std::cout << top.sum() << '\n';
     }
 }

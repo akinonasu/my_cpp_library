@@ -11,20 +11,9 @@ int main() {
     int n;
     std::cin >> n;
     std::vector<std::string> words(n);
-    Trie<> trie;
-    for (auto& word : words) {
-        std::cin >> word;
-        trie.insert(word);
-    }
+    for (auto& word : words) std::cin >> word;
+    Trie<> trie(words);
 
-    for (const auto& word : words) {
-        // 自分以外にも同じ接頭辞を持つ単語があれば、その頂点を 2 語以上が通る。
-        int v = 0, len = 0;
-        for (char ch : word) {
-            v = trie.step(v, ch);
-            if (trie.nodes[v].subtree_count < 2) break;
-            ++len;
-        }
-        std::cout << len << '\n';
-    }
+    // 自分も登録済みなので、2 語以上が共有する接頭辞を探す。
+    for (const auto& word : words) std::cout << trie.longest_prefix_length(word, 2) << '\n';
 }

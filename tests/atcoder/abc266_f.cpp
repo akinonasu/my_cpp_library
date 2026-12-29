@@ -9,8 +9,7 @@ int main() {
     auto g = read_graph(n, n);
 
     // 閉路の辺を通るなら反対側を回れる。一意な道だけを残すため、橋だけで結ぶ。
-    UnionFind uf(n);
-    for (auto [u, v] : lowlink(g).bridges) uf.merge(u, v);
+    UnionFind uf(n, lowlink(g).bridges);
 
     int q = read_val<int>();
     while (q--) {

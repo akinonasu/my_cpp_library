@@ -65,6 +65,10 @@ int main() {
                 assert(tree.size() == n && tree.roots() == std::vector<int>{root});
                 for (int v = 0; v < n; ++v) {
                     assert(direct.parent(v) == expected[v]);
+                    if (v != root) {
+                        assert(direct.edge_to_child(v, expected[v]) == v);
+                        assert(direct.edge_to_child(expected[v], v) == v);
+                    }
                     assert(direct.subtree_range(v) == tree.subtree_range(v));
                     assert(tree.parent(v) == expected[v] && tree.depth(v) == ref.depth(v));
                     assert(tree.subtree_range(v) == ref.subtree_range(v));

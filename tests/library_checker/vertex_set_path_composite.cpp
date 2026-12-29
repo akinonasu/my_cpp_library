@@ -23,8 +23,7 @@ int main() {
     hld.build();
 
     // 下りは重軽分解の順、上りは逆順。逆順での [l, r) の位置は [n-r, n-l)。
-    std::vector<Function> values(n);
-    for (int v = 0; v < n; ++v) values[hld.index(v)] = f[v];
+    auto values = hld.reorder(f);
     RangeAffine<> down(values);
     std::reverse(values.begin(), values.end());
     RangeAffine<> up(values);

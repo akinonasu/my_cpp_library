@@ -8,10 +8,8 @@ int main() {
 
     int length, q;
     std::cin >> length >> q;
-    OrderedSet<int> cuts;
     // 木材の両端も切れ目に含めると、x の左右に必ず切れ目がある。
-    cuts.insert(0);
-    cuts.insert(length);
+    OrderedSet<int> cuts({0, length});
     while (q--) {
         int type, x;
         std::cin >> type >> x;

@@ -6,11 +6,12 @@
 #include <type_traits>
 #include <vector>
 
-// 初期値 0 の密な盤面に対する矩形加算・矩形和。行・列の順で [r1, r2) × [c1, c2)。
+// 密な盤面に対する矩形加算・矩形和。行・列の順で [r1, r2) × [c1, c2)。
+// 寸法だけなら初期値 0。長方形の二次元配列からは各値を T に変換して構築する。
 // h, w >= 0。空矩形への加算は何もせず、和は T{} を返す。
 // 整数型（bool を除く）では求める和が T に収まればよい。内部は符号なし整数の剰余演算。
 // ModInt などでは T{} が 0 で、座標からの変換・加減乗算ができ、途中の計算も T に収まること。
-// 構築・空間 O(hw+1)、加算・和 O(log(h+2) log(w+2))。各マスに 4 個分の係数を持つ。
+// 構築 O(hw+1)（配列からは O(h+hw)）、空間 O(hw+1)、加算・和 O(log(h+2) log(w+2))。
 template <class T = long>
 struct RangeAddSum2D {
    private:
@@ -27,12 +28,52 @@ struct RangeAddSum2D {
 
     struct Node {
         S v{}, rv{}, cv{}, rcv{};
+
+        void add(const Node& x) {
+            v += x.v;
+            rv += x.rv;
+            cv += x.cv;
+            rcv += x.rcv;
+        }
     };
+
+    static Node corner(int r, int c, S v) {
+        S rv = S(r) * v;
+        return {v, rv, S(c) * v, S(c) * rv};
+    }
 
    public:
     RangeAddSum2D(int h, int w) : h_(h), w_(w) {
         assert(h >= 0 && w >= 0);
         data_.resize(std::size_t(h) * w);
+    }
+
+    template <class U>
+    explicit RangeAddSum2D(const std::vector<std::vector<U>>& a)
+        : RangeAddSum2D(int(a.size()), a.empty() ? 0 : int(a[0].size())) {
+        auto at = [&](int r, int c) {
+            return r < 0 || c < 0 ? S{} : storage_value(T(a[r][c]));
+        };
+        // 二次元差分の各係数を、横・縦の順に Fenwick 木の親へ足し上げる。
+        for (int r = 0; r < h_; ++r) {
+            assert(int(a[r].size()) == w_);
+            if (!w_) continue;
+            auto* row = data_.data() + std::size_t(r) * w_;
+            for (int c = 0; c < w_; ++c) {
+                S v = at(r, c) - at(r - 1, c) - at(r, c - 1) + at(r - 1, c - 1);
+                row[c] = corner(r, c, v);
+            }
+            for (int c = 0; c < w_; ++c) {
+                int p = c | (c + 1);
+                if (p < w_) row[p].add(row[c]);
+            }
+        }
+        for (int r = 0; r < h_; ++r) {
+            int p = r | (r + 1);
+            if (p >= h_) continue;
+            for (int c = 0; c < w_; ++c)
+                data_[std::size_t(p) * w_ + c].add(data_[std::size_t(r) * w_ + c]);
+        }
     }
 
     int height() const { return h_; }
@@ -79,15 +120,10 @@ struct RangeAddSum2D {
 
     void add_corner(int r, int c, S v) {
         if (r == h_ || c == w_) return;
-        S rv = S(r) * v, cv = S(c) * v, rcv = S(c) * rv;
+        Node x = corner(r, c, v);
         for (int i = r; i < h_; i |= i + 1) {
             auto* row = data_.data() + std::size_t(i) * w_;
-            for (int j = c; j < w_; j |= j + 1) {
-                row[j].v += v;
-                row[j].rv += rv;
-                row[j].cv += cv;
-                row[j].rcv += rcv;
-            }
+            for (int j = c; j < w_; j |= j + 1) row[j].add(x);
         }
     }
 
@@ -96,12 +132,7 @@ struct RangeAddSum2D {
         Node s;
         for (int i = r; i > 0; i &= i - 1) {
             const auto* row = data_.data() + std::size_t(i - 1) * w_;
-            for (int j = c; j > 0; j &= j - 1) {
-                s.v += row[j - 1].v;
-                s.rv += row[j - 1].rv;
-                s.cv += row[j - 1].cv;
-                s.rcv += row[j - 1].rcv;
-            }
+            for (int j = c; j > 0; j &= j - 1) s.add(row[j - 1]);
         }
         // 差分 (i, j, v) は接頭矩形で (r-i)(c-j)v 回ぶん寄与する。
         return S(r) * S(c) * s.v - S(c) * s.rv - S(r) * s.cv + s.rcv;

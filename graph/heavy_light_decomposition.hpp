@@ -142,6 +142,22 @@ class HeavyLightDecomposition {
     }
     [[nodiscard]] int get_pos(int u) const { return index(u); }
 
+    // order()[index(v)] == v。O(1) で参照を返す。再構築すると順序も変わり得る。
+    const std::vector<int>& order() const {
+        assert_built();
+        return rev_;
+    }
+
+    // 頂点番号順の値をセグ木などに渡す順に並べる。時間・空間 O(n)。
+    template <class T>
+    std::vector<T> reorder(const std::vector<T>& a) const {
+        assert(int(a.size()) == n);
+        std::vector<T> result;
+        result.reserve(n);
+        for (int v : order()) result.push_back(a[v]);
+        return result;
+    }
+
     // 部分木 u に対応する半開区間 [subtree_l, subtree_r)
     [[nodiscard]] int subtree_l(int u) const { return index(u); }
     [[nodiscard]] int subtree_r(int u) const {

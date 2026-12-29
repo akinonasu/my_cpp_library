@@ -32,12 +32,22 @@ inline void dump_unionfind(const std::vector<int>& parent) {
 }  // namespace internal
 
 // 基本的な Union-Find (経路圧縮 + Union by Size)
-// 空間計算量: O(N)
+// 頂点数からの構築 O(N)、初期辺 M 本からの構築 O(N + M α(N))、空間 O(N)。
 // 時間計算量: merge, leader, same, size は償却 O(α(N))、count は O(1)、groups は O(N α(N))
 // 事前条件: 頂点番号は 0-indexed で [0, N)
 struct UnionFind {
     UnionFind() = default;
     explicit UnionFind(int n) : data_(n, -1), comp_(n) { assert(n >= 0); }
+
+    // 辺リストは入力順、隣接リストは行順に両端を併合する。自己ループ・多重辺も可。
+    UnionFind(int n, const std::vector<std::pair<int, int>>& edges) : UnionFind(n) {
+        for (auto [u, v] : edges) merge(u, v);
+    }
+
+    explicit UnionFind(const std::vector<std::vector<int>>& g) : UnionFind(int(g.size())) {
+        for (int u = 0; u < int(g.size()); ++u)
+            for (int v : g[u]) merge(u, v);
+    }
 
     int leader(int u) {
         assert(0 <= u && u < int(data_.size()));

@@ -2,6 +2,7 @@
 
 #include <iostream>
 #include <string>
+#include <vector>
 
 int main() {
     std::ios::sync_with_stdio(false);
@@ -9,13 +10,9 @@ int main() {
 
     int n, q;
     std::cin >> n >> q;
-    PrefixSum2D<long> black(n, n);
-    for (int r = 0; r < n; ++r) {
-        std::string row;
-        std::cin >> row;
-        for (int c = 0; c < n; ++c) black.add(r, c, row[c] == 'B');
-    }
-    black.build();
+    std::vector<std::string> rows(n);
+    for (auto& row : rows) std::cin >> row;
+    PrefixSum2D<long> black(rows, 'B');
 
     while (q--) {
         int a, b, c, d;

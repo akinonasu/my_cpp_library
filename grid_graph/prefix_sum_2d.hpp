@@ -6,12 +6,13 @@
 #include <cstdint>
 #include <iostream>
 #include <limits>
+#include <string>
 #include <vector>
 #include "grid_base.hpp"
 
 // 2 次元累積和・いもす法。(H+1)(W+1) は int、途中の和・差は T に収まること。
 // 寸法で構築したら add → build → sum、または add_rect → build → get の順で使う。
-// build は 1 回だけ。盤面・配列からの構築時は実行済み。空矩形の和は 0。
+// build は 1 回だけ。盤面・配列・関数からの構築時は実行済み。空矩形の和は 0。
 // 構築・build は時間・空間 O((H+1)(W+1))、更新・取得は O(1)。
 template <class T = long>
 struct PrefixSum2D {
@@ -23,11 +24,29 @@ struct PrefixSum2D {
         data_.assign((h + 1L) * (w + 1L), T(0));
     }
 
+    // 行優先で各マスの value(r, c) を 1 回ずつ呼ぶ。中間の盤面は不要。
+    template <class F>
+    PrefixSum2D(int h, int w, F value) : PrefixSum2D(h, w) {
+        for (int r = 0; r < h_; ++r)
+            for (int c = 0; c < w_; ++c) add(r, c, T(value(r, c)));
+        build();
+    }
+
     template <class U>
-    PrefixSum2D(const Grid<U>& g) : PrefixSum2D(g.h(), g.w()) {
+    PrefixSum2D(const Grid<U>& g)
+        : PrefixSum2D(g.h(), g.w(), [&](int r, int c) -> const U& { return g(r, c); }) {}
+
+    // 指定した値と一致するマスの個数を数える。
+    template <class U, class V>
+    PrefixSum2D(const Grid<U>& g, const V& value)
+        : PrefixSum2D(g.h(), g.w(), [&](int r, int c) { return g(r, c) == value; }) {}
+
+    // 文字盤面の各行は同じ長さとする。
+    PrefixSum2D(const std::vector<std::string>& rows, char ch)
+        : PrefixSum2D(int(rows.size()), rows.empty() ? 0 : int(rows[0].size())) {
         for (int r = 0; r < h_; ++r) {
-            for (int c = 0; c < w_; ++c)
-                add(r, c, T(g(r, c)));
+            assert(int(rows[r].size()) == w_);
+            for (int c = 0; c < w_; ++c) add(r, c, T(rows[r][c] == ch));
         }
         build();
     }
@@ -147,12 +166,14 @@ struct PrefixSum2D {
     void dump() const {
 #ifdef LOCAL
         std::cerr << "PrefixSum2D(" << h_ << "x" << w_ << "):\n";
-        for (int r = 0; r < h_; ++r) {
-            for (int c = 0; c < w_; ++c) {
-                if (c > 0) std::cerr << ' ';
-                std::cerr << data_[(r + 1) * (w_ + 1) + (c + 1)];
+        if constexpr (requires(const T& x) { std::cerr << x; }) {
+            for (int r = 0; r < h_; ++r) {
+                for (int c = 0; c < w_; ++c) {
+                    if (c > 0) std::cerr << ' ';
+                    std::cerr << data_[(r + 1) * (w_ + 1) + (c + 1)];
+                }
+                std::cerr << '\n';
             }
-            std::cerr << '\n';
         }
 #endif
     }

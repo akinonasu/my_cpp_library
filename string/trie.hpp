@@ -7,11 +7,9 @@
 #include <string_view>
 #include <vector>
 
-/**
- * @brief 競技プログラミング用 Trie木 (完全版)
- * @tparam ALPHABET_SIZE 文字種数 (デフォルト: 英小文字 26)
- * @tparam BASE 基準となる最小文字 (デフォルト: 'a')
- */
+// BASE から連続する ALPHABET_SIZE 種類の文字列の多重集合。空文字も可。個数・ノード数は int の範囲。
+// 文字種数を定数として、n 語・総長 L からの構築 O(1+n+L)、挿入は償却 O(1+語長)、
+// 削除・接頭辞の検索は O(1+語長)。削除後も作ったノードは保持し、空間はノード数に比例する。
 template <int ALPHABET_SIZE = 26, char BASE = 'a'>
 struct Trie {
     struct Node {
@@ -27,6 +25,11 @@ struct Trie {
 
     Trie() {
         nodes.emplace_back();  // ルートノード (index: 0)
+    }
+
+    // 配列の添字を ID として登録する。同じ単語の get_id は最後の添字を返す。
+    explicit Trie(const std::vector<std::string>& words) : Trie() {
+        for (int i = 0; i < int(words.size()); ++i) insert(words[i], i);
     }
 
     // ノード数の事前確保（メモリ再確保のオーバーヘッドを削減）
@@ -118,6 +121,29 @@ struct Trie {
         return (node_id == -1) ? 0 : nodes[node_id].subtree_count;
     }
 
+    // word との共通接頭辞を持つ登録語が min_count 個以上となる最大の長さ。該当なしなら 0。
+    int longest_prefix_length(std::string_view word, int min_count = 1) const {
+        assert(min_count >= 1);
+        int v = 0, len = 0;
+        for (char c : word) {
+            v = step(v, c);
+            if (v == -1 || nodes[v].subtree_count < min_count) break;
+            ++len;
+        }
+        return len;
+    }
+
+    // word の接頭辞になっている登録語の個数。空文字と完全一致も重複込みで数える。
+    int count_prefixes_of(std::string_view word) const {
+        int v = 0, count = nodes[0].exist_count;
+        for (char c : word) {
+            v = step(v, c);
+            if (v == -1) break;
+            count += nodes[v].exist_count;
+        }
+        return count;
+    }
+
     // 辞書順で k 番目 (0-indexed) に小さい文字列を取得 - O(|word| * ALPHABET_SIZE)
     std::optional<std::string> kth_element(int k) const {
         if (k < 0 || k >= size()) return std::nullopt;
@@ -164,4 +190,15 @@ struct Trie {
 
     // 作成されたノード総数
     int node_count() const { return static_cast<int>(nodes.size()); }
+
+    void dump() const {
+#ifdef LOCAL
+        std::cerr << '[';
+        for (int i = 0; i < size(); ++i) {
+            if (i) std::cerr << ' ';
+            std::cerr << '"' << *kth_element(i) << '"';
+        }
+        std::cerr << "]\n";
+#endif
+    }
 };

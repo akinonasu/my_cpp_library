@@ -9,6 +9,13 @@
 #include <vector>
 
 int main() {
+    assert(UnionFind(std::vector<std::vector<int>>{}).count() == 0);
+    UnionFind edges(5, {{2, 1}, {0, 1}, {0, 2}, {3, 3}});
+    assert(edges.count() == 3 && edges.leader(0) == 2 && edges.size(1) == 3);
+    UnionFind graph(std::vector<std::vector<int>>{{1, 2}, {2, 0}, {1, 0}, {3, 3}, {}});
+    assert(graph.count() == 3 && graph.same(1, 2) && !graph.same(0, 3));
+    assert(graph.merge(3, 4) && graph.size(4) == 2);
+
     // merge のメンバ関数ポインタは型を明示しなくても従来どおり取得できる。
     auto merge = &UnionFind::merge;
     UnionFind uf(4);

@@ -6,6 +6,10 @@
 
 入力が `std::vector<std::string> rows` なら `Grid g(rows);`、[utility/input.hpp](../utility/input.hpp) で H 行読むなら `Grid g(read_vec<std::string>(H));` と書けます。
 
+矩形内の文字数を調べるなら [`PrefixSum2D`](../grid_graph/prefix_sum_2d.hpp) に `PrefixSum2D black(rows, 'B');` と渡すと、すぐに `black.sum(r1, c1, r2, c2)` を使えます。[ABC331 D](../tests/atcoder/abc331_d.cpp) のような周期盤面にも対応します。`Grid<T>` でも `PrefixSum2D walls(g, '#');` のように一致する値を指定できます。
+
+各マスを計算してから集計するときは `PrefixSum2D sum(h, w, [&](int r, int c) { return a[r][c] > 0; });` と書けます。関数は行優先で各マスにつき 1 回だけ呼びます。[ABC434 D](../tests/atcoder/abc434_d.cpp) では、雲が 1 枚だけ重なるマスを数えます。
+
 座標 `GridPos` は 0 始まりの `std::pair<int, int>`（行、列）です。`g[p]`、`g(r, c)`、`g[r][c]` で同じマスを参照・更新できます。既定は上下左右の 4 近傍で、`<8>` を付けると斜めにも移動できます。斜め移動の際に両脇の壁は調べません。
 
 <details>

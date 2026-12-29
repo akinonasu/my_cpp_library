@@ -2,6 +2,16 @@
 
 [トップ](../README.md) · [ヘッダ・機能一覧](library-index.md#section-data-structures)
 
+初期値を配列で持っているときは、次のように渡せます。例えば `a = {4, 1, 1, 8}` の場合、重複を残すかどうかで 2 番目の値が変わります。
+
+| 構築例（`a` は `std::vector<int>`） | 問い合わせ | 結果 |
+|---|---|---|
+| [`OrderedSet<int> s(a);`](../data_structure/ordered_set.hpp) | `s[1]` | 4 |
+| [`OrderedMultiset<int> s(a);`](../data_structure/ordered_set.hpp) | `s[1]` | 1 |
+| [`KSmallestSum small(2, a);`](#example-k-smallest-sum) | `small.sum()` | 2 |
+| [`KLargestSum large(2, a);`](#example-k-smallest-sum) | `large.sum()` | 12 |
+| [`BinaryTrie<4> trie(a);`](#example-binary-trie) | `trie.min_xor(5)` | 1 |
+
 <details>
 <summary>このページの使用例</summary>
 
@@ -232,7 +242,7 @@ int main() {
 <a name="example-range-add-sum-2d"></a>
 
 ## 盤面の矩形を加算しながら矩形和を求める
-[RangeAddSum2D](../data_structure/range_add_sum_2d.hpp) は初期値 0 の密な盤面で、矩形内の全マスの加算と矩形和を交互に行います。引数は行・列の順で、どちらも半開矩形 `[r1, r2) × [c1, c2)` です。
+[RangeAddSum2D](../data_structure/range_add_sum_2d.hpp) は密な盤面で、矩形内の全マスの加算と矩形和を交互に行います。全マスを 0 から始めるなら `RangeAddSum2D grid(h, w);`、長方形の二次元配列があるなら `RangeAddSum2D<long> grid(a);` と書けます。配列からは二次元差分を行・列の順に集計するので、幅が正なら構築は O(hw) です。引数は行・列の順で、どちらも半開矩形 `[r1, r2) × [c1, c2)` です。
 
 ```cpp
 #include "data_structure/range_add_sum_2d.hpp"
@@ -343,20 +353,17 @@ int main() {
 <a name="example-k-smallest-sum"></a>
 
 ## 多重集合の小さい方・大きい方から k 個の和を求める
-`erase(x)` は 1 個だけ削除します。要素数が k 未満なら `sum()` は全要素の和です。
+`erase(x)` は 1 個だけ削除します。[ABC306 E](../tests/atcoder/abc306_e.cpp) のように点数を更新するときは `replace(old_value, new_value)` で 1 個だけ置き換えられます。元の値がなければ変更せず `false` を返します。要素数が k 未満なら `sum()` は全要素の和です。
 
 ```cpp
 #include "data_structure/k_smallest_sum.hpp"
 #include <cassert>
-#include <initializer_list>
+#include <vector>
 
 int main() {
-    KSmallestSum small(2);
-    KLargestSum large(2);
-    for (long x : {4, 1, 1, 8}) {
-        small.insert(x);
-        large.insert(x);
-    }
+    std::vector<int> a{4, 1, 1, 8};
+    KSmallestSum small(2, a);
+    KLargestSum large(2, a);
     assert(small.sum() == 2 && large.sum() == 12);
     small.erase(1);
     assert(small.sum() == 5);
@@ -455,6 +462,9 @@ int main() {
 <a name="example-unionfind"></a>
 
 ## 連結判定（Union-Find）
+
+辺リストがあるときは `UnionFind uf(n, edges);`、隣接リストがあるときは `UnionFind uf(g);` で初期辺を併合できます。有向辺を渡した場合も向きに関係なく両端を結びます。[ABC266 F](../tests/atcoder/abc266_f.cpp) では `UnionFind uf(n, lowlink(g).bridges);` で橋だけを結びます。
+
 ```cpp
 #include "data_structure/unionfind/unionfind.hpp"
 #include <cassert>

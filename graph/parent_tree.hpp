@@ -124,6 +124,13 @@ struct Tree {
         return par_[v];
     }
 
+    // 木の辺 {u, v} を表す子側の頂点。辺の値を部分木や経路の集計に使うときに便利。
+    int edge_to_child(int u, int v) const {
+        assert(0 <= u && u < n_ && 0 <= v && v < n_);
+        assert(par_[u] == v || par_[v] == u);
+        return par_[u] == v ? u : v;
+    }
+
     // 子がいれば、先頭は部分木サイズが最大の子。
     const std::vector<int>& children(int v) const {
         assert(0 <= v && v < n_);

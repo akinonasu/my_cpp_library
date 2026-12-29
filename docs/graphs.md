@@ -834,7 +834,7 @@ int main() {
 }
 ```
 
-空でない連結な重みなし木の隣接リスト（各辺を両向きに 1 回ずつ登録）なら、`Tree tree(g, root);` または `Tree::from_graph(g, root)` で親配列を用意せずに構築できます。根を省略すると 0 です。親配列や森には従来どおり `Tree(parent)` を使います。
+空でない連結な重みなし木の隣接リスト（各辺を両向きに 1 回ずつ登録）なら、`Tree tree(g, root);` または `Tree::from_graph(g, root)` で親配列を用意せずに構築できます。根を省略すると 0 です。親配列や森には従来どおり `Tree(parent)` を使います。[ABC479 E](../tests/atcoder/abc479_e.cpp) のように、辺を切ってできる部分木の根は `tree.edge_to_child(u, v)` で取得できます。
 
 補助木を隣接リストから 1 回だけ作る場合は n 頂点・k 個の指定に対して時間 O(n+k)、追加空間 O(n) です。何度も作る場合は既存の `Tree` を再利用すると、各回の時間は O(k log(k+1) + k log(n+1))、追加空間は O(k) です。`Tree` に森を渡した場合は木ごとに処理されます。
 
@@ -1397,6 +1397,8 @@ HeavyLightDecomposition hld(read_graph(n, n - 1));
 ```
 
 既存の `HeavyLightDecomposition hld(n);` に `add_edge(u, v)` で辺を加えて `build(root)` する方法も使えます。隣接リストは非空の無向連結木で、両向きの辺を 1 回ずつ含む 0-indexed の表とします。どちらの構築方法でも根を変えて `build(root)` し直せますが、区間・頂点の位置も変わるので、連携するセグメント木などは並べ直してください。
+
+頂点番号順の配列 `a` を部分木の区間和に使うなら、`FenwickTree<long> ft(hld.reorder(a));` で重軽分解の順に並べて構築できます。[部分木和の例](../tests/library_checker/vertex_add_subtree_sum.cpp)では、この並べ替えが O(n) です。並び順だけなら [ABC337 G](../tests/atcoder/abc337_g.cpp) のように `hld.order()` を参照できます。`hld.order()[hld.index(v)] == v` が成り立ちます。
 
 辺の重みは子側の頂点の位置 `hld.index(hld.edge_to_child(u, v))` に置きます。その位置を一点更新し、`path_query(u, v, true, ...)` が渡す半開区間の和を足します。`true` は共通祖先に入る辺を除く指定です。同じ頂点間の経路和は 0 です。[ABC294 G の全体コード](../tests/atcoder/abc294_g.cpp)も参照してください。
 

@@ -67,6 +67,13 @@ void random_check(std::mt19937_64& rng) {
 }
 
 int main() {
+    assert(BinaryTrie(std::vector<long>{}).empty());
+    BinaryTrie<4> initial(std::vector<int>{0, 15, 15});
+    check(initial, {0, 15, 15}, 12, 3);
+    initial.xor_all(3);
+    assert(initial.erase(12));
+    check(initial, {3, 12}, 5, 1);
+
     BinaryTrie<> full;
     check(full, {}, LONG_MAX, LONG_MAX);
     full.insert(0);

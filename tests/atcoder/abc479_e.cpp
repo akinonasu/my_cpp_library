@@ -20,13 +20,13 @@ int main() {
         g[v].push_back(u);
     }
 
-    auto tree = Tree::from_graph(g);
+    Tree tree(g);
 
     // 辺を切って親側が大きければ、全体に加算して子の部分木だけ打ち消す。
     std::vector<long> diff(n);
     for (int i = 0; i < n - 1; ++i) {
         auto [u, v] = edges[i];
-        int child = tree.parent(u) == v ? u : v;
+        int child = tree.edge_to_child(u, v);
         if (tree.subtree_size(child) > n / 2) {
             diff[child] += i + 1;
         } else {

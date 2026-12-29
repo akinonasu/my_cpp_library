@@ -25,6 +25,12 @@ struct Opaque {
 template <class T>
 void check_extreme() {
     const T lo = std::numeric_limits<T>::min(), hi = std::numeric_limits<T>::max();
+    RangeAddSum2D<T> initial(std::vector<std::vector<T>>{{hi, lo}, {lo, hi}});
+    assert(initial.sum(0, 0, 2, 2) == -2);
+    assert(initial.sum(1, 0, 2, 1) == lo);
+    initial.add_rect(1, 0, 2, 1, 1);
+    assert(initial.sum(0, 0, 2, 2) == -1);
+
     RangeAddSum2D<T> grid(5, 7);
     // 全体や接頭矩形の和が表現範囲外でも、一点や部分矩形の和は求められる。
     grid.add_rect(0, 0, 5, 7, hi);
@@ -56,9 +62,11 @@ void check_random(std::mt19937_64& rng, bool extreme) {
     int checked = 0;
     for (int h = 0; h <= 8; ++h) {
         for (int w = 0; w <= 9; ++w) {
-            RangeAddSum2D<T> grid(h, w);
-            assert(grid.height() == h && grid.width() == w);
             std::vector<std::vector<__int128_t>> a(h, std::vector<__int128_t>(w));
+            for (auto& row : a)
+                for (auto& v : row) v = random(101);
+            RangeAddSum2D<T> grid = h == 0 ? RangeAddSum2D<T>(h, w) : RangeAddSum2D<T>(a);
+            assert(grid.height() == h && grid.width() == w);
             for (int step = 0; step < 350; ++step) {
                 int r1 = random(h + 1), r2 = random(h + 1);
                 int c1 = random(w + 1), c2 = random(w + 1);
@@ -90,6 +98,12 @@ void check_random(std::mt19937_64& rng, bool extreme) {
 }
 
 int main() {
+    RangeAddSum2D empty_input(std::vector<std::vector<int>>{});
+    assert(empty_input.height() == 0 && empty_input.width() == 0);
+    RangeAddSum2D<mint> initial(std::vector<std::vector<int>>{{-1, 2, 3}, {4, -5, 6}});
+    initial.add_rect(0, 1, 2, 3, 7);
+    assert(initial.sum(0, 0, 2, 3) == mint(37));
+
     RangeAddSum2D grid(3, 4);
     assert(grid.sum(0, 0, 3, 4) == 0);
     grid.add_rect(1, 1, 3, 4, 5);

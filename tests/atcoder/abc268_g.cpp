@@ -11,21 +11,14 @@ int main() {
     int n;
     std::cin >> n;
     std::vector<std::string> names(n);
-    Trie<> trie;
-    for (auto& s : names) {
-        std::cin >> s;
-        trie.insert(s);
-    }
+    for (auto& s : names) std::cin >> s;
+    Trie<> trie(names);
 
     const mint half = mint(1) / 2;
     for (const auto& s : names) {
         // 真の接頭辞は必ず先、s を真の接頭辞にもつ名前は必ず後になる。
-        int v = 0, before = 0;
-        for (char c : s) {
-            before += trie.nodes[v].exist_count;
-            v = trie.step(v, c);
-        }
-        int after = trie.nodes[v].subtree_count - 1;
+        int before = trie.count_prefixes_of(s) - 1;
+        int after = trie.count_prefix(s) - 1;
         // 残りは最初に異なる文字の順序で決まり、確率 1/2 で先になる。
         int undecided = n - 1 - before - after;
         std::cout << 1 + before + half * undecided << '\n';

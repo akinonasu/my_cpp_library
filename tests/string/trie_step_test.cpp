@@ -31,10 +31,17 @@ void test(std::mt19937& rng) {
         }
         assert(ct.find(s) == v);
         int count = words.contains(s) ? words.at(s) : 0;
-        int sum = 0;
+        int sum = 0, prefixes = 0, longest = 0;
         for (const auto& [w, n] : words) {
             if (w.starts_with(s)) sum += n;
+            if (s.starts_with(w)) prefixes += n;
+            if (!n) continue;
+            int k = 0;
+            while (k < int(s.size()) && k < int(w.size()) && s[k] == w[k]) ++k;
+            if (k > longest) longest = k;
         }
+        assert(ct.count_prefixes_of(s) == prefixes);
+        assert(ct.longest_prefix_length(s) == longest);
         assert(ct.count(s) == count);
         assert(ct.contains(s) == (count != 0));
         assert(ct.count_prefix(s) == sum);
@@ -86,6 +93,16 @@ void test(std::mt19937& rng) {
 }
 
 int main() {
+    Trie words(std::vector<std::string>{"", "ab", "ab", "abc", "a"});
+    assert(words.size() == 5 && words.get_id("ab") == 2 && words.get_id("") == 0);
+    assert(words.count_prefixes_of("abd") == 4 && words.count_prefix("ab") == 3);
+    assert(words.longest_prefix_length("abc", 3) == 2);
+    assert(words.longest_prefix_length("abc", 4) == 1);
+    assert(words.longest_prefix_length("abc", 6) == 0);
+    assert(words.erase("ab", 2) && words.longest_prefix_length("abc", 2) == 1);
+    assert(words.erase("abc") && words.longest_prefix_length("ab") == 1);
+    words.dump();
+
     std::mt19937 rng(1458179);
     test<26, 'a'>(rng);
     test<2, '0'>(rng);

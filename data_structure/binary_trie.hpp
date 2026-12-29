@@ -5,11 +5,19 @@
 #include <vector>
 
 // 非負整数の多重集合。値・XOR マスクは B ビット以内、1 <= B <= 63。順位は 0 始まり。
-// 初期化・size・empty・xor_all は O(1)。挿入は償却 O(B)、削除・個数・順位・XOR 検索は O(B)。
+// 空の構築・size・empty・xor_all は O(1)。n 要素からの構築 O(1+nB)。
+// 挿入は償却 O(B)、削除・個数・順位・XOR 検索は O(B)。
 // 挿入回数 q に対し空間 O(1+qB)。削除しても節点は保持する。節点数・要素数は int に収まること。
 template <int B = 63>
 struct BinaryTrie {
     static_assert(1 <= B && B <= 63);
+
+    BinaryTrie() = default;
+
+    template <class T>
+    explicit BinaryTrie(const std::vector<T>& a) {
+        for (long x : a) insert(x);
+    }
 
     int size() const { return nodes_[0].count; }
     bool empty() const { return size() == 0; }

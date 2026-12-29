@@ -7,13 +7,20 @@
 #include <iterator>
 #include <limits>
 #include <set>
+#include <vector>
 
 // 多重集合の小さい方から k 個の和。KLargestSum は大きい方から数える。
 // k >= 0。要素数 n が k 未満なら全要素の和、k = 0 なら 0。取得する和は long に収まること。
-// 初期化・sum・size・k は O(1)、挿入・削除 O(log(n+2))、set_k は O(1+移動個数 log(n+2))、空間 O(n)。
+// 空の構築・sum・size・k は O(1)、配列からの構築 O(n log(n+2))、挿入・削除・置換 O(log(n+2))。
+// set_k は O(1+移動個数 log(n+2))、空間 O(n)。初期値は long に収まる整数とする。
 template <class Compare = std::less<long>>
 struct KSmallestSum {
     explicit KSmallestSum(int k) : k_(k) { assert(k >= 0); }
+
+    template <class T>
+    KSmallestSum(int k, const std::vector<T>& a) : KSmallestSum(k) {
+        for (long x : a) insert(x);
+    }
 
     int size() const { return int(chosen_.size() + rest_.size()); }
     int k() const { return k_; }
@@ -46,6 +53,13 @@ struct KSmallestSum {
         it = rest_.find(x);
         if (it == rest_.end()) return false;
         rest_.erase(it);
+        return true;
+    }
+
+    // old_value を 1 個だけ new_value に置き換える。存在しなければ変更せず false。
+    bool replace(long old_value, long new_value) {
+        if (!erase(old_value)) return false;
+        insert(new_value);
         return true;
     }
 
