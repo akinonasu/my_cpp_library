@@ -3,13 +3,13 @@
 #include <limits>
 #include <vector>
 
+#include "../../data_structure/monoid.hpp"
+
 namespace internal {
 
 // 素数 p ごとに i と ip の間で値を伝播し、同時に合成数をふるい落とす。
-template <class T>
-void divisor_transform(std::vector<T>& a, bool multiples, bool inverse) {
-    assert(a.size() <= std::numeric_limits<int>::max());
-    int n = int(a.size());
+template <class F>
+void for_each_divisor_transform_pair(int n, bool multiples, bool inverse, F f) {
     std::vector<char> composite(n);
     for (int k = 1; k < n; ++k) {
         if (composite[k]) continue;
@@ -20,10 +20,18 @@ void divisor_transform(std::vector<T>& a, bool multiples, bool inverse) {
             int j = i * p;
             if (i > 1) composite[j - 1] = 1;
             int to = multiples ? i : j, from = multiples ? j : i;
-            if (inverse) a[to - 1] -= a[from - 1];
-            else a[to - 1] += a[from - 1];
+            f(to - 1, from - 1);
         }
     }
+}
+
+template <class T>
+void divisor_transform(std::vector<T>& a, bool multiples, bool inverse) {
+    assert(a.size() <= std::numeric_limits<int>::max());
+    for_each_divisor_transform_pair(int(a.size()), multiples, inverse, [&](int to, int from) {
+        if (inverse) a[to] -= a[from];
+        else a[to] += a[from];
+    });
 }
 
 }  // namespace internal
@@ -40,6 +48,28 @@ void divisor_zeta_transform(std::vector<T>& a, bool inverse = false) {
 template <class T>
 void multiple_zeta_transform(std::vector<T>& a, bool inverse = false) {
     internal::divisor_transform(a, true, inverse);
+}
+
+// 正整数 i の値を a[i-1] に置き、各 i の全約数（自身を含む）の値を可換モノイド M で集計する。
+// M::commutative = true を明示すること。逆元・冪等性は不要。空配列も可、長さ n は int。
+// 演算・コピーが O(1) なら時間 O(n log log(n+3))、追加空間 O(n)。
+template <class M>
+    requires M::commutative
+void divisor_fold(std::vector<typename M::S>& a) {
+    assert(a.size() <= std::numeric_limits<int>::max());
+    internal::for_each_divisor_transform_pair(int(a.size()), false, false, [&](int to, int from) {
+        a[to] = M::op(a[to], a[from]);
+    });
+}
+
+// 各 i の全倍数（自身を含む、n 以下）の値を可換モノイド M で集計する。条件・計算量は divisor_fold と同じ。
+template <class M>
+    requires M::commutative
+void multiple_fold(std::vector<typename M::S>& a) {
+    assert(a.size() <= std::numeric_limits<int>::max());
+    internal::for_each_divisor_transform_pair(int(a.size()), true, false, [&](int to, int from) {
+        a[to] = M::op(a[to], a[from]);
+    });
 }
 
 // gcd(i, j) = k となる a[i-1] * b[j-1] の総和を c[k-1] に返す。入力の長さは等しいこと。

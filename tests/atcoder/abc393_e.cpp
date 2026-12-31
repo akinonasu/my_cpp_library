@@ -20,11 +20,11 @@ int main() {
     multiple_zeta_transform(count);
 
     // d の倍数が k 個以上あれば、指定された倍数を含めて k 個選べる。
-    // d を昇順に試して上書きすると、各 x に対して条件を満たす最大の約数が残る。
-    std::vector<int> best(m + 1);
+    // 条件を満たす d 自身を置き、各 x の約数の最大値を求める。
+    std::vector<int> best(m);
     for (int d = 1; d <= m; ++d) {
-        if (count[d - 1] < k) continue;
-        for (int x = d; x <= m; x += d) best[x] = d;
+        if (count[d - 1] >= k) best[d - 1] = d;
     }
-    for (int x : a) std::cout << best[x] << '\n';
+    divisor_fold<monoid::Max<int>>(best);
+    for (int x : a) std::cout << best[x - 1] << '\n';
 }

@@ -19,6 +19,9 @@
 
 | 問題 | 組み合わせ | 着眼点 |
 |---|---|---|
+| [AGC038 C](agc038_c.cpp) | GCD 畳み込み × LCM の恒等式 | lcm(x,y) = xy / gcd(x,y) に直し、GCD 別の重み付き和から LCM の総和を求める |
+| [ARC197 C](arc197_c.cpp) | 素数篩 × Fenwick 木 | 素数の個数で探索範囲を保証し、倍数を削除した後の k 番目を探す |
+| [ABC191 F](abc191_f.cpp) | 疎な約数列挙 × GCD | 各約数の倍数だけで GCD を集約し、値域全体を確保しない |
 | [ABC168 E](abc168_e.cpp) | 方向の正規化・90度回転 × 組合せ | 直交する方向を対にして、片方だけから選ぶ通り数を掛け合わせる |
 | [AWC0228 E](awc0228_e.cpp) | 区間併合 × 直交線分交差数 | 同方向の重複を消して縦横の交差を引く |
 | [AWC0229 E](awc0229_e.cpp) | 区間交差数 × 転倒数 | 円を軸上の区間に射影し、閉区間の交差対数から両端が厳密に包含される対を引く |
@@ -374,6 +377,13 @@
 
 ### 数学
 
+- [素数ごとの階乗の指数から約数の個数を求める](abc052_c.cpp)（[ABC052 C](https://atcoder.jp/contests/abc052/tasks/arc067_a)）
+- [二重階乗の末尾ゼロを階乗中の 5 の指数から求める](abc148_e.cpp)（[ABC148 E](https://atcoder.jp/contests/abc148/tasks/abc148_e)）
+- [上限を超えずに LCM を計算する](typical90_038.cpp)（[典型90 038](https://atcoder.jp/contests/typical90/tasks/typical90_al)）
+- [2 の指数を揃え、半分にした数の LCM を上限まで累積する](abc150_d.cpp)（[ABC150 D](https://atcoder.jp/contests/abc150/tasks/abc150_d)）
+- [約数ごとに入力中の倍数の GCD を疎な辞書で集計する](abc191_f.cpp)（[ABC191 F](https://atcoder.jp/contests/abc191/tasks/abc191_f)）
+- [GCD 別の積の和を畳み込みで求め、LCM の総和に変換する](agc038_c.cpp)（[AGC038 C](https://atcoder.jp/contests/agc038/tasks/agc038_c)）
+- [残る素数の個数で範囲を保証し、倍数を削除して k 番目を Fenwick 木で求める](arc197_c.cpp)（[ARC197 C](https://atcoder.jp/contests/arc197/tasks/arc197_c)）
 - [障害物のない盤面で右・下への経路数を二項係数で求める](abc034_c.cpp)（[ABC034 C](https://atcoder.jp/contests/abc034/tasks/abc034_c)）
 - [疎な壁を最初に踏む経路数を引いて単調経路数を求める](dp_y.cpp)（[EDPC Y](https://atcoder.jp/contests/dp/tasks/dp_y)）
 - [N 個の GCD の総和を倍数方向の Möbius 反転で求める](abc162_e.cpp)（[ABC162 E](https://atcoder.jp/contests/abc162/tasks/abc162_e)）
@@ -401,7 +411,7 @@
 - [整数 k 乗根と区間篩で素数べきを数え、最小公倍数の種類数を求める](abc412_e.cpp)（[ABC412 E](https://atcoder.jp/contests/abc412/tasks/abc412_e)）
 - [2つの剰余の積を、床関数の和・添字との積の和・二乗和に帰着する](abc402_g.cpp)（[ABC402 G](https://atcoder.jp/contests/abc402/tasks/abc402_g)）
 - [素因数がちょうど2種類の整数を篩で選び、その平方から指定値以下の最大値を探す](abc400_e.cpp)（[ABC400 E](https://atcoder.jp/contests/abc400/tasks/abc400_e)）
-- [倍数ゼータ変換で倍数の個数を数え、各要素を含む K 個の GCD を最大化する](abc393_e.cpp)（[ABC393 E](https://atcoder.jp/contests/abc393/tasks/abc393_e)）
+- [倍数ゼータ変換で倍数の個数を数え、約数方向の max 集約で各要素を含む K 個の GCD を最大化する](abc393_e.cpp)（[ABC393 E](https://atcoder.jp/contests/abc393/tasks/abc393_e)）
 - [集合を表す多項式を自己畳み込みし、等差数列になる三つ組の両端を数える](abc392_g.cpp)（[ABC392 G](https://atcoder.jp/contests/abc392/tasks/abc392_g)）
 - [XOR 変換で部分列の集計を変換先ごとの独立な計算に分ける](abc367_g.cpp)（[ABC367 G](https://atcoder.jp/contests/abc367/tasks/abc367_g)）
 - [GF(2) の解空間の基底を各ビットに割り当て、隣接頂点の XOR が0になる正整数を構成する](abc366_g.cpp)（[ABC366 G](https://atcoder.jp/contests/abc366/tasks/abc366_g)）
