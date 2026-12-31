@@ -17,6 +17,8 @@
 - [独自の比較関数で分数を探索する](#example-stern-brocot-tree-3)
 - [Stern–Brocot 木をたどる](#example-stern-brocot-tree-4)
 - [素因数分解・約数・数論関数](#example-prime)
+- [階乗に含まれる素数の指数](#example-factorial-prime-exponent)
+- [上限を超えない最小公倍数](#example-lcm-at-most)
 - [行列累乗・逆行列と連立一次方程式](#example-matrix)
 - [線形漸化式の第 n 項を求める](#example-linear-recurrence)
 - [ボスタン–モリ法で遠い項を求める](#example-bostan-mori)
@@ -30,6 +32,7 @@
 - [素数を法とする平方根を求める](#example-mod-sqrt)
 - [XOR の連立方程式を解く](#example-solve-gf2)
 - [最大公約数・最小公倍数ごとに積を集計する](#example-divisor-convolution)
+- [約数・倍数ごとの最大値・最小値などを集計する](#example-divisor-fold)
 - [多項式の変数を平行移動する](#example-taylor-shift)
 - [等差数列の剰余が指定範囲に入る個数を数える](#example-count-mod-less)
 - [合同式の乗法位数を求める](#example-multiplicative-order)
@@ -410,6 +413,43 @@ int main() {
 
 [ABC371 G](../tests/atcoder/abc371_g.cpp) は置換の閉路を共通の回数だけ回転させます。閉路長を素因数分解し、既に選んだ回転回数の条件を素数冪ごとの剰余で持つと、巨大な最小公倍数を作らずに辞書順最小化できます。
 
+<a name="example-factorial-prime-exponent"></a>
+
+## 階乗に含まれる素数の指数
+`prime::factorial_prime_exponent(n, p)` は `n!` の素因数分解で素数 `p` が何個含まれるかを返します。n は非負、p は素数と分かっている値（2 以上）です。階乗や p のべき乗を直接作らず、時間 O(1 + logₚ(n+1))、追加空間 O(1) で求めます。
+
+```cpp
+#include "math/prime.hpp"
+#include <cassert>
+
+int main() {
+    assert(prime::factorial_prime_exponent(10, 2) == 8);
+    assert(prime::factorial_prime_exponent(10, 5) == 2);
+    assert(prime::factorial_prime_exponent(0, 2) == 0);
+}
+```
+
+- [ABC052 C](../tests/atcoder/abc052_c.cpp)：N! の各素数指数に 1 を足して掛け、約数の個数を求める。
+- [ABC148 E](../tests/atcoder/abc148_e.cpp)：偶数の二重階乗は 2^(N/2) × (N/2)!。末尾の 0 の個数を 5 の指数として求める。
+
+<a name="example-lcm-at-most"></a>
+
+## 上限を超えない最小公倍数
+`lcm_at_most(a, b, limit)` は非負の long 整数を受け取り、最小公倍数が limit 以下ならその値、超えるなら -1 を返します。0 を含めば最小公倍数は 0。上限と等しい値も成功です。積を作る前に上限を確認するため、long に収まらない LCM を誤って計算しません。時間 O(log(min(a,b)+2))、追加空間 O(1)。
+
+```cpp
+#include "math/lcm_at_most.hpp"
+#include <cassert>
+
+int main() {
+    assert(lcm_at_most(6, 10, 30) == 30);
+    assert(lcm_at_most(6, 10, 29) == -1);
+    assert(lcm_at_most(0, 10, 0) == 0);
+}
+```
+
+[典型90 038](../tests/atcoder/typical90_038.cpp) は LCM を直接上限と比較し、[ABC150 D](../tests/atcoder/abc150_d.cpp) は正整数の LCM を累積して候補範囲を超えたら終了します。後者では 2 の素数指数が揃う条件も別に判定します。途中で 0 が現れる可能性のある列では、途中の LCM が上限を超えたことだけで最終結果を打ち切れません。
+
 <a name="example-matrix"></a>
 
 ## 行列累乗・逆行列と連立一次方程式
@@ -725,6 +765,51 @@ int main() {
     assert((a == std::vector<long>{4, 2, 1, 1}));
 }
 ```
+
+### 順序なしの GCD 別ペア数
+正の整数の出現回数を `freq[x - 1]` として持ち、倍数の出現回数から 2 個を選び、逆変換します。同じ値でも異なる添字の組は数え、自分自身との組は除きます（`gcd_convolution(freq, freq)` は順序付きで自己ペアを含みます）。
+
+```cpp
+#include "math/choose2.hpp"
+#include "math/convolution/divisor_convolution.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<long> freq{0, 2, 1};  // 値 2, 2, 3
+    multiple_zeta_transform(freq);
+    for (auto& x : freq) x = choose2(x);
+    multiple_zeta_transform(freq, true);
+    assert((freq == std::vector<long>{2, 1, 0}));
+}
+```
+
+[AGC038 C](../tests/atcoder/agc038_c.cpp) は LCM の総和ですが、lcm(x,y) = xy / gcd(x,y) を使うと、重み付き GCD 畳み込みで求められます。LCM が値域を超えても取りこぼしません。
+
+<a name="example-divisor-fold"></a>
+
+## 約数・倍数ごとの最大値・最小値などを集計する
+`divisor_fold<M>(a)` は正整数 i の全約数に対応する値を、`multiple_fold<M>(a)` は i の全倍数（配列の長さ以下）に対応する値を、可換モノイド M の演算で集約して配列を上書きします。正整数 i の値は `a[i-1]`。入力に含まれない値はモノイドの単位元で初期化します。max・min・GCD・XOR などに使えますが、逆変換はありません。時間 O(n log log(n+3)) 回の演算、追加空間 O(n)。
+
+```cpp
+#include "data_structure/monoid.hpp"
+#include "math/convolution/divisor_convolution.hpp"
+#include <cassert>
+#include <vector>
+
+int main() {
+    std::vector<int> a{4, 1, 7, 3};
+    auto b = a;
+    divisor_fold<monoid::Max<int>>(a);
+    multiple_fold<monoid::Max<int>>(b);
+    assert((a == std::vector<int>{4, 4, 7, 4}));
+    assert((b == std::vector<int>{7, 3, 7, 3}));
+}
+```
+
+[ABC393 E](../tests/atcoder/abc393_e.cpp) では、まず `multiple_zeta_transform(count)` で各 d の倍数の個数を数え、個数が K 以上の d を候補にして `divisor_fold<monoid::Max<int>>(best)` で各値の適格な約数の最大値を得ます。
+
+値域が大きく密な配列が作れない場合は別の方法を選びます。[ABC191 F](../tests/atcoder/abc191_f.cpp) は各入力値の約数だけを列挙し、辞書の各約数に GCD を集約します。[ARC197 C](../tests/atcoder/arc197_c.cpp) は素数の個数から有限の探索上限を保証し、倍数の削除後に Fenwick 木で残った整数の k 番目を求めます。
 
 <a name="example-taylor-shift"></a>
 

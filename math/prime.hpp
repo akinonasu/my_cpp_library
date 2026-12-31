@@ -395,6 +395,18 @@ inline long divisor_sum(long n) {
     return ans;
 }
 
+// n! に含まれる素数 p の指数。n >= 0、p は素数（2 以上）。
+// 時間 O(1 + log_p(n+1))、追加空間 O(1)。素数べきや階乗そのものは作らない。
+inline long factorial_prime_exponent(long n, long p) {
+    assert(n >= 0 && p >= 2);
+    long ans = 0;
+    while (n >= p) {
+        n /= p;
+        ans += n;
+    }
+    return ans;
+}
+
 // n >= 1 のメビウス関数。平方因子を持てば 0、そうでなければ (-1)^(素因数の個数)。
 inline int mobius(long n) {
     int ans = 1;
