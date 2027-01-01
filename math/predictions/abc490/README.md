@@ -28,7 +28,7 @@ ABC490（2026年12月26日 21:00 JST 開始予定）に向けた、独自の練�
 [AtCoderの現行生成AIルール（20261014版）](https://info.atcoder.jp/entry/llm-rules-ja) に従い、コンテスト開始前に公開され、第三者が公開日時と内容を確認できるコードを利用する場合は、提出コードに参照URLを添付してください。単体版にもリポジトリURLをコメントとして記載しています。実際の問題に合うかの判断、修正、提出は本人が行い、コンテスト中の生成AIによる解法作成・修正・デバッグは行わないでください。このフォルダは公式問題の解答ではありません。
 
 ```sh
-g++ -std=c++23 -O2 predictions/abc490/modular_inversions/solution.cpp -o /tmp/prediction
+g++ -std=c++23 -O2 math/predictions/abc490/modular_inversions/solution.cpp -o /tmp/prediction
 ```
 
-ライブラリ版・単体版のサンプル検証：`bash predictions/abc490/test.sh`（通常・LOCAL・UBSan）。
+ライブラリ版・単体版のサンプル検証：`bash math/predictions/abc490/test.sh`（通常・LOCAL・UBSan）。

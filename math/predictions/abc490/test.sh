@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd "$(dirname "${BASH_SOURCE[0]}")/../.."
+cd "$(dirname "${BASH_SOURCE[0]}")/../../.."
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cxx=${CXX:-g++}
@@ -10,7 +10,7 @@ for mode in normal local ubsan; do
     if [[ "$mode" == local ]]; then flags+=(-DLOCAL); fi
     if [[ "$mode" == ubsan ]]; then flags+=(-fsanitize=undefined -fno-sanitize-recover=all); fi
     for problem in "${problems[@]}"; do
-        dir="predictions/abc490/$problem"
+        dir="math/predictions/abc490/$problem"
         for file in main.cpp solution.cpp; do
             if [[ "$file" == main.cpp ]]; then
                 "$cxx" "${flags[@]}" -I. "$dir/$file" -o "$tmp/run"
