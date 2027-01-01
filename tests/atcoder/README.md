@@ -19,6 +19,13 @@
 
 | 問題 | 組み合わせ | 着眼点 |
 |---|---|---|
+| [ABC478 F](abc478_f.cpp) | 単調スタック × 木の探索順 | 木を作らず、各頂点の親を選べる位置の区間を直前の大きい値で決める |
+| [ABC405 F](abc405_f.cpp) | 円の弦 × 括弧列 × 区間最小値 | 弦を開閉括弧にし、両端を共通に囲む弦の数を深さの最小値から求める |
+| [ABC461 G](abc461_g.cpp) | 整数重み最適化 × 二部マッチング | 一般グラフの頂点を左右に複製し、重みの最大和を最大独立集合のサイズから求める |
+| [ABC366 F](abc366_f.cpp) | 一次関数 × 偏角ソート × DP | 関数の交換順の利得差を外積にして、偏角順に並べた後は個数 DP で選ぶ |
+| [ABC248 G](abc248_g.cpp) | Euler の φ 関数 × 木の経路集計 | GCD を約数ごとに分け、倍数の頂点だけ残した森の辺の寄与を合計する |
+| [ABC360 F](abc360_f.cpp) | 区間交差 × 二次元走査線 × 遅延セグ木 | 選ぶ区間を点にし、交差条件の二つの長方形が最も重なる座標を求める |
+| [AWC0231 E](awc0231_e.cpp) | 括弧の累積深さ × セグ木の境界探索 | 深さの下限・上限に違反する位置と最大深さへ初めて届く位置を探し、同じ深さの終点を数える |
 | [AGC038 C](agc038_c.cpp) | GCD 畳み込み × LCM の恒等式 | lcm(x,y) = xy / gcd(x,y) に直し、GCD 別の重み付き和から LCM の総和を求める |
 | [ARC197 C](arc197_c.cpp) | 素数篩 × Fenwick 木 | 素数の個数で探索範囲を保証し、倍数を削除した後の k 番目を探す |
 | [ABC191 F](abc191_f.cpp) | 疎な約数列挙 × GCD | 各約数の倍数だけで GCD を集約し、値域全体を確保しない |
@@ -90,6 +97,7 @@
 
 ### 配列・集合
 
+- [深さの下限・上限に違反する位置と最大深さへ初めて届く位置を探し、同じ深さの終点を数える](awc0231_e.cpp)（[AWC0231 E](https://atcoder.jp/contests/awc0231/tasks/awc0231_e)）
 - [元の列の一点更新を2重累積和の等差数列加算に変え、3重累積和を区間和で読む](abc256_f.cpp)（[ABC256 F](https://atcoder.jp/contests/abc256/tasks/abc256_f)）
 - [窓をまたぐ転倒の総数は不変なので、窓内の転倒数の平均を引いてシャッフル後の平均を足す](abc380_g.cpp)（[ABC380 G](https://atcoder.jp/contests/abc380/tasks/abc380_g)）
 - [2本の接頭辞をMoの帯順で動かし、Fenwick木で値の個数と総和を管理して絶対差和を更新する](abc384_g.cpp)（[ABC384 G](https://atcoder.jp/contests/abc384/tasks/abc384_g)）
@@ -170,6 +178,8 @@
 
 ### グラフ・木
 
+- [木を作らず、各頂点の親を選べる位置の区間を直前の大きい値で決める](abc478_f.cpp)（[ABC478 F](https://atcoder.jp/contests/abc478/tasks/abc478_f)）
+- [一般グラフの頂点を左右に複製し、重みの最大和を最大独立集合のサイズから求める](abc461_g.cpp)（[ABC461 G](https://atcoder.jp/contests/abc461/tasks/abc461_g)）
 - [部分木への加算をまとめ、根からの和を求める](abc138_d.cpp)（[ABC138 D](https://atcoder.jp/contests/abc138/tasks/abc138_d)）
 - [辺を切った親側への加算を全体加算と部分木減算に直す](abc187_e.cpp)（[ABC187 E](https://atcoder.jp/contests/abc187/tasks/abc187_e)）
 - [色付き辺を部分木と色の矩形にし、根からの色別本数と長さを経路の差分で求める](abc133_f.cpp)（[ABC133 F](https://atcoder.jp/contests/abc133/tasks/abc133_f)）
@@ -312,6 +322,7 @@
 
 ### 列・DP
 
+- [関数の交換順の利得差を外積にして、偏角順に並べた後は個数 DP で選ぶ](abc366_f.cpp)（[ABC366 F](https://atcoder.jp/contests/abc366/tasks/abc366_f)）
 - [平均が K 以上の区間数を全区間数から累積和の転倒数を引いて求める](arc075_c.cpp)（[ARC075 E](https://atcoder.jp/contests/arc075/tasks/arc075_c)）
 - [半径の二分探索と閉区間内の個数で K 番目の距離を求める](abc364_d.cpp)（[ABC364 D](https://atcoder.jp/contests/abc364/tasks/abc364_d)）
 - [T シャツのまとめ買いを長さ制限つき区間減算に直し、全て 0 にする最小回数を求める](abc490_e.cpp)（[ABC490 E](https://atcoder.jp/contests/abc490/tasks/abc490_e)）
@@ -377,6 +388,7 @@
 
 ### 数学
 
+- [GCD を約数ごとに分け、倍数の頂点だけ残した森の辺の寄与を合計する](abc248_g.cpp)（[ABC248 G](https://atcoder.jp/contests/abc248/tasks/abc248_g)）
 - [素数ごとの階乗の指数から約数の個数を求める](abc052_c.cpp)（[ABC052 C](https://atcoder.jp/contests/abc052/tasks/arc067_a)）
 - [二重階乗の末尾ゼロを階乗中の 5 の指数から求める](abc148_e.cpp)（[ABC148 E](https://atcoder.jp/contests/abc148/tasks/abc148_e)）
 - [上限を超えずに LCM を計算する](typical90_038.cpp)（[典型90 038](https://atcoder.jp/contests/typical90/tasks/typical90_al)）
@@ -496,6 +508,8 @@
 
 ### 幾何
 
+- [弦を開閉括弧にし、両端を共通に囲む弦の数を深さの最小値から求める](abc405_f.cpp)（[ABC405 F](https://atcoder.jp/contests/abc405/tasks/abc405_f)）
+- [選ぶ区間を点にし、交差条件の二つの長方形が最も重なる座標を求める](abc360_f.cpp)（[ABC360 F](https://atcoder.jp/contests/abc360/tasks/abc360_f)）
 - [順列の添字と値を平面の点にし、最小全域木の各頂点に接続する最短辺から最近点距離を求める](abc283_f.cpp)（[ABC283 F](https://atcoder.jp/contests/abc283/tasks/abc283_f)）
 - [距離の k 番目を半径の二分探索にし、ひし形を軸平行矩形に移して点数を数える](abc233_h.cpp)（[ABC233 Ex](https://atcoder.jp/contests/abc233/tasks/abc233_h)）
 - [直交多角形の向きから縦辺ごとの符号を決め、矩形加算と一点取得で内外判定を一括計算する](abc211_f.cpp)（[ABC211 F](https://atcoder.jp/contests/abc211/tasks/abc211_f)）
