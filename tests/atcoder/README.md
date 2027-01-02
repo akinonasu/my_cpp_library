@@ -15,12 +15,19 @@
 
 - [Σを減らす・区間を捉える練習（11問）](../../docs/sum-interval-practice.md)
 
+- [DP の発想別練習（28問）](../../docs/dp-practice.md)
+
 ## 分野をまたぐ組み合わせ
 
 問題を別の形に変換してから、もう一つのライブラリで解く使用例です。
 
 | 問題 | 組み合わせ | 着眼点 |
 |---|---|---|
+| [ABC234 G](abc234_g.cpp) | 分割 DP × 単調スタック × 累積和 | 最後の区間の最大値・最小値の変化を分離し、開始位置ごとの寄与をまとめる |
+| [ABC217 F](abc217_f.cpp) | 区間 DP × 組合せ | 先頭の相手を固定して内側と右側へ分け、独立した操作列を順序を保って混ぜる |
+| [ABC341 F](abc341_f.cpp) | 重み順グラフ DP × 01ナップサック | 駒1個の操作回数を独立に考え、小さい重みから確定させる |
+| [ABC387 F](abc387_f.cpp) | SCC × 木 DP × 累積和 | 閉路を同値の成分に縮約し、親以下の子の値を累積和で集計する |
+| [ABC235 F](abc235_f.cpp) | 桁 DP × bitmask × 個数と総和 | 必要数字の出現集合を状態にし、末尾に桁を付けたときの総和を計算する |
 | [ABC378 E](abc378_e.cpp) | 累積和の剰余 × 転倒数 | 区間剰余和の二重和を線形の寄与と負の差の補正回数に分ける |
 | [ABC351 F](abc351_f.cpp) | 個数と総和 × Wavelet Matrix | 右端を固定し、左側で値が小さい要素の個数と和を取得する |
 | [ABC356 E](abc356_e.cpp) | 商の区間分解 × 累積和 | 小さい値を固定して商が等しい値域ごとに組数を数える |
@@ -193,6 +200,9 @@
 
 ### グラフ・木
 
+- [コマ1個の最大操作回数を重み順に確定しナップサックで子の選択を行う](abc341_f.cpp)（[ABC341 F](https://atcoder.jp/contests/abc341/tasks/abc341_f)）
+- [大小関係の閉路をSCCに縮約し、親以下の子の値を累積和で集計する](abc387_f.cpp)（[ABC387 F](https://atcoder.jp/contests/abc387/tasks/abc387_f)）
+- [全方位木DPで辺を渡る時だけ観光費を含め、自分自身を除外する](abc222_f.cpp)（[ABC222 F](https://atcoder.jp/contests/abc222/tasks/abc222_f)）
 - [安い星を順に追加して元頂点の切れ目の新規被覆長から最小全域木を求める](abc364_f.cpp)（[ABC364 F](https://atcoder.jp/contests/abc364/tasks/abc364_f)）
 - [木を作らず、各頂点の親を選べる位置の区間を直前の大きい値で決める](abc478_f.cpp)（[ABC478 F](https://atcoder.jp/contests/abc478/tasks/abc478_f)）
 - [一般グラフの頂点を左右に複製し、重みの最大和を最大独立集合のサイズから求める](abc461_g.cpp)（[ABC461 G](https://atcoder.jp/contests/abc461/tasks/abc461_g)）
@@ -338,6 +348,16 @@
 
 ### 列・DP
 
+- [前の列で上・下・どちらにも置かない3状態で隣接を避ける](abc490_c.cpp)（[ABC490 C](https://atcoder.jp/contests/abc490/tasks/abc490_c)）
+- [今まで選んだ個数の偶奇だけを保持して次の得点を決める](abc369_d.cpp)（[ABC369 D](https://atcoder.jp/contests/abc369/tasks/abc369_d)）
+- [選択数と余りで状態をまとめ、最大の総和を求める](abc281_d.cpp)（[ABC281 D](https://atcoder.jp/contests/abc281/tasks/abc281_d)）
+- [各パラメータを上限で丸めて基数表現の多次元DPにする](abc322_e.cpp)（[ABC322 E](https://atcoder.jp/contests/abc322/tasks/abc322_e)）
+- [部分和DPに直前の要素の削除状態を加え、削除区間数を最小化する](abc275_f.cpp)（[ABC275 F](https://atcoder.jp/contests/abc275/tasks/abc275_f)）
+- [移動長の区間への遷移を差分で一括加算する](abc179_d.cpp)（[ABC179 D](https://atcoder.jp/contests/abc179/tasks/abc179_d)）
+- [許容される直前の値の総和を全体から禁止区間を引いて求める](abc253_e.cpp)（[ABC253 E](https://atcoder.jp/contests/abc253/tasks/abc253_e)）
+- [分割DPで最後の区間の最大・最小の寄与を単調スタックと累積和でまとめる](abc234_g.cpp)（[ABC234 G](https://atcoder.jp/contests/abc234/tasks/abc234_g)）
+- [最後の合体位置で区間を分割して最小コストを求める](dp_n.cpp)（[EDPC N](https://atcoder.jp/contests/dp/tasks/dp_n)）
+- [先頭の相手を固定した区間DPに、操作順を混ぜる組合せを掛ける](abc217_f.cpp)（[ABC217 F](https://atcoder.jp/contests/abc217/tasks/abc217_f)）
 - [区間の最初の同値要素に種類数の寄与を担当させる](abc371_e.cpp)（[ABC371 E](https://atcoder.jp/contests/abc371/tasks/abc371_e)）
 - [値の連続塊の先頭を担当する位置を前後の値から数える](abc390_f.cpp)（[ABC390 F](https://atcoder.jp/contests/abc390/tasks/abc390_f)）
 - [右端を固定し禁止区間を含まない左端の境界を追う](abc377_d.cpp)（[ABC377 D](https://atcoder.jp/contests/abc377/tasks/abc377_d)）
@@ -411,6 +431,9 @@
 
 ### 数学
 
+- [必要数字の集合を状態にして、桁DPで値の個数と総和を同時に求める](abc235_f.cpp)（[ABC235 F](https://atcoder.jp/contests/abc235/tasks/abc235_f)）
+- [レア枚数の確率分布をDPで求め、自己ループを移項して期待値を計算する](abc382_e.cpp)（[ABC382 E](https://atcoder.jp/contests/abc382/tasks/abc382_e)）
+- [各ルーレットの0点自己ループを除いた期待費用を比較する](abc314_e.cpp)（[ABC314 E](https://atcoder.jp/contests/abc314/tasks/abc314_e)）
 - [面積の四重和を横幅と縦幅の総和の積に分解する](arc071_b.cpp)（[ABC058 D](https://atcoder.jp/contests/abc058/tasks/arc071_b)）
 - [商が一定の値域を頻度の累積和で集計する](abc356_e.cpp)（[ABC356 E](https://atcoder.jp/contests/abc356/tasks/abc356_e)）
 - [添字と順列値の共通約数を別々に数え、二次元表を持たず同時に GCD が 1 より大きい組を集計する](abc230_g.cpp)（[ABC230 G](https://atcoder.jp/contests/abc230/tasks/abc230_g)）

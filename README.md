@@ -30,6 +30,8 @@
 
 - [Σを減らす・区間を捉える練習（11問）](docs/sum-interval-practice.md)：全探索から寄与・境界・集約へ、段階ヒント付き。
 
+- [DP の発想別練習（28問）](docs/dp-practice.md)：状態・初期化・遷移・計算順・計算量を順に考える。
+
 ## 使い方と検証
 
 - [独自の予想問題・事前練習](math/predictions/README.md)
