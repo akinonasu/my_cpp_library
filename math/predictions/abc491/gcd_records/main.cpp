@@ -1,6 +1,6 @@
 // ABC491向け独自練習問題（公式問題の解答ではありません）。
 // Source: https://github.com/akinonasu/my_cpp_library/blob/main/math/predictions/abc491/gcd_records/main.cpp
-#include "math/lcm_at_most.hpp"
+#include "utility/util.hpp"
 #include <algorithm>
 #include <array>
 #include <iostream>

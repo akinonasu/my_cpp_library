@@ -1,5 +1,5 @@
 #include "math/convolution/bitwise_convolution.hpp"
-#include "math/geometric_power_sum.hpp"
+#include "utility/util.hpp"
 #include "math/modint.hpp"
 
 #include <bit>

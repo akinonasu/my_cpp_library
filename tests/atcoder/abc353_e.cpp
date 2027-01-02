@@ -1,5 +1,5 @@
 #include "string/trie.hpp"
-#include "math/choose2.hpp"
+#include "utility/util.hpp"
 
 #include <iostream>
 #include <string>

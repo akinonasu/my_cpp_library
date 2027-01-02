@@ -7,7 +7,7 @@
 #include <string_view>
 #include <utility>
 #include <vector>
-#include "../algorithm/coordinate_compress.hpp"
+#include "../utility/util.hpp"
 
 namespace internal {
 

@@ -1,4 +1,4 @@
-#include "math/geometric_power_sum.hpp"
+#include "utility/util.hpp"
 #include "math/modint.hpp"
 
 #include <cassert>

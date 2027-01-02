@@ -3,7 +3,7 @@
 #include <iterator>
 #include <limits>
 #include <vector>
-#include "../kth_root_integer.hpp"
+#include "../../utility/util.hpp"
 
 // floor(n/k) (1 <= k <= n) の異なる値 x を昇順に並べ、その各点での累積和
 // F(x) = Σ_{i<=x} f(i), G(x) = Σ_{j<=x} g(j) から、同じ順に Σ_{ij<=x} f(i)g(j) を返す。

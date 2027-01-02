@@ -1,5 +1,6 @@
 #pragma once
 #include <algorithm>
+#include <bit>
 #include <cassert>
 #include <charconv>
 #include <cstddef>
@@ -95,6 +96,88 @@ constexpr auto mod(T a, U m) {
     return r;
 }
 
+// 整数・数え上げ
+
+// n 個の相異なる要素から順序を区別せず 2 個を選ぶ組数 nC2。
+// 0 <= n <= 2^32 (LP64 の long に結果が収まる範囲)。n = 0, 1 なら 0。
+// 時間 O(1)、追加空間 O(1)。
+constexpr long choose2(long n) {
+    assert(0 <= n && n <= (1L << 32));
+    // n <= 2^32 なら 2 で割る前の積も unsigned long に収まる。
+    // n = 0 の場合も符号なし整数演算なので 0 になる。
+    auto m = static_cast<unsigned long>(n);
+    return long(m * (m - 1) / 2);
+}
+
+// 非負整数 a, b の最小公倍数が limit 以下ならその値、超えるなら -1 を返す。
+// 0 <= a, b, limit <= LONG_MAX。a または b が 0 なら 0。
+// 掛け算の前に上限を調べるのでオーバーフローしない。時間 O(log(min(a, b)+2))、追加空間 O(1)。
+inline long lcm_at_most(long a, long b, long limit) {
+    assert(0 <= a && 0 <= b && 0 <= limit);
+    if (a == 0 || b == 0) return 0;
+    a /= std::gcd(a, b);
+    if (a > limit / b) return -1;
+    return a * b;
+}
+
+// x^k <= n を満たす最大の非負整数 x を返す。k >= 1。既定値は平方根の切り捨て。
+// 乗算前に除算で上限を確認し、64 bit 全域で桁あふれを避ける。時間 O(log(n+2))、空間 O(1)。
+inline std::uint64_t kth_root_integer(std::uint64_t n, int k = 2) {
+    assert(k >= 1);
+    if (k == 1 || n <= 1) return n;
+    if (k >= 64) return 1;
+    auto fits = [n, k](std::uint64_t x) {
+        std::uint64_t value = 1;
+        for (int i = 0; i < k; ++i) {
+            if (value > n / x) return false;
+            value *= x;
+        }
+        return true;
+    };
+    std::uint64_t lo = 1, hi = std::uint64_t{1} << ((std::bit_width(n) + k - 1) / k);
+    while (hi - lo > 1) {
+        auto mid = lo + (hi - lo) / 2;
+        if (fits(mid))
+            lo = mid;
+        else
+            hi = mid;
+    }
+    return lo;
+}
+
+// floor(n/i) が一定となる極大区間 [l, r) を昇順に列挙し、f(l, r, 商) を呼ぶ。
+// 0 <= n < LONG_MAX、対象は 1 <= i <= n。n = 0 なら呼び出さない。
+// f が O(1) のとき時間 O(√n)、追加空間 O(1)。
+template <class F>
+void for_each_quotient(long n, F f) {
+    assert(0 <= n && n < std::numeric_limits<long>::max());
+    for (long l = 1; l <= n;) {
+        long q = n / l;
+        long r = n / q + 1;
+        f(l, r, q);
+        l = r;
+    }
+}
+
+// {r^n, Σ_{0 <= i < n} r^i} を返す。n >= 0、n = 0 なら {1, 0}。
+// T は 0, 1 と途中の加算・乗算を表せること。除算せず、合成数を法とする ModInt でも使える。
+// 加算・乗算の回数は O(log(n+1))、追加空間 O(1)。
+template <class T>
+constexpr std::pair<T, T> geometric_power_sum(T r, long n) {
+    assert(n >= 0);
+    T power(1), sum(0);
+    for (int i = int(std::bit_width(static_cast<unsigned long>(n))) - 1; i >= 0; --i) {
+        // 読み終えた上位ビットが k なら、まず k 項を 2 組つなぎ、次のビットが 1 なら 1 項足す。
+        sum = sum + power * sum;
+        power = power * power;
+        if ((n >> i) & 1) {
+            sum = sum + power;
+            power = power * r;
+        }
+    }
+    return {power, sum};
+}
+
 template <class T>
 inline constexpr T INF = std::numeric_limits<T>::max() / 2;
 
@@ -135,6 +218,79 @@ std::vector<T> doubled_vec(const std::vector<T>& v) {
     res.insert(res.end(), v.begin(), v.end());
     res.insert(res.end(), v.begin(), v.end());
     return res;
+}
+
+// 配列・順列
+
+// p[i] = value(0) + ... + value(i-1) となる長さ n+1 の累積和配列を返す。p[0] は T(0)。
+// 0 <= n < INT_MAX。value(i) は i の昇順に各 1 回呼ぶ。n=0 では {T(0)} のみ。
+// 各値を T に変換してから足す。変換と途中の和が T の表現範囲に収まること。
+// value と加算・変換が O(1) なら時間 O(n+1)、結果を除く追加空間 O(1)。
+template <class T = long, class F>
+std::vector<T> prefix_sums(int n, F value) {
+    assert(0 <= n && n < std::numeric_limits<int>::max());
+    std::vector<T> p;
+    p.reserve(n + 1);
+    p.push_back(T(0));
+    for (int i = 0; i < n; ++i) p.push_back(p.back() + T(value(i)));
+    return p;
+}
+
+// 入力配列 a の累積和。a の長さは INT_MAX 未満。既定では long に変換してから足す。
+template <class T = long, class U>
+std::vector<T> prefix_sums(const std::vector<U>& a) {
+    assert(a.size() < static_cast<std::size_t>(std::numeric_limits<int>::max()));
+    return prefix_sums<T>(int(a.size()), [&](int i) { return T(a[i]); });
+}
+
+// 座標圧縮し、入力順の順位 rank（0 始まり）と、重複を除いた昇順の値 values を返す。
+// values[rank[i]] は a[i] と < で同値。空列なら両方とも空。
+// n = a.size() は int に収まり、T はコピー可能で < は狭義弱順序とする。
+// 比較・コピーが O(1) のとき時間 O(n log(n+1))、追加空間 O(n)。
+template <class T>
+std::pair<std::vector<int>, std::vector<T>> coordinate_compress(const std::vector<T>& a) {
+    int n = int(a.size());
+    std::vector<int> order(n), rank(n);
+    std::iota(order.begin(), order.end(), 0);
+    std::sort(order.begin(), order.end(), [&](int i, int j) { return a[i] < a[j]; });
+
+    std::vector<T> values;
+    values.reserve(n);
+    for (int i : order) {
+        if (values.empty() || values.back() < a[i]) values.push_back(a[i]);
+        rank[i] = int(values.size()) - 1;
+    }
+    return {std::move(rank), std::move(values)};
+}
+
+// 0 始まりの順列 p の逆順列を返す。inv[p[i]] == i。空なら空。
+// p は [0, n) の全単射、n は int に収まること。時間 O(n)、結果を除く追加空間 O(1)。
+inline std::vector<int> inverse_permutation(const std::vector<int>& p) {
+    assert(p.size() <= static_cast<std::size_t>(std::numeric_limits<int>::max()));
+    int n = int(p.size());
+    std::vector<int> inv(n, -1);
+    for (int i = 0; i < n; ++i) {
+        assert(0 <= p[i] && p[i] < n);
+        assert(inv[p[i]] == -1);
+        inv[p[i]] = i;
+    }
+    return inv;
+}
+
+// 各 i について、j < i かつ a[i] < a[j] を満たす最大の j を返す（0 始まり、なければ -1）。
+// 空列には空列を返す。n = a.size() は int に収まり、< は狭義弱順序とする。
+// 比較が O(1) のとき時間 O(n)、戻り値を除く追加空間 O(1)。
+template <class T>
+std::vector<int> previous_greater_indices(const std::vector<T>& a) {
+    int n = int(a.size());
+    std::vector<int> prev(n);
+    for (int i = 0; i < n; ++i) {
+        // prev[j] は単調スタックで j の下にある添字。a[i] 以下の要素は今後も i より遠いので外す。
+        int j = i - 1;
+        while (j != -1 && !(a[i] < a[j])) j = prev[j];
+        prev[i] = j;
+    }
+    return prev;
 }
 
 // 文字列が回文かを判定する。空文字列も真。時間 O(n)、追加空間 O(1)。

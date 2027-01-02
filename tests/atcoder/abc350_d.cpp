@@ -1,5 +1,5 @@
 #include "graph/connected_components.hpp"
-#include "math/choose2.hpp"
+#include "utility/util.hpp"
 
 #include <iostream>
 #include <vector>

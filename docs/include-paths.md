@@ -6,6 +6,15 @@
 
 | 旧パス | 新パス |
 |---|---|
+| `algorithm/coordinate_compress.hpp` | [`utility/util.hpp`](../utility/util.hpp) |
+| `algorithm/inverse_permutation.hpp` | [`utility/util.hpp`](../utility/util.hpp) |
+| `algorithm/prefix_sums.hpp` | [`utility/util.hpp`](../utility/util.hpp) |
+| `algorithm/previous_greater_indices.hpp` | [`utility/util.hpp`](../utility/util.hpp) |
+| `math/choose2.hpp` | [`utility/util.hpp`](../utility/util.hpp) |
+| `math/geometric_power_sum.hpp` | [`utility/util.hpp`](../utility/util.hpp) |
+| `math/kth_root_integer.hpp` | [`utility/util.hpp`](../utility/util.hpp) |
+| `math/lcm_at_most.hpp` | [`utility/util.hpp`](../utility/util.hpp) |
+| `math/quotient_ranges.hpp` | [`utility/util.hpp`](../utility/util.hpp) |
 | `algorithm/doubling/doubling.hpp` | [`algorithm/doubling.hpp`](../algorithm/doubling.hpp) |
 | `algorithm/doubling/doubling_new.hpp` | [`algorithm/doubling_new.hpp`](../algorithm/doubling_new.hpp) |
 | `algorithm/dp/best_prefix.hpp` | [`algorithm/best_prefix.hpp`](../algorithm/best_prefix.hpp) |
@@ -137,7 +146,7 @@
 | `math/integer/enumerate_sequence.hpp` | [`math/enumerate_sequence.hpp`](../math/enumerate_sequence.hpp) |
 | `math/integer/ext_gcd.hpp` | [`math/ext_gcd.hpp`](../math/ext_gcd.hpp) |
 | `math/integer/floor_sum.hpp` | [`math/floor_sum.hpp`](../math/floor_sum.hpp) |
-| `math/integer/quotient_ranges.hpp` | [`math/quotient_ranges.hpp`](../math/quotient_ranges.hpp) |
+| `math/integer/quotient_ranges.hpp` | [`utility/util.hpp`](../utility/util.hpp) |
 | `math/integer/stern_brocot_tree.hpp` | [`math/stern_brocot_tree.hpp`](../math/stern_brocot_tree.hpp) |
 | `math/linear_algebra/matrix.hpp` | [`math/matrix.hpp`](../math/matrix.hpp) |
 | `math/linear_algebra/solve_gf2.hpp` | [`math/solve_gf2.hpp`](../math/solve_gf2.hpp) |
@@ -149,7 +158,7 @@
 | `math/modular/modint_fast.hpp` | [`math/modint_fast.hpp`](../math/modint_fast.hpp) |
 | `math/modular/multiplicative_order.hpp` | [`math/multiplicative_order.hpp`](../math/multiplicative_order.hpp) |
 | `math/power/count_perfect_powers.hpp` | [`math/count_perfect_powers.hpp`](../math/count_perfect_powers.hpp) |
-| `math/power/kth_root_integer.hpp` | [`math/kth_root_integer.hpp`](../math/kth_root_integer.hpp) |
+| `math/power/kth_root_integer.hpp` | [`utility/util.hpp`](../utility/util.hpp) |
 | `math/power/perfect_power.hpp` | [`math/perfect_power.hpp`](../math/perfect_power.hpp) |
 | `math/prime/fast_prime_count.hpp` | [`math/fast_prime_count.hpp`](../math/fast_prime_count.hpp) |
 | `math/prime/fast_prime_sieve.hpp` | [`math/fast_prime_sieve.hpp`](../math/fast_prime_sieve.hpp) |

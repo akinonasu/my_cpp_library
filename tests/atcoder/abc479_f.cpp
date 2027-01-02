@@ -1,4 +1,4 @@
-#include "algorithm/coordinate_compress.hpp"
+#include "utility/util.hpp"
 #include "algorithm/inversion_num.hpp"
 
 #include <cstdlib>

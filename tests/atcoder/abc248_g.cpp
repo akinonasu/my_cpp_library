@@ -1,5 +1,5 @@
 #include "graph/parent_tree.hpp"
-#include "math/choose2.hpp"
+#include "utility/util.hpp"
 #include "math/modint.hpp"
 #include "math/prime.hpp"
 

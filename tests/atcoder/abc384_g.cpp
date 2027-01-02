@@ -1,4 +1,4 @@
-#include "algorithm/coordinate_compress.hpp"
+#include "utility/util.hpp"
 #include "algorithm/mo.hpp"
 #include "data_structure/fenwick_tree.hpp"
 

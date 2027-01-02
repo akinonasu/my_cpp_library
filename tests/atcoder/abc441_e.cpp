@@ -1,5 +1,5 @@
 #include "algorithm/inversion_num.hpp"
-#include "algorithm/prefix_sums.hpp"
+#include "utility/util.hpp"
 
 #include <iostream>
 #include <string>

@@ -1,7 +1,7 @@
 #include "algorithm/monotone_prefix.hpp"
 #include "grid_graph/grid_base.hpp"
 #include "grid_graph/prefix_sum_2d.hpp"
-#include "math/choose2.hpp"
+#include "utility/util.hpp"
 
 #include <iostream>
 #include <string>

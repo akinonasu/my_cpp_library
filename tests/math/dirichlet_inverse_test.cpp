@@ -4,7 +4,7 @@
 #include <random>
 #include <vector>
 #include "math/modint.hpp"
-#include "math/quotient_ranges.hpp"
+#include "utility/util.hpp"
 
 // 全ての正整数 i <= n で約数を列挙して逆元を作り、最後に商列に絞る。
 template <class T>

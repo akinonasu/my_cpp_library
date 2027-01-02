@@ -1,4 +1,4 @@
-#include "algorithm/inverse_permutation.hpp"
+#include "utility/util.hpp"
 
 #include <iostream>
 #include <utility>

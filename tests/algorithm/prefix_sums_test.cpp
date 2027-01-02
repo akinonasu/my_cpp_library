@@ -1,4 +1,4 @@
-#include "algorithm/prefix_sums.hpp"
+#include "utility/util.hpp"
 #include "algorithm/cumulative_sum_nd.hpp"
 #include "math/modint.hpp"
 
