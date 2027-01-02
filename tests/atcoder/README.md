@@ -11,7 +11,7 @@
 - 基本の操作： [一点更新と区間和（ABC442 D）](abc442_d.cpp) · [集合の前後検索（ABC217 D）](abc217_d.cpp) · [最短路（ABC340 D）](abc340_d.cpp)
 - 発展の使い方： [区間ソート（ABC237 G）](abc237_g.cpp) · [動的な木のパス（ABC350 G）](abc350_g.cpp) · [複数パターンの出現を追う DP（ABC419 F）](abc419_f.cpp)
 
-- [基本問題から制約・変数を一般化する（比較10組）](../../docs/problem-generalizations.md)
+- [基本問題から制約・変数を一般化する（比較12組）](../../docs/problem-generalizations.md)
 
 ## 分野をまたぐ組み合わせ
 
@@ -19,6 +19,9 @@
 
 | 問題 | 組み合わせ | 着眼点 |
 |---|---|---|
+| [ABC230 G](abc230_g.cpp) | 数論の包除 × 二軸の疎な頻度集計 | 添字と順列値の共通約数を別々に数え、二次元表を持たず同時に GCD が 1 より大きい組を集計する |
+| [ABC225 E](abc225_e.cpp) | 方向の正規化・偏角順 × 区間スケジューリング | 図形を原点から見える角度区間にし、同じ方向で接する境界も許して終了角順に選ぶ |
+| [ARC088 E](arc088_c.cpp) | 文字列の回文構成 × 隣接交換距離 | 各文字の前半を元の順で拾って目標回文を一つ構成し、そこまでの最短交換数に変える |
 | [ABC478 F](abc478_f.cpp) | 単調スタック × 木の探索順 | 木を作らず、各頂点の親を選べる位置の区間を直前の大きい値で決める |
 | [ABC405 F](abc405_f.cpp) | 円の弦 × 括弧列 × 区間最小値 | 弦を開閉括弧にし、両端を共通に囲む弦の数を深さの最小値から求める |
 | [ABC461 G](abc461_g.cpp) | 整数重み最適化 × 二部マッチング | 一般グラフの頂点を左右に複製し、重みの最大和を最大独立集合のサイズから求める |
@@ -322,6 +325,8 @@
 
 ### 列・DP
 
+- [先頭を末尾に移すたびに変化する転倒数を、その値の大小の個数から差分更新する](abc190_f.cpp)（[ABC190 F](https://atcoder.jp/contests/abc190/tasks/abc190_f)）
+- [値を周期的に増やすとき同時に境界をまたぐ位置の寄与を値別にまとめ、初期の転倒数から差分更新する](abc396_f.cpp)（[ABC396 F](https://atcoder.jp/contests/abc396/tasks/abc396_f)）
 - [関数の交換順の利得差を外積にして、偏角順に並べた後は個数 DP で選ぶ](abc366_f.cpp)（[ABC366 F](https://atcoder.jp/contests/abc366/tasks/abc366_f)）
 - [平均が K 以上の区間数を全区間数から累積和の転倒数を引いて求める](arc075_c.cpp)（[ARC075 E](https://atcoder.jp/contests/arc075/tasks/arc075_c)）
 - [半径の二分探索と閉区間内の個数で K 番目の距離を求める](abc364_d.cpp)（[ABC364 D](https://atcoder.jp/contests/abc364/tasks/abc364_d)）
@@ -388,6 +393,7 @@
 
 ### 数学
 
+- [添字と順列値の共通約数を別々に数え、二次元表を持たず同時に GCD が 1 より大きい組を集計する](abc230_g.cpp)（[ABC230 G](https://atcoder.jp/contests/abc230/tasks/abc230_g)）
 - [GCD を約数ごとに分け、倍数の頂点だけ残した森の辺の寄与を合計する](abc248_g.cpp)（[ABC248 G](https://atcoder.jp/contests/abc248/tasks/abc248_g)）
 - [素数ごとの階乗の指数から約数の個数を求める](abc052_c.cpp)（[ABC052 C](https://atcoder.jp/contests/abc052/tasks/arc067_a)）
 - [二重階乗の末尾ゼロを階乗中の 5 の指数から求める](abc148_e.cpp)（[ABC148 E](https://atcoder.jp/contests/abc148/tasks/abc148_e)）
@@ -463,6 +469,9 @@
 
 ### 文字列
 
+- [各文字の前半を元の順で拾って目標回文を一つ構成し、そこまでの最短交換数に変える](arc088_c.cpp)（[ARC088 E](https://atcoder.jp/contests/arc088/tasks/arc088_c)）
+- [連続する 1・/・2 のランに注目し、中央の / が 1 個のとき左右の短いランに合わせる](abc381_c.cpp)（[ABC381 C](https://atcoder.jp/contests/abc381/tasks/abc381_c)）
+- [部分列を選べる区間で、中央の / の左右の文字数を累積和で読み、大小が逆転する境界を二分探索する](abc381_e.cpp)（[ABC381 E](https://atcoder.jp/contests/abc381/tasks/abc381_e)）
 - [周期文字列から指定回数ずつ拾えるかを判定し回数を二分探索する](abc346_f.cpp)（[ABC346 F](https://atcoder.jp/contests/abc346/tasks/abc346_f)）
 - [整数列の削除と不一致の最小費用を編集距離に帰着する](abc185_e.cpp)（[ABC185 E](https://atcoder.jp/contests/abc185/tasks/abc185_e)）
 - [桁を文字列として読み、各状態に数の個数と重なりを含む出現回数の総和を持つ](abc295_f.cpp)（[ABC295 F](https://atcoder.jp/contests/abc295/tasks/abc295_f)）
@@ -508,6 +517,7 @@
 
 ### 幾何
 
+- [図形を原点から見える角度区間にし、同じ方向で接する境界も許して終了角順に選ぶ](abc225_e.cpp)（[ABC225 E](https://atcoder.jp/contests/abc225/tasks/abc225_e)）
 - [弦を開閉括弧にし、両端を共通に囲む弦の数を深さの最小値から求める](abc405_f.cpp)（[ABC405 F](https://atcoder.jp/contests/abc405/tasks/abc405_f)）
 - [選ぶ区間を点にし、交差条件の二つの長方形が最も重なる座標を求める](abc360_f.cpp)（[ABC360 F](https://atcoder.jp/contests/abc360/tasks/abc360_f)）
 - [順列の添字と値を平面の点にし、最小全域木の各頂点に接続する最短辺から最近点距離を求める](abc283_f.cpp)（[ABC283 F](https://atcoder.jp/contests/abc283/tasks/abc283_f)）
