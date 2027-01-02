@@ -475,6 +475,7 @@
 | 長方形内の一次不定方程式の整数解数 | [count_diophantine.hpp](../math/count_diophantine.hpp) | `count_diophantine` | [長方形内の一次不定方程式の解の個数](math.md#example-count-diophantine) / [ABC315 G](../tests/atcoder/abc315_g.cpp) |
 | 一次式の床関数の和・添字との積の和・二乗和 | [floor_sum_moments.hpp](../math/floor_sum_moments.hpp) | `FloorSumMoments`, `floor_sum_moments` | [床関数の二次集計](math.md#example-floor-sum-moments) / [ABC402 G](../tests/atcoder/abc402_g.cpp) |
 | 一次式を割って切り捨てた値の和 | [floor_sum.hpp](../math/floor_sum.hpp) | `floor_sum` | [切り捨ての和と商が一定の区間](math.md#example-floor-sum) / [ABC488 G](../tests/atcoder/abc488_g.cpp) / [ABC443 G](../tests/atcoder/abc443_g.cpp) |
+| 一次分数の床関数が取る異なる値の個数 | [floor_linear_fraction.hpp](../math/floor_linear_fraction.hpp) | `count_distinct_floor_fraction` | [分母も一次式の床関数の種類数](math.md#example-floor-linear-fraction) / [ABC491 F](../tests/atcoder/abc491_f.cpp) |
 | 整数除算の商が一定の区間 | [util.hpp](../utility/util.hpp) | `for_each_quotient` | [切り捨ての和と商が一定の区間](math.md#example-floor-sum) / [ABC172 D](../tests/atcoder/abc172_d.cpp) / [ABC230 E](../tests/atcoder/abc230_e.cpp) |
 | 符号付き多倍長整数の比較・四則演算・剰余 | [big_integer.hpp](../math/big_integer.hpp) | `BigInt` | [使い方](math.md#example-big-integer) / [ABC233 E](../tests/atcoder/abc233_e.cpp) |
 | 多倍長整数の除算・商と余り（10 進・16 進） | [big_integer_division.hpp](../math/big_integer_division.hpp) | `big_integer_divmod` | [多倍長整数を割る](math.md#example-big-integer-division) |

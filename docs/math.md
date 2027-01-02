@@ -11,6 +11,7 @@
 - [合同式を解く](#example-ext-gcd)
 - [床関数の和・添字を掛けた和・二乗和](#example-floor-sum-moments)
 - [切り捨ての和と商が一定の区間](#example-floor-sum)
+- [分母も一次式の床関数の種類数](#example-floor-linear-fraction)
 - [境界時刻を正確な分数として比較する](#example-rational)
 - [分母の上限を指定して平方根を近似する](#example-stern-brocot-tree)
 - [有理数や実数に近い分数を求める](#example-stern-brocot-tree-2)
@@ -233,6 +234,36 @@ int main() {
     assert(sum == 27);
 }
 ```
+
+<a name="example-floor-linear-fraction"></a>
+
+## 分母も一次式の床関数の種類数
+
+`count_distinct_floor_fraction(a, b, c, d, l, r)` は整数 k ∈ [l,r) に対する floor((ak+b)/(ck+d)) の異なる値の個数を返します。空区間は0。係数・添字は負でもよく、区間内の全整数 k で分母が非零、答えが long に収まることが条件です。非整数の極をまたいで分母の符号が変わっても使えます。負の分数も数学的な floor（負の無限大向き）で丸めます。
+
+```cpp
+#include "math/floor_linear_fraction.hpp"
+#include <cassert>
+
+int main() {
+    // 10/k (k=1..10) の商は 10, 5, 3, 2, 1 の5種類。
+    assert(count_distinct_floor_fraction(0, 10, 1, 0, 1, 11) == 5);
+    // 分母が定数の場合。floor(k/2), k=-1,0 は -1,0 の2種類。
+    assert(count_distinct_floor_fraction(1, 0, 0, 2, -1, 1) == 2);
+    // 分母の符号が変わる。floor(k/(2k+1)), k=-2,-1,0 は 0,1,0。
+    assert(count_distinct_floor_fraction(1, 0, 2, 1, -2, 1) == 2);
+}
+```
+
+[ABC491 F](../tests/atcoder/abc491_f.cpp) は両端を含むため `count_distinct_floor_fraction(A,B,C,D,L,R+1)` と呼ぶだけです。
+
+考え方：分母の絶対値が小さい側から進むと、丸める前の隣接項の差の絶対値は |ad−bc| / (|ck+d|·|c(k+1)+d|) で非増加になります。差が1以上の前半は毎回新しい床値が現れ、差が1未満の後半は値を飛ばさないため端点の床値の差＋1で種類数を求められます。この境界を二分探索します。極をまたぐときは符号ごとに分割し、両枝で水平漸近線 a/c に最も近い床値が同じなら重複を1引きます。
+
+時間 O(log(r-l+2))、追加空間 O(1)。浮動小数点を使わず、分母の積を作らないことで128bitの中間積のオーバーフローも避けます。
+
+- 値の**種類数**だけ：`count_distinct_floor_fraction`
+- 固定分母の床値の**総和**：`floor_sum`
+- `n/k` の等商区間を**列挙**：`for_each_quotient`
 
 <a name="example-rational"></a>
 
