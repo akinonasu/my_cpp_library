@@ -3,7 +3,7 @@
 #include <iterator>
 #include <limits>
 #include <vector>
-#include "../kth_root_integer.hpp"
+#include "../../utility/util.hpp"
 #include "dirichlet_convolution.hpp"
 
 // floor(n/k) (1 <= k <= n) の異なる値 x を昇順に並べた各点で、

@@ -1,4 +1,4 @@
-#include "algorithm/coordinate_compress.hpp"
+#include "utility/util.hpp"
 #include "graph/dijkstra.hpp"
 
 #include <iostream>

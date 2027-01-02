@@ -187,7 +187,7 @@
 
 同じ文字列 `11//22` でも、連続部分文字列の最長は 1、部分列なら 5。部分列に / が存在しなければ 0。
 
-関連：[`run_length_encoding`](../utility/util.hpp) → [`prefix_sums`](../algorithm/prefix_sums.hpp) × 単調な境界探索。[ABC381 C](../tests/atcoder/abc381_c.cpp) / [ABC381 E](../tests/atcoder/abc381_e.cpp) の使用例。
+関連：[`run_length_encoding`](../utility/util.hpp) → [`prefix_sums`](../utility/util.hpp) × 単調な境界探索。[ABC381 C](../tests/atcoder/abc381_c.cpp) / [ABC381 E](../tests/atcoder/abc381_e.cpp) の使用例。
 
 </details>
 

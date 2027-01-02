@@ -1,4 +1,4 @@
-#include "algorithm/coordinate_compress.hpp"
+#include "utility/util.hpp"
 #include "data_structure/add_clamp.hpp"
 #include "data_structure/segtree/segtree.hpp"
 

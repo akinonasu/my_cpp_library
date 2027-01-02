@@ -392,14 +392,14 @@
 | 長さに上限のある区間加算で非負整数列をちょうど作る最小回数 | [bounded_interval_add.hpp](../algorithm/bounded_interval_add.hpp) | `min_bounded_interval_add_count` | [使い方](sequences.md#example-bounded-interval-add) / [ABC490 E](../tests/atcoder/abc490_e.cpp) |
 | 半開区間への重複なし整数割当・最大件数・復元 | [interval_assignment.hpp](../algorithm/interval_assignment.hpp) | `interval_assignment`, `IntervalAssignment` | [区間に別々の整数を割り当てる](sequences.md#example-interval-assignment) / [ABC325 D](../tests/atcoder/abc325_d.cpp) / [ABC214 E](../tests/atcoder/abc214_e.cpp) |
 | 個数を均等に分配 | [fair_distribution.hpp](../algorithm/fair_distribution.hpp) | `FairDistribution` | [ABC208 C](../tests/atcoder/abc208_c.cpp) |
-| 一次元累積和・累積値の配列（先頭は 0） | [prefix_sums.hpp](../algorithm/prefix_sums.hpp) | `prefix_sums` | [区間和・累積値を求める](sequences.md#example-prefix-sums) / [ABC321 D](../tests/atcoder/abc321_d.cpp) / [ABC441 E](../tests/atcoder/abc441_e.cpp) / [ABC405 F](../tests/atcoder/abc405_f.cpp) / [ABC381 E](../tests/atcoder/abc381_e.cpp) / [ABC356 E](../tests/atcoder/abc356_e.cpp) / [ABC378 E](../tests/atcoder/abc378_e.cpp) / [ABC253 E](../tests/atcoder/abc253_e.cpp) / [EDPC N](../tests/atcoder/dp_n.cpp) / [ABC387 F](../tests/atcoder/abc387_f.cpp) |
+| 一次元累積和・累積値の配列（先頭は 0） | [util.hpp](../utility/util.hpp) | `prefix_sums` | [区間和・累積値を求める](sequences.md#example-prefix-sums) / [ABC321 D](../tests/atcoder/abc321_d.cpp) / [ABC441 E](../tests/atcoder/abc441_e.cpp) / [ABC405 F](../tests/atcoder/abc405_f.cpp) / [ABC381 E](../tests/atcoder/abc381_e.cpp) / [ABC356 E](../tests/atcoder/abc356_e.cpp) / [ABC378 E](../tests/atcoder/abc378_e.cpp) / [ABC253 E](../tests/atcoder/abc253_e.cpp) / [EDPC N](../tests/atcoder/dp_n.cpp) / [ABC387 F](../tests/atcoder/abc387_f.cpp) |
 | 二次元累積和・二次元いもす | [cumulative_sum_2D.hpp](../algorithm/cumulative_sum_2D.hpp) | `CumulativeSum2D`, `Imos2D` | [長方形の一括加算と領域の総和](sequences.md#example-cumulative-sum-2d) / [ABC203 D](../tests/atcoder/abc203_d.cpp) |
 | 任意次元の累積和・直方体や高次元の箱の総和 | [cumulative_sum_nd.hpp](../algorithm/cumulative_sum_nd.hpp) | `CumulativeSumND` | [任意次元の箱の中の合計](sequences.md#example-cumulative-sum-nd) / [ABC366 D](../tests/atcoder/abc366_d.cpp) / [ABC465 F](../tests/atcoder/abc465_f.cpp) |
 | 平面走査・点の重みの矩形和・矩形加算 | [plane_sweap.hpp](../algorithm/plane_sweap.hpp) | `RectangleSum`, `PointAddRectangleSum`, `RectangleAddPointGet`, `RectangleIntersectionAreaSum` | [ABC477 F](../tests/atcoder/abc477_f.cpp) / [ABC231 F](../tests/atcoder/abc231_f.cpp) / [ABC211 F](../tests/atcoder/abc211_f.cpp) / [ABC133 F](../tests/atcoder/abc133_f.cpp) |
 | `x <= X`, `y >= Y` を満たす点の重みの和 | [plane_sweap.hpp](../algorithm/plane_sweap.hpp) | `RectangleSum::add_query_le_ge` | [2つの座標条件に合う点を数える](geometry.md#example-rectangle-sum-le-ge) / [ABC231 F](../tests/atcoder/abc231_f.cpp) / [ABC489 E](../tests/atcoder/abc489_e.cpp) |
-| 左で一番近い、自分より大きい要素（単調スタック） | [previous_greater_indices.hpp](../algorithm/previous_greater_indices.hpp) | `previous_greater_indices` | [ABC433 B](../tests/atcoder/abc433_b.cpp) / [ABC359 E](../tests/atcoder/abc359_e.cpp) / [ABC379 F](../tests/atcoder/abc379_f.cpp) / [ABC480 G](../tests/atcoder/abc480_g.cpp) / [ABC478 F](../tests/atcoder/abc478_f.cpp) / [ABC234 G](../tests/atcoder/abc234_g.cpp) |
-| 座標圧縮（重複をまとめて順位と復元表を作る） | [coordinate_compress.hpp](../algorithm/coordinate_compress.hpp) | `coordinate_compress` | [順位から元の値を復元する](sequences.md#example-coordinate-compress) / [ABC213 C](../tests/atcoder/abc213_c.cpp) / [ABC479 F](../tests/atcoder/abc479_f.cpp) / [ABC384 G](../tests/atcoder/abc384_g.cpp) / [ABC232 G](../tests/atcoder/abc232_g.cpp) |
-| 順列から各値の位置を求める（逆順列） | [inverse_permutation.hpp](../algorithm/inverse_permutation.hpp) | `inverse_permutation` | [順列から値の現在位置を求める](sequences.md#example-inverse-permutation) / [ABC279 E](../tests/atcoder/abc279_e.cpp) / [ABC350 C](../tests/atcoder/abc350_c.cpp) |
+| 左で一番近い、自分より大きい要素（単調スタック） | [util.hpp](../utility/util.hpp) | `previous_greater_indices` | [ABC433 B](../tests/atcoder/abc433_b.cpp) / [ABC359 E](../tests/atcoder/abc359_e.cpp) / [ABC379 F](../tests/atcoder/abc379_f.cpp) / [ABC480 G](../tests/atcoder/abc480_g.cpp) / [ABC478 F](../tests/atcoder/abc478_f.cpp) / [ABC234 G](../tests/atcoder/abc234_g.cpp) |
+| 座標圧縮（重複をまとめて順位と復元表を作る） | [util.hpp](../utility/util.hpp) | `coordinate_compress` | [順位から元の値を復元する](sequences.md#example-coordinate-compress) / [ABC213 C](../tests/atcoder/abc213_c.cpp) / [ABC479 F](../tests/atcoder/abc479_f.cpp) / [ABC384 G](../tests/atcoder/abc384_g.cpp) / [ABC232 G](../tests/atcoder/abc232_g.cpp) |
+| 順列から各値の位置を求める（逆順列） | [util.hpp](../utility/util.hpp) | `inverse_permutation` | [順列から値の現在位置を求める](sequences.md#example-inverse-permutation) / [ABC279 E](../tests/atcoder/abc279_e.cpp) / [ABC350 C](../tests/atcoder/abc350_c.cpp) |
 
 <a name="seq-query"></a>
 
@@ -442,7 +442,7 @@
 |---|---|---|---|
 | 固定法・実行時に決める法での計算（ModInt） | [modint.hpp](../math/modint.hpp) | `StaticModInt`, `DynamicModInt`, `mint`, `mint998244353`, `mint1000000007`, `dmint` | [行列累乗と連立一次方程式](math.md#example-matrix) / [ABC293 E](../tests/atcoder/abc293_e.cpp) / [ABC334 E](../tests/atcoder/abc334_e.cpp) / [ABC332 F](../tests/atcoder/abc332_f.cpp) / [ABC356 D](../tests/atcoder/abc356_d.cpp) / [ABC357 D](../tests/atcoder/abc357_d.cpp) / [ABC360 E](../tests/atcoder/abc360_e.cpp) |
 | 998244353 での Montgomery 乗算 | [modint_fast.hpp](../math/modint_fast.hpp) | `fps_mint` | [法と組合せの選び方](math.md#example-combination) |
-| 2 個を選ぶ組数（整数、前計算不要） | [choose2.hpp](../math/choose2.hpp) | `choose2` | [2 個を選ぶ組数](math.md#example-choose2) / [ABC350 D](../tests/atcoder/abc350_d.cpp) / [ABC353 E](../tests/atcoder/abc353_e.cpp) / [ABC306 F](../tests/atcoder/abc306_f.cpp) / [ABC461 D](../tests/atcoder/abc461_d.cpp) / [ABC248 E](../tests/atcoder/abc248_e.cpp) |
+| 2 個を選ぶ組数（整数、前計算不要） | [util.hpp](../utility/util.hpp) | `choose2` | [2 個を選ぶ組数](math.md#example-choose2) / [ABC350 D](../tests/atcoder/abc350_d.cpp) / [ABC353 E](../tests/atcoder/abc353_e.cpp) / [ABC306 F](../tests/atcoder/abc306_f.cpp) / [ABC461 D](../tests/atcoder/abc461_d.cpp) / [ABC248 E](../tests/atcoder/abc248_e.cpp) |
 | 組合せ・多項係数・カタラン数 | [combination.hpp](../math/combination.hpp) | `Combination`, `multinomial`, `C_large`, `PascalCombination` | [法と組合せの選び方](math.md#example-combination) / [ABC358 E](../tests/atcoder/abc358_e.cpp) / [ABC145 D](../tests/atcoder/abc145_d.cpp) / [ABC483 G](../tests/atcoder/abc483_g.cpp) / [ABC459 E](../tests/atcoder/abc459_e.cpp) / [ABC453 E](../tests/atcoder/abc453_e.cpp) / [ABC458 E](../tests/atcoder/abc458_e.cpp) / [ABC433 F](../tests/atcoder/abc433_f.cpp) / [ABC470 F](../tests/atcoder/abc470_f.cpp) / [ARC115 D](../tests/atcoder/arc115_d.cpp) / [ABC331 G](../tests/atcoder/abc331_g.cpp) / [ABC034 C](../tests/atcoder/abc034_c.cpp) / [ABC217 F](../tests/atcoder/abc217_f.cpp) |
 | 巨大盤面の少数の壁を避ける右・下の経路数 | [count_monotone_paths_avoiding.hpp](../math/count_monotone_paths_avoiding.hpp) | `count_monotone_paths_avoiding<Mint>` | [使い方](math.md#example-monotone-paths-avoiding) / [EDPC Y](../tests/atcoder/dp_y.cpp) |
 | 大きな n の組合せを合成数の法で計算 | [composite_binomial.hpp](../math/composite_binomial.hpp) | `CompositeBinomial` | [n が大きく法が合成数のときの組合せ](math.md#example-composite-binomial) |
@@ -463,7 +463,7 @@
 | やりたいこと | ヘッダ | 主な型・関数 | 使用例 |
 |---|---|---|---|
 | 拡張 GCD・逆元・合同式・中国剰余定理（CRT） | [ext_gcd.hpp](../math/ext_gcd.hpp) | `ext_gcd`, `mod_inv`, `linear_congruence`, `crt` | [合同式を解く](math.md#example-ext-gcd) / [ABC186 E](../tests/atcoder/abc186_e.cpp) / [ABC193 E](../tests/atcoder/abc193_e.cpp) / [ABC340 F](../tests/atcoder/abc340_f.cpp) / [ABC465 G](../tests/atcoder/abc465_g.cpp) / [ABC371 G](../tests/atcoder/abc371_g.cpp) |
-| 上限以内の最小公倍数（超過なら -1） | [lcm_at_most.hpp](../math/lcm_at_most.hpp) | `lcm_at_most` | [使い方](math.md#example-lcm-at-most) / [典型90 038](../tests/atcoder/typical90_038.cpp) / [ABC150 D](../tests/atcoder/abc150_d.cpp) |
+| 上限以内の最小公倍数（超過なら -1） | [util.hpp](../utility/util.hpp) | `lcm_at_most` | [使い方](math.md#example-lcm-at-most) / [典型90 038](../tests/atcoder/typical90_038.cpp) / [ABC150 D](../tests/atcoder/abc150_d.cpp) |
 | 巨大な周期を扱う中国剰余定理（指定した法で出力） | [crt_mod.hpp](../math/crt_mod.hpp) | `crt_mod` | [巨大な周期の連立合同式（拡張 Garner 法）](math.md#example-crt-mod) |
 | 剰余がしきい値未満になる個数 | [count_mod_less.hpp](../math/count_mod_less.hpp) | `count_mod_less` | [等差数列の剰余が指定範囲に入る個数を数える](math.md#example-count-mod-less) / [ABC356 D](../tests/atcoder/abc356_d.cpp) / [ABC465 G](../tests/atcoder/abc465_g.cpp) |
 | 合同式の乗法位数 | [multiplicative_order.hpp](../math/multiplicative_order.hpp) | `multiplicative_order` | [合同式の乗法位数を求める](math.md#example-multiplicative-order) / [ABC487 E](../tests/atcoder/abc487_e.cpp) |
@@ -475,15 +475,15 @@
 | 長方形内の一次不定方程式の整数解数 | [count_diophantine.hpp](../math/count_diophantine.hpp) | `count_diophantine` | [長方形内の一次不定方程式の解の個数](math.md#example-count-diophantine) / [ABC315 G](../tests/atcoder/abc315_g.cpp) |
 | 一次式の床関数の和・添字との積の和・二乗和 | [floor_sum_moments.hpp](../math/floor_sum_moments.hpp) | `FloorSumMoments`, `floor_sum_moments` | [床関数の二次集計](math.md#example-floor-sum-moments) / [ABC402 G](../tests/atcoder/abc402_g.cpp) |
 | 一次式を割って切り捨てた値の和 | [floor_sum.hpp](../math/floor_sum.hpp) | `floor_sum` | [切り捨ての和と商が一定の区間](math.md#example-floor-sum) / [ABC488 G](../tests/atcoder/abc488_g.cpp) / [ABC443 G](../tests/atcoder/abc443_g.cpp) |
-| 整数除算の商が一定の区間 | [quotient_ranges.hpp](../math/quotient_ranges.hpp) | `for_each_quotient` | [切り捨ての和と商が一定の区間](math.md#example-floor-sum) / [ABC172 D](../tests/atcoder/abc172_d.cpp) / [ABC230 E](../tests/atcoder/abc230_e.cpp) |
+| 整数除算の商が一定の区間 | [util.hpp](../utility/util.hpp) | `for_each_quotient` | [切り捨ての和と商が一定の区間](math.md#example-floor-sum) / [ABC172 D](../tests/atcoder/abc172_d.cpp) / [ABC230 E](../tests/atcoder/abc230_e.cpp) |
 | 符号付き多倍長整数の比較・四則演算・剰余 | [big_integer.hpp](../math/big_integer.hpp) | `BigInt` | [使い方](math.md#example-big-integer) / [ABC233 E](../tests/atcoder/abc233_e.cpp) |
 | 多倍長整数の除算・商と余り（10 進・16 進） | [big_integer_division.hpp](../math/big_integer_division.hpp) | `big_integer_divmod` | [多倍長整数を割る](math.md#example-big-integer-division) |
-| 整数の k 乗根・累乗数判定 | [kth_root_integer.hpp](../math/kth_root_integer.hpp), [perfect_power.hpp](../math/perfect_power.hpp) | `kth_root_integer`, `is_perfect_power` | [ABC250 D](../tests/atcoder/abc250_d.cpp) / [ABC412 E](../tests/atcoder/abc412_e.cpp) |
+| 整数の k 乗根・累乗数判定 | [util.hpp](../utility/util.hpp), [perfect_power.hpp](../math/perfect_power.hpp) | `kth_root_integer`, `is_perfect_power` | [ABC250 D](../tests/atcoder/abc250_d.cpp) / [ABC412 E](../tests/atcoder/abc412_e.cpp) |
 | 完全累乗数・重複を除いた個数 | [count_perfect_powers.hpp](../math/count_perfect_powers.hpp) | `count_perfect_powers` | [ABC361 F](../tests/atcoder/abc361_f.cpp) |
 | 平方根・有理数・実数の分数近似 | [stern_brocot_tree.hpp](../math/stern_brocot_tree.hpp) | `sqrt_approximation`, `sqrt_bounds`, `limit_denominator`, `stern_brocot_search`, `SternBrocotTree` | [分母の上限を指定して平方根を近似する](math.md#example-stern-brocot-tree) / [ABC488 G](../tests/atcoder/abc488_g.cpp) / [ABC333 G](../tests/atcoder/abc333_g.cpp) |
 | 丸め誤差のない分数の計算・比較 | [rational.hpp](../math/rational.hpp) | `Rational` | [境界時刻を正確な分数として比較する](math.md#example-rational) / [ABC274 F](../tests/atcoder/abc274_f.cpp) / [ABC479 G](../tests/atcoder/abc479_g.cpp) |
 | 等差数列・等比数列の列挙 | [enumerate_sequence.hpp](../math/enumerate_sequence.hpp) | `seq::ap_range`, `seq::gp_take` | [ABC340 A](../tests/atcoder/abc340_a.cpp) |
-| 逆元を使わず、累乗と等比和を同時に計算 | [geometric_power_sum.hpp](../math/geometric_power_sum.hpp) | `geometric_power_sum` | [ABC448 E](../tests/atcoder/abc448_e.cpp) / [ABC212 H](../tests/atcoder/abc212_h.cpp) |
+| 逆元を使わず、累乗と等比和を同時に計算 | [util.hpp](../utility/util.hpp) | `geometric_power_sum` | [ABC448 E](../tests/atcoder/abc448_e.cpp) / [ABC212 H](../tests/atcoder/abc212_h.cpp) |
 | ガウス整数の GCD | [gaussian_gcd.hpp](../math/gaussian_gcd.hpp) | `gaussian_gcd` | [ガウス整数の最大公約数を求める](math.md#example-gaussian-gcd) |
 | 二平方和・平方数 2 個の和 | [two_square_sum.hpp](../math/two_square_sum.hpp) | `two_square_sum` | [二平方和の表し方を列挙する](math.md#example-two-square-sum) |
 | Nim 積・ニム積・ニム数の乗算 | [nim_product.hpp](../math/nim_product.hpp) | `nim_product` | [64 ビット整数の Nim 積を求める](math.md#example-nim-product) |
@@ -646,6 +646,8 @@
 
 ## ユーティリティ
 
+コンテスト用の `template_header.hpp` を読み込んでいれば、`util.hpp` の基本関数は追加 include なしで使えます。単独で使う場合は `#include "utility/util.hpp"`。旧ヘッダは[移動先対応表](include-paths.md)を参照してください。
+
 | やりたいこと | ヘッダ | 主な型・関数 | 使用例 |
 |---|---|---|---|
 | コンテスト用テンプレート | [template_header.hpp](../template_header.hpp) | — | — |
@@ -654,7 +656,10 @@
 | 一行出力・配列や真偽値の整形 | [output.hpp](../utility/output.hpp) | `out` | — |
 | 乱数・シャッフル | [random.hpp](../utility/random.hpp) | `FastRandom`, `rng` | — |
 | 区間判定・組合せの添字列挙 | [range_util.hpp](../utility/range_util.hpp) | `IndexRange`, `range_closed`, `index_combinations` | [ABC364 D](../tests/atcoder/abc364_d.cpp) |
-| 最大・最小の更新、符号、整数除算、基数変換、ランレングス圧縮（RLE）・圧縮した2列を同時に走査 | [util.hpp](../utility/util.hpp) | `chmin`, `chmax`, `sign`, `div_floor`, `div_ceil`, `convert_base`, `digit_sum`, `run_length_encoding`, `run_length_zip` | [ABC334 B](../tests/atcoder/abc334_b.cpp) / [ABC294 E](../tests/atcoder/abc294_e.cpp) / [ABC452 G](../tests/atcoder/abc452_g.cpp) / [ABC381 C](../tests/atcoder/abc381_c.cpp) |
+| 最大・最小の更新、符号、無限大定数・配列初期化 | [util.hpp](../utility/util.hpp) | `chmin`, `chmax`, `sign`, `INF`, `make_vector`, `iota_vec`, `doubled_vec` | — |
+| 累積和、座標圧縮、逆順列、直前の大きい値の位置 | [util.hpp](../utility/util.hpp) | `prefix_sums`, `coordinate_compress`, `inverse_permutation`, `previous_greater_indices` | [ABC321 D](../tests/atcoder/abc321_d.cpp) / [ABC213 C](../tests/atcoder/abc213_c.cpp) / [ABC350 C](../tests/atcoder/abc350_c.cpp) / [ABC234 G](../tests/atcoder/abc234_g.cpp) |
+| 整数除算・剰余、組数、上限つき LCM、整数根、商区間、等比和 | [util.hpp](../utility/util.hpp) | `div_floor`, `div_ceil`, `mod`, `choose2`, `lcm_at_most`, `kth_root_integer`, `for_each_quotient`, `geometric_power_sum` | [ABC334 B](../tests/atcoder/abc334_b.cpp) / [ABC356 E](../tests/atcoder/abc356_e.cpp) / [ABC150 D](../tests/atcoder/abc150_d.cpp) / [ABC230 E](../tests/atcoder/abc230_e.cpp) |
+| 回文判定、基数変換、桁和、連長圧縮・圧縮した2列の同時走査 | [util.hpp](../utility/util.hpp) | `is_palindrome`, `convert_base`, `digit_sum`, `run_length_encoding`, `run_length_zip` | [ABC294 E](../tests/atcoder/abc294_e.cpp) / [ABC452 G](../tests/atcoder/abc452_g.cpp) / [ABC381 C](../tests/atcoder/abc381_c.cpp) |
 | 標準入力・配列・グラフ・格子 | [input.hpp](../utility/input.hpp) | `read`, `read_vec`, `read_graph`, `read_weighted_graph` | — |
 
 <a name="section-heuristic"></a>

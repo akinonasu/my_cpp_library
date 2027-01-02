@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <limits>
 
-#include "kth_root_integer.hpp"
+#include "../utility/util.hpp"
 
 // [2, n] の相異なる完全累乗数 a^k (a >= 2, k >= 2) の個数。
 inline std::uint64_t count_perfect_powers(std::uint64_t n) {

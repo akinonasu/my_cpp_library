@@ -2,7 +2,7 @@
 #include <algorithm>
 #include <cassert>
 #include <vector>
-#include "kth_root_integer.hpp"
+#include "../utility/util.hpp"
 #include "prime.hpp"
 
 // [1, n] の無平方数（2 以上の整数の平方で割り切れない数）の個数。n = 0 なら 0。

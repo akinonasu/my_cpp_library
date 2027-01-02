@@ -1,5 +1,5 @@
 #include "math/convolution/dirichlet_inverse.hpp"
-#include "math/kth_root_integer.hpp"
+#include "utility/util.hpp"
 #include "math/modint.hpp"
 
 #include <iostream>

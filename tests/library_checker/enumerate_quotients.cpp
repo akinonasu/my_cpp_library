@@ -1,5 +1,4 @@
-#include "math/kth_root_integer.hpp"
-#include "math/quotient_ranges.hpp"
+#include "utility/util.hpp"
 
 #include <iostream>
 

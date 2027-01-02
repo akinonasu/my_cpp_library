@@ -1,4 +1,4 @@
-#include "algorithm/prefix_sums.hpp"
+#include "utility/util.hpp"
 #include "data_structure/segtree/segtree.hpp"
 
 #include <iostream>

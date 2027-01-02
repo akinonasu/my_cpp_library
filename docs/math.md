@@ -115,7 +115,7 @@
 0 ≤ n ≤ 2³² で使え、0 個・1 個の場合は 0。階乗表の前計算は不要です。
 
 ```cpp
-#include "math/choose2.hpp"
+#include "utility/util.hpp"
 #include <cassert>
 
 int main() {
@@ -219,7 +219,7 @@ int main() {
 ## 切り捨ての和と商が一定の区間
 ```cpp
 #include "math/floor_sum.hpp"
-#include "math/quotient_ranges.hpp"
+#include "utility/util.hpp"
 #include <cassert>
 
 int main() {
@@ -438,7 +438,7 @@ int main() {
 `lcm_at_most(a, b, limit)` は非負の long 整数を受け取り、最小公倍数が limit 以下ならその値、超えるなら -1 を返します。0 を含めば最小公倍数は 0。上限と等しい値も成功です。積を作る前に上限を確認するため、long に収まらない LCM を誤って計算しません。時間 O(log(min(a,b)+2))、追加空間 O(1)。
 
 ```cpp
-#include "math/lcm_at_most.hpp"
+#include "utility/util.hpp"
 #include <cassert>
 
 int main() {
@@ -770,7 +770,7 @@ int main() {
 正の整数の出現回数を `freq[x - 1]` として持ち、倍数の出現回数から 2 個を選び、逆変換します。同じ値でも異なる添字の組は数え、自分自身との組は除きます（`gcd_convolution(freq, freq)` は順序付きで自己ペアを含みます）。
 
 ```cpp
-#include "math/choose2.hpp"
+#include "utility/util.hpp"
 #include "math/convolution/divisor_convolution.hpp"
 #include <cassert>
 #include <vector>

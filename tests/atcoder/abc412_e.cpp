@@ -1,5 +1,5 @@
 #include "math/fast_prime_sieve.hpp"
-#include "math/kth_root_integer.hpp"
+#include "utility/util.hpp"
 
 #include <iostream>
 

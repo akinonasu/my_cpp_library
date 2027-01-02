@@ -90,7 +90,7 @@ int main() {
 値を変換してから足したい場合は `prefix_sums<T>(n, value)` を使います。value(i) を i の昇順に 1 回ずつ呼ぶので、変換後の列を別に作る必要はありません。value(i) 内の式も、必要に応じて `long(a[i]) - x` のように演算前に型を広げます。
 
 ```cpp
-#include "algorithm/prefix_sums.hpp"
+#include "utility/util.hpp"
 #include <cassert>
 #include <string>
 #include <vector>
@@ -733,7 +733,7 @@ int main() {
 `coordinate_compress(a)` は、入力と同じ順の 0 始まり順位 `rank` と、重複を除いた昇順の値 `values` を返します。同じ値は同じ順位で、`values[rank[i]]` から元の値に戻せます。元の座標間の距離は保たれません。
 
 ```cpp
-#include "algorithm/coordinate_compress.hpp"
+#include "utility/util.hpp"
 #include <cassert>
 #include <vector>
 
@@ -755,7 +755,7 @@ int main() {
 `inverse_permutation(p)` は位置から値を引く順列 p を、値から位置を引く順列に変えます。p は `0, 1, ..., n-1` の並べ替えに限り、重複は許しません。空列なら空列です。時間 O(n)、結果を除く追加空間 O(1)。
 
 ```cpp
-#include "algorithm/inverse_permutation.hpp"
+#include "utility/util.hpp"
 #include <cassert>
 #include <vector>
 

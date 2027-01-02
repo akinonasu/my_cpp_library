@@ -1,5 +1,5 @@
 #include "algorithm/inversion_num.hpp"
-#include "math/choose2.hpp"
+#include "utility/util.hpp"
 
 #include <algorithm>
 #include <iostream>

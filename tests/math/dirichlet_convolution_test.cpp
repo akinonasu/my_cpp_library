@@ -3,7 +3,7 @@
 #include <vector>
 #include "math/convolution/dirichlet_convolution.hpp"
 #include "math/modint.hpp"
-#include "math/quotient_ranges.hpp"
+#include "utility/util.hpp"
 
 // 正整数全体で積を直接計算し、最後に必要な累積和だけ抜き出す。
 template <class T>

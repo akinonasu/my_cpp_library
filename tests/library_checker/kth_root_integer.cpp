@@ -1,4 +1,4 @@
-#include "math/kth_root_integer.hpp"
+#include "utility/util.hpp"
 
 #include <cstdint>
 #include <iostream>

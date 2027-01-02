@@ -1,4 +1,4 @@
-#include "algorithm/prefix_sums.hpp"
+#include "utility/util.hpp"
 
 #include <algorithm>
 #include <iostream>

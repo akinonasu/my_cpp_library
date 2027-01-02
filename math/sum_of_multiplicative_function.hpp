@@ -1,7 +1,7 @@
 #pragma once
 #include <cassert>
 #include <vector>
-#include "kth_root_integer.hpp"
+#include "../utility/util.hpp"
 
 // f(1) = 1、素数 p で f(p) = a + b*p の乗法的関数の Σ_{1<=i<=n} f(i) を返す。
 // 0 <= n <= 10^11、n = 0 なら 0。prime_power(p, e) は e >= 2 で f(p^e) を返す。

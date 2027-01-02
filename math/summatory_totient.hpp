@@ -3,7 +3,7 @@
 #include <cassert>
 #include <cstdint>
 #include <vector>
-#include "kth_root_integer.hpp"
+#include "../utility/util.hpp"
 #include "prime.hpp"
 
 // 1 <= i <= n のオイラー関数 φ(i) の総和。φ(1) = 1、n = 0 なら 0。
