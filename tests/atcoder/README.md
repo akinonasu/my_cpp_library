@@ -431,6 +431,7 @@
 
 ### 数学
 
+- [一次分数の床値について隣接差が1以上の範囲と1未満の範囲を分け、全種類数を求める](abc491_f.cpp)（[ABC491 F](https://atcoder.jp/contests/abc491/tasks/abc491_f)）
 - [必要数字の集合を状態にして、桁DPで値の個数と総和を同時に求める](abc235_f.cpp)（[ABC235 F](https://atcoder.jp/contests/abc235/tasks/abc235_f)）
 - [レア枚数の確率分布をDPで求め、自己ループを移項して期待値を計算する](abc382_e.cpp)（[ABC382 E](https://atcoder.jp/contests/abc382/tasks/abc382_e)）
 - [各ルーレットの0点自己ループを除いた期待費用を比較する](abc314_e.cpp)（[ABC314 E](https://atcoder.jp/contests/abc314/tasks/abc314_e)）
