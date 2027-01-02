@@ -13,12 +13,21 @@
 
 - [基本問題から制約・変数を一般化する（比較12組）](../../docs/problem-generalizations.md)
 
+- [Σを減らす・区間を捉える練習（11問）](../../docs/sum-interval-practice.md)
+
 ## 分野をまたぐ組み合わせ
 
 問題を別の形に変換してから、もう一つのライブラリで解く使用例です。
 
 | 問題 | 組み合わせ | 着眼点 |
 |---|---|---|
+| [ABC378 E](abc378_e.cpp) | 累積和の剰余 × 転倒数 | 区間剰余和の二重和を線形の寄与と負の差の補正回数に分ける |
+| [ABC351 F](abc351_f.cpp) | 個数と総和 × Wavelet Matrix | 右端を固定し、左側で値が小さい要素の個数と和を取得する |
+| [ABC356 E](abc356_e.cpp) | 商の区間分解 × 累積和 | 小さい値を固定して商が等しい値域ごとに組数を数える |
+| [ABC260 E](abc260_e.cpp) | 尺取り法 × 長さの差分 | 最短の有効区間を探し、同じ左端から作れる長さを一括加算する |
+| [ABC364 F](abc364_f.cpp) | 最小全域木 × 区間集合 | 星を追加する辺数を、新たに接続する切れ目の長さに変える |
+| [ARC068 E](arc068_c.cpp) | 倍数列挙 × 双対セグ木 | 必ず当たる長い区間を分離し、短い区間だけ停車駅の被覆を足す |
+| [EDPC W](dp_w.cpp) | 区間の終点 × DP × 遅延セグ木 | 最後の1の位置を状態にし、区間が終わるたび得点を一括更新する |
 | [ABC230 G](abc230_g.cpp) | 数論の包除 × 二軸の疎な頻度集計 | 添字と順列値の共通約数を別々に数え、二次元表を持たず同時に GCD が 1 より大きい組を集計する |
 | [ABC225 E](abc225_e.cpp) | 方向の正規化・偏角順 × 区間スケジューリング | 図形を原点から見える角度区間にし、同じ方向で接する境界も許して終了角順に選ぶ |
 | [ARC088 E](arc088_c.cpp) | 文字列の回文構成 × 隣接交換距離 | 各文字の前半を元の順で拾って目標回文を一つ構成し、そこまでの最短交換数に変える |
@@ -100,6 +109,9 @@
 
 ### 配列・集合
 
+- [右端を固定し、左側で値が小さい要素の個数と総和を取得する](abc351_f.cpp)（[ABC351 F](https://atcoder.jp/contests/abc351/tasks/abc351_f)）
+- [最短の有効区間を尺取りし、長さ別の答えを差分で集計する](abc260_e.cpp)（[ABC260 E](https://atcoder.jp/contests/abc260/tasks/abc260_e)）
+- [必ず当たる長い区間を分離し、短い区間の停車駅での被覆を足す](arc068_c.cpp)（[ARC068 E](https://atcoder.jp/contests/arc068/tasks/arc068_c)）
 - [深さの下限・上限に違反する位置と最大深さへ初めて届く位置を探し、同じ深さの終点を数える](awc0231_e.cpp)（[AWC0231 E](https://atcoder.jp/contests/awc0231/tasks/awc0231_e)）
 - [元の列の一点更新を2重累積和の等差数列加算に変え、3重累積和を区間和で読む](abc256_f.cpp)（[ABC256 F](https://atcoder.jp/contests/abc256/tasks/abc256_f)）
 - [窓をまたぐ転倒の総数は不変なので、窓内の転倒数の平均を引いてシャッフル後の平均を足す](abc380_g.cpp)（[ABC380 G](https://atcoder.jp/contests/abc380/tasks/abc380_g)）
@@ -181,6 +193,7 @@
 
 ### グラフ・木
 
+- [安い星を順に追加して元頂点の切れ目の新規被覆長から最小全域木を求める](abc364_f.cpp)（[ABC364 F](https://atcoder.jp/contests/abc364/tasks/abc364_f)）
 - [木を作らず、各頂点の親を選べる位置の区間を直前の大きい値で決める](abc478_f.cpp)（[ABC478 F](https://atcoder.jp/contests/abc478/tasks/abc478_f)）
 - [一般グラフの頂点を左右に複製し、重みの最大和を最大独立集合のサイズから求める](abc461_g.cpp)（[ABC461 G](https://atcoder.jp/contests/abc461/tasks/abc461_g)）
 - [部分木への加算をまとめ、根からの和を求める](abc138_d.cpp)（[ABC138 D](https://atcoder.jp/contests/abc138/tasks/abc138_d)）
@@ -325,6 +338,11 @@
 
 ### 列・DP
 
+- [区間の最初の同値要素に種類数の寄与を担当させる](abc371_e.cpp)（[ABC371 E](https://atcoder.jp/contests/abc371/tasks/abc371_e)）
+- [値の連続塊の先頭を担当する位置を前後の値から数える](abc390_f.cpp)（[ABC390 F](https://atcoder.jp/contests/abc390/tasks/abc390_f)）
+- [右端を固定し禁止区間を含まない左端の境界を追う](abc377_d.cpp)（[ABC377 D](https://atcoder.jp/contests/abc377/tasks/abc377_d)）
+- [区間剰余和を差の総和と転倒数に分ける](abc378_e.cpp)（[ABC378 E](https://atcoder.jp/contests/abc378/tasks/abc378_e)）
+- [最後の1の位置を状態にして区間の得点を右端で精算する](dp_w.cpp)（[EDPC W](https://atcoder.jp/contests/dp/tasks/dp_w)）
 - [先頭を末尾に移すたびに変化する転倒数を、その値の大小の個数から差分更新する](abc190_f.cpp)（[ABC190 F](https://atcoder.jp/contests/abc190/tasks/abc190_f)）
 - [値を周期的に増やすとき同時に境界をまたぐ位置の寄与を値別にまとめ、初期の転倒数から差分更新する](abc396_f.cpp)（[ABC396 F](https://atcoder.jp/contests/abc396/tasks/abc396_f)）
 - [関数の交換順の利得差を外積にして、偏角順に並べた後は個数 DP で選ぶ](abc366_f.cpp)（[ABC366 F](https://atcoder.jp/contests/abc366/tasks/abc366_f)）
@@ -393,6 +411,8 @@
 
 ### 数学
 
+- [面積の四重和を横幅と縦幅の総和の積に分解する](arc071_b.cpp)（[ABC058 D](https://atcoder.jp/contests/abc058/tasks/arc071_b)）
+- [商が一定の値域を頻度の累積和で集計する](abc356_e.cpp)（[ABC356 E](https://atcoder.jp/contests/abc356/tasks/abc356_e)）
 - [添字と順列値の共通約数を別々に数え、二次元表を持たず同時に GCD が 1 より大きい組を集計する](abc230_g.cpp)（[ABC230 G](https://atcoder.jp/contests/abc230/tasks/abc230_g)）
 - [GCD を約数ごとに分け、倍数の頂点だけ残した森の辺の寄与を合計する](abc248_g.cpp)（[ABC248 G](https://atcoder.jp/contests/abc248/tasks/abc248_g)）
 - [素数ごとの階乗の指数から約数の個数を求める](abc052_c.cpp)（[ABC052 C](https://atcoder.jp/contests/abc052/tasks/arc067_a)）
