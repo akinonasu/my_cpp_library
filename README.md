@@ -28,6 +28,8 @@
 
 - [基本問題から制約・変数を一般化する（比較12組）](docs/problem-generalizations.md)：残る発想、壊れる前提、補う手段を対比。
 
+- [Σを減らす・区間を捉える練習（11問）](docs/sum-interval-practice.md)：全探索から寄与・境界・集約へ、段階ヒント付き。
+
 ## 使い方と検証
 
 - [独自の予想問題・事前練習](math/predictions/README.md)
